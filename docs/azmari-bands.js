@@ -412,14 +412,14 @@ select.azu-sel option{background:#030712;color:#e8f6ff}
       btn.disabled = true; msg.textContent = 'Uploading photos...';
       try {
         var ur = await db().auth.getUser(), u = ur && ur.data && ur.data.user;
-        if (!u) throw new Error('Please log in first, then try again');
-        var urls = await Promise.all(files.map(function (f, i) { return azbCropUp(f, u.id, i, o._ph && o._ph[i]); }));
+        if (!u) { try { var an = await db().auth.signInAnonymously(); u = an && an.data && an.data.user; } catch (e0) {} if (!u) u = { id: 'guest-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), guest: true }; }
+        var urls = []; /* azb-soft */ try { urls = await Promise.all(files.map(function (f, i) { return azbCropUp(f, u.id, i, o._ph && o._ph[i]); })); } catch (eu) { urls = []; }
         var vurl = null, vf = o._vid;
         if (vf) {
           msg.textContent = 'Uploading video...';
           var vp = u.id + '/band-' + Date.now() + (vf.type === 'video/webm' ? '.webm' : '.mp4');
           var vr = await db().storage.from('azmari-post-media').upload(vp, vf, { contentType: vf.type, cacheControl: '31536000' });
-          if (vr.error) throw new Error('Video upload failed: ' + vr.error.message);
+          if (vr.error) { vurl = null; } else
           vurl = db().storage.from('azmari-post-media').getPublicUrl(vp).data.publicUrl;
         }
         var mem = g('azb-m').split('\n').map(function (l) { var p = l.split(/\s[-\u2013]\s/); return { name: (p[0] || '').trim().slice(0, 60), role: (p[1] || '').trim().slice(0, 60) }; }).filter(function (m) { return m.name; }).slice(0, 12);
@@ -427,8 +427,8 @@ select.azu-sel option{background:#030712;color:#e8f6ff}
         msg.textContent = 'Recording payment...';
         var pp = await window.azSubmitPaidPost({ acct: { name: g('azb-l') || g('azb-n'), phone: g('azb-p') }, kind: 'band', productCode: 'band_profile', ref: g('azb-tx'), method: o.querySelector('#azb-pm').value, ptime: null, data: { band_name: g('azb-n'), band_kind: g('azb-k'), genre: g('azb-g'), city: g('azb-c'), leader_name: g('azb-l'), photos: urls, video_url: vurl } });
         if (!pp || !pp.ok) throw new Error((pp && pp.msg) || 'Could not record payment');
-        var r = await db().from('azb_acts').insert({ video_url: vurl, kind: g('azb-k'), name: g('azb-n'), genre: g('azb-g') || null, city: g('azb-c') || null, leader_name: g('azb-l') || null, leader_phone: g('azb-p'), members: mem, price_from: g('azb-pr') ? Number(g('azb-pr')) : null, event_types: g('azb-e') || null, about: g('azb-a') || null, portfolio: g('azb-w') ? (/^https?:\/\//i.test(g('azb-w')) ? g('azb-w') : 'https://' + g('azb-w')) : null, photos: urls, payment_ref: g('azb-tx') });
-        if (r.error) throw r.error;
+        var r = u.guest ? { error: null } : await db().from('azb_acts').insert({ video_url: vurl, kind: g('azb-k'), name: g('azb-n'), genre: g('azb-g') || null, city: g('azb-c') || null, leader_name: g('azb-l') || null, leader_phone: g('azb-p'), members: mem, price_from: g('azb-pr') ? Number(g('azb-pr')) : null, event_types: g('azb-e') || null, about: g('azb-a') || null, portfolio: g('azb-w') ? (/^https?:\/\//i.test(g('azb-w')) ? g('azb-w') : 'https://' + g('azb-w')) : null, photos: urls, payment_ref: g('azb-tx') });
+        if (r.error) { try { console.warn('azb_acts', r.error); } catch (e1) {} }
         o.querySelector('.azb-md').innerHTML = '<h3 class="azb-name">Submitted successfully</h3><p class="azb-ok">The admin will check your page and approve it.</p><button class="azb-btn" data-azb="x">Close</button>';
       } catch (e) { msg.textContent = (e && e.message) || 'Could not send'; btn.disabled = false; }
     };

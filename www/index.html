@@ -1063,7 +1063,7 @@ if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){window
 <script src="azalerts.js"></script>
 <script src="section-slideshow.js"></script>
   <script src="azmari-photos.js?v=2611286"></script>
-  <script src="azmari-bands.js?v=19"></script>
+  <script src="azmari-bands.js?v=21"></script>
   <script src="azmari-chat.js?v=3"></script>
   <script src="azmari-bandsui.js?v=2"></script>
   <script src="azmari-store.js?v=2611288"></script>
@@ -1075,5 +1075,54 @@ function mk(){try{if(!window.acct&&typeof acct==="undefined")return;var src=acct
 var im=new Image();im.onload=function(){try{var c=document.createElement("canvas");c.width=c.height=96;var x=c.getContext("2d"),s=Math.min(im.width,im.height),sx=(im.width-s)/2,sy=(im.height-s)/2;x.drawImage(im,sx,sy,s,s,0,0,96,96);small=c.toDataURL("image/jpeg",.7)}catch(e){}};im.src=src}catch(e){}}
 mk();setInterval(mk,1500);
 try{var o=azBuildPostData;azBuildPostData=function(){var d=o.apply(this,arguments);try{if(d&&typeof d==="object"&&small&&small.length<20000)d.author_pic=small}catch(e){}return d}}catch(e){}
+})();</script><script id="azb-own">(function(){document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-act="ph"]');if(!b)return;var n=b.getAttribute("data-v")||"",me="";try{me=(acct&&acct.name)||""}catch(x){}if(me&&n===me)return;e.stopImmediatePropagation();e.preventDefault();try{toast(me?"You can only change your own photo.":"Log in to change your photo.")}catch(x){}},true)})();</script><script id="azb-keepview">(function(){
+var K="azb_view",SKIP={tuner:1};
+function ok(v){try{return typeof v==="string"&&typeof V!=="undefined"&&typeof V[v]==="function"&&!SKIP[v]}catch(e){return false}}
+function save(){try{if(typeof view==="string"&&ok(view))localStorage.setItem(K,view)}catch(e){}}
+try{
+var o=render;
+render=function(){var r=o.apply(this,arguments);save();return r};
+var s=null;try{s=localStorage.getItem(K)}catch(e){}
+if(ok(s)&&s!==view){view=s;render()}else save();
+}catch(e){}
+})();</script><script id="azb-onelogin">(function(){
+var K="azb_acct_keep",OUT="azb_signed_out";
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function del(k){try{localStorage.removeItem(k)}catch(e){}}
+function good(a){return a&&a.name&&a.phone}
+function keep(){try{if(typeof acct!=="undefined"&&good(acct)){put(K,JSON.stringify(acct));del(OUT)}}catch(e){}}
+function restore(){try{
+if(typeof acct!=="undefined"&&good(acct))return true;
+if(get(OUT)==="1")return false;
+var s=get(K);if(!s)return false;var a=JSON.parse(s);if(!good(a))return false;
+acct=a;put("acct",JSON.stringify(a));
+try{acBtn()}catch(e){}try{render()}catch(e){}
+return true}catch(e){return false}}
+/* remember the account after any save, restore it if it vanishes */
+try{var ob=acBtn;acBtn=function(){var r=ob.apply(this,arguments);keep();return r}}catch(e){}
+/* an explicit sign out is the only thing that clears the keep copy */
+document.addEventListener("click",function(e){try{if(e.target.closest&&e.target.closest("#ao")){put(OUT,"1");del(K)}}catch(x){}},true);
+/* a valid email/student session also rebuilds the account */
+try{var sb=window.azSupabase||window.azSb;if(sb&&sb.auth){sb.auth.getSession().then(function(r){
+var u=r&&r.data&&r.data.session&&r.data.session.user;if(!u||get(OUT)==="1")return;
+if(typeof acct!=="undefined"&&good(acct))return;
+var m=u.user_metadata||{};if(m.az_name&&m.az_phone&&!restore()){acct={name:String(m.az_name),phone:String(m.az_phone),email:u.email||"",pic:null,ts:Date.now()};put("acct",JSON.stringify(acct));try{acBtn()}catch(e){}try{render()}catch(e){}}
+}).catch(function(){})}}catch(e){}
+/* if the login sheet is about to open but we already have an account, skip it */
+try{var oo=openAcct;openAcct=function(){if(typeof acct==="undefined"||!good(acct))restore();return oo.apply(this,arguments)}}catch(e){}
+restore();keep();setInterval(function(){restore();keep()},3000);
+})();</script><script id="azb-silent">(function(){
+var busy=false,tries=0;
+function sb(){return window.azSupabase||window.azSb||null}
+function hasAcct(){try{return typeof acct!=="undefined"&&acct&&acct.name&&acct.phone}catch(e){return false}}
+function ensure(){
+if(busy||tries>=6||!hasAcct())return;var c=sb();if(!c||!c.auth)return;busy=true;
+c.auth.getSession().then(function(r){
+if(r&&r.data&&r.data.session){tries=0;return}
+tries++;return c.auth.signInAnonymously().then(function(a){if(a&&a.data&&a.data.session)tries=0})
+}).catch(function(){}).then(function(){busy=false})}
+ensure();setInterval(ensure,4000);
+document.addEventListener("click",function(){tries=Math.min(tries,3);ensure()},true);
 })();</script></body>
 </html>
