@@ -1075,7 +1075,7 @@ function mk(){try{if(!window.acct&&typeof acct==="undefined")return;var src=acct
 var im=new Image();im.onload=function(){try{var c=document.createElement("canvas");c.width=c.height=96;var x=c.getContext("2d"),s=Math.min(im.width,im.height),sx=(im.width-s)/2,sy=(im.height-s)/2;x.drawImage(im,sx,sy,s,s,0,0,96,96);small=c.toDataURL("image/jpeg",.7)}catch(e){}};im.src=src}catch(e){}}
 mk();setInterval(mk,1500);
 try{var o=azBuildPostData;azBuildPostData=function(){var d=o.apply(this,arguments);try{if(d&&typeof d==="object"&&small&&small.length<20000)d.author_pic=small}catch(e){}return d}}catch(e){}
-})();</script><script id="azb-own">(function(){document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-act="ph"]');if(!b)return;var n=b.getAttribute("data-v")||"",me="";try{me=(acct&&acct.name)||""}catch(x){}if(me&&n===me)return;e.stopImmediatePropagation();e.preventDefault();try{toast(me?"You can only change your own photo.":"Log in to change your photo.")}catch(x){}},true)})();</script><script id="azb-keepview">(function(){
+})();</script><script id="azb-own">(function(){document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-act="ph"]');if(!b)return;var n=b.getAttribute("data-v")||"",me="";try{me=(acct&&acct.name)||""}catch(x){}if((me&&n===me)||n==="My photo")return;e.stopImmediatePropagation();e.preventDefault();try{toast(me?"You can only change your own photo.":"Log in to change your photo.")}catch(x){}},true)})();</script><script id="azb-keepview">(function(){
 var K="azb_view",SKIP={tuner:1};
 function ok(v){try{return typeof v==="string"&&typeof V!=="undefined"&&typeof V[v]==="function"&&!SKIP[v]}catch(e){return false}}
 function save(){try{if(typeof view==="string"&&ok(view))localStorage.setItem(K,view)}catch(e){}}
@@ -1140,5 +1140,16 @@ document.addEventListener("keyup",function(e){if(e.key==="PrintScreen"){try{navi
 document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();
 if((e.ctrlKey||e.metaKey)&&(k==="p"||k==="s"))e.preventDefault();
 if(e.metaKey&&e.shiftKey&&(k==="3"||k==="4"||k==="5")){hide();setTimeout(show,1500)}});
+}catch(e){}})();</script><script id="azb-picsync">(function(){try{
+var lp="",la="",busy=false;
+function A(){try{return typeof acct!=="undefined"&&acct&&acct.name?acct:null}catch(e){return null}}
+function P(){try{return PH["My photo"]||""}catch(e){return ""}}
+function small(src,cb){var i=new Image();i.onload=function(){try{var c=document.createElement("canvas");c.width=c.height=128;var x=c.getContext("2d"),s=Math.min(i.width,i.height);x.drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,128,128);var d=c.toDataURL("image/jpeg",.7);if(d.length>=19000)d=c.toDataURL("image/jpeg",.45);cb(d.length<20000?d:"")}catch(e){cb("")}};i.onerror=function(){cb("")};i.src=src}
+function save(a){try{var j=JSON.stringify(a);localStorage.setItem("acct",j);if(localStorage.getItem("azb_signed_out")!=="1")localStorage.setItem("azb_acct_keep",j)}catch(e){}}
+function redraw(){try{acBtn()}catch(e){}try{render()}catch(e){}}
+function tick(){if(busy)return;var a=A();if(!a)return;var p=P();
+if(p&&p!==lp){busy=true;lp=p;small(p,function(d){busy=false;if(!d)return;a.pic=d;la=d;save(a);redraw()});return}
+if(a.pic&&a.pic!==la){la=a.pic;if(P()!==a.pic){try{PH["My photo"]=a.pic;lp=a.pic}catch(e){}redraw()}}}
+setInterval(tick,1000);tick();
 }catch(e){}})();</script></body>
 </html>
