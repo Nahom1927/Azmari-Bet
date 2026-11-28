@@ -296,7 +296,7 @@ html[dir="rtl"] .course-pct{margin-left:0;margin-right:auto}
 <link rel="stylesheet" href="az-hero.css?v=12">
 <script src="az-hero.js?v=5" defer></script>
 <style id="aznoframe2">html body .hero.hero.hero .lg{border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;outline:0!important}html body .hero.hero::before{display:none!important}</style>
-</head>
+<style id="azb-pro">.card .chip:not(.on):not(.dev *),.azpt .chip:not(.on):not(.dev *){background:linear-gradient(180deg,#10284d,#0b1c36)!important;color:#e6f4ff!important;border:1px solid #1f4a7a!important;border-radius:999px!important;font-size:13px!important;font-weight:600!important;letter-spacing:.2px;padding:6px 14px!important;min-height:34px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 6px rgba(0,0,0,.25);transition:border-color .15s,transform .15s,box-shadow .15s}.card .chip:not(.on):not(.dev *):hover,.azpt .chip:not(.on):not(.dev *):hover{border-color:#27c4ff!important;transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 12px rgba(39,196,255,.25)}.card .chip:not(.dev *) b,.azpt .chip:not(.dev *) b{color:#27c4ff!important;font-weight:800}</style><style id="azb-pro2">.sheet .chip:not(.on):not(.dev *),.sheet a.chip:not(.on):not(.dev *),.sheet button.chip:not(.on):not(.dev *),.azpt>*:not(.on):not(.dev *){background:linear-gradient(180deg,#10284d,#0b1c36)!important;color:#e6f4ff!important;border:1px solid #1f4a7a!important;border-radius:999px!important;font-size:13px!important;font-weight:600!important;padding:6px 14px!important;min-height:34px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 6px rgba(0,0,0,.25);transition:border-color .15s,transform .15s,box-shadow .15s}.sheet .chip:not(.on):not(.dev *):hover,.azpt>*:not(.on):not(.dev *):hover{border-color:#27c4ff!important;transform:translateY(-1px)}.sheet .chip:not(.dev *) b,.azpt>*:not(.dev *) b{color:#27c4ff!important;font-weight:800}</style></head>
 <body>
 <div class="stars" id="s1"></div><div class="stars b" id="s2"></div>
 <div id="app">
@@ -360,7 +360,9 @@ function openAcct(){const m=document.createElement("div");m.className="sheet";co
 function mediaUI(k){const m=M[k]||(M[k]={p:[],v:null});const ib=infoUI(k),hb=k==="band";return (hb?"":ib)+`<div class="card"${hb?' style="display:none"':''}><h3>Photos &amp; video</h3><div class="mgrid"${hb?' style="display:none"':''}>${[0,1,2].map(i=>m.p[i]?`<div class="mth"><img src="${m.p[i]}" alt="Photo ${i+1}"><button type="button" data-act="mdel" data-v="${k}|p|${i}" aria-label="Remove photo ${i+1}">✕</button></div>`:`<button type="button" class="mth add" data-act="mp" data-v="${k}" aria-label="Add photo ${i+1}"><span>＋<small>Photo</small></span></button>`).join("")}</div>${m.v?`<div class="mth vid"><video src="${m.v}" controls playsinline preload="metadata"></video><button type="button" data-act="mdel" data-v="${k}|v|0" aria-label="Remove video">✕</button></div>`:`<button type="button" class="chip" data-act="mv" data-v="${k}">🎬 Add video · max 60 s</button>`}<label class="ck"><input type="checkbox" data-d="${k}|ok" ${(D[k]||{}).ok?"checked":""}> <span>I confirm my content follows the community rules.</span></label><p class="tt">Up to 3 photos and 1 video · Upload → Pay → Admin approval</p></div>`}
 const FEM=new Set(["Selam","Hana","Tigist","Meron","Amina","Hiwot"]);
 function avatar(n){const h=[...n].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7)>>>0,sk=["#8c5a3a","#a36b47","#6e4329","#b47c55","#5b3824"][h%5],f=FEM.has(n.split(" ")[0]),dr=["#1f6b45","#b23a30","#e8b23a","#3b5bdb"][(h>>3)%4],hr="#1a1210",bg=["#123a7a","#0e4d6b","#3a2a7a","#0f5a52"][(h>>7)%4];const top=f?((h>>5)%2?`<circle cx="32" cy="11" r="6" fill="${hr}"/><path d="M20 28Q18 12 32 12Q46 12 44 28Q39 19 32 19Q25 19 20 28Z" fill="${hr}"/>`:`<path d="M19 30Q17 10 32 10Q47 10 45 30Q40 17 32 17Q24 17 19 30Z" fill="${hr}"/><path d="M26 12Q23 20 22 28M32 10V19M38 12Q41 20 42 28" stroke="#4a3a32" stroke-width="1.2" fill="none"/>`):`<path d="M20 26Q18 11 32 11Q46 11 44 26Q40 18 32 18Q24 18 20 26Z" fill="${hr}"/>`;return `<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><rect width="64" height="64" fill="${bg}"/><path d="M6 64Q9 45 32 45Q55 45 58 64Z" fill="${f?"#f6f1e6":dr}"/>${f?`<path d="M14 64Q17 52 32 50Q47 52 50 64" fill="none" stroke="${dr}" stroke-width="3"/>`:`<path d="M26 45L32 52L38 45Z" fill="#f6f1e6"/>`}<rect x="28" y="38" width="8" height="9" fill="${sk}"/><ellipse cx="32" cy="28" rx="11" ry="13" fill="${sk}"/>${top}<circle cx="27.5" cy="28" r="1.3" fill="${hr}"/><circle cx="36.5" cy="28" r="1.3" fill="${hr}"/><path d="M28 34Q32 37 36 34" stroke="${hr}" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>`}
-function who(n,s,b){return `<div class="row" style="margin:8px 0"><button class="av" data-act="ph" data-v="${esc(n)}" aria-label="Add photo for ${esc(n)}">${PH[n]?`<img src="${PH[n]}" alt="" style="width:100%;height:100%;object-fit:cover">`:avatar(n)}</button><div><b>${esc(n)}</b><div class="mu">${esc(s)}</div></div>${b?`<span class="badge">${esc(b)}</span>`:""}</div>`}
+function azSafePic(p){return typeof p==="string"&&p.length<20000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(p)?p:""}
+function azMine(n){return acct&&acct.pic&&acct.name===n?acct.pic:""}
+function who(n,s,b,pic){return `<div class="row" style="margin:8px 0"><button class="av" data-act="ph" data-v="${esc(n)}" aria-label="Add photo for ${esc(n)}">${(PH[n]||azMine(n)||azSafePic(pic))?`<img src="${PH[n]||azMine(n)||azSafePic(pic)}" alt="" style="width:100%;height:100%;object-fit:cover">`:avatar(n)}</button><div><b>${esc(n)}</b><div class="mu">${esc(s)}</div></div>${b?`<span class="badge">${esc(b)}</span>`:""}</div>`}
 function ctx(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}
 function playTone(f){const c=ctx(),t0=c.currentTime,g=c.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.5,t0+.05);g.gain.exponentialRampToValueAtTime(.001,t0+2.3);g.connect(c.destination);(f<110?[[1,.5],[2,.35],[3,.2]]:[[1,.5],[2,.12]]).forEach(h=>{const o=c.createOscillator(),k=c.createGain();o.type="triangle";o.frequency.value=f*h[0];k.gain.value=h[1];o.connect(k).connect(g);o.start(t0);o.stop(t0+2.4)})}
 function pitch(b,sr){const W=4096,mx=Math.floor(sr/20),mn=Math.floor(sr/700);if(b.length<W+mx)return 0;let r0=0;for(let i=0;i<W;i++)r0+=b[i]*b[i];if(r0/W<1e-5)return 0;const r=new Float32Array(mx+1);let top=0;for(let l=mn;l<=mx;l++){let s=0;for(let i=0;i<W;i++)s+=b[i]*b[i+l];r[l]=s;if(s>top)top=s}if(top<.3*r0)return 0;let L=0;for(let l=mn+1;l<mx;l++){if(r[l]>.85*top&&r[l]>=r[l-1]&&r[l]>=r[l+1]){L=l;break}}if(!L)return 0;const a=r[L-1],m=r[L],c=r[L+1],d=a-2*m+c;return sr/(L+(d?.5*(a-c)/d:0))}
@@ -566,7 +568,6 @@ function azEvExtra(kind,row,d){
   if(fr&&d.fields){var PR={price:1,vip:1,fee:1};var pt=fr.f.filter(function(p){return PR[p[0]]&&d.fields[p[0]]});var ot=fr.f.filter(function(p){return !PR[p[0]]&&d.fields[p[0]]});if(ot.length)h+='<div class="mu">'+ot.map(function(p){return esc(azFL(fr.k,p))+": "+esc(d.fields[p[0]])}).join(" \u00B7 ")+'</div>';if(pt.length)h+='<div class="azpt">'+pt.map(function(p){return '<span class="chip">'+esc(azFL(fr.k,p))+': <b>'+esc(d.fields[p[0]])+'</b></span>'}).join("")+'</div>';}
   var con=String(d.con||row.author_phone||"").replace(/[^\d+]/g,"");
   var b="";
-  if(con.length>=7)b+='<a class="chip" href="tel:'+con+'">\u{1F4DE} '+esc(t("call"))+'</a> ';
   b+='<button type="button" class="chip" onclick="azShare(this)" data-s="'+esc(d.title||d.desc||"Azmari Bet")+'">\u2197 '+esc(t("share"))+'</button> ';
   if(d.loc)b+='<a class="chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d.loc)+'">\u{1F4CD} '+esc(t("map"))+'</a>';
   return h+'<div class="chips" style="margin:8px 0">'+b+'</div>';
@@ -831,7 +832,7 @@ function azNeonPost(row, d, kind, title, desc, loc, con, dt) {
     (desc && desc !== title ? '<div class="azb-h">About</div><p class="azb-meta" style="margin:4px 0">' + esc(desc) + '</p>' : '') +
     ex + vid +
     '<div class="azb-acts">' + (con ? jobLink(con) : '') + '</div>' +
-    '<div style="margin-top:10px;font-size:12px;opacity:.85">' + who(row.author_name || 'Member', 'Approved post', kind === 'band' ? '\u2605 Golden Badge' : '') + '</div>' +
+    '<div style="margin-top:10px;font-size:12px;opacity:.85">' + who(row.author_name || 'Member', 'Approved post', kind === 'band' ? '\u2605 Golden Badge' : '', row.data && row.data.author_pic) + '</div>' +
     '</div></div>';
 }
 function azRenderPublicCards(kind, filterFn) {
@@ -867,7 +868,7 @@ function azRenderPublicCards(kind, filterFn) {
       (loc ? '<div class="mu">' + esc(loc) + (dt ? " · " + new Date(dt).toLocaleDateString() : "") + '</div>' : "") +
       (desc && desc !== title ? '<p class="mu">' + esc(desc) + '</p>' : "") +
       azRenderMediaCard(rawData, kind) + azEvExtra(kind, row, rawData) +
-      who(row.author_name || "Member", "Approved post", kind === "band" ? "★ Golden Badge" : "") +
+      who(row.author_name || "Member", "Approved post", kind === "band" ? "★ Golden Badge" : "", row.data && row.data.author_pic) +
       (con ? jobLink(con) : "") + '</div>';
   }).join("");
 }
@@ -1062,11 +1063,44 @@ if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){window
 <script src="azalerts.js"></script>
 <script src="section-slideshow.js"></script>
   <script src="azmari-photos.js?v=2611286"></script>
-  <script src="azmari-bands.js?v=17"></script>
+  <script src="azmari-bands.js?v=19"></script>
   <script src="azmari-chat.js?v=3"></script>
   <script src="azmari-bandsui.js?v=2"></script>
   <script src="azmari-store.js?v=2611288"></script>
   <script src="azmari-sections-backend.js"></script>
 </body>
-</body>
+<style id="azb-dkfix-css">:root[data-theme="dark"] .azbl-pill{background:#0f2a5c!important;color:#8fd3ff!important;border:1px solid #1c4a9a!important}</style><script id="azb-dkfix">(function(){var t;function lum(c){var m=c.match(/[\d.]+/g);if(!m||(m.length>3&&+m[3]===0))return 0;return(.299*m[0]+.587*m[1]+.114*m[2])/255}function run(){document.querySelectorAll(".card a,.card button,.card span,.card div").forEach(function(e){if(e.classList.contains("azbl-pill")||e.children.length>3)return;var r=e.getBoundingClientRect();if(!r.height||r.height>64||!e.textContent.trim()||e.textContent.length>60)return;if(lum(getComputedStyle(e).backgroundColor)>.85)e.classList.add("azbl-pill")})}function q(){clearTimeout(t);t=setTimeout(run,60)}new MutationObserver(q).observe(document.body,{childList:true,subtree:true});document.addEventListener("click",q,true);setTimeout(run,300)})();</script><style id="azb-pro3-css">
+.azb-p{background:linear-gradient(180deg,#10284d,#0b1c36)!important;color:#e6f4ff!important;border:1px solid #1f4a7a!important;border-radius:999px!important;font-size:13px!important;font-weight:600!important;padding:6px 14px!important;min-height:34px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 6px rgba(0,0,0,.25);transition:border-color .15s,transform .15s}
+.azb-p:hover{border-color:#27c4ff!important;transform:translateY(-1px)}
+.azb-cd{display:inline-block!important;font-size:10px!important;line-height:1.3!important;padding:1px 8px!important;margin:3px 0 8px!important;border-radius:999px!important;background:#0b1c36!important;color:#27c4ff!important;border:1px solid #1f4a7a!important}
+</style><script id="azb-pro3-js">(function(){var t,busy=false,mo;
+function run(){if(busy)return;busy=true;if(mo)mo.disconnect();
+try{
+document.querySelectorAll(".dev .azb-p").forEach(function(x){x.classList.remove("azb-p")});
+document.querySelectorAll("a,button").forEach(function(e){
+if(e.classList.contains("azb-p")||e.closest(".dev")||e.children.length>3)return;
+var tx=(e.textContent||"").replace(/[^\w+ ]/g,"").trim();
+if(/^(Call|Share|Map|Maps)$/i.test(tx)||/^\+?[\d ]{9,}$/.test(tx))e.classList.add("azb-p")});
+var cd=null;
+document.querySelectorAll("span,div,small,b").forEach(function(e){
+if(cd||e.children.length)return;
+var tx=(e.textContent||"").replace(/[^\w ]/g,"").trim();
+if(tx.length<30&&/(days? left|Last day|Expired)/i.test(tx))cd=e});
+if(cd){cd.classList.add("azb-cd");
+var info=null,best=1e9;
+document.querySelectorAll("div,p,span,small").forEach(function(e){
+var tx=e.textContent||"";
+if(tx.indexOf("Date:")>-1&&tx.length<200&&tx.length<best&&!e.contains(cd)){info=e;best=tx.length}});
+if(info&&info.nextElementSibling!==cd)info.insertAdjacentElement("afterend",cd)}
+}catch(x){}
+busy=false;if(mo)mo.observe(document.body,{childList:true,subtree:true})}
+function q(){clearTimeout(t);t=setTimeout(run,80)}
+mo=new MutationObserver(q);mo.observe(document.body,{childList:true,subtree:true});
+document.addEventListener("click",q,true);setTimeout(run,300)})();</script><script id="azb-pic">(function(){
+var small="",last="";
+function mk(){try{if(!window.acct&&typeof acct==="undefined")return;var src=acct&&acct.pic;if(!src){small="";last="";return}if(src===last)return;last=src;
+var im=new Image();im.onload=function(){try{var c=document.createElement("canvas");c.width=c.height=96;var x=c.getContext("2d"),s=Math.min(im.width,im.height),sx=(im.width-s)/2,sy=(im.height-s)/2;x.drawImage(im,sx,sy,s,s,0,0,96,96);small=c.toDataURL("image/jpeg",.7)}catch(e){}};im.src=src}catch(e){}}
+mk();setInterval(mk,1500);
+try{var o=azBuildPostData;azBuildPostData=function(){var d=o.apply(this,arguments);try{if(d&&typeof d==="object"&&small&&small.length<20000)d.author_pic=small}catch(e){}return d}}catch(e){}
+})();</script></body>
 </html>
