@@ -1151,5 +1151,21 @@ tries++;return c.auth.signInAnonymously().then(function(a){if(a&&a.data&&a.data.
 }).catch(function(){}).then(function(){busy=false})}
 ensure();setInterval(ensure,4000);
 document.addEventListener("click",function(){tries=Math.min(tries,3);ensure()},true);
-})();</script></body>
+})();</script><script id="azb-noshot">(function(){try{
+var st=document.createElement("style");
+st.textContent="@media print{html{display:none!important}}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}";
+document.head.appendChild(st);
+var cv=document.createElement("div");
+cv.style.cssText="position:fixed;inset:0;background:#000;z-index:2147483647;display:none";
+document.body.appendChild(cv);
+function hide(){cv.style.display="block"}
+function show(){cv.style.display="none"}
+document.addEventListener("visibilitychange",function(){document.hidden?hide():show()});
+window.addEventListener("pagehide",hide);window.addEventListener("pageshow",show);
+document.addEventListener("contextmenu",function(e){var t=e.target;if(!(t&&/INPUT|TEXTAREA/.test(t.tagName)))e.preventDefault()});
+document.addEventListener("keyup",function(e){if(e.key==="PrintScreen"){try{navigator.clipboard.writeText("")}catch(x){}hide();setTimeout(show,1500)}});
+document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();
+if((e.ctrlKey||e.metaKey)&&(k==="p"||k==="s"))e.preventDefault();
+if(e.metaKey&&e.shiftKey&&(k==="3"||k==="4"||k==="5")){hide();setTimeout(show,1500)}});
+}catch(e){}})();</script></body>
 </html>
