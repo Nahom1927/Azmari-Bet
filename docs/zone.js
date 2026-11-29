@@ -17,7 +17,7 @@
     f.style.cssText = "flex:1;border:0;width:100%";
     w.appendChild(bar); w.appendChild(f); document.body.appendChild(w);
   }
-  function inject() {
+  function inject() { return;
     var v = document.getElementById("view");
     var on = document.querySelector('#nav [data-go="academy"].on');
     if (!v || !on || v.querySelector("[data-az-portal]")) return;
