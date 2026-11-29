@@ -86,7 +86,7 @@
     if (par && !par.classList.contains('azu-bar')) par.classList.add('azu-bar');
   }
   function rank(c, rk) { var n = c.querySelector('.azb-name'); var v = n ? rk[n.textContent.trim()] : null; return v == null ? 999 : v; }
-  function reorder() {
+  function reorder() { return; /* azb-noreorder */
     var cards = [].slice.call(document.querySelectorAll('.azb-card')); if (cards.length < 2 || !acts.length) return;
     var p = cards[0].parentNode; if (!cards.every(function (c) { return c.parentNode === p; })) return;
     var rk = {}; rotated().forEach(function (a, i) { rk[String(a.name).trim()] = i; });
