@@ -831,7 +831,7 @@ function azNeonPost(row, d, kind, title, desc, loc, con, dt) {
     (info ? '<div class="azb-info">' + info + '</div>' : '') +
     (desc && desc !== title ? '<div class="azb-h">About</div><p class="azb-meta" style="margin:4px 0">' + esc(desc) + '</p>' : '') +
     ex + vid +
-    '<div class="azb-acts">' + (con ? jobLink(con) : '') + '</div>' +
+    '<div class="azb-acts">' + (/^\+?[\d\s-]{7,}$/.test(String(con||'').trim()) ? '<a class="azb-btn" href="tel:' + esc(String(con).trim().replace(/[\s-]/g,'')) + '">\uD83D\uDCDE Call</a>' : (con ? jobLink(con) : '')) + '</div>' + /* azb-postcall */
     '<div style="margin-top:10px;font-size:12px;opacity:.85">' + who(row.author_name || 'Member', 'Approved post', kind === 'band' ? '\u2605 Golden Badge' : '', row.data && row.data.author_pic) + '</div>' +
     '</div></div>';
 }
@@ -856,7 +856,7 @@ function azRenderPublicCards(kind, filterFn) {
       video: rawData.video || ""
     }, rawData);
     return typeof filterFn === "function" ? filterFn(item, row) : true;
-  }).sort(function(a,b){return kind==="event"?azTier(b)-azTier(a):0}).map(row => {
+  }).sort(function(a,b){var d=kind==="event"?azTier(b)-azTier(a):0;if(d)return d;return (Date.parse(b.created_at||b.visible_from||"")||0)-(Date.parse(a.created_at||a.visible_from||"")||0)}).map(row => {
     const rawData = row.data && typeof row.data === "object" ? row.data : {};
     const title = rawData.title || rawData.desc || (kind === "store" ? t("store") : kind === "seek" ? "Job seeker" : kind === "band" ? "Band" : kind === "event" ? "Event" : "Job offer");
     const desc = rawData.desc || "";
