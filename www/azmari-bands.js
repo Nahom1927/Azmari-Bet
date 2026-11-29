@@ -165,6 +165,7 @@ select.azu-sel option{background:#030712;color:#e8f6ff}
       '<div class="azb-bar"><button class="azb-btn" data-azb="reg">+ Register your page</button><button class="azb-btn azb-ghost" data-azb="req">My booking requests</button>' +
       (isAdmin ? '<button class="azb-btn azb-ghost" data-azb="adm">Admin: approve</button>' : '') + '</div>';
     if (!list.length) h += '<p class="azb-empty">No approved pages here yet. Be the first to register.</p>';
+    /* azb-newfirst */ try { var tm = function (x) { var v = x.created_at || x.approved_at || x.submitted_at || x.updated_at || x.ts || 0; var n = typeof v === 'number' ? v : Date.parse(v); return isNaN(n) ? 0 : n; }; list = list.map(function (x, i) { return { x: x, i: i }; }).sort(function (p, q) { var d = tm(q.x) - tm(p.x); if (d) return d; var a = String(p.x.id), b = String(q.x.id); if (a !== b) return a < b ? 1 : -1; return p.i - q.i; }).map(function (z) { return z.x; }); } catch (es) {}
     list.forEach(function (a) { h += card(a); });
     return h;
   }
