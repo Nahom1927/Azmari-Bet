@@ -1868,5 +1868,25 @@ var no=el("button","no","Decline");no.type="button";no.onclick=function(){mark(i
 if(!i.read_at){var rd=el("button",null,"Mark read");rd.type="button";rd.onclick=function(){mark(i.id)};a.appendChild(rd)}
 c.appendChild(a);body.appendChild(c)})}
 setInterval(poll,5000);setTimeout(poll,1800);
+}catch(e){}})();</script><script id="azb-oldgone">(function(){try{
+var D=document,moved=false;
+var st=D.createElement("style");st.textContent=".azb-oldgone{display:none!important}#azc-fab{display:none!important}";D.head.appendChild(st);
+function sweep(){try{
+var bs=D.querySelectorAll("button,a");
+for(var i=0;i<bs.length;i++){var b=bs[i];
+if(b.closest(".azi-bg,.azc-ov,#azi-btn"))continue;
+if(!/^\s*Open inbox\s*$/i.test(b.textContent||""))continue;
+var c=b;
+while(c.parentElement&&c.parentElement!==D.body&&c.parentElement!==D.documentElement&&(c.parentElement.textContent||"").replace(/\s+/g," ").trim().length<=40)c=c.parentElement;
+if(c.classList.contains("azb-oldgone"))continue;
+var r=c.getBoundingClientRect(),nb=D.getElementById("azi-btn");
+if(!moved&&nb&&r.width>0&&r.height>0){
+nb.style.top=Math.max(8,Math.round(r.top))+"px";
+nb.style.right=Math.max(8,Math.round(window.innerWidth-r.right))+"px";
+moved=true}
+c.classList.add("azb-oldgone")}
+}catch(e){}}
+try{new MutationObserver(function(){clearTimeout(sweep.t);sweep.t=setTimeout(sweep,60)}).observe(D.body,{childList:true,subtree:true})}catch(e){}
+setInterval(sweep,1000);setTimeout(sweep,300);
 }catch(e){}})();</script></body>
 </html>
