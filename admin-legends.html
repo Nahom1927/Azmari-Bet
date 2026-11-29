@@ -15,7 +15,7 @@ input,select{padding:10px;border-radius:10px;border:1px solid #1e3a8a;background
 </style></head><body>
 <h1>Admin · Legends</h1>
 <div id="lg"><div class="bar"><input id="em" type="email" placeholder="Admin email"><input id="pw" type="password" placeholder="Password"><button class="b" id="in">Log in</button></div></div>
-<div id="ap" hidden><div class="bar"><select id="st"><option value="">All</option><option>pending</option><option>approved</option><option>removed</option></select><button class="b n" id="rl">Refresh</button></div><div id="list"></div></div>
+<div id="ap" hidden><div class="bar"><select id="st"><option value="">All</option><option>pending</option><option>approved</option><option>removed</option></select><button class="b n" id="rl">Refresh</button></div><div id="list"></div><h1 style="margin-top:18px">Latest comments</h1><div id="cm"></div></div>
 <div id="er"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -33,13 +33,17 @@ async function load(){err("");var r=await sb.rpc("azb_legend_admin_list",{p_stat
   var s=document.createElement("span");s.className="s "+p.status;s.textContent=p.expired?"expired":p.status;t.appendChild(s);c.appendChild(t);
   var m=document.createElement("div");m.className="m";
   m.textContent=(p.by||"")+" "+(p.phone||"")+" · sent "+String(p.created_at).slice(0,10)+(p.expires_at?" · expires "+String(p.expires_at).slice(0,10):"");c.appendChild(m);
-  if(p.note){var n=document.createElement("div");n.textContent=p.note;c.appendChild(n)}
+  if(p.info){var i1=document.createElement("div");i1.className="m";i1.textContent=p.info;c.appendChild(i1)}
+  var tx=p.bio||p.note;if(tx){var n=document.createElement("div");n.style.whiteSpace="pre-wrap";n.textContent=tx;c.appendChild(n)}
+  if(p.photos&&p.photos.length){var ph=document.createElement("div");ph.style.cssText="display:flex;gap:6px;margin-top:8px";p.photos.forEach(function(u){var im=document.createElement("img");im.src=u;im.style.cssText="width:90px;height:90px;object-fit:cover;border-radius:10px";ph.appendChild(im)});c.appendChild(ph)}
   var a=document.createElement("div");a.className="act";
   if(p.status!=="approved"||p.expired)a.appendChild(btn("Approve","g",function(){var d=prompt("Show for how many days? Leave empty for no end date.","");if(d===null)return;act(p.id,"approved",parseInt(d,10)||null)}));
+  if(p.status==="approved"&&!p.expired)a.appendChild(btn("★ Legend of the week","n",function(){sb.rpc("azb_legend_admin_feature",{p_id:p.id}).then(function(r){if(r.error)err(r.error.message);else load()})}));
   if(p.status!=="removed")a.appendChild(btn("Remove","r",function(){if(confirm("Remove this legend?"))act(p.id,"removed",null)}));
   else a.appendChild(btn("Restore to pending","n",function(){act(p.id,"pending",null)}));
   c.appendChild(a);box.appendChild(c)})}
-function show(){$("lg").hidden=true;$("ap").hidden=false;load()}
+async function loadCm(){var r=await sb.rpc("azb_legend_admin_comments"),b=$("cm");b.textContent="";if(r.error||!r.data||!r.data.length){b.textContent=r.error?r.error.message:"No comments.";return}r.data.forEach(function(x){var c=document.createElement("div");c.className="c";c.style.opacity=x.hidden?.5:1;var t=document.createElement("div");t.textContent=x.legend+" · "+x.name+": "+x.body;c.appendChild(t);var a=document.createElement("div");a.className="act";a.appendChild(btn(x.hidden?"Show":"Hide",x.hidden?"g":"r",async function(){await sb.rpc("azb_legend_admin_comment_hide",{p_id:x.id,p_hide:!x.hidden});loadCm()}));c.appendChild(a);b.appendChild(c)})}
+function show(){$("lg").hidden=true;$("ap").hidden=false;load();loadCm()}
 $("in").onclick=async function(){err("");var a=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});if(a.error){err(a.error.message);return}show()};
 $("st").onchange=load;$("rl").onclick=load;
 sb.auth.getSession().then(function(r){if(r&&r.data&&r.data.session)show()});
