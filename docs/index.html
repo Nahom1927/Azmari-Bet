@@ -1010,24 +1010,6 @@ if(anchor&&anchor.nextElementSibling!==hero)anchor.after(hero)}catch(e){}}
 var t=0;function run(){members();slide()}
 new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;run()},200)}).observe(document.body,{childList:true,subtree:true});
 setTimeout(load,900);setInterval(load,120000);
-}catch(e){}})();</script><script id="azb-top3">(function(){try{
-var st=document.createElement("style");
-st.textContent=".azb-root>.azb-card:not(.azb-gold){display:none!important}";
-document.head.appendChild(st);
-var t=0;
-function run(){try{var v=document.getElementById("view");if(!v)return;
-var root=v.querySelector(".azb-root");if(!root||root.parentNode!==v)return;
-var anchor=root;
-[].slice.call(v.querySelectorAll(".azb-card.azb-gold")).forEach(function(g){
-if(g.parentNode!==v)return;
-if(anchor.nextElementSibling!==g)v.insertBefore(g,anchor.nextSibling);
-anchor=g});
-var sl=v.querySelector(".azsl");
-if(sl&&sl.parentNode===v&&anchor.nextElementSibling!==sl)v.insertBefore(sl,anchor.nextSibling);
-}catch(e){}}
-var v=document.getElementById("view")||document.body;
-new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;run()},150)}).observe(v,{childList:true});
-setTimeout(run,900);setTimeout(run,2500);
 }catch(e){}})();</script><script id="azb-btn5">(function(){try{
 var st=document.createElement("style");
 st.textContent=".azb-row3{display:flex!important;gap:8px;margin:12px 0 4px;position:relative;z-index:8}"
@@ -1132,50 +1114,54 @@ var s=f.style;s.position="relative";s.inset="auto";s.top="auto";s.bottom="auto";
 v.insertBefore(f,root.nextSibling);
 }catch(e){}}
 setInterval(run,1500);setTimeout(run,800);
-}catch(e){}})();</script><script id="azb-marquee2">(function(){try{
-var RANDOM_ON=true;
+}catch(e){}})();</script><script id="azb-layout">(function(){try{
+var TOP_SPEED=60, BOTTOM_SPEED=35, BOTTOM_REVERSE=true;
 var st=document.createElement("style");
-st.textContent=".azmq{position:absolute;top:8px;left:0;right:0;z-index:7;overflow:hidden;pointer-events:none;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}"
-+".azmq.azmq-own{position:relative;top:0;margin:8px 0;padding:6px 0;background:rgba(11,26,69,.7);border-radius:12px}"
-+".azmq-t{display:inline-block;animation:azmq2 var(--d,40s) linear infinite}"
-+".azmq-t span{display:inline-block;margin-right:40px;font-weight:800;font-size:13px;letter-spacing:.4px;color:#ffe27a;text-shadow:0 1px 4px rgba(0,0,0,.85)}"
-+".azmq-t b{color:#fff;font-weight:900}"
-+"@keyframes azmq2{from{transform:translateX(0)}to{transform:translateX(-50%)}}"
-+"@media (prefers-reduced-motion:reduce){.azmq-t{animation:none}}"
-+".azsl{position:relative}";
+st.textContent=".azb-root>.azb-card:not(.azb-gold){display:none!important}"
++".azmq6{position:relative;overflow:hidden;white-space:nowrap;margin:8px 0;padding:6px 0;border-radius:12px;background:rgba(11,26,69,.75);border:1px solid rgba(255,213,74,.35);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}"
++".azmq6 .azmq-t{display:flex;width:max-content;will-change:transform;animation:azmq6 var(--d,40s) linear infinite}"
++".azmq6.azmq-rev .azmq-t{animation-name:azmq6r}"
++".azmq6 .azmq-g{display:flex;flex:0 0 auto;min-width:100vw}"
++".azmq6 span{display:inline-block;margin-right:44px;font-weight:800;font-size:13px;letter-spacing:.4px;color:#ffe27a;text-shadow:0 1px 4px rgba(0,0,0,.95)}"
++".azmq6 b{color:#fff;font-weight:900}"
++"@keyframes azmq6{from{transform:translateX(0)}to{transform:translateX(-50%)}}"
++"@keyframes azmq6r{from{transform:translateX(-50%)}to{transform:translateX(0)}}";
 document.head.appendChild(st);
 function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]})}
-function pick(a){return a[Math.floor(Math.random()*a.length)]}
-var A=["Ethio","Habesha","Abay","Selam","Addis","Tana","Lalibela","Zema","Nile","Gojo","Rift","Sheba","Dire","Merkato","Entoto","Awash"];
-var B=["Band","Groove","Beats","Jazz","Soul","Crew","Stars","Vibes","Ensemble","Sound","Roots","Fire"];
-var F=["Meron","Nahom","Efrem","Dani","Selam","Kaleb","Hanna","Yonas","Biruk","Liya","Samri","Tsion","Abel","Mikias","Saron","Dawit","Ruth","Henok","Betty","Fitsum","Eden","Natnael"];
-var R=["Vocal","Keys","Drums","Bass","Guitar","Krar","Masinko","Sax","Percussion","Kebero"];
-function randBand(){var n=pick(A)+" "+pick(B),m=[],used={},c=3+Math.floor(Math.random()*3);
-while(m.length<c){var f=pick(F);if(used[f])continue;used[f]=1;m.push(f+" ("+pick(R)+")")}
-return{name:n.toUpperCase(),members:m}}
-function realBands(){var out=[],seen={};try{(window.AZ_PUBLIC_POSTS||[]).forEach(function(p){
-if(p.kind!=="band"||!p.data)return;var n=String(p.data.band_name||"").trim();if(!n||seen[n.toLowerCase()])return;seen[n.toLowerCase()]=1;
-var m=Array.isArray(p.data.members)?p.data.members.map(function(x){return x&&x.name?(x.name+(x.role?" ("+x.role+")":"")):""}).filter(Boolean):[];
-out.push({name:n.toUpperCase(),members:m})})}catch(e){}return out}
-var cache=null,sig="";
-function build(){var list=realBands();
-var s=list.map(function(b){return b.name}).join("|");
-if(cache&&s===sig)return cache;sig=s;
-if(RANDOM_ON){var seen={};list.forEach(function(b){seen[b.name]=1});var g=0;while(list.length<16&&g++<80){var r=randBand();if(!seen[r.name]){seen[r.name]=1;list.push(r)}}}
-var one=list.map(function(b){return "<span><b>"+esc(b.name)+"</b>"+(b.members.length?" \u00B7 "+b.members.map(esc).join(" \u00B7 "):"")+"</span>"}).join("");
-cache={one:one,len:list.length};return cache}
+function getSb(){if(window.__azbSb)return window.__azbSb;try{var ks=Object.keys(window);for(var i=0;i<ks.length;i++){var o;try{o=window[ks[i]]}catch(e){continue}
+if(o&&typeof o==="object"&&typeof o.from==="function"&&typeof o.rpc==="function"){window.__azbSb=o;return o}}}catch(e){}return null}
+var acts=[];
+function loadActs(){try{var sb=getSb();if(!sb)return;sb.rpc("azb_list").then(function(r){if(r&&Array.isArray(r.data))acts=r.data},function(){})}catch(e){}}
+function mname(m){return m&&typeof m==="object"?(m.name?(m.name+(m.role?" ("+m.role+")":"")):""):(m?String(m):"")}
+function collect(){var map={},order=[];
+function add(name,members){var n=String(name||"").trim();if(!n)return;var k=n.toLowerCase();
+if(!map[k]){map[k]={name:n.toUpperCase(),m:[],seen:{}};order.push(k)}
+(Array.isArray(members)?members:[]).forEach(function(x){var s=mname(x).trim();if(!s)return;var kk=s.toLowerCase();if(map[k].seen[kk])return;map[k].seen[kk]=1;map[k].m.push(s)})}
+try{(window.AZ_PUBLIC_POSTS||[]).forEach(function(p){if(p&&p.kind==="band"&&p.data)add(p.data.band_name,p.data.members)})}catch(e){}
+acts.forEach(function(a){if(a)add(a.name,a.members)});
+return order.map(function(k){return map[k]})}
+function html(list){return list.map(function(b){return "<span><b>"+esc(b.name)+"</b>"+(b.m.length?" \u00B7 "+b.m.map(esc).join(" \u00B7 "):"")+"</span>"}).join("")}
+function box(id,rev){var b=document.getElementById(id);if(!b){b=document.createElement("div");b.id=id;b.className="azmq6"+(rev?" azmq-rev":"")}return b}
+function fill(b,list,speed){var s=list.map(function(x){return x.name+":"+x.m.join(",")}).join("|");
+if(b.getAttribute("data-sig")===s&&b.firstChild)return;
+b.setAttribute("data-sig",s);var one=html(list);
+b.innerHTML='<div class="azmq-t"><div class="azmq-g">'+one+'</div><div class="azmq-g">'+one+'</div></div>';
+var t=b.firstChild,g=t.firstChild;t.style.setProperty("--d",Math.max(15,Math.round(g.offsetWidth/speed))+"s")}
+function put(v,prev,node){if(prev.nextElementSibling!==node)v.insertBefore(node,prev.nextSibling);return node}
 function run(){try{
-var host=document.querySelector("#view .azsl"),own=false;
-if(!host){var v=document.getElementById("view"),root=v&&v.querySelector(".azb-root");if(!root||root.parentNode!==v)return;
-host=document.getElementById("azmq-own");if(!host){host=document.createElement("div");host.id="azmq-own";host.className="azmq-own";v.insertBefore(host,root.nextSibling)}own=true}
-var q=host.querySelector(".azmq");
-if(q&&q.getAttribute("data-sig")===sig&&cache)return;
-var c=build();
-if(!q){q=document.createElement("div");q.className="azmq"+(own?" azmq-own":"");host.insertBefore(q,host.firstChild)}
-q.setAttribute("data-sig",sig);
-q.innerHTML='<div class="azmq-t">'+c.one+c.one+'</div>';
-q.firstChild.style.setProperty("--d",Math.max(30,c.len*4)+"s");
+var v=document.getElementById("view");if(!v)return;
+var root=v.querySelector(".azb-root");if(!root||root.parentNode!==v)return;
+var anchor=root,fl=v.querySelector(':scope > [data-flow="1"]');if(fl)anchor=put(v,anchor,fl);
+[].slice.call(v.querySelectorAll(".azb-card.azb-gold")).forEach(function(g){if(g.parentNode===v)anchor=put(v,anchor,g)});
+var list=collect(),sl=v.querySelector(":scope > .azsl");
+if(list.length){var top=box("azmq6t",false),bot=box("azmq6b",BOTTOM_REVERSE);
+anchor=put(v,anchor,top);
+if(sl)anchor=put(v,anchor,sl);
+put(v,anchor,bot);
+fill(top,list,TOP_SPEED);fill(bot,list.slice().reverse(),BOTTOM_SPEED)}
+else if(sl){put(v,anchor,sl)}
 }catch(e){}}
-setInterval(run,2000);setTimeout(run,900);
+setTimeout(loadActs,900);setInterval(loadActs,120000);
+setInterval(run,1000);setTimeout(run,900);
 }catch(e){}})();</script></body>
 </html>
