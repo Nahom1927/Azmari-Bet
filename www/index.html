@@ -1895,5 +1895,28 @@ else{if(t.el.nextSibling!==btn)t.el.parentNode.insertBefore(btn,t.el.nextSibling
 }catch(e){}}
 try{new MutationObserver(function(){clearTimeout(place.t);place.t=setTimeout(place,60)}).observe(D.body,{childList:true,subtree:true})}catch(e){}
 setInterval(place,1000);setTimeout(place,300);
-}catch(e){}})();</script><style id="azb-inboxright">#azi-btn.azi-flow{display:block!important;margin:8px 0 10px auto!important}</style></body>
+}catch(e){}})();</script><style id="azb-inboxright">#azi-btn.azi-flow{display:block!important;margin:8px 0 10px auto!important}</style><script id="azb-tight">(function(){try{
+var D=document;
+function P(e,k,v){e.style.setProperty(k,v,"important")}
+function empty(e){return !(e.textContent||"").trim()&&!e.querySelector("button,a,input,select,textarea,img,svg,video,canvas,#azi-btn")}
+function run(){try{
+var h=null,hs=D.querySelectorAll("h2");
+for(var i=0;i<hs.length;i++){if(hs[i].textContent.trim()==="Bands"){h=hs[i];break}}
+if(!h)return;
+P(h,"margin-top","0");P(h,"margin-bottom","4px");P(h,"padding-top","0");P(h,"padding-bottom","0");
+var a=h.parentElement;
+for(var d=0;d<3&&a&&a!==D.body&&a!==D.documentElement;d++){P(a,"padding-top","6px");P(a,"margin-top","0");a=a.parentElement}
+var s=h.nextElementSibling,n=0;
+while(s&&n<8){n++;
+if(s.id!=="azi-btn"&&!s.querySelector("#azi-btn")){
+if(s.offsetHeight>0&&empty(s)){P(s,"display","none")}
+else if(s.offsetHeight<=140){P(s,"margin-top","0");P(s,"margin-bottom","6px");P(s,"padding-top","0");P(s,"padding-bottom","0")}
+else break}
+s=s.nextElementSibling}
+var r=D.querySelector(".azb-root");
+if(r){P(r,"margin-top","0");P(r,"padding-top","0")}
+}catch(e){}}
+try{new MutationObserver(function(){clearTimeout(run.t);run.t=setTimeout(run,60)}).observe(D.body,{childList:true,subtree:true})}catch(e){}
+setInterval(run,1000);setTimeout(run,300);
+}catch(e){}})();</script></body>
 </html>
