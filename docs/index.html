@@ -940,7 +940,7 @@ document.head.appendChild(s);
 function picks(){var all=[];try{all=(Array.isArray(AZ_PUBLIC_POSTS)?AZ_PUBLIC_POSTS:[]).filter(function(r){return r&&String(r.kind||r.post_kind||"")==="band"})}catch(e){}
 function ts(r){return Date.parse(r.created_at||r.visible_from||"")||0}
 all=all.slice().sort(function(a,b){return ts(b)-ts(a)});
-var g=all.filter(function(r){var d=r.data||{};return d.gold===true&&(Date.now()-ts(r))<7776000000});
+var g=all.filter(function(r){var d=r.data||{};return d.gold===true&&(Date.now()-ts(r))<12960000000});
 return g.slice(0,6)}
 function build(){var w=document.createElement("section");w.id="azb-gold";
 var bar=document.createElement("div");bar.className="gp-bar";bar.textContent="\u2605 Golden posts";w.appendChild(bar);
@@ -959,5 +959,13 @@ for(var i=0;i<hs.length;i++)if(hs[i].textContent.trim()==="Bands"){h=hs[i];break
 if(!h)return;var ref=document.getElementById("azc-slot")||h;ref.after(build())}catch(e){}}
 var t=0;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;mount()},200)}).observe(document.body,{childList:true,subtree:true});
 setTimeout(mount,900);setInterval(function(){try{var o=document.getElementById("azb-gold");if(o&&o.parentNode){var n=build();o.replaceWith(n)}}catch(e){}},60000);
+}catch(e){}})();</script><script id="azb-goldsync">(function(){try{
+function sync(sel){try{var md=sel.closest(".azb-md");if(!md)return;var gold=sel.value==="gold";
+var bs=md.querySelectorAll("button");
+for(var i=0;i<bs.length;i++){var b=bs[i];if(!/Create (band|Golden) profile/.test(b.textContent))continue;
+b.textContent=gold?"\u2605 Create Golden profile \u00B7 14,999 birr":"Create band profile \u00B7 1,599 birr";
+if(gold){b.style.background="linear-gradient(180deg,#fbe98a,#d4a017 62%,#9a6c06)";b.style.color="#2a1b00";b.style.boxShadow="0 0 8px rgba(212,160,23,.55)"}
+else{b.style.background="";b.style.color="";b.style.boxShadow=""}}}catch(e){}}
+document.addEventListener("change",function(e){var t=e.target;if(t&&t.id==="azb-gd")sync(t)},true);
 }catch(e){}})();</script></body>
 </html>
