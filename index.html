@@ -1902,48 +1902,27 @@ c.style.setProperty("display","none","important")}
 }catch(x){}}
 try{new MutationObserver(function(){clearTimeout(sweep.t);sweep.t=setTimeout(sweep,50)}).observe(D.body,{childList:true,subtree:true})}catch(e){}
 setInterval(sweep,800);setTimeout(sweep,200);
-}catch(e){}})();</script><script id="azb-inboxpos">(function(){try{
-var D=document,btn=null;
+}catch(e){}})();</script><script id="azb-final">(function(){try{
+var D=document,LABEL="\uD83C\uDFAB Artist inbox";
 var st=D.createElement("style");
-st.textContent="#azi-btn.azi-flow{position:relative!important;top:auto!important;right:auto!important;left:auto!important;display:inline-block;margin:8px 0 10px;z-index:1!important;box-shadow:0 4px 12px rgba(0,0,0,.4)}";
+st.textContent="#azi-btn.azi-slot{position:relative!important;top:auto!important;right:auto!important;left:auto!important;height:auto!important;display:inline-block!important;margin:0!important;z-index:1!important;border-radius:999px!important;padding:9px 14px!important;font-size:13px!important;box-shadow:none!important}"
++"#view>.azb-card{margin-top:8px!important;margin-bottom:8px!important}"
++"#view>.azb-root{margin-bottom:0!important}";
 D.head.appendChild(st);
 function setLabel(b){var t=null;for(var i=0;i<b.childNodes.length;i++){if(b.childNodes[i].nodeType===3){t=b.childNodes[i];break}}
-if(t){if(t.nodeValue!=="\uD83C\uDFAB Artist inbox")t.nodeValue="\uD83C\uDFAB Artist inbox"}else b.insertBefore(D.createTextNode("\uD83C\uDFAB Artist inbox"),b.firstChild)}
-function target(){var r=D.querySelector(".azb-root");if(r)return{el:r,before:true};
-var hs=D.querySelectorAll("h2");for(var i=0;i<hs.length;i++){if(hs[i].textContent.trim()==="Bands")return{el:hs[i],before:false}}return null}
-function place(){try{if(!btn)btn=D.getElementById("azi-btn");if(!btn)return;
-setLabel(btn);btn.classList.add("azi-flow");
-["top","right","left"].forEach(function(k){btn.style.removeProperty(k)});
-var t=target();
-if(!t){btn.style.setProperty("display","none","important");if(btn.parentNode!==D.body)D.body.appendChild(btn);return}
-btn.style.removeProperty("display");
-if(t.before){if(btn.nextSibling!==t.el)t.el.parentNode.insertBefore(btn,t.el)}
-else{if(t.el.nextSibling!==btn)t.el.parentNode.insertBefore(btn,t.el.nextSibling)}
+if(t){if(t.nodeValue!==LABEL)t.nodeValue=LABEL}else b.insertBefore(D.createTextNode(LABEL),b.firstChild)}
+function findOld(){var L=D.querySelectorAll("button,a");for(var i=0;i<L.length;i++){var e=L[i];
+if(e.id==="azi-btn"||e.closest("#azi-btn,.azi-bg,.azc-ov"))continue;
+if(/^\s*My booking requests\s*$/i.test(e.textContent||""))return e}return null}
+function place(){try{var b=D.getElementById("azi-btn");if(!b)return;
+var old=findOld();
+if(!old){if(!b.classList.contains("azi-slot"))b.style.setProperty("display","none","important");return}
+old.style.setProperty("display","none","important");
+b.classList.remove("azi-flow");setLabel(b);b.classList.add("azi-slot");
+["top","right","left","display"].forEach(function(k){b.style.removeProperty(k)});
+if(b.nextSibling!==old||b.parentNode!==old.parentNode)old.parentNode.insertBefore(b,old)
 }catch(e){}}
-try{new MutationObserver(function(){clearTimeout(place.t);place.t=setTimeout(place,60)}).observe(D.body,{childList:true,subtree:true})}catch(e){}
-setInterval(place,1000);setTimeout(place,300);
-}catch(e){}})();</script><style id="azb-inboxright">#azi-btn.azi-flow{display:block!important;margin:8px 0 10px auto!important}</style><script id="azb-tight">(function(){try{
-var D=document;
-function P(e,k,v){e.style.setProperty(k,v,"important")}
-function empty(e){return !(e.textContent||"").trim()&&!e.querySelector("button,a,input,select,textarea,img,svg,video,canvas,#azi-btn")}
-function run(){try{
-var h=null,hs=D.querySelectorAll("h2");
-for(var i=0;i<hs.length;i++){if(hs[i].textContent.trim()==="Bands"){h=hs[i];break}}
-if(!h)return;
-P(h,"margin-top","0");P(h,"margin-bottom","4px");P(h,"padding-top","0");P(h,"padding-bottom","0");
-var a=h.parentElement;
-for(var d=0;d<3&&a&&a!==D.body&&a!==D.documentElement;d++){P(a,"padding-top","6px");P(a,"margin-top","0");a=a.parentElement}
-var s=h.nextElementSibling,n=0;
-while(s&&n<8){n++;
-if(s.id!=="azi-btn"&&!s.querySelector("#azi-btn")){
-if(s.offsetHeight>0&&empty(s)){P(s,"display","none")}
-else if(s.offsetHeight<=140){P(s,"margin-top","0");P(s,"margin-bottom","6px");P(s,"padding-top","0");P(s,"padding-bottom","0")}
-else break}
-s=s.nextElementSibling}
-var r=D.querySelector(".azb-root");
-if(r){P(r,"margin-top","0");P(r,"padding-top","0")}
-}catch(e){}}
-try{new MutationObserver(function(){clearTimeout(run.t);run.t=setTimeout(run,60)}).observe(D.body,{childList:true,subtree:true})}catch(e){}
-setInterval(run,1000);setTimeout(run,300);
+try{new MutationObserver(function(){clearTimeout(place.t);place.t=setTimeout(place,40)}).observe(D.body,{childList:true,subtree:true})}catch(e){}
+setInterval(place,600);setTimeout(place,200);
 }catch(e){}})();</script></body>
 </html>
