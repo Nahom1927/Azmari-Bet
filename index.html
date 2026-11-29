@@ -1888,5 +1888,19 @@ c.classList.add("azb-oldgone")}
 }catch(e){}}
 try{new MutationObserver(function(){clearTimeout(sweep.t);sweep.t=setTimeout(sweep,60)}).observe(D.body,{childList:true,subtree:true})}catch(e){}
 setInterval(sweep,1000);setTimeout(sweep,300);
+}catch(e){}})();</script><script id="azb-fabgone">(function(){try{
+var D=document;
+function sweep(){try{
+var all=D.querySelectorAll("button,a,div,span");
+for(var i=0;i<all.length;i++){var e=all[i];
+if(e.children.length>3)continue;
+if(!/^\W*Artist inbox\W*$/i.test((e.textContent||"").trim()))continue;
+if(e.closest("#azi-btn,.azi-bg,.azc-ov"))continue;
+var c=e;
+while(c.parentElement&&c.parentElement!==D.body&&c.parentElement!==D.documentElement&&(c.parentElement.textContent||"").trim().length<=30)c=c.parentElement;
+c.style.setProperty("display","none","important")}
+}catch(x){}}
+try{new MutationObserver(function(){clearTimeout(sweep.t);sweep.t=setTimeout(sweep,50)}).observe(D.body,{childList:true,subtree:true})}catch(e){}
+setInterval(sweep,800);setTimeout(sweep,200);
 }catch(e){}})();</script></body>
 </html>
