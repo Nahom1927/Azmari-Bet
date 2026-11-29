@@ -2163,7 +2163,7 @@ transition:transform .08s ease,box-shadow .15s ease!important;cursor:pointer}
 .azb-row3 .azb-xbk:active,.azb-row3 .azb-xch:active,.azb-row3 .azb-xcl:active,.azc-row .azc-b:active{transform:translateY(2px) scale(.98)!important;box-shadow:0 0 6px rgba(40,170,255,.6),inset 0 3px 6px rgba(0,30,110,.7)!important}
 </style><script id="azb-ibx">(function(){try{
 var D=document,C=null,cnt=0;
-var AM={"My book inbox":"የቦታ ማስያዣ ሳጥኔ","Booking requests":"የቦታ ማስያዣ ጥያቄዎች","Page bookings":"የገጽ ቦታ ማስያዣዎች","Accept":"ተቀበል","Decline":"አትቀበል","Mark read":"እንደተነበበ ምልክት አድርግ","Call":"ደውል","Close":"ዝጋ","No requests yet.":"እስካሁን ጥያቄ የለም።","New":"አዲስ","Loading\u2026":"በመጫን ላይ…","Log in to see your inbox":"ሳጥንዎን ለማየት ይግቡ"};
+var AM={"My Booking Inbox":"የቦታ ማስያዣ ሳጥኔ","Booking requests":"የቦታ ማስያዣ ጥያቄዎች","Page bookings":"የገጽ ቦታ ማስያዣዎች","Accept":"ተቀበል","Decline":"አትቀበል","Mark read":"እንደተነበበ ምልክት አድርግ","Call":"ደውል","Close":"ዝጋ","No booking requests yet.":"እስካሁን ጥያቄ የለም።","New":"አዲስ","Loading\u2026":"በመጫን ላይ…","Log in to see your inbox":"ሳጥንዎን ለማየት ይግቡ"};
 function tx(s){var l="en";try{l=lang}catch(e){}if(l==="sgw")l="am";return l==="am"&&AM[s]?AM[s]:s}
 function say(m){try{toast(m)}catch(e){alert(m)}}
 function client(){if(C)return C;try{Object.keys(window).forEach(function(k){if(C)return;var o;try{o=window[k]}catch(e){return}if(o&&typeof o==="object"&&typeof o.from==="function"&&typeof o.rpc==="function"&&o.auth&&typeof o.auth.getSession==="function")C=o})}catch(e){}
@@ -2206,18 +2206,18 @@ Promise.all([rpc("azb_inbox_list"),rpc("azb_my_bookings")]).then(function(r){var
 if(a.error){var m=a.error.message||"";if(/login/i.test(m)){body.textContent=tx("Log in to see your inbox");try{needAcct()}catch(e){}}else body.textContent=m;return}
 body.textContent="";var L1=Array.isArray(a.data)?a.data:[];cnt=L1.filter(function(x){return!x.read_at}).length;badge();
 body.appendChild(el("h4",null,tx("Booking requests")));
-if(!L1.length)body.appendChild(el("div","ib-m",tx("No requests yet.")));L1.forEach(function(x){body.appendChild(card(x,true,body))});
+if(!L1.length)body.appendChild(el("div","ib-m",tx("No booking requests yet.")));L1.forEach(function(x){body.appendChild(card(x,true,body))});
 var L2=Array.isArray(b.data)?b.data:[];
 if(L2.length){body.appendChild(el("h4",null,tx("Page bookings")));L2.forEach(function(x){body.appendChild(card(x,false,body))})}})}
 function open(){var old=D.getElementById("azb-ibx");if(old)old.remove();
 var ov=el("div");ov.id="azb-ibx";var bx=el("div","ib-box"),h=el("div","ib-h"),cl=el("button","ib-b x",tx("Close"));cl.type="button";cl.onclick=function(){ov.remove();count()};
-h.appendChild(el("b",null,"\uD83D\uDCE5 "+tx("My book inbox")));h.appendChild(cl);bx.appendChild(h);var body=el("div");bx.appendChild(body);ov.appendChild(bx);D.body.appendChild(ov);load(body)}
+h.appendChild(el("b",null,"\uD83D\uDCE5 "+tx("My Booking Inbox")));h.appendChild(cl);bx.appendChild(h);var body=el("div");bx.appendChild(body);ov.appendChild(bx);D.body.appendChild(ov);load(body)}
 function mount(){try{var hs=D.querySelectorAll("#view h2"),ev="Events";try{ev=t("events")}catch(e){}
 for(var i=0;i<hs.length;i++){var h=hs[i];if(h.querySelector("#azb-ibx-btn"))return;
 var tt=(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.nodeValue:h.textContent).trim();
 if(tt!==ev&&tt!=="Events")continue;
 h.style.cssText+=";display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap";
-var b=el("button");b.id="azb-ibx-btn";b.type="button";b.appendChild(el("span",null,"\uD83D\uDCE5 "+tx("My book inbox")));var n=el("span");n.id="azb-ibx-n";n.textContent=cnt;n.style.display=cnt?"":"none";b.appendChild(n);b.onclick=open;h.appendChild(b);count();return}}catch(e){}}
+var b=el("button");b.id="azb-ibx-btn";b.type="button";b.appendChild(el("span",null,"\uD83D\uDCE5 "+tx("My Booking Inbox")));var n=el("span");n.id="azb-ibx-n";n.textContent=cnt;n.style.display=cnt?"":"none";b.appendChild(n);b.onclick=open;h.appendChild(b);count();return}}catch(e){}}
 setInterval(mount,1000);setInterval(count,60000);setTimeout(mount,500);
 }catch(e){}})();</script><style id="azb-simplebtn">
 .azb-row3 .azb-xbk,.azb-row3 .azb-xch,.azb-row3 .azb-xcl,.azc-row .azc-b,#azb-ibx-btn,.ib-b{background:#00aaff!important;border:0!important;border-radius:10px!important;color:#fff!important;font-weight:700!important;letter-spacing:0!important;text-shadow:none!important;box-shadow:none!important;filter:none!important;transition:opacity .1s!important}
@@ -2240,5 +2240,55 @@ setInterval(mount,1000);setInterval(count,60000);setTimeout(mount,500);
 .ib-b.r{background:#d63a31!important;color:#fff!important}
 .ib-b.x{background:transparent!important;border:1px solid #27c9fb!important;color:#27c9fb!important}
 #azb-ibx .ib-c.nw{border-color:#27c9fb!important}
-</style></body>
+</style><script id="azb-book2">(function(){try{
+var D=document,C=null,last=-1,cur=0;
+var st=D.createElement("style");st.textContent="#azb-ibx-n{display:inline-block!important;min-width:20px!important;height:20px!important;line-height:20px!important;padding:0 6px!important;border-radius:6px!important;background:#e5231b!important;color:#fff!important;font:800 12px/20px system-ui!important;text-align:center!important;box-sizing:border-box!important;border:0!important}#azb-ibx-n[data-z='1']{background:#0b2a4a!important;color:#9fe0ff!important}"
++".azb-nb{position:absolute;top:2px;right:16%;min-width:16px;height:16px;line-height:16px;padding:0 4px;border-radius:5px;background:#e5231b;color:#fff;font:800 10px/16px system-ui;text-align:center;box-sizing:border-box}"
++"#azb-bk{position:fixed;left:0;top:0;right:0;bottom:0;z-index:99997;background:rgba(0,0,0,.85);overflow:auto;padding:12px;box-sizing:border-box;font-family:system-ui;color:#fff}"
++"#azb-bk .bk-box{max-width:480px;margin:0 auto;background:#0d1426;border:1px solid #1b3f86;border-radius:16px;padding:14px}"
++"#azb-bk .bk-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#azb-bk .bk-h b{font-size:17px}"
++"#azb-bk .bk-x{background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer;width:auto}"
++"#azb-bk label{display:block;font-size:12px;opacity:.8;margin:10px 0 4px}"
++"#azb-bk input,#azb-bk textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:inherit}#azb-bk textarea{min-height:80px}"
++"#azb-bk .bk-e{color:#ff8a80;font-size:13px;margin-top:8px}#azb-bk .bk-e:empty{display:none}"
++"#azb-bk .bk-r{display:flex;gap:8px;margin-top:12px}#azb-bk .bk-r button{flex:1;padding:10px;border:0;border-radius:10px;font:700 14px system-ui;cursor:pointer;background:#27c9fb;color:#06203a}#azb-bk .bk-r .bk-c{background:transparent;border:1px solid #27c9fb;color:#27c9fb}#azb-bk .bk-r button:disabled{opacity:.5}";
+D.head.appendChild(st);
+function client(){if(C)return C;try{Object.keys(window).forEach(function(k){if(C)return;var o;try{o=window[k]}catch(e){return}if(o&&typeof o==="object"&&typeof o.from==="function"&&typeof o.rpc==="function"&&o.auth&&typeof o.auth.getSession==="function")C=o})}catch(e){}
+if(!C&&window.supabase&&window.supabase.createClient){try{C=window.supabase.createClient("https://rnqizccrzbolsynfsxbu.supabase.co","sb_publishable_1pbzO1FOGTjIjjE-yF7d1A__OFPESB2")}catch(e){}}return C}
+function rpc(n,a){var o=client();if(!o)return Promise.resolve({error:{message:"App is still loading"}});return Promise.resolve(o.rpc(n,a||{})).then(function(r){return r||{}},function(e){return{error:{message:String(e&&e.message||e)}}})}
+function say(m){try{toast(m)}catch(e){alert(m)}}
+function clean(s){s=String(s||"").trim();try{return s.replace(new RegExp("[^\\p{L}\\p{N}]+$","u"),"").trim()}catch(e){return s.replace(/[\s\u2713\u2714\u2611\u2705]+$/,"").trim()}}
+function openForm(band){var old=D.getElementById("azb-bk");if(old)old.remove();
+var sv={n:"",p:""};try{sv.n=localStorage.getItem("azb_bk_n")||"";sv.p=localStorage.getItem("azb_bk_p")||""}catch(e){}
+var ov=D.createElement("div");ov.id="azb-bk";
+ov.innerHTML='<div class="bk-box"><div class="bk-h"><b></b><button type="button" class="bk-x" aria-label="Close">\u2715</button></div>'
++'<label>Your name</label><input id="bk-n" maxlength="80" autocomplete="name">'
++'<label>Your phone number</label><input id="bk-p" type="tel" inputmode="tel" maxlength="20" placeholder="09\u2026" autocomplete="tel">'
++'<label>Event date</label><input id="bk-d" type="date">'
++'<label>Event place</label><input id="bk-l" maxlength="100">'
++'<label>Message</label><textarea id="bk-m" maxlength="500" placeholder="Event type, time, other details"></textarea>'
++'<div id="bk-e" class="bk-e"></div><div class="bk-r"><button type="button" class="bk-s">Send booking</button><button type="button" class="bk-c">Cancel</button></div></div>';
+D.body.appendChild(ov);
+ov.querySelector(".bk-h b").textContent="Book "+band;
+var g=function(i){return ov.querySelector("#"+i)};g("bk-n").value=sv.n;g("bk-p").value=sv.p;
+var t=new Date();g("bk-d").min=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);
+function close(){ov.remove()}
+ov.querySelector(".bk-x").onclick=close;ov.querySelector(".bk-c").onclick=close;
+var sb=ov.querySelector(".bk-s"),er=g("bk-e");
+sb.onclick=function(){var n=g("bk-n").value.trim(),p=g("bk-p").value.replace(/[\s-]/g,""),d=g("bk-d").value;er.textContent="";
+if(n.length<2){er.textContent="Write your name";return}
+if(!/^(\+251|251|0)?[79][0-9]{8}$/.test(p)){er.textContent="Write a correct phone number";return}
+if(!d){er.textContent="Choose the event date";return}
+sb.disabled=true;sb.textContent="Sending\u2026";
+rpc("azb_band_book",{p_band:band,p_name:n,p_phone:p,p_date:d,p_place:g("bk-l").value.trim(),p_note:g("bk-m").value.trim()}).then(function(q){sb.disabled=false;sb.textContent="Send booking";
+if(q.error){er.textContent=q.error.message||"Could not send. Try again";return}
+try{localStorage.setItem("azb_bk_n",n);localStorage.setItem("azb_bk_p",p)}catch(e){}
+close();say("Booking sent to "+band)})}}
+D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".azb-xbk");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+var c=b.closest(".azb-card"),n=c&&c.querySelector(".azb-name"),nm=clean(n?n.textContent:"");if(!nm){say("Band name not found");return}openForm(nm)},true);
+function badge(n){var b=D.getElementById("azb-ibx-n");if(b){b.textContent=n;b.setAttribute("data-z",n?"0":"1")}
+var nb=D.querySelector('#nav [data-go="events"]');if(nb){var s=nb.querySelector(".azb-nb");if(n){if(!s){s=D.createElement("span");s.className="azb-nb";nb.appendChild(s);if(getComputedStyle(nb).position==="static")nb.style.position="relative"}s.textContent=n}else if(s)s.remove()}}
+function poll(){if(D.hidden)return;rpc("azb_inbox_list").then(function(q){if(!Array.isArray(q.data))return;var n=q.data.filter(function(x){return!x.read_at}).length;if(last>=0&&n>last)say("New booking request");last=n;cur=n;badge(n)})}
+setInterval(poll,15000);setTimeout(poll,1500);setInterval(function(){badge(cur)},1000);
+}catch(e){}})();</script></body>
 </html>
