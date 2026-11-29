@@ -1318,5 +1318,49 @@ if(sl&&sl.parentNode===v&&anchor.nextElementSibling!==sl)v.insertBefore(sl,ancho
 var v=document.getElementById("view")||document.body;
 new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;run()},150)}).observe(v,{childList:true});
 setTimeout(run,900);setTimeout(run,2500);
+}catch(e){}})();</script><script id="azb-marquee">(function(){try{
+var st=document.createElement("style");
+st.textContent=".azsl{position:relative}.azmq{position:absolute;top:8px;left:0;right:0;z-index:7;overflow:hidden;pointer-events:none;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}"
++".azmq-t{display:inline-block;padding-left:100%;animation:azmq var(--d,30s) linear infinite}"
++".azmq-t span{margin-right:38px;font-weight:800;font-size:13px;letter-spacing:.4px;color:#ffe27a;text-shadow:0 1px 4px rgba(0,0,0,.85)}"
++".azmq-t b{color:#fff;font-weight:900}"
++"@keyframes azmq{from{transform:translateX(0)}to{transform:translateX(-100%)}}"
++"@media (prefers-reduced-motion:reduce){.azmq-t{animation:none}}";
+document.head.appendChild(st);
+function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]})}
+var last="",t=0;
+function run(){try{var sl=document.querySelector("#view .azsl");if(!sl)return;
+var P=window.AZ_PUBLIC_POSTS||[],seen={},out=[];
+P.forEach(function(p){if(p.kind!=="band"||!p.data)return;var n=String(p.data.band_name||"").trim();if(!n||seen[n.toLowerCase()])return;seen[n.toLowerCase()]=1;
+var m=Array.isArray(p.data.members)?p.data.members.map(function(x){return x&&x.name}).filter(Boolean):[];
+out.push("<span><b>"+esc(n)+"</b>"+(m.length?" \u00B7 "+m.map(esc).join(" \u00B7 "):"")+"</span>")});
+if(!out.length)return;
+var html=out.join("");var q=sl.querySelector(".azmq");
+if(q&&html===last)return;last=html;
+if(!q){q=document.createElement("div");q.className="azmq";sl.insertBefore(q,sl.firstChild)}
+q.innerHTML='<div class="azmq-t">'+html+'</div>';
+q.firstChild.style.setProperty("--d",Math.max(20,Math.round(html.length/9))+"s");
+}catch(e){}}
+var v=document.getElementById("view")||document.body;
+new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;run()},300)}).observe(v,{childList:true,subtree:true});
+setTimeout(run,1000);setTimeout(run,3000);
+}catch(e){}})();</script><script id="azb-btnrow">(function(){try{
+var st=document.createElement("style");
+st.textContent=".azb-row3{display:flex;flex-wrap:nowrap;gap:8px;align-items:stretch;margin-top:10px}.azb-row3>*{flex:1 1 0;min-width:0;margin:0!important;white-space:nowrap;font-size:13px;padding:10px 6px;text-align:center}";
+document.head.appendChild(st);
+var t=0;
+function run(){try{document.querySelectorAll("#view .azb-card").forEach(function(c){
+if(c.getAttribute("data-row3"))return;
+var all=[].slice.call(c.querySelectorAll("button,a")),pick=[];
+[/book now/i,/chat/i,/call/i].forEach(function(re){var f=all.filter(function(b){return re.test(b.textContent)&&!b.closest(".azb-row3")})[0];if(f)pick.push(f)});
+if(pick.length<2)return;
+var row=document.createElement("div");row.className="azb-row3";
+pick[0].parentNode.insertBefore(row,pick[0]);
+pick.forEach(function(b){row.appendChild(b)});
+c.setAttribute("data-row3","1");
+})}catch(e){}}
+var v=document.getElementById("view")||document.body;
+new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;run()},200)}).observe(v,{childList:true,subtree:true});
+setTimeout(run,900);setTimeout(run,2500);
 }catch(e){}})();</script></body>
 </html>
