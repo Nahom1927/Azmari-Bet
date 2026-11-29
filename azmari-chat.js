@@ -89,7 +89,7 @@
     document.querySelectorAll('.azb-card:not([data-azc])').forEach(function (c) {
       var n = c.querySelector('.azb-name'); if (!n) return;
       var nm = n.textContent.trim(), a = null;
-      for (var i = 0; i < acts.length; i++) if (String(acts[i].name).trim() === nm) { a = acts[i]; break; }
+      /* azb-allbtn */ var bk = c.querySelector('[data-azb="book"]'), bid = bk ? bk.getAttribute('data-id') : ''; for (var i = 0; i < acts.length; i++) if (bid && String(acts[i].id) === String(bid)) { a = acts[i]; break; } if (!a) for (var j = 0; j < acts.length; j++) if (String(acts[j].name).trim().toLowerCase() === nm.toLowerCase()) { a = acts[j]; break; }
       if (!a) return;
       c.setAttribute('data-azc', '1');
       var d = document.createElement('div'); d.className = 'azc-row';
