@@ -1010,5 +1010,38 @@ if(anchor&&anchor.nextElementSibling!==hero)anchor.after(hero)}catch(e){}}
 var t=0;function run(){members();slide()}
 new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;run()},200)}).observe(document.body,{childList:true,subtree:true});
 setTimeout(load,900);setInterval(load,120000);
+}catch(e){}})();</script><script id="azb-goldtop">(function(){try{
+var t=0;
+function run(){try{var v=document.getElementById("view");if(!v)return;
+var root=v.querySelector(".azb-root");if(!root)return;
+var golds=[].slice.call(v.querySelectorAll(".azb-card.azb-gold")).filter(function(g){return g.parentNode!==root});
+if(!golds.length)return;
+var ref=null,k=root.children;
+for(var i=0;i<k.length;i++){if(k[i].classList.contains("azb-card")&&!k[i].classList.contains("azb-gold")){ref=k[i];break}}
+golds.forEach(function(g){root.insertBefore(g,ref)});
+}catch(e){}}
+var v=document.getElementById("view")||document.body;
+new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;run()},150)}).observe(v,{childList:true,subtree:true});
+setTimeout(run,900);
+}catch(e){}})();</script><script id="azb-top2">(function(){try{
+var st=document.createElement("style");
+st.textContent=".azb-root>.azb-card:not(.azb-gold){display:none!important}";
+document.head.appendChild(st);
+var t=0;
+function run(){try{var v=document.getElementById("view");if(!v)return;
+var root=v.querySelector(".azb-root");if(!root)return;
+var sl=v.querySelector(".azsl");
+var ref=null,k=root.children;
+for(var i=0;i<k.length;i++){if(k[i].classList.contains("azb-card")&&!k[i].classList.contains("azb-gold")){ref=k[i];break}}
+[].slice.call(v.querySelectorAll(".azb-card.azb-gold")).forEach(function(g){if(g.parentNode!==root)root.insertBefore(g,ref)});
+if(!sl)return;
+var last=null;
+for(var j=0;j<root.children.length;j++){if(root.children[j].classList.contains("azb-gold"))last=root.children[j]}
+if(last){if(last.nextElementSibling!==sl)root.insertBefore(sl,last.nextSibling)}
+else if(sl.parentNode!==root||sl.nextElementSibling!==ref)root.insertBefore(sl,ref);
+}catch(e){}}
+var v=document.getElementById("view")||document.body;
+new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;run()},150)}).observe(v,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+setTimeout(run,900);
 }catch(e){}})();</script></body>
 </html>
