@@ -1428,5 +1428,25 @@ row.appendChild(mk("azb-xch","\uD83D\uDCAC Chat / book",function(){openChat(nm)}
 row.appendChild(mk("azb-xcl","\uD83D\uDCDE Call",function(){callBand(nm,c)}));
 (c.querySelector(".azb-body")||c).appendChild(row);c.setAttribute("data-row3","5")})}catch(e){}}
 setInterval(run,1500);setTimeout(run,800);
+}catch(e){}})();</script><script id="azb-nooverlap">(function(){try{
+var st=document.createElement("style");
+st.textContent=".azb-row3{position:static!important;z-index:auto!important}"
++".azb-card{position:relative;z-index:auto}"
++"#view{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))!important;padding-top:8px}"
++".azq-bg{z-index:2147483000!important}";
+document.head.appendChild(st);
+function fixedAnc(el){while(el&&el!==document.body){if(getComputedStyle(el).position==="fixed")return el;el=el.parentElement}return null}
+function run(){try{var v=document.getElementById("view");if(!v)return;
+var w=document.createTreeWalker(v.ownerDocument.body,NodeFilter.SHOW_TEXT,null),n,hit=null;
+while((n=w.nextNode())){if(/Golden posts/i.test(n.nodeValue)){hit=n.parentElement;break}}
+if(!hit)return;
+var f=fixedAnc(hit);if(!f||f.getAttribute("data-flow"))return;
+if(/^(HEADER|NAV|FOOTER)$/.test(f.tagName))return;
+var root=v.querySelector(".azb-root");if(!root||root.parentNode!==v)return;
+f.setAttribute("data-flow","1");
+var s=f.style;s.position="relative";s.inset="auto";s.top="auto";s.bottom="auto";s.left="auto";s.right="auto";s.transform="none";s.width="auto";s.maxWidth="100%";s.margin="8px 0";s.zIndex="1";
+v.insertBefore(f,root.nextSibling);
+}catch(e){}}
+setInterval(run,1500);setTimeout(run,800);
 }catch(e){}})();</script></body>
 </html>
