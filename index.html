@@ -1344,42 +1344,65 @@ q.firstChild.style.setProperty("--d",Math.max(20,Math.round(html.length/9))+"s")
 var v=document.getElementById("view")||document.body;
 new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;run()},300)}).observe(v,{childList:true,subtree:true});
 setTimeout(run,1000);setTimeout(run,3000);
-}catch(e){}})();</script><script id="azb-btnall">(function(){try{
+}catch(e){}})();</script><script id="azb-btn4">(function(){try{
 var st=document.createElement("style");
-st.textContent=".azb-row3{display:flex;flex-wrap:nowrap;gap:8px;align-items:stretch;margin-top:12px}"
-+".azb-row3>*{flex:1 1 0;min-width:0;margin:0!important;white-space:nowrap;font-size:13px;font-weight:800;padding:11px 6px;text-align:center;border-radius:12px;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center}"
-+".azb-row3 .azb-xbk{border:0;color:#04221c;background:linear-gradient(135deg,#f1e46c,#27d6c4)}"
-+".azb-row3 .azb-xch{border:0;color:#fff;background:linear-gradient(135deg,#1f3fbf,#2a5bff)}"
-+".azb-row3 .azb-xcl{color:#fff;background:#0b1a45;border:1px solid rgba(120,180,255,.45)}"
-+".azb-gold .azb-row3 .azb-xbk,.azb-gold .azb-row3 .azb-xch{background:linear-gradient(135deg,#fff3b0,#d4a017)!important;color:#2a1b00!important}"
-+".azb-gold .azb-row3 .azb-xcl{background:#2a1d05!important;border-color:#d4a017!important;color:#ffe27a!important}";
+st.textContent=".azb-row3{display:flex!important;gap:8px;margin:12px 0 4px;position:relative;z-index:8}"
++".azb-row3>button{flex:1 1 0;min-width:0;white-space:nowrap;font-size:13px;font-weight:800;padding:11px 6px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center}"
++".azb-xbk{border:0;color:#04221c;background:linear-gradient(135deg,#f1e46c,#27d6c4)}"
++".azb-xch{border:0;color:#fff;background:linear-gradient(135deg,#1f3fbf,#2a5bff)}"
++".azb-xcl{color:#fff;background:#0b1a45;border:1px solid rgba(120,180,255,.45)}"
++".azb-gold .azb-xbk,.azb-gold .azb-xch{background:linear-gradient(135deg,#fff3b0,#d4a017)!important;color:#2a1b00!important}"
++".azb-gold .azb-xcl{background:#2a1d05!important;border-color:#d4a017!important;color:#ffe27a!important}"
++".azq-bg{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center}"
++".azq-box{width:100%;max-width:460px;background:#0b1a45;color:#fff;border:1px solid rgba(120,180,255,.45);border-radius:18px 18px 0 0;padding:16px;max-height:90vh;overflow:auto}"
++".azq-box h3{margin:0 0 10px;font-size:17px}.azq-box label{display:block;font-size:12px;margin:8px 0 3px;opacity:.85}"
++".azq-box input,.azq-box textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(120,180,255,.4);background:#030712;color:#fff;font-size:14px}"
++".azq-box textarea{min-height:90px}.azq-row{display:flex;gap:8px;margin-top:12px}"
++".azq-row button{flex:1;padding:11px;border-radius:12px;border:0;font-weight:800;font-size:14px;cursor:pointer}"
++".azq-wa{background:#25d366;color:#04221c}.azq-sms{background:#2a5bff;color:#fff}.azq-x{background:#1b2a5c;color:#fff}";
 document.head.appendChild(st);
-function phoneFor(name){try{var P=window.AZ_PUBLIC_POSTS||[],n=String(name||"").trim().toLowerCase();
-for(var i=0;i<P.length;i++){var p=P[i];if(p.kind!=="band"||!p.data)continue;
-if(String(p.data.band_name||"").trim().toLowerCase()===n){var ph=p.author_phone||p.data.phone||"";if(ph)return String(ph)}}}catch(e){}return ""}
-function intl(ph){var d=String(ph).replace(/\D/g,"");if(!d)return "";if(d.indexOf("251")===0)return d;if(d.charAt(0)==="0")return "251"+d.slice(1);if(d.length===9)return "251"+d;return d}
-function mk(cls,label,fn){var b=document.createElement("button");b.type="button";b.className=cls;b.textContent=label;b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();fn()});return b}
-var t=0;
+function digits(v){return String(v==null?"":v).replace(/\D/g,"")}
+function scan(o){var r="";try{Object.keys(o||{}).forEach(function(k){if(r)return;var v=o[k];
+if(/phone|tel|mobile|whatsapp|contact/i.test(k)&&(typeof v==="string"||typeof v==="number")&&digits(v).length>=9)r=String(v)})}catch(e){}return r}
+function intl(ph){var d=digits(ph);if(!d)return "";if(d.indexOf("251")===0)return d;if(d.charAt(0)==="0")return "251"+d.slice(1);if(d.length===9)return "251"+d;return d}
+function phoneFor(c,name){var a=c.querySelector('a[href^="tel:"]');if(a)return a.getAttribute("href").slice(4);
+try{var P=window.AZ_PUBLIC_POSTS||[],n=name.toLowerCase();
+for(var i=0;i<P.length;i++){var p=P[i];if(!p||p.kind!=="band"||!p.data)continue;
+if(String(p.data.band_name||"").trim().toLowerCase()!==n)continue;
+var ph=(p.author_phone&&digits(p.author_phone).length>=9?p.author_phone:"")||scan(p.data)||scan(p);if(ph)return ph}}catch(e){}return ""}
+function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]})}
+function sheet(title,fields,build,n){
+var bg=document.createElement("div");bg.className="azq-bg";
+bg.innerHTML='<div class="azq-box"><h3>'+esc(title)+'</h3>'+fields+'<div class="azq-row"><button class="azq-wa">WhatsApp</button><button class="azq-sms">SMS</button></div><div class="azq-row"><button class="azq-x">Cancel</button></div></div>';
+document.body.appendChild(bg);
+function val(id){var e=bg.querySelector("#"+id);return e?e.value.trim():""}
+function close(){bg.remove()}
+bg.addEventListener("click",function(e){if(e.target===bg)close()});
+bg.querySelector(".azq-x").onclick=close;
+bg.querySelector(".azq-wa").onclick=function(){var m=build(val);if(!m)return;window.open("https://wa.me/"+n+"?text="+encodeURIComponent(m),"_blank");close()};
+bg.querySelector(".azq-sms").onclick=function(){var m=build(val);if(!m)return;location.href="sms:+"+n+"?body="+encodeURIComponent(m);close()}}
+function mk(cls,label,fn){var b=document.createElement("button");b.type="button";b.className=cls;b.textContent=label;
+b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();fn()});return b}
 function run(){try{document.querySelectorAll("#view .azb-card").forEach(function(c){
-if(c.getAttribute("data-row3")==="2")return;
+if(c.getAttribute("data-row3")==="4")return;
 var nm=((c.querySelector(".azb-name")||{}).textContent||"").trim();
-var all=[].slice.call(c.querySelectorAll("button,a")).filter(function(b){return !b.closest(".azb-row3")});
-function find(re){return all.filter(function(b){return re.test(b.textContent)})[0]}
-var bk=find(/book now/i),ch=find(/chat/i),cl=find(/call/i);
-var ph=phoneFor(nm),n=intl(ph),msg="Hello, I would like to book "+nm+" (seen on Azmari Bet).";
-if(!bk&&n)bk=mk("azb-xbk","Book now",function(){window.open("https://wa.me/"+n+"?text="+encodeURIComponent(msg),"_blank")});
-if(!ch&&n)ch=mk("azb-xch","\uD83D\uDCAC Chat / book",function(){location.href="sms:+"+n+"?body="+encodeURIComponent(msg)});
-if(!cl&&n)cl=mk("azb-xcl","\uD83D\uDCDE Call",function(){location.href="tel:+"+n});
-var pick=[bk,ch,cl].filter(Boolean);
-if(!pick.length)return;
-var body=c.querySelector(".azb-body")||c;
+var n=intl(phoneFor(c,nm));
+[].slice.call(c.querySelectorAll("button,a")).forEach(function(b){if(/book now|chat|call/i.test(b.textContent)&&!b.closest(".azb-row3"))b.style.display="none"});
+[].slice.call(c.querySelectorAll(".azb-row3")).forEach(function(r){r.remove()});
+function need(){alert("No phone number is saved for this band yet.");return false}
+var bk=mk("azb-xbk","Book now",function(){if(!n)return need();
+sheet("Book "+nm,'<label>Your name</label><input id="q1"><label>Your phone</label><input id="q2" type="tel"><label>Event date</label><input id="q3" type="date"><label>Place</label><input id="q4"><label>Note</label><textarea id="q5"></textarea>',
+function(v){if(!v("q1")||!v("q3")){alert("Please enter your name and the event date.");return ""}
+return "Booking request for "+nm+"\nName: "+v("q1")+"\nPhone: "+v("q2")+"\nDate: "+v("q3")+"\nPlace: "+v("q4")+"\nNote: "+v("q5")+"\n(Azmari Bet)"},n)});
+var ch=mk("azb-xch","\uD83D\uDCAC Chat / book",function(){if(!n)return need();
+sheet("Chat with "+nm,'<label>Your message</label><textarea id="q1" placeholder="Write your message"></textarea>',
+function(v){if(!v("q1")){alert("Write a message first.");return ""}return "Hello "+nm+", "+v("q1")+" (Azmari Bet)"},n)});
+var cl=mk("azb-xcl","\uD83D\uDCDE Call",function(){if(!n)return need();location.href="tel:+"+n});
 var row=document.createElement("div");row.className="azb-row3";
-pick.forEach(function(b){row.appendChild(b)});
-body.appendChild(row);
-c.setAttribute("data-row3","2");
+[bk,ch,cl].forEach(function(b){row.appendChild(b)});
+(c.querySelector(".azb-body")||c).appendChild(row);
+c.setAttribute("data-row3","4");
 })}catch(e){}}
-var v=document.getElementById("view")||document.body;
-new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;run()},200)}).observe(v,{childList:true,subtree:true});
-setTimeout(run,900);setTimeout(run,2500);
+setInterval(run,1500);setTimeout(run,800);
 }catch(e){}})();</script></body>
 </html>
