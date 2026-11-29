@@ -357,7 +357,7 @@ select.azu-sel option{background:#030712;color:#e8f6ff}
       draw();
     }
     inp.addEventListener('change', async function () {
-      var files = Array.prototype.slice.call(inp.files).slice(0, 4);
+      var files = Array.prototype.slice.call(inp.files); /* azb-max4 */ if (files.length > 4) { files = files.slice(0, 4); try { var dt4 = new DataTransfer(); files.forEach(function (f4) { dt4.items.add(f4); }); inp.files = dt4.files; } catch (e4) {} try { alert('Maximum 4 photos. The first 4 were kept.'); } catch (e5) {} }
       o._ph = []; srcs = []; box.innerHTML = '';
       if (!files.length) return;
       box.innerHTML = '<div class="azb-sub">Loading photos...</div>';
