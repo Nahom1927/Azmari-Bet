@@ -133,6 +133,8 @@
     return list.slice().sort(function (a, b) {
       var diff = (TIER_RANK[normalizeTier(b.tier)] || 1) - (TIER_RANK[normalizeTier(a.tier)] || 1);
       if (diff !== 0) return diff;
+      /* azb-newtop */ function dt(x) { var v = x.created_at || x.submitted_at || x.ts || x.date || (x.data && x.data.created_at) || 0; var n = typeof v === "number" ? v : Date.parse(v); return isNaN(n) ? 0 : n; }
+      var dd = dt(b) - dt(a); if (dd !== 0) return dd;
       return String(a.band_name || "").localeCompare(String(b.band_name || ""));
     });
   }
