@@ -1337,7 +1337,7 @@ var send=btn("Send booking","azq-wa"),cls=btn("Cancel","azq-x");rowOf(box,[send,
 send.onclick=function(){var sb=getSb();if(!sb){alert("Booking is not connected to the database on this page.");return}
 if(!f1.value.trim()||!f3.value){alert("Enter your name and the event date.");return}
 send.disabled=true;
-sb.from("azb_band_bookings").insert({band:nm,name:f1.value.trim(),phone:f2.value.trim(),event_date:f3.value,place:f4.value.trim(),note:f5.value.trim()}).then(function(r){
+(window.azbBookInsert||function(s,r){return s.from("azb_band_bookings").insert(r)})(sb,{band:nm,name:f1.value.trim(),phone:f2.value.trim(),event_date:f3.value,place:f4.value.trim(),note:f5.value.trim()}).then(function(r){
 if(r&&r.error){send.disabled=false;alert("Booking not sent: "+r.error.message);return}
 var msgTxt="Booking request for "+nm+"\nName: "+f1.value.trim()+"\nPhone: "+f2.value.trim()+"\nDate: "+f3.value+"\nPlace: "+f4.value.trim()+"\nNote: "+f5.value.trim()+"\n(Azmari Bet)";
 box.textContent="";var h=document.createElement("h3");h.textContent="Booking sent to "+nm;box.appendChild(h);
@@ -1743,5 +1743,57 @@ var s=seenMap();s[nm]=Math.max(s[nm]||0,maxId[nm]||0);saveSeen(s);delete counts[
 function poll(){try{var sb=getSb();if(!sb)return;if(Date.now()-ownedAt>60000)loadOwned();
 sb.from("azb_chat").select("id,band,sender").order("id",{ascending:false}).limit(300).then(function(r){if(!r||r.error||!Array.isArray(r.data))return;msgs=r.data;compute()},function(){})}catch(e){}}
 setInterval(paint,1000);setInterval(poll,4000);setTimeout(function(){loadOwned();poll()},1500);
+}catch(e){}})();</script><script id="azb-bk2inbox">(function(){try{
+var D=document;
+function tok(){var k="azb_book_tok",v=null;try{v=localStorage.getItem(k)}catch(e){}
+if(!v||v.length<20){var a=new Uint8Array(16);crypto.getRandomValues(a);v="bk"+Array.prototype.map.call(a,function(x){return("0"+x.toString(16)).slice(-2)}).join("");try{localStorage.setItem(k,v)}catch(e){}}return v}
+function findAct(sb,name){return Promise.resolve(sb.rpc("azb_list")).then(function(r){var L=r&&Array.isArray(r.data)?r.data:[],n=String(name||"").trim().toLowerCase();
+for(var i=0;i<L.length;i++){if(String(L[i].name||"").trim().toLowerCase()===n)return L[i]}return null})}
+function toInbox(sb,row){return findAct(sb,row.band).then(function(a){
+
+var l=["Booking request"];if(row.event_date)l.push("Date: "+row.event_date);if(row.place)l.push("Place: "+row.place);if(row.phone)l.push("Phone: "+row.phone);if(row.note)l.push("Note: "+row.note);
+return Promise.resolve(sb.rpc(a?"azb_chat_visitor_send":"azb_book_to_post",{[a?"p_act":"p_band"]:a?String(a.id):String(row.band||"").trim(),p_token:tok(),p_name:String(row.name||"").trim(),p_phone:String(row.phone||"").trim(),p_body:l.join("\n").slice(0,1000)})).then(function(r){return r||{}})
+}).catch(function(e){return{error:{message:String(e&&e.message||e)}}})}
+window.azbBookInsert=function(sb,row){
+var old=Promise.resolve(sb.from("azb_band_bookings").insert(row)).then(function(r){return r||{}},function(e){return{error:{message:String(e&&e.message||e)}}});
+return Promise.all([old,toInbox(sb,row)]).then(function(a){var o=a[0],i=a[1];
+if(i&&!i.error)return{data:null,error:null};
+if(i&&i.noact){if(!o.error){try{alert("Sent. This band has no registered page yet, so it will not show in an artist inbox.")}catch(e){}}return o}
+if(!o.error){try{alert("Sent, but it could not reach the artist inbox: "+i.error.message)}catch(e){}return o}
+return i.error?i:o})};
+
+var st=D.createElement("style");
+st.textContent=".azb-ib{position:relative!important;overflow:visible!important}"
++".azb-ibn{position:absolute;top:-9px;right:-7px;min-width:24px;height:24px;box-sizing:border-box;padding:0 6px;border-radius:999px;background:#e5231b;color:#fff;border:2.5px solid #fff;font:900 13px/19px system-ui,sans-serif;text-align:center;box-shadow:0 2px 7px rgba(0,0,0,.5);z-index:9;pointer-events:none}"
++".azb-ibn.pop{animation:azbibp .45s ease}@keyframes azbibp{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}";
+D.head.appendChild(st);
+var AS=null,threads=[],cur=null,prevN=null,lastN=0,ac=null;
+function unlock(){try{if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}if(ac&&ac.state==="suspended")ac.resume()}catch(e){}}
+["click","touchstart","keydown"].forEach(function(e){D.addEventListener(e,unlock,{passive:true})});
+function tone(){try{if(localStorage.getItem("azb_muted")==="1")return}catch(e){}
+try{unlock();if(ac){[880,1175].forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.18;o.type="sine";o.frequency.value=f;
+g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.32)})}}catch(e){}
+try{if(navigator.vibrate)navigator.vibrate(200)}catch(e){}}
+function seenMap(){try{return JSON.parse(localStorage.getItem("azb_ai_seen")||"{}")||{}}catch(e){return{}}}
+function ts(x){var n=Date.parse(x.last_at||x.created_at||0);return isNaN(n)?0:n}
+function count(){var s=seenMap(),n=0;threads.forEach(function(t){if(ts(t)>(s[t.id]||0))n++});return n}
+function markCur(){if(!cur)return;var s=seenMap();threads.forEach(function(t){if(t.id===cur)s[t.id]=ts(t)});try{localStorage.setItem("azb_ai_seen",JSON.stringify(s))}catch(e){}}
+D.addEventListener("click",function(e){try{var d=e.target.closest&&e.target.closest(".azc-th[data-id]");if(d){cur=d.getAttribute("data-id");markCur()}}catch(x){}},true);
+function cands(){var out=[];try{var ks=Object.keys(window);for(var i=0;i<ks.length;i++){var o;try{o=window[ks[i]]}catch(e){continue}
+if(o&&typeof o==="object"&&typeof o.from==="function"&&typeof o.rpc==="function"&&o.auth&&out.indexOf(o)<0)out.push(o)}}catch(e){}return out}
+function findAuth(cb){var c=cands(),i=0;(function next(){if(i>=c.length)return cb(null);var o=c[i++];
+try{Promise.resolve(o.auth.getSession()).then(function(r){if(r&&r.data&&r.data.session)cb(o);else next()},next)}catch(e){next()}})()}
+function targets(){var t=[],f=D.getElementById("azc-fab");if(f)t.push(f);
+D.querySelectorAll("button").forEach(function(b){var x=b.firstChild&&b.firstChild.nodeType===3?b.firstChild.nodeValue:"";if(/^\s*Open inbox/i.test(x)&&t.indexOf(b)<0)t.push(b)});return t}
+function paint(){try{targets().forEach(function(b){b.classList.add("azb-ib");var s=b.querySelector(".azb-ibn");
+if(!lastN){if(s)s.remove();return}
+if(!s){s=D.createElement("span");s.className="azb-ibn";b.appendChild(s)}
+var t=lastN>99?"99+":String(lastN);if(s.textContent!==t){s.textContent=t;s.classList.remove("pop");void s.offsetWidth;s.classList.add("pop")}})}catch(e){}}
+function got(r){if(!r||r.error||!Array.isArray(r.data)){AS=null;threads=[];prevN=null;lastN=0;paint();return}
+threads=r.data;if(!D.querySelector(".azc-ov"))cur=null;if(D.querySelector("#azc-bk"))markCur();
+var n=count();if(prevN!==null&&n>prevN)tone();prevN=n;lastN=n;paint()}
+function poll(){try{if(AS){Promise.resolve(AS.rpc("azb_my_threads")).then(got,function(){AS=null});return}
+findAuth(function(o){if(!o){got(null);return}AS=o;Promise.resolve(o.rpc("azb_my_threads")).then(got,function(){AS=null})})}catch(e){}}
+setInterval(poll,5000);setTimeout(poll,2000);setInterval(paint,1000);
 }catch(e){}})();</script></body>
 </html>
