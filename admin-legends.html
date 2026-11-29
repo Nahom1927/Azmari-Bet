@@ -35,7 +35,7 @@ async function load(){err("");var r=await sb.rpc("azb_legend_admin_list",{p_stat
   m.textContent=(p.by||"")+" "+(p.phone||"")+" · sent "+String(p.created_at).slice(0,10)+(p.expires_at?" · expires "+String(p.expires_at).slice(0,10):"");c.appendChild(m);
   if(p.info){var i1=document.createElement("div");i1.className="m";i1.textContent=p.info;c.appendChild(i1)}
   var tx=p.bio||p.note;if(tx){var n=document.createElement("div");n.style.whiteSpace="pre-wrap";n.textContent=tx;c.appendChild(n)}
-  if(p.photos&&p.photos.length){var ph=document.createElement("div");ph.style.cssText="display:flex;gap:6px;margin-top:8px";p.photos.forEach(function(u){var im=document.createElement("img");im.src=u;im.style.cssText="width:90px;height:90px;object-fit:cover;border-radius:10px";ph.appendChild(im)});c.appendChild(ph)}
+  if(p.photos&&p.photos.length){var ph=document.createElement("div");ph.style.cssText="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap";p.photos.forEach(function(u){var im=document.createElement("img");im.src=u;im.style.cssText="width:90px;height:90px;object-fit:cover;border-radius:10px";ph.appendChild(im)});c.appendChild(ph)}
   var a=document.createElement("div");a.className="act";
   if(p.status!=="approved"||p.expired)a.appendChild(btn("Approve","g",function(){var d=prompt("Show for how many days? Leave empty for no end date.","");if(d===null)return;act(p.id,"approved",parseInt(d,10)||null)}));
   if(p.status==="approved"&&!p.expired)a.appendChild(btn("★ Legend of the week","n",function(){sb.rpc("azb_legend_admin_feature",{p_id:p.id}).then(function(r){if(r.error)err(r.error.message);else load()})}));
