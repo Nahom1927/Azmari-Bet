@@ -1924,5 +1924,16 @@ if(b.nextSibling!==old||b.parentNode!==old.parentNode)old.parentNode.insertBefor
 }catch(e){}}
 try{new MutationObserver(function(){clearTimeout(place.t);place.t=setTimeout(place,40)}).observe(D.body,{childList:true,subtree:true})}catch(e){}
 setInterval(place,600);setTimeout(place,200);
+}catch(e){}})();</script><script id="azb-reqhide">(function(){try{
+var D=document;
+function sweep(){try{
+var q=D.querySelectorAll('[data-azb="req"],button,a,div,span,[role=button]');
+for(var i=0;i<q.length;i++){var e=q[i];
+if(e.closest("#azi-btn,.azi-bg,.azc-ov"))continue;
+if(e.getAttribute("data-azb")==="req"||(e.children.length<3&&/^\W*My booking requests\W*$/i.test((e.textContent||"").trim())))
+e.style.setProperty("display","none","important")}
+}catch(x){}}
+try{new MutationObserver(function(){clearTimeout(sweep.t);sweep.t=setTimeout(sweep,40)}).observe(D.body,{childList:true,subtree:true})}catch(e){}
+setInterval(sweep,500);setTimeout(sweep,150);
 }catch(e){}})();</script></body>
 </html>
