@@ -1063,7 +1063,7 @@ if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){window
 <script src="azalerts.js"></script>
 <script src="section-slideshow.js"></script>
   <script src="azmari-photos.js?v=2611286"></script>
-  <script src="azmari-bands.js?v=23"></script>
+  <script src="azmari-bands.js?v=24"></script>
   <script src="azmari-chat.js?v=5"></script>
   <script src="azmari-bandsui.js?v=3"></script>
   <script src="azmari-store.js?v=2611288"></script>
@@ -1188,8 +1188,8 @@ document.head.appendChild(s);
 function picks(){var all=[];try{all=(Array.isArray(AZ_PUBLIC_POSTS)?AZ_PUBLIC_POSTS:[]).filter(function(r){return r&&String(r.kind||r.post_kind||"")==="band"})}catch(e){}
 function ts(r){return Date.parse(r.created_at||r.visible_from||"")||0}
 all=all.slice().sort(function(a,b){return ts(b)-ts(a)});
-var g=all.filter(function(r){var d=r.data||{};return /gold|platinum/i.test(String(d.tier||d.privilege||d.level||""))});
-return (g.length?g:all).slice(0,3)}
+var g=all.filter(function(r){var d=r.data||{};return d.gold===true&&(Date.now()-ts(r))<7776000000});
+return g.slice(0,6)}
 function build(){var w=document.createElement("section");w.id="azb-gold";
 var bar=document.createElement("div");bar.className="gp-bar";bar.textContent="\u2605 Golden posts";w.appendChild(bar);
 [8,24,41,58,73,88].forEach(function(l,i){var d=document.createElement("span");d.className="gp-d";d.style.left=l+"%";d.style.animationDelay=(i*0.9)+"s";w.appendChild(d)});
