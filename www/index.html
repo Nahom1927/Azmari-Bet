@@ -1317,7 +1317,7 @@ q.firstChild.style.setProperty("--d",Math.max(20,Math.round(html.length/9))+"s")
 var v=document.getElementById("view")||document.body;
 new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;run()},300)}).observe(v,{childList:true,subtree:true});
 setTimeout(run,1000);setTimeout(run,3000);
-}catch(e){}})();</script><script id="azb-btn4">(function(){try{
+}catch(e){}})();</script><script id="azb-btn5">(function(){try{
 var st=document.createElement("style");
 st.textContent=".azb-row3{display:flex!important;gap:8px;margin:12px 0 4px;position:relative;z-index:8}"
 +".azb-row3>button{flex:1 1 0;min-width:0;white-space:nowrap;font-size:13px;font-weight:800;padding:11px 6px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center}"
@@ -1330,52 +1330,76 @@ st.textContent=".azb-row3{display:flex!important;gap:8px;margin:12px 0 4px;posit
 +".azq-box{width:100%;max-width:460px;background:#0b1a45;color:#fff;border:1px solid rgba(120,180,255,.45);border-radius:18px 18px 0 0;padding:16px;max-height:90vh;overflow:auto}"
 +".azq-box h3{margin:0 0 10px;font-size:17px}.azq-box label{display:block;font-size:12px;margin:8px 0 3px;opacity:.85}"
 +".azq-box input,.azq-box textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(120,180,255,.4);background:#030712;color:#fff;font-size:14px}"
-+".azq-box textarea{min-height:90px}.azq-row{display:flex;gap:8px;margin-top:12px}"
++".azq-box textarea{min-height:70px}.azq-row{display:flex;gap:8px;margin-top:12px}"
 +".azq-row button{flex:1;padding:11px;border-radius:12px;border:0;font-weight:800;font-size:14px;cursor:pointer}"
-+".azq-wa{background:#25d366;color:#04221c}.azq-sms{background:#2a5bff;color:#fff}.azq-x{background:#1b2a5c;color:#fff}";
++".azq-wa{background:#25d366;color:#04221c}.azq-x{background:#1b2a5c;color:#fff}"
++".azq-msgs{max-height:220px;overflow:auto;background:#030712;border-radius:10px;padding:8px;font-size:13px;margin-bottom:6px}.azq-m{margin:5px 0;word-break:break-word}";
 document.head.appendChild(st);
 function digits(v){return String(v==null?"":v).replace(/\D/g,"")}
+function intl(ph){var d=digits(ph);if(!d)return "";if(d.indexOf("251")===0)return d;if(d.charAt(0)==="0")return "251"+d.slice(1);if(d.length===9)return "251"+d;return d}
+function getSb(){if(window.__azbSb)return window.__azbSb;try{var ks=Object.keys(window);for(var i=0;i<ks.length;i++){var o;try{o=window[ks[i]]}catch(e){continue}
+if(o&&typeof o==="object"&&typeof o.from==="function"&&typeof o.rpc==="function"){window.__azbSb=o;return o}}}catch(e){}return null}
 function scan(o){var r="";try{Object.keys(o||{}).forEach(function(k){if(r)return;var v=o[k];
 if(/phone|tel|mobile|whatsapp|contact/i.test(k)&&(typeof v==="string"||typeof v==="number")&&digits(v).length>=9)r=String(v)})}catch(e){}return r}
-function intl(ph){var d=digits(ph);if(!d)return "";if(d.indexOf("251")===0)return d;if(d.charAt(0)==="0")return "251"+d.slice(1);if(d.length===9)return "251"+d;return d}
-function phoneFor(c,name){var a=c.querySelector('a[href^="tel:"]');if(a)return a.getAttribute("href").slice(4);
-try{var P=window.AZ_PUBLIC_POSTS||[],n=name.toLowerCase();
-for(var i=0;i<P.length;i++){var p=P[i];if(!p||p.kind!=="band"||!p.data)continue;
+function localPhone(c,nm){var a=c.querySelector('a[href^="tel:"]');if(a)return a.getAttribute("href").slice(4);
+try{var P=window.AZ_PUBLIC_POSTS||[],n=nm.toLowerCase();for(var i=0;i<P.length;i++){var p=P[i];if(!p||p.kind!=="band"||!p.data)continue;
 if(String(p.data.band_name||"").trim().toLowerCase()!==n)continue;
 var ph=(p.author_phone&&digits(p.author_phone).length>=9?p.author_phone:"")||scan(p.data)||scan(p);if(ph)return ph}}catch(e){}return ""}
-function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]})}
-function sheet(title,fields,build,n){
-var bg=document.createElement("div");bg.className="azq-bg";
-bg.innerHTML='<div class="azq-box"><h3>'+esc(title)+'</h3>'+fields+'<div class="azq-row"><button class="azq-wa">WhatsApp</button><button class="azq-sms">SMS</button></div><div class="azq-row"><button class="azq-x">Cancel</button></div></div>';
-document.body.appendChild(bg);
-function val(id){var e=bg.querySelector("#"+id);return e?e.value.trim():""}
-function close(){bg.remove()}
-bg.addEventListener("click",function(e){if(e.target===bg)close()});
-bg.querySelector(".azq-x").onclick=close;
-bg.querySelector(".azq-wa").onclick=function(){var m=build(val);if(!m)return;window.open("https://wa.me/"+n+"?text="+encodeURIComponent(m),"_blank");close()};
-bg.querySelector(".azq-sms").onclick=function(){var m=build(val);if(!m)return;location.href="sms:+"+n+"?body="+encodeURIComponent(m);close()}}
-function mk(cls,label,fn){var b=document.createElement("button");b.type="button";b.className=cls;b.textContent=label;
-b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();fn()});return b}
+var pc={};
+function phoneFor(nm,c,cb){if(pc[nm])return cb(pc[nm]);var fb=localPhone(c,nm),sb=getSb();
+if(!sb)return cb(fb);
+try{sb.rpc("azb_band_phone",{p_name:nm}).then(function(r){var p=r&&r.data?String(r.data):"";if(p)pc[nm]=p;cb(p||fb)},function(){cb(fb)})}catch(e){cb(fb)}}
+function div(c){var d=document.createElement("div");d.className=c;return d}
+function btn(t,c){var b=document.createElement("button");b.type="button";b.className=c;b.textContent=t;return b}
+function overlay(title){var bg=div("azq-bg"),box=div("azq-box"),h=document.createElement("h3");h.textContent=title;box.appendChild(h);bg.appendChild(box);document.body.appendChild(bg);
+function close(){bg.remove()}bg.addEventListener("click",function(e){if(e.target===bg)close()});return{box:box,close:close}}
+function field(box,label,tag,type){var l=document.createElement("label");l.textContent=label;var i=document.createElement(tag);if(type)i.type=type;box.appendChild(l);box.appendChild(i);return i}
+function rowOf(box,arr){var r=div("azq-row");arr.forEach(function(b){r.appendChild(b)});box.appendChild(r)}
+function openChat(nm){var o=overlay("Chat \u00B7 "+nm),box=o.box,list=div("azq-msgs");box.appendChild(list);
+var me=field(box,"Your name","input"),msg=field(box,"Message","textarea");msg.maxLength=500;me.maxLength=40;
+try{me.value=localStorage.getItem("azb_chat_name")||""}catch(e){}
+var send=btn("Send","azq-wa"),cls=btn("Close","azq-x");rowOf(box,[send,cls]);
+function load(){var sb=getSb();if(!sb){list.textContent="Chat is not connected to the database on this page.";return}
+try{sb.from("azb_chat").select("sender,body,created_at").eq("band",nm).order("created_at",{ascending:false}).limit(60).then(function(r){
+if(!r||r.error){list.textContent="Chat is not set up yet (run the SQL step).";return}
+var d=(r.data||[]).slice().reverse();list.textContent="";
+if(!d.length){list.textContent="No messages yet. Say hello!";return}
+d.forEach(function(m){var p=div("azq-m"),b=document.createElement("b");b.textContent=m.sender+": ";p.appendChild(b);p.appendChild(document.createTextNode(m.body));list.appendChild(p)});
+list.scrollTop=list.scrollHeight},function(){list.textContent="Could not load messages."})}catch(e){}}
+send.onclick=function(){var sb=getSb(),n=me.value.trim(),m=msg.value.trim();
+if(!sb){alert("Chat is not connected to the database on this page.");return}
+if(!n||!m){alert("Enter your name and a message.");return}
+try{localStorage.setItem("azb_chat_name",n)}catch(e){}
+send.disabled=true;
+sb.from("azb_chat").insert({band:nm,sender:n,body:m}).then(function(r){send.disabled=false;
+if(r&&r.error){alert("Message not sent: "+r.error.message);return}msg.value="";load()},function(){send.disabled=false;alert("Message not sent.")})};
+cls.onclick=o.close;load();
+var t=setInterval(function(){if(!document.body.contains(list)){clearInterval(t);return}load()},4000)}
+function openBook(nm,c){var o=overlay("Book "+nm),box=o.box;
+var f1=field(box,"Your name","input"),f2=field(box,"Your phone","input","tel"),f3=field(box,"Event date","input","date"),f4=field(box,"Place","input"),f5=field(box,"Note","textarea");
+var send=btn("Send booking","azq-wa"),cls=btn("Cancel","azq-x");rowOf(box,[send,cls]);cls.onclick=o.close;
+send.onclick=function(){var sb=getSb();if(!sb){alert("Booking is not connected to the database on this page.");return}
+if(!f1.value.trim()||!f3.value){alert("Enter your name and the event date.");return}
+send.disabled=true;
+sb.from("azb_band_bookings").insert({band:nm,name:f1.value.trim(),phone:f2.value.trim(),event_date:f3.value,place:f4.value.trim(),note:f5.value.trim()}).then(function(r){
+if(r&&r.error){send.disabled=false;alert("Booking not sent: "+r.error.message);return}
+var msgTxt="Booking request for "+nm+"\nName: "+f1.value.trim()+"\nPhone: "+f2.value.trim()+"\nDate: "+f3.value+"\nPlace: "+f4.value.trim()+"\nNote: "+f5.value.trim()+"\n(Azmari Bet)";
+box.textContent="";var h=document.createElement("h3");h.textContent="Booking sent to "+nm;box.appendChild(h);
+var wa=btn("Also WhatsApp the band leader","azq-wa"),ok=btn("Done","azq-x");rowOf(box,[wa]);rowOf(box,[ok]);ok.onclick=o.close;
+wa.onclick=function(){phoneFor(nm,c,function(p){var n=intl(p);if(!n){alert("No leader phone is saved for this band.");return}window.open("https://wa.me/"+n+"?text="+encodeURIComponent(msgTxt),"_blank")})}
+},function(){send.disabled=false;alert("Booking not sent.")})}}
+function callBand(nm,c){phoneFor(nm,c,function(p){var n=intl(p);if(!n){alert("No leader or manager phone is saved for this band yet.");return}location.href="tel:+"+n})}
+function mk(cls,label,fn){var b=btn(label,cls);b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();fn()});return b}
 function run(){try{document.querySelectorAll("#view .azb-card").forEach(function(c){
-if(c.getAttribute("data-row3")==="4")return;
-var nm=((c.querySelector(".azb-name")||{}).textContent||"").trim();
-var n=intl(phoneFor(c,nm));
+if(c.getAttribute("data-row3")==="5")return;
+var nm=((c.querySelector(".azb-name")||{}).textContent||"").trim();if(!nm)return;
 [].slice.call(c.querySelectorAll("button,a")).forEach(function(b){if(/book now|chat|call/i.test(b.textContent)&&!b.closest(".azb-row3"))b.style.display="none"});
 [].slice.call(c.querySelectorAll(".azb-row3")).forEach(function(r){r.remove()});
-function need(){alert("No phone number is saved for this band yet.");return false}
-var bk=mk("azb-xbk","Book now",function(){if(!n)return need();
-sheet("Book "+nm,'<label>Your name</label><input id="q1"><label>Your phone</label><input id="q2" type="tel"><label>Event date</label><input id="q3" type="date"><label>Place</label><input id="q4"><label>Note</label><textarea id="q5"></textarea>',
-function(v){if(!v("q1")||!v("q3")){alert("Please enter your name and the event date.");return ""}
-return "Booking request for "+nm+"\nName: "+v("q1")+"\nPhone: "+v("q2")+"\nDate: "+v("q3")+"\nPlace: "+v("q4")+"\nNote: "+v("q5")+"\n(Azmari Bet)"},n)});
-var ch=mk("azb-xch","\uD83D\uDCAC Chat / book",function(){if(!n)return need();
-sheet("Chat with "+nm,'<label>Your message</label><textarea id="q1" placeholder="Write your message"></textarea>',
-function(v){if(!v("q1")){alert("Write a message first.");return ""}return "Hello "+nm+", "+v("q1")+" (Azmari Bet)"},n)});
-var cl=mk("azb-xcl","\uD83D\uDCDE Call",function(){if(!n)return need();location.href="tel:+"+n});
-var row=document.createElement("div");row.className="azb-row3";
-[bk,ch,cl].forEach(function(b){row.appendChild(b)});
-(c.querySelector(".azb-body")||c).appendChild(row);
-c.setAttribute("data-row3","4");
-})}catch(e){}}
+var row=div("azb-row3");
+row.appendChild(mk("azb-xbk","Book now",function(){openBook(nm,c)}));
+row.appendChild(mk("azb-xch","\uD83D\uDCAC Chat / book",function(){openChat(nm)}));
+row.appendChild(mk("azb-xcl","\uD83D\uDCDE Call",function(){callBand(nm,c)}));
+(c.querySelector(".azb-body")||c).appendChild(row);c.setAttribute("data-row3","5")})}catch(e){}}
 setInterval(run,1500);setTimeout(run,800);
 }catch(e){}})();</script></body>
 </html>
