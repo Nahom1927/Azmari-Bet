@@ -1251,5 +1251,27 @@ s.textContent=".azb-card.azb-gold::before{display:none!important}"
 +".azb-card.azb-gold::after{box-shadow:0 -24px #ffd54a,17px -17px #fff3b0,24px 0 #d4a017,17px 17px #ffd54a,0 24px #fbe98a,-17px 17px #d4a017,-24px 0 #ffd54a,-17px -17px #fff3b0,0 -13px #fff3b0,9px -9px #ffd54a,13px 0 #fbe98a,9px 9px #d4a017,0 13px #fff3b0,-9px 9px #ffd54a,-13px 0 #fbe98a,-9px -9px #d4a017!important}"
 +".azb-gold .azb-acts{margin-top:10px}.azb-gold .azb-acts .azb-btn{background:linear-gradient(135deg,#fff3b0,#d4a017)!important;color:#2a1b00!important}";
 document.head.appendChild(s);
+}catch(e){}})();</script><script id="azb-topslide">(function(){try{
+var acts=[];
+function load(){try{var c=window.azSupabase||window.azSb;if(!c){setTimeout(load,1000);return}
+c.rpc("azb_list").then(function(r){if(r&&Array.isArray(r.data)){acts=r.data;run()}},function(){})}catch(e){}}
+function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]})}
+function members(){try{document.querySelectorAll(".azb-card").forEach(function(c){
+if(c.querySelector(".azb-mem"))return;var n=c.querySelector(".azb-name");if(!n)return;
+var nm=n.textContent.trim().toLowerCase(),best=null;
+for(var i=0;i<acts.length;i++){var a=acts[i];if(String(a.name||"").trim().toLowerCase()!==nm)continue;
+if(Array.isArray(a.members)&&a.members.length){best=a;break}}
+if(!best)return;
+var h=document.createElement("div");h.innerHTML='<div class="azb-h">Band members</div><div class="azb-mems">'+best.members.map(function(m){return '<span class="azb-mem"><i>'+esc(String(m.name||"?").charAt(0).toUpperCase())+'</i>'+esc(m.name)+(m.role?' \u00B7 '+esc(m.role):'')+'</span>'}).join("")+'</div>';
+var ref=c.querySelector(".azb-acts")||c.querySelector(".azb-body")&&c.querySelector(".azb-body").lastElementChild;
+var body=c.querySelector(".azb-body");if(!body)return;
+while(h.firstChild){ref&&ref.parentNode===body?body.insertBefore(h.firstChild,ref):body.appendChild(h.firstChild)}
+})}catch(e){}}
+function slide(){try{var hero=document.getElementById("azu-hero");if(!hero)return;
+var anchor=document.getElementById("azb-gold")||document.getElementById("azc-slot");
+if(anchor&&anchor.nextElementSibling!==hero)anchor.after(hero)}catch(e){}}
+var t=0;function run(){members();slide()}
+new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;run()},200)}).observe(document.body,{childList:true,subtree:true});
+setTimeout(load,900);setInterval(load,120000);
 }catch(e){}})();</script></body>
 </html>
