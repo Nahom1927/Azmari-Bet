@@ -1612,5 +1612,25 @@ c.style.setProperty("display","none","important")}
 }catch(x){}}
 try{new MutationObserver(function(){clearTimeout(sweep.t);sweep.t=setTimeout(sweep,50)}).observe(D.body,{childList:true,subtree:true})}catch(e){}
 setInterval(sweep,800);setTimeout(sweep,200);
+}catch(e){}})();</script><script id="azb-inboxpos">(function(){try{
+var D=document,btn=null;
+var st=D.createElement("style");
+st.textContent="#azi-btn.azi-flow{position:relative!important;top:auto!important;right:auto!important;left:auto!important;display:inline-block;margin:8px 0 10px;z-index:1!important;box-shadow:0 4px 12px rgba(0,0,0,.4)}";
+D.head.appendChild(st);
+function setLabel(b){var t=null;for(var i=0;i<b.childNodes.length;i++){if(b.childNodes[i].nodeType===3){t=b.childNodes[i];break}}
+if(t){if(t.nodeValue!=="\uD83C\uDFAB Artist inbox")t.nodeValue="\uD83C\uDFAB Artist inbox"}else b.insertBefore(D.createTextNode("\uD83C\uDFAB Artist inbox"),b.firstChild)}
+function target(){var r=D.querySelector(".azb-root");if(r)return{el:r,before:true};
+var hs=D.querySelectorAll("h2");for(var i=0;i<hs.length;i++){if(hs[i].textContent.trim()==="Bands")return{el:hs[i],before:false}}return null}
+function place(){try{if(!btn)btn=D.getElementById("azi-btn");if(!btn)return;
+setLabel(btn);btn.classList.add("azi-flow");
+["top","right","left"].forEach(function(k){btn.style.removeProperty(k)});
+var t=target();
+if(!t){btn.style.setProperty("display","none","important");if(btn.parentNode!==D.body)D.body.appendChild(btn);return}
+btn.style.removeProperty("display");
+if(t.before){if(btn.nextSibling!==t.el)t.el.parentNode.insertBefore(btn,t.el)}
+else{if(t.el.nextSibling!==btn)t.el.parentNode.insertBefore(btn,t.el.nextSibling)}
+}catch(e){}}
+try{new MutationObserver(function(){clearTimeout(place.t);place.t=setTimeout(place,60)}).observe(D.body,{childList:true,subtree:true})}catch(e){}
+setInterval(place,1000);setTimeout(place,300);
 }catch(e){}})();</script></body>
 </html>
