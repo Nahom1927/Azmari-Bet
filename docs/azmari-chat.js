@@ -107,9 +107,9 @@
 
   /* artist inbox */
   var fab = document.createElement('button'); fab.id = 'azc-fab'; fab.textContent = '\uD83C\uDFAB Artist inbox';
-  document.body.appendChild(fab);
+  /*azb-nofab*/
   /* azchatslot: inbox button lives on the Bands page */
-  function mountSlot() {
+  function mountSlot() { return;
     if (document.getElementById('azc-slot')) return;
     var r = document.querySelector('.azb-root'), h = null;
     if (!r) { var hs = document.querySelectorAll('h2'); for (var i = 0; i < hs.length; i++) { if (hs[i].textContent.trim() === 'Bands') { h = hs[i]; break; } } }
