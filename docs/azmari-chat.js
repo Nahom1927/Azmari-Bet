@@ -170,7 +170,7 @@
     o.querySelector('#azc-lo').onclick = async function () { try { await db().auth.signOut(); } catch (e) {} o.remove(); };
     var l = o.querySelector('#azc-l');
     try {
-      var t = await rpc('azb_my_threads'), map = {};
+      var t = await rpc('azb_my_threads'), map = {}; /* azb-inboxtop */ try { var tm = function (x) { var v = x.last_at || x.last_message_at || x.last_msg_at || x.updated_at || x.created_at || 0; var n = typeof v === 'number' ? v : Date.parse(v); return isNaN(n) ? 0 : n; }; if (Array.isArray(t)) t = t.slice().sort(function (a, b) { return tm(b) - tm(a); }); } catch (es) {}
       if (!t.length) { l.innerHTML = '<div class="azc-sub">No requests yet. Your page must be approved and registered with the same phone number you log in with.</div>'; return; }
       l.innerHTML = t.map(function (x) { map[x.id] = x; return '<div class="azc-th" data-id="' + esc(x.id) + '"><b>' + esc(x.visitor_name) + '</b> \u00B7 ' + esc(x.act_name) + '<div class="azc-sub">' + esc(x.last_body || '') + '</div></div>'; }).join('');
       l.onclick = function (e) { var d = e.target.closest('[data-id]'); if (d) threadView(map[d.getAttribute('data-id')]); };
