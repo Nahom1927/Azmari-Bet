@@ -587,7 +587,7 @@ function azNeonPost(row, d, kind, title, desc, loc, con, dt) {
   return '<div class="azb-card azb-neon">' + ss + '<div class="azb-body">' +
     '<span class="azb-tag">' + (TAGS[kind] || 'Post') + '</span>' +
     '<h3 class="azb-name">' + esc(name) + tick + '</h3><div class="azb-sub2">Approved by admin</div>' +
-    (info ? '<div class="azb-info">' + info + '</div>' : '') +
+    (info ? '<div class="azb-info">' + info + '</div>' : '') + /* azb-members */ (Array.isArray(d.members)&&d.members.length?'<div class="azb-h">Band members</div><div class="azb-mems">'+d.members.map(function(m){return '<span class="azb-mem"><i>'+esc(String(m.name||'?').charAt(0).toUpperCase())+'</i>'+esc(m.name)+(m.role?' \u00B7 '+esc(m.role):'')+'</span>'}).join('')+'</div>':'') +
     (desc && desc !== title ? '<div class="azb-h">About</div><p class="azb-meta" style="margin:4px 0">' + esc(desc) + '</p>' : '') +
     ex + vid +
     '<div class="azb-acts">' + (con ? jobLink(con) : '') + '</div>' +
@@ -967,5 +967,26 @@ b.textContent=gold?"\u2605 Create Golden profile \u00B7 14,999 birr":"Create ban
 if(gold){b.style.background="linear-gradient(180deg,#fbe98a,#d4a017 62%,#9a6c06)";b.style.color="#2a1b00";b.style.boxShadow="0 0 8px rgba(212,160,23,.55)"}
 else{b.style.background="";b.style.color="";b.style.boxShadow=""}}}catch(e){}}
 document.addEventListener("change",function(e){var t=e.target;if(t&&t.id==="azb-gd")sync(t)},true);
+}catch(e){}})();</script><script id="azb-goldv2">(function(){try{
+var s=document.createElement("style");
+s.textContent=".azg-rain{display:none!important}"
++".azb-card.azb-gold{background:radial-gradient(circle at 50% 0%,rgba(255,213,74,.38) 0%,rgba(212,160,23,.16) 38%,transparent 70%),linear-gradient(160deg,#3a2808 0%,#0b1a45 60%,#030712 100%)!important;border:2px solid #d4a017!important;box-shadow:0 0 22px rgba(255,213,74,.4),inset 0 0 28px rgba(255,213,74,.14)!important;animation:azgl2 3.4s ease-in-out infinite!important}"
++"@keyframes azgl2{0%,100%{box-shadow:0 0 16px rgba(255,213,74,.3),inset 0 0 24px rgba(255,213,74,.1)}50%{box-shadow:0 0 28px rgba(255,213,74,.55),inset 0 0 34px rgba(255,213,74,.2)}}"
++".azb-gold .azb-tick{filter:drop-shadow(0 3px 2px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(255,213,74,.9));animation:aztk 3s ease-in-out infinite;transform-style:preserve-3d;vertical-align:middle}"
++".azb-gold .azb-tick circle{fill:#ffd54a!important;stroke:#9a6c06;stroke-width:1.2}"
++".azb-gold .azb-tick path{stroke:#4a3000!important}"
++"@keyframes aztk{0%,100%{transform:translateY(0) rotateY(-18deg) rotateX(8deg)}50%{transform:translateY(-4px) rotateY(18deg) rotateX(-4deg)}}"
++".azb-card.azb-gold::after{content:'';position:absolute;right:34px;bottom:34px;width:4px;height:4px;border-radius:50%;z-index:6;pointer-events:none;"
++"box-shadow:0 -24px #ffd54a,17px -17px #1faa59,24px 0 #e23b30,17px 17px #ffd54a,0 24px #27c4ff,-17px 17px #1faa59,-24px 0 #ffd54a,-17px -17px #e23b30,0 -13px #fff3b0,9px -9px #fff3b0,13px 0 #fff3b0,9px 9px #fff3b0,0 13px #fff3b0,-9px 9px #fff3b0,-13px 0 #fff3b0,-9px -9px #fff3b0;"
++"animation:azfw 2.8s ease-out infinite}"
++"@keyframes azfw{0%{transform:scale(.1);opacity:0}15%{opacity:1}70%{transform:scale(1.15);opacity:.9}100%{transform:scale(1.35);opacity:0}}"
++"@media (prefers-reduced-motion:reduce){.azb-card.azb-gold,.azb-gold .azb-tick,.azb-card.azb-gold::after{animation:none!important}}";
+document.head.appendChild(s);
+}catch(e){}})();</script><script id="azb-goldv3">(function(){try{
+var s=document.createElement("style");
+s.textContent=".azb-card.azb-gold::before{display:none!important}"
++".azb-card.azb-gold::after{box-shadow:0 -24px #ffd54a,17px -17px #fff3b0,24px 0 #d4a017,17px 17px #ffd54a,0 24px #fbe98a,-17px 17px #d4a017,-24px 0 #ffd54a,-17px -17px #fff3b0,0 -13px #fff3b0,9px -9px #ffd54a,13px 0 #fbe98a,9px 9px #d4a017,0 13px #fff3b0,-9px 9px #ffd54a,-13px 0 #fbe98a,-9px -9px #d4a017!important}"
++".azb-gold .azb-acts{margin-top:10px}.azb-gold .azb-acts .azb-btn{background:linear-gradient(135deg,#fff3b0,#d4a017)!important;color:#2a1b00!important}";
+document.head.appendChild(s);
 }catch(e){}})();</script></body>
 </html>

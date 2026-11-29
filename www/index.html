@@ -825,10 +825,10 @@ function azNeonPost(row, d, kind, title, desc, loc, con, dt) {
   var tick = '<svg class="azb-tick" viewBox="0 0 24 24" width="22" height="22" role="img" aria-label="Approved"><circle cx="12" cy="12" r="11" fill="#27c4ff"/><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="#04101f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var vid = /^https:\/\//i.test(vurl) ? '<video class="azb-vid" controls preload="metadata" playsinline src="' + esc(vurl) + '"></video>' : '';
   var ex = ''; try { ex = azEvExtra(kind, row, d) || ''; } catch (e) {}
-  return '<div class="azb-card azb-neon">' + ss + '<div class="azb-body">' +
+  var gl=d.gold===true&&(Date.now()-(Date.parse(dt)||0))<12960000000; /* azb-goldcard */ return '<div class="azb-card azb-neon'+(gl?' azb-gold':'')+'">'+(gl?'<span class="azg-badge">\u2605 GOLD</span><span class="azg-rain" aria-hidden="true"></span>':'')+ss+'<div class="azb-body">' +
     '<span class="azb-tag">' + (TAGS[kind] || 'Post') + '</span>' +
     '<h3 class="azb-name">' + esc(name) + tick + '</h3><div class="azb-sub2">Approved by admin</div>' +
-    (info ? '<div class="azb-info">' + info + '</div>' : '') +
+    (info ? '<div class="azb-info">' + info + '</div>' : '') + /* azb-members */ (Array.isArray(d.members)&&d.members.length?'<div class="azb-h">Band members</div><div class="azb-mems">'+d.members.map(function(m){return '<span class="azb-mem"><i>'+esc(String(m.name||'?').charAt(0).toUpperCase())+'</i>'+esc(m.name)+(m.role?' \u00B7 '+esc(m.role):'')+'</span>'}).join('')+'</div>':'') +
     (desc && desc !== title ? '<div class="azb-h">About</div><p class="azb-meta" style="margin:4px 0">' + esc(desc) + '</p>' : '') +
     ex + vid +
     '<div class="azb-acts">' + (/^\+?[\d\s-]{7,}$/.test(String(con||'').trim()) ? '<a class="azb-btn" href="tel:' + esc(String(con).trim().replace(/[\s-]/g,'')) + '">\uD83D\uDCDE Call</a>' : (con ? jobLink(con) : '')) + '</div>' + /* azb-postcall */
@@ -856,7 +856,7 @@ function azRenderPublicCards(kind, filterFn) {
       video: rawData.video || ""
     }, rawData);
     return typeof filterFn === "function" ? filterFn(item, row) : true;
-  }).sort(function(a,b){var d=kind==="event"?azTier(b)-azTier(a):0;if(d)return d;return (Date.parse(b.created_at||b.visible_from||"")||0)-(Date.parse(a.created_at||a.visible_from||"")||0)}).map(row => {
+  }).sort(function(a,b){function ts(x){return Date.parse(x.created_at||x.visible_from||"")||0}function g(x){return x.data&&x.data.gold===true&&Date.now()-ts(x)<12960000000?1:0}var d=g(b)-g(a);if(d)return d;return ts(b)-ts(a)}).map(row => {
     const rawData = row.data && typeof row.data === "object" ? row.data : {};
     const title = rawData.title || rawData.desc || (kind === "store" ? t("store") : kind === "seek" ? "Job seeker" : kind === "band" ? "Band" : kind === "event" ? "Event" : "Job offer");
     const desc = rawData.desc || "";
@@ -1063,7 +1063,7 @@ if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){window
 <script src="azalerts.js"></script>
 <script src="section-slideshow.js"></script>
   <script src="azmari-photos.js?v=2611286"></script>
-  <script src="azmari-bands.js?v=25"></script>
+  <script src="azmari-bands.js?v=26"></script>
   <script src="azmari-chat.js?v=5"></script>
   <script src="azmari-bandsui.js?v=3"></script>
   <script src="azmari-store.js?v=2611288"></script>
@@ -1215,5 +1215,41 @@ b.textContent=gold?"\u2605 Create Golden profile \u00B7 14,999 birr":"Create ban
 if(gold){b.style.background="linear-gradient(180deg,#fbe98a,#d4a017 62%,#9a6c06)";b.style.color="#2a1b00";b.style.boxShadow="0 0 8px rgba(212,160,23,.55)"}
 else{b.style.background="";b.style.color="";b.style.boxShadow=""}}}catch(e){}}
 document.addEventListener("change",function(e){var t=e.target;if(t&&t.id==="azb-gd")sync(t)},true);
+}catch(e){}})();</script><script id="azb-goldtheme">(function(){try{
+var s=document.createElement("style");
+s.textContent=".azb-card.azb-gold{position:relative;overflow:hidden;border:2px solid #d4a017!important;background:linear-gradient(160deg,#2a1d05 0%,#0b1a45 55%,#030712 100%)!important;box-shadow:0 0 0 3px #030712,0 0 0 4px #d4a017,0 0 16px rgba(212,160,23,.5)!important;animation:azgl 3.4s ease-in-out infinite!important}"
++".azb-card.azb-gold::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;z-index:4;background:linear-gradient(90deg,#1faa59 0 33.3%,#ffd21f 33.3% 66.6%,#e23b30 66.6%)}"
++".azb-gold .azb-body{position:relative;z-index:3}"
++".azb-gold .azb-name{color:#ffe27a!important;text-shadow:0 0 8px rgba(212,160,23,.55)}"
++".azb-gold .azb-tag{background:linear-gradient(135deg,#fbe98a,#d4a017)!important;color:#2a1b00!important}"
++".azg-badge{position:absolute;top:12px;right:10px;z-index:5;padding:4px 10px 4px 9px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.8px;color:#2a1b00;background:linear-gradient(135deg,#fff3b0 0%,#ffd54a 40%,#d4a017 70%,#fbe98a 100%);border:1px solid #9a6c06;box-shadow:0 2px 6px rgba(0,0,0,.5),0 0 10px rgba(255,213,74,.7);overflow:hidden}"
++".azg-badge::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);animation:azsh 2.8s ease-in-out infinite}"
++".azg-rain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.9;background-image:radial-gradient(circle,#ffd54a 0 2px,transparent 3px),radial-gradient(circle,#fff3b0 0 1.4px,transparent 2.4px),radial-gradient(circle,#d4a017 0 2.4px,transparent 3.4px);background-size:34px 46px,26px 38px,42px 58px;background-position:0 0,13px 19px,21px 8px;animation:azgr 2.6s linear infinite}"
++"@keyframes azgr{to{background-position:0 46px,13px 57px,21px 66px}}"
++"@keyframes azsh{0%,60%{left:-60%}100%{left:130%}}"
++"@keyframes azgl{0%,100%{box-shadow:0 0 0 3px #030712,0 0 0 4px #d4a017,0 0 12px rgba(212,160,23,.4)}50%{box-shadow:0 0 0 3px #030712,0 0 0 4px #ffd54a,0 0 22px rgba(255,213,74,.65)}}"
++"@media (prefers-reduced-motion:reduce){.azb-card.azb-gold,.azg-rain,.azg-badge::after{animation:none!important}}";
+document.head.appendChild(s);
+}catch(e){}})();</script><script id="azb-goldv2">(function(){try{
+var s=document.createElement("style");
+s.textContent=".azg-rain{display:none!important}"
++".azb-card.azb-gold{background:radial-gradient(circle at 50% 0%,rgba(255,213,74,.38) 0%,rgba(212,160,23,.16) 38%,transparent 70%),linear-gradient(160deg,#3a2808 0%,#0b1a45 60%,#030712 100%)!important;border:2px solid #d4a017!important;box-shadow:0 0 22px rgba(255,213,74,.4),inset 0 0 28px rgba(255,213,74,.14)!important;animation:azgl2 3.4s ease-in-out infinite!important}"
++"@keyframes azgl2{0%,100%{box-shadow:0 0 16px rgba(255,213,74,.3),inset 0 0 24px rgba(255,213,74,.1)}50%{box-shadow:0 0 28px rgba(255,213,74,.55),inset 0 0 34px rgba(255,213,74,.2)}}"
++".azb-gold .azb-tick{filter:drop-shadow(0 3px 2px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(255,213,74,.9));animation:aztk 3s ease-in-out infinite;transform-style:preserve-3d;vertical-align:middle}"
++".azb-gold .azb-tick circle{fill:#ffd54a!important;stroke:#9a6c06;stroke-width:1.2}"
++".azb-gold .azb-tick path{stroke:#4a3000!important}"
++"@keyframes aztk{0%,100%{transform:translateY(0) rotateY(-18deg) rotateX(8deg)}50%{transform:translateY(-4px) rotateY(18deg) rotateX(-4deg)}}"
++".azb-card.azb-gold::after{content:'';position:absolute;right:34px;bottom:34px;width:4px;height:4px;border-radius:50%;z-index:6;pointer-events:none;"
++"box-shadow:0 -24px #ffd54a,17px -17px #1faa59,24px 0 #e23b30,17px 17px #ffd54a,0 24px #27c4ff,-17px 17px #1faa59,-24px 0 #ffd54a,-17px -17px #e23b30,0 -13px #fff3b0,9px -9px #fff3b0,13px 0 #fff3b0,9px 9px #fff3b0,0 13px #fff3b0,-9px 9px #fff3b0,-13px 0 #fff3b0,-9px -9px #fff3b0;"
++"animation:azfw 2.8s ease-out infinite}"
++"@keyframes azfw{0%{transform:scale(.1);opacity:0}15%{opacity:1}70%{transform:scale(1.15);opacity:.9}100%{transform:scale(1.35);opacity:0}}"
++"@media (prefers-reduced-motion:reduce){.azb-card.azb-gold,.azb-gold .azb-tick,.azb-card.azb-gold::after{animation:none!important}}";
+document.head.appendChild(s);
+}catch(e){}})();</script><script id="azb-goldv3">(function(){try{
+var s=document.createElement("style");
+s.textContent=".azb-card.azb-gold::before{display:none!important}"
++".azb-card.azb-gold::after{box-shadow:0 -24px #ffd54a,17px -17px #fff3b0,24px 0 #d4a017,17px 17px #ffd54a,0 24px #fbe98a,-17px 17px #d4a017,-24px 0 #ffd54a,-17px -17px #fff3b0,0 -13px #fff3b0,9px -9px #ffd54a,13px 0 #fbe98a,9px 9px #d4a017,0 13px #fff3b0,-9px 9px #ffd54a,-13px 0 #fbe98a,-9px -9px #d4a017!important}"
++".azb-gold .azb-acts{margin-top:10px}.azb-gold .azb-acts .azb-btn{background:linear-gradient(135deg,#fff3b0,#d4a017)!important;color:#2a1b00!important}";
+document.head.appendChild(s);
 }catch(e){}})();</script></body>
 </html>
