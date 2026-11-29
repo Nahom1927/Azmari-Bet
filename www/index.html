@@ -1426,5 +1426,36 @@ else if(sl){put(v,anchor,sl)}
 }catch(e){}}
 setTimeout(loadActs,900);setInterval(loadActs,120000);
 setInterval(run,1000);setTimeout(run,900);
+}catch(e){}})();</script><script id="azb-picedit">(function(){try{
+var st=document.createElement("style");
+st.textContent=".azb-edpic{margin:8px 0 0;padding:8px 12px;border-radius:10px;border:1px solid rgba(120,180,255,.45);background:#0b1a45;color:#fff;font-size:12px;font-weight:800;cursor:pointer}.azb-gold .azb-edpic{background:#2a1d05;border-color:#d4a017;color:#ffe27a}";
+document.head.appendChild(st);
+function d(v){return String(v==null?"":v).replace(/\D/g,"").slice(-9)}
+function getSb(){if(window.__azbSb)return window.__azbSb;try{var ks=Object.keys(window);for(var i=0;i<ks.length;i++){var o;try{o=window[ks[i]]}catch(e){continue}
+if(o&&typeof o==="object"&&typeof o.from==="function"&&typeof o.rpc==="function"){window.__azbSb=o;return o}}}catch(e){}return null}
+function postFor(nm){var m="";try{m=d(acct.phone)}catch(e){}if(m.length<9)return null;
+var P=window.AZ_PUBLIC_POSTS||[];for(var i=0;i<P.length;i++){var p=P[i];
+if(p&&p.kind==="band"&&p.data&&String(p.data.band_name||"").trim().toLowerCase()===nm&&d(p.author_phone)===m)return p}return null}
+function avatarImg(c){return [].slice.call(c.querySelectorAll("img")).filter(function(i){var w=i.offsetWidth;return w>=24&&w<=84&&Math.abs(w-i.offsetHeight)<=2&&!i.closest(".azsl")})[0]}
+function small(file,cb){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){try{var c=document.createElement("canvas");c.width=c.height=96;var x=c.getContext("2d"),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,96,96);cb(c.toDataURL("image/jpeg",.8))}catch(e){cb("")}};im.onerror=function(){cb("")};im.src=fr.result};fr.onerror=function(){cb("")};fr.readAsDataURL(file)}
+function edit(p,c,btn){var f=document.createElement("input");f.type="file";f.accept="image/*";
+f.onchange=function(){var file=f.files&&f.files[0];if(!file)return;btn.disabled=true;
+small(file,function(url){if(!url||url.length>20000){btn.disabled=false;alert("Could not use that picture. Try another one.");return}
+var sb=getSb();if(!sb){btn.disabled=false;alert("Not connected to the database on this page.");return}
+var nd=Object.assign({},p.data,{author_pic:url,author_pic_custom:true});
+sb.from("app_posts").update({data:nd}).eq("id",p.id).select("id").then(function(r){btn.disabled=false;
+if(!r||r.error||!r.data||!r.data.length){alert("The database did not accept the change"+(r&&r.error?": "+r.error.message:" (no rows updated). Database rules may block editing posts")+".");return}
+p.data=nd;var im=avatarImg(c);if(im){im.src=url;im.setAttribute("data-azedit","1")}alert("Photo updated.")},
+function(){btn.disabled=false;alert("Photo not saved.")})});};
+f.click()}
+function run(){try{document.querySelectorAll("#view .azb-card").forEach(function(c){
+var nm=((c.querySelector(".azb-name")||{}).textContent||"").trim().toLowerCase();if(!nm)return;
+var p=postFor(nm);if(!p)return;
+if(p.data.author_pic_custom&&p.data.author_pic){var im=avatarImg(c);if(im&&im.src!==p.data.author_pic){im.src=p.data.author_pic}if(im)im.setAttribute("data-azedit","1")}
+if(c.querySelector(".azb-edpic"))return;
+var b=document.createElement("button");b.type="button";b.className="azb-edpic";b.textContent="\uD83D\uDCF7 Change photo";
+b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();edit(p,c,b)});
+(c.querySelector(".azb-body")||c).appendChild(b)})}catch(e){}}
+setInterval(run,1500);setTimeout(run,1000);
 }catch(e){}})();</script></body>
 </html>
