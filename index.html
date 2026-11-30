@@ -1343,7 +1343,7 @@ var me=field(box,"Your name","input"),msg=field(box,"Message","textarea");msg.ma
 try{me.value=localStorage.getItem("azb_chat_name")||""}catch(e){}
 var send=btn("Send","azq-wa"),cls=btn("Close","azq-x");rowOf(box,[send,cls]);
 function load(){var sb=getSb();if(!sb){list.textContent="Chat is not connected to the database on this page.";return}
-try{sb.from("azb_chat").select("sender,body,created_at").eq("band",nm).order("created_at",{ascending:false}).limit(60).then(function(r){
+try{sb.from("azb_chat_off").select("sender,body,created_at").eq("band",nm).order("created_at",{ascending:false}).limit(60).then(function(r){
 if(!r||r.error){list.textContent="Chat is not set up yet (run the SQL step).";return}
 var d=(r.data||[]).slice().reverse();list.textContent="";
 if(!d.length){list.textContent="No messages yet. Say hello!";return}
@@ -1354,7 +1354,7 @@ if(!sb){alert("Chat is not connected to the database on this page.");return}
 if(!n||!m){alert("Enter your name and a message.");return}
 try{localStorage.setItem("azb_chat_name",n)}catch(e){}
 send.disabled=true;
-sb.from("azb_chat").insert({band:nm,sender:n,body:m}).then(function(r){send.disabled=false;
+sb.from("azb_chat_off").insert({band:nm,sender:n,body:m}).then(function(r){send.disabled=false;
 if(r&&r.error){alert("Message not sent: "+r.error.message);return}msg.value="";load()},function(){send.disabled=false;alert("Message not sent.")})};
 cls.onclick=o.close;load();
 var t=setInterval(function(){if(!document.body.contains(list)){clearInterval(t);return}load()},4000)}
@@ -1566,7 +1566,7 @@ b.appendChild(document.createTextNode(m.body));b.appendChild(el("small",null,hhm
 if(near||list.length)msgs.scrollTop=msgs.scrollHeight}
 function load(){var sb=getSb();
 if(!sb){msgs.textContent="";msgs.appendChild(el("div","apc-empty","Chat is not connected to the database on this page ("+(window.__azbSbInfo||"no client")+")."));return}
-sb.from("azb_chat").select("id,sender,body,created_at").eq("band",band).order("id",{ascending:false}).limit(80).then(function(r){
+sb.from("azb_chat_off").select("id,sender,body,created_at").eq("band",band).order("id",{ascending:false}).limit(80).then(function(r){
 if(!r||r.error){msgs.textContent="";lastSig="";msgs.appendChild(el("div","apc-empty","Chat error: "+(r&&r.error?r.error.message:"no response")));return}
 draw((r.data||[]).slice().reverse())},function(){})}
 function doSend(){var n=myName(),t=inp.value.trim(),sb=getSb();
@@ -1575,7 +1575,7 @@ if(!n){nameIn.focus();alert("Enter your name first.");return}
 if(!t)return;
 try{localStorage.setItem("azb_chat_name",n)}catch(e){}
 send.disabled=true;
-sb.from("azb_chat").insert({band:band,sender:n.slice(0,40),body:t}).then(function(r){send.disabled=false;
+sb.from("azb_chat_off").insert({band:band,sender:n.slice(0,40),body:t}).then(function(r){send.disabled=false;
 if(r&&r.error){alert("Message not sent: "+r.error.message);return}inp.value="";lastSig="";load()},function(){send.disabled=false;alert("Message not sent.")})}
 send.onclick=doSend;inp.addEventListener("keydown",function(e){if(e.key==="Enter")doSend()});
 nameIn.addEventListener("change",function(){lastSig=""});
@@ -1667,7 +1667,7 @@ function chatOpenFor(band){var h=D.querySelector(".apc-head span");return !!(h&&
 function proHandles(band){var b=D.getElementById("azp-bell");return !!(b&&b.classList.contains("on")&&owned.indexOf(band)>-1)}
 var lastMax=null;
 function poll(){try{var sb=getSb();if(!sb)return;if(Date.now()-ownedAt>60000)loadOwned();
-sb.from("azb_chat").select("id,band,sender,body").order("id",{ascending:false}).limit(60).then(function(r){
+sb.from("azb_chat_off").select("id,band,sender,body").order("id",{ascending:false}).limit(60).then(function(r){
 if(!r||r.error||!Array.isArray(r.data))return;var top=r.data.length?r.data[0].id:0;
 if(lastMax===null){lastMax=top;return}
 var w=watch(),inc=r.data.filter(function(m){return m.id>lastMax&&(owned.indexOf(m.band)>-1||w.indexOf(m.band)>-1)&&!mine(m)}).reverse();
@@ -1768,7 +1768,7 @@ var t=n>99?"99+":String(n);if(s.textContent!==t){s.textContent=t;s.classList.rem
 window.addEventListener("click",function(e){try{var b=e.target.closest&&e.target.closest(".azb-xch");if(!b)return;var nm=cardName(b);if(!nm)return;
 var s=seenMap();s[nm]=Math.max(s[nm]||0,maxId[nm]||0);saveSeen(s);delete counts[nm];paint()}catch(x){}},true);
 function poll(){try{var sb=getSb();if(!sb)return;if(Date.now()-ownedAt>60000)loadOwned();
-sb.from("azb_chat").select("id,band,sender").order("id",{ascending:false}).limit(300).then(function(r){if(!r||r.error||!Array.isArray(r.data))return;msgs=r.data;compute()},function(){})}catch(e){}}
+sb.from("azb_chat_off").select("id,band,sender").order("id",{ascending:false}).limit(300).then(function(r){if(!r||r.error||!Array.isArray(r.data))return;msgs=r.data;compute()},function(){})}catch(e){}}
 setInterval(paint,1000);setInterval(poll,4000);setTimeout(function(){loadOwned();poll()},1500);
 }catch(e){}})();</script><script id="azb-newinbox">(function(){try{
 var D=document,AS=null,items=[],prevN=null,panel=null,view="list",tab="new",ac=null,baseTitle=D.title;
