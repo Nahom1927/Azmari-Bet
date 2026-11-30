@@ -2326,9 +2326,9 @@ function unreadOf(b,arr){var seen=getSeen(b);if(seen===null){setSeen(b,arr.lengt
 return arr.filter(function(m){return m.id>seen&&norm(m.sender)!==b}).length}
 function poll(){if(D.hidden)return;fetchAll().then(function(d){if(!d)return;var n=0;d.mine.forEach(function(b){n+=unreadOf(b,d.by[b])});window.__azbChat=n})}
 function rawName(b,arr){if(arr.length)return arr[0].band;var els=D.querySelectorAll(".azb-card .azb-name");for(var i=0;i<els.length;i++){if(norm(els[i].textContent)===b)return els[i].textContent.trim()}return null}
-function fill(sec){fetchAll().then(function(d){sec.textContent="";sec.appendChild(el("h4",null,"Band chats"));
+function fill(sec){fetchAll().then(function(d){sec.textContent="";sec.appendChild(el("h4",null,"Event chat"));
 if(!d){sec.appendChild(el("div","ib-m","Could not load chats. Log in with your band account."));return}
-if(!d.mine.length){sec.appendChild(el("div","ib-m","No band chats yet."));return}
+if(!d.mine.length){sec.appendChild(el("div","ib-m","No event chat yet."));return}
 d.mine.forEach(function(b){var arr=d.by[b],seen=getSeen(b),nw=0,c=el("div","ib-c"),raw=rawName(b,arr);
 var t=el("div","ib-t","\uD83D\uDCAC "+(raw||b));
 var list=arr.slice(0,6).reverse();
