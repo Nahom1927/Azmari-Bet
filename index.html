@@ -2284,7 +2284,7 @@ rpc("azb_band_book",{p_band:band,p_name:n,p_phone:p,p_date:d,p_place:g("bk-l").v
 if(q.error){er.textContent=q.error.message||"Could not send. Try again";return}
 try{localStorage.setItem("azb_bk_n",n);localStorage.setItem("azb_bk_p",p)}catch(e){}
 close();say("Booking sent to "+band)})}}
-D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".azb-xbk");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".azb-xbk-off");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
 var c=b.closest(".azb-card"),n=c&&c.querySelector(".azb-name"),nm=clean(n?n.textContent:"");if(!nm){say("Band name not found");return}openForm(nm)},true);
 function badge(n){var b=D.getElementById("azb-ibx-n");if(b){b.textContent=n;b.setAttribute("data-z",n?"0":"1")}
 var nb=D.querySelector('#nav [data-go="events"]');if(nb){var s=nb.querySelector(".azb-nb");if(n){if(!s){s=D.createElement("span");s.className="azb-nb";nb.appendChild(s);if(getComputedStyle(nb).position==="static")nb.style.position="relative"}s.textContent=n}else if(s)s.remove()}}
