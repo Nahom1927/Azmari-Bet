@@ -2000,5 +2000,11 @@ function badge(n){var b=D.getElementById("azb-ibx-n");if(b){b.textContent=n;b.se
 var nb=D.querySelector('#nav [data-go="events"]');if(nb){var s=nb.querySelector(".azb-nb");if(n){if(!s){s=D.createElement("span");s.className="azb-nb";nb.appendChild(s);if(getComputedStyle(nb).position==="static")nb.style.position="relative"}s.textContent=n}else if(s)s.remove()}}
 function poll(){if(D.hidden)return;rpc("azb_inbox_list").then(function(q){if(!Array.isArray(q.data))return;var n=q.data.filter(function(x){return!x.read_at}).length;if(last>=0&&n>last)say("New booking request");last=n;cur=n;badge(n)})}
 setInterval(poll,15000);setTimeout(poll,1500);setInterval(function(){badge(cur)},1000);
-}catch(e){}})();</script></body>
+}catch(e){}})();</script><style id="azb-badgetop">
+#azb-ibx-btn{position:relative!important;overflow:visible!important}
+#azb-ibx-n{position:absolute!important;top:-9px!important;right:-7px!important;z-index:50!important;border:0!important;box-shadow:none!important;pointer-events:none}
+#nav,#nav [data-go="events"]{overflow:visible!important}
+#nav [data-go="events"]{position:relative!important}
+.azb-nb{position:absolute!important;top:-6px!important;right:14%!important;z-index:50!important;border:0!important;box-shadow:none!important}
+</style></body>
 </html>
