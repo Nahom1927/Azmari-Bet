@@ -1284,7 +1284,7 @@ function paintBadge(n){badge.textContent=n>99?"99+":String(n);var show=n>0,was=b
 function toast(t){try{var o=D.getElementById("azi-toast");if(o)o.remove();var x=el("div",null,t);x.id="azi-toast";x.onclick=function(){x.remove();openPanel()};D.body.appendChild(x);setTimeout(function(){if(x.parentNode)x.remove()},6000)}catch(e){}}
 function sys(t){try{if(D.hidden&&"Notification" in window&&Notification.permission==="granted")new Notification("Azmari Bet",{body:t})}catch(e){}}
 function poll(){try{pick(function(o){if(!o)return;Promise.resolve(o.auth.getSession()).then(function(r){
-if(!(r&&r.data&&r.data.session)){items=[];prevN=null;paintBadge(0);if(panel&&view==="list"){view="login";draw()}return}
+if(!(r&&r.data&&r.data.session&&!r.data.session.user.is_anonymous)){items=[];prevN=null;paintBadge(0);if(panel&&view==="list"){view="login";draw()}return}
 Promise.resolve(o.rpc("azb_inbox_list")).then(function(q){if(!q||q.error||!Array.isArray(q.data)){if(panel&&view==="list"&&q&&q.error)draw(q.error.message);return}
 items=q.data;var n=unread();
 if(prevN!==null&&n>prevN){tone();btn.classList.remove("ring");void btn.offsetWidth;btn.classList.add("ring");badge.classList.remove("pop");void badge.offsetWidth;badge.classList.add("pop");
@@ -1293,7 +1293,7 @@ prevN=n;paintBadge(n);if(panel&&view==="list")draw()},function(){})},function(){
 function openPanel(){unlock();if(panel)return;panel=el("div","azi-bg");var box=el("div","azi-box");panel.appendChild(box);
 panel.addEventListener("click",function(e){if(e.target===panel)closePanel()});D.body.appendChild(panel);
 view="list";pick(function(o){if(!o){view="login";draw("This page has no login client I can use.");return}
-Promise.resolve(o.auth.getSession()).then(function(r){view=(r&&r.data&&r.data.session)?"list":"login";draw();if(view==="list")poll()},function(){view="login";draw()})})}
+Promise.resolve(o.auth.getSession()).then(function(r){view=(r&&r.data&&r.data.session&&!r.data.session.user.is_anonymous)?"list":"login";draw();if(view==="list")poll()},function(){view="login";draw()})})}
 function closePanel(){if(panel){panel.remove();panel=null}}
 function head(box,title,extra){box.textContent="";var h=el("div","azi-h");h.appendChild(el("b",null,title));
 (extra||[]).forEach(function(x){h.appendChild(x)});var c=el("button",null,"Close");c.type="button";c.onclick=closePanel;h.appendChild(c);box.appendChild(h)}
