@@ -2349,14 +2349,18 @@ var i=info(b);if(!i||!i.title){say("Name not found");return}if(!i.kind){say("Boo
 if(b.classList.contains("azb-xbk"))openBook(i);else openChat(i)},true);
 setInterval(function(){setBadge(cnt)},1000);setInterval(poll,12000);setTimeout(poll,1500);window.__azx={info:info,openChat:openChat,openBook:openBook};
 }catch(e){}})();</script><script id="azb-pxfix">(function(){try{
-var D=document,last=null;
+var D=document,last=null,st=D.createElement("style");
+st.textContent=".apc-bg,.azq-bg{display:none!important}";D.head.appendChild(st);
 D.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".azb-card");if(c)last=c},true);
-function fix(n){if(!n||n.nodeType!==1)return;
-var o=(n.matches&&n.matches(".apc-bg,.azq-bg"))?n:(n.querySelector&&n.querySelector(".apc-bg,.azq-bg"));if(!o)return;
-var t=(o.textContent||"").trim().slice(0,30),chat=/^(\uD83D\uDCAC|Chat)/.test(t),book=/^Book/.test(t);if(!chat&&!book)return;
-var X=window.__azx;if(!X||!last)return;
-var b=last.querySelector(chat?".azb-xch":".azb-xbk"),i=b&&X.info(b);if(!i||!i.title||!i.kind)return;
-o.remove();if(chat)X.openChat(i);else X.openBook(i)}
-new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(fix)})}).observe(D.body,{childList:true,subtree:true});
+function nm(s){s=String(s||"").replace(/[\u00D7\u2715]/g,"").replace(/\uD83D\uDCAC/g,"").replace(/^\s*(Chat|Book)\s*[\u00B7:]?\s*/i,"").trim();try{s=s.replace(/[^\p{L}\p{N}]+$/u,"")}catch(e){}return s.trim().toLowerCase()}
+function cardFor(t){var cs=D.querySelectorAll(".azb-card");for(var i=0;i<cs.length;i++){var h=cs[i].querySelector(".azb-name");if(h&&nm(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.nodeValue:h.textContent)===t)return cs[i]}return null}
+function fix(o){if(!o||o.__done)return;var hd=o.querySelector(".apc-head,.azq-head,h3,b")||o,raw=(hd.textContent||"").trim();if(!raw)return;
+o.__done=1;var chat=/\uD83D\uDCAC|^Chat/i.test(raw),t=nm(raw),X=window.__azx,c=cardFor(t)||last;
+if(!X||!c){try{toast("Open this card again")}catch(e){}o.remove();return}
+var b=c.querySelector(chat?".azb-xch":".azb-xbk"),i=b&&X.info(b);
+o.remove();if(i&&i.title&&i.kind){if(chat)X.openChat(i);else X.openBook(i)}else{try{toast("Chat is not available for this card")}catch(e){}}}
+function scan(n){if(!n||n.nodeType!==1)return;var l=(n.matches&&n.matches(".apc-bg,.azq-bg"))?[n]:[].slice.call(n.querySelectorAll?n.querySelectorAll(".apc-bg,.azq-bg"):[]);
+l.forEach(function(o){fix(o);setTimeout(function(){o.__done=0;if(D.body.contains(o))fix(o)},40)})}
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(scan)})}).observe(D.body,{childList:true,subtree:true});
 }catch(e){}})();</script></body>
 </html>
