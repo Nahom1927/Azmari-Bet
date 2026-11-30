@@ -2084,6 +2084,16 @@ if(t.closest("#azb-ibx-btn")){e.preventDefault();e.stopImmediatePropagation();op
 var b=t.closest(".azb-xbk,.azb-xch");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
 var i=info(b);if(!i||!i.title){say("Name not found");return}if(!i.kind){say("Booking is not available for this card");return}
 if(b.classList.contains("azb-xbk"))openBook(i);else openChat(i)},true);
-setInterval(function(){setBadge(cnt)},1000);setInterval(poll,12000);setTimeout(poll,1500);
+setInterval(function(){setBadge(cnt)},1000);setInterval(poll,12000);setTimeout(poll,1500);window.__azx={info:info,openChat:openChat,openBook:openBook};
+}catch(e){}})();</script><script id="azb-pxfix">(function(){try{
+var D=document,last=null;
+D.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".azb-card");if(c)last=c},true);
+function fix(n){if(!n||n.nodeType!==1)return;
+var o=(n.matches&&n.matches(".apc-bg,.azq-bg"))?n:(n.querySelector&&n.querySelector(".apc-bg,.azq-bg"));if(!o)return;
+var t=(o.textContent||"").trim().slice(0,30),chat=/^(\uD83D\uDCAC|Chat)/.test(t),book=/^Book/.test(t);if(!chat&&!book)return;
+var X=window.__azx;if(!X||!last)return;
+var b=last.querySelector(chat?".azb-xch":".azb-xbk"),i=b&&X.info(b);if(!i||!i.title||!i.kind)return;
+o.remove();if(chat)X.openChat(i);else X.openBook(i)}
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(fix)})}).observe(D.body,{childList:true,subtree:true});
 }catch(e){}})();</script></body>
 </html>
