@@ -1971,7 +1971,7 @@ function fld(box,label,type,opts){box.appendChild(el("label",null,label));var f;
 function pick(i){var t=i.title.toLowerCase();for(var k in FORMS){if(t.indexOf(k)>-1)return FORMS[k]}return KF[i.kind]||[]}
 function bubble(m,viewer){var mine=m.sender===viewer,d=el("div","m "+(m.mtype==="status"?"st":mine?"me":"ot"));
 if(m.mtype==="booking"){d.appendChild(el("b",null,"\uD83D\uDCC5 Booking request"));var L=[];if(m.event_date)L.push("Date: "+m.event_date);if(m.place)L.push("Place: "+m.place);(Array.isArray(m.fields)?m.fields:[]).forEach(function(f){if(f&&f.v)L.push(f.l+": "+f.v)});d.appendChild(el("div","l",L.join("\n")));if(m.status)d.appendChild(el("span","s",m.status))}
-else d.appendChild(el("div","l",m.body||""));return d}
+else d.appendChild(el("div","l",m.body||""));if(mine&&m.mtype!=="status"){var tk=el("span","tk",m.seen_at?"\u2713\u2713 Seen":(m.delivered_at?"\u2713\u2713":"\u2713"));tk.style.cssText="display:block;text-align:right;font-size:11px;opacity:.9;color:"+(m.seen_at?"#27c9fb":"inherit");d.appendChild(tk)}return d}
 function openBook(i){var w=ov("Book "+i.title),b=w.b;
 var n=fld(b,"Your name","text"),p=fld(b,"Your phone number","tel"),d=fld(b,"Event date","date"),pl=fld(b,"Place","text");
 try{n.value=localStorage.getItem("azb_bk_n")||"";p.value=localStorage.getItem("azb_bk_p")||""}catch(e){}
@@ -2035,5 +2035,22 @@ o.remove();if(i&&i.title&&i.kind){if(chat)X.openChat(i);else X.openBook(i)}else{
 function scan(n){if(!n||n.nodeType!==1)return;var l=(n.matches&&n.matches(".apc-bg,.azq-bg"))?[n]:[].slice.call(n.querySelectorAll?n.querySelectorAll(".apc-bg,.azq-bg"):[]);
 l.forEach(function(o){fix(o);setTimeout(function(){o.__done=0;if(D.body.contains(o))fix(o)},40)})}
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(scan)})}).observe(D.body,{childList:true,subtree:true});
+}catch(e){}})();</script><script id="azb-pxdel">(function(){try{
+var D=document,C=null,data=[],last=-1,base=D.title.replace(/^\(\d+\)\s*/,"");
+var st=D.createElement("style");st.textContent=".azb-xch{position:relative!important;overflow:visible!important}.azx-vb{position:absolute!important;top:-8px;right:-6px;z-index:60;min-width:20px;height:20px;line-height:20px;padding:0 6px;border-radius:6px;background:#e5231b;color:#fff;font:800 12px/20px system-ui;text-align:center;box-sizing:border-box;pointer-events:none;border:0;box-shadow:none}";
+D.head.appendChild(st);
+function client(){if(C)return C;try{Object.keys(window).forEach(function(k){if(C)return;var o;try{o=window[k]}catch(e){return}if(o&&typeof o==="object"&&typeof o.from==="function"&&typeof o.rpc==="function"&&o.auth&&typeof o.auth.getSession==="function")C=o})}catch(e){}return C}
+function clean(s){s=String(s||"").trim();try{return s.replace(/[^\p{L}\p{N}]+$/u,"").trim()}catch(e){return s.replace(/[\s\u2713\u2714\u2611\u2705]+$/,"").trim()}}
+function paint(){var cs=D.querySelectorAll(".azb-card");
+for(var i=0;i<cs.length;i++){var c=cs[i],h=c.querySelector(".azb-name"),btn=c.querySelector(".azb-xch");if(!h||!btn)continue;
+var t=clean(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.nodeValue:h.textContent).toLowerCase(),g=c.querySelector(".azb-tag"),tg=g?g.textContent:"",k=/event/i.test(tg)?"event":(/band/i.test(tg)?"band":""),u=0;
+data.forEach(function(x){if(x.kind===k&&clean(x.title).toLowerCase()===t)u+=x.unread||0});
+var s=btn.querySelector(".azx-vb");
+if(u){if(!s){s=D.createElement("span");s.className="azx-vb";btn.appendChild(s)}s.textContent=u}else if(s)s.remove()}}
+function title(){var oc=parseInt((D.getElementById("azb-ibx-n")||{}).textContent,10)||0,n=oc+Math.max(last,0);D.title=(n?"("+n+") ":"")+base}
+function poll(){if(D.hidden)return;var o=client();if(!o)return;
+Promise.resolve(o.rpc("azx_visitor_unread")).then(function(r){if(!r||r.error||!Array.isArray(r.data))return;data=r.data;var n=0;data.forEach(function(x){n+=x.unread||0});
+if(last>=0&&n>last){try{toast("New reply")}catch(e){}}last=n;paint();title()}).catch(function(){})}
+setInterval(poll,10000);setTimeout(poll,2000);setInterval(function(){paint();title()},1500);
 }catch(e){}})();</script></body>
 </html>
