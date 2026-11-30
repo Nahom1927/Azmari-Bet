@@ -2331,5 +2331,10 @@ var mx=0,n=0,s=sg(),open=!!D.getElementById("azb-ibx");
 r.data.forEach(function(x){if(x.id>mx)mx=x.id;if(x.id>s)n++});
 if(open){ss(mx);n=0}window.__azbBk=n}).catch(function(){})}
 setInterval(poll,8000);setTimeout(poll,2000);
+}catch(e){}})();</script><script id="azb-ownerphone">(function(){try{
+var ph="";
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".azb-xbk");if(!b)return;var c=b.closest(".azb-card"),a=c&&c.querySelector('a[href^="tel:"]');ph=a?a.getAttribute("href").replace(/\D/g,""):""},true);
+var prev=window.azbBookInsert;
+window.azbBookInsert=function(s,r){r=Object.assign({},r,{owner_phone:ph||null});return prev?prev(s,r):s.from("azb_band_bookings").insert(r)};
 }catch(e){}})();</script></body>
 </html>
