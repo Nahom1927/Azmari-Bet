@@ -1999,7 +1999,7 @@ var c=b.closest(".azb-card"),n=c&&c.querySelector(".azb-name"),nm=clean(n?n.text
 function badge(n){var b=D.getElementById("azb-ibx-n");if(b){b.textContent=n;b.setAttribute("data-z",n?"0":"1")}
 var nb=D.querySelector('#nav [data-go="events"]');if(nb){var s=nb.querySelector(".azb-nb");if(n){if(!s){s=D.createElement("span");s.className="azb-nb";nb.appendChild(s);if(getComputedStyle(nb).position==="static")nb.style.position="relative"}s.textContent=n}else if(s)s.remove()}}
 function poll(){if(D.hidden)return;rpc("azb_inbox_list").then(function(q){if(!Array.isArray(q.data))return;var n=q.data.filter(function(x){return!x.read_at}).length;if(last>=0&&n>last)say("New booking request");last=n;cur=n;badge(n)})}
-setInterval(poll,15000);setTimeout(poll,1500);setInterval(function(){badge(cur+(window.__azbChat||0))},1000);
+setInterval(poll,15000);setTimeout(poll,1500);setInterval(function(){badge(cur+(window.__azbChat||0)+(window.__azbBk||0))},1000);
 }catch(e){}})();</script><style id="azb-badgetop">
 #azb-ibx-btn{position:relative!important;overflow:visible!important}
 #azb-ibx-n{position:absolute!important;top:-9px!important;right:-7px!important;z-index:50!important;border:0!important;box-shadow:none!important;pointer-events:none}
@@ -2057,5 +2057,16 @@ window.__azbChat=0})}
 setInterval(function(){var box=D.querySelector("#azb-ibx .ib-box");if(!box||D.getElementById("azb-chats"))return;
 var s=el("div");s.id="azb-chats";s.appendChild(el("div","ib-m","Loading\u2026"));box.appendChild(s);fill(s)},700);
 setInterval(poll,20000);setTimeout(poll,2500);
+}catch(e){}})();</script><script id="azb-bkcount">(function(){try{
+var D=document,C=null;
+function client(){if(C)return C;try{Object.keys(window).forEach(function(k){if(C)return;var o;try{o=window[k]}catch(e){return}if(o&&typeof o==="object"&&typeof o.from==="function"&&typeof o.rpc==="function"&&o.auth&&typeof o.auth.getSession==="function")C=o})}catch(e){}return C}
+function sg(){try{return parseInt(localStorage.getItem("azb_bk_seen"),10)||0}catch(e){return 0}}
+function ss(v){try{localStorage.setItem("azb_bk_seen",String(v))}catch(e){}}
+function poll(){if(D.hidden)return;var o=client();if(!o)return;
+Promise.resolve(o.rpc("azb_my_bookings")).then(function(r){if(!r||r.error||!Array.isArray(r.data))return;
+var mx=0,n=0,s=sg(),open=!!D.getElementById("azb-ibx");
+r.data.forEach(function(x){if(x.id>mx)mx=x.id;if(x.id>s)n++});
+if(open){ss(mx);n=0}window.__azbBk=n}).catch(function(){})}
+setInterval(poll,8000);setTimeout(poll,2000);
 }catch(e){}})();</script></body>
 </html>
