@@ -831,7 +831,7 @@ function azNeonPost(row, d, kind, title, desc, loc, con, dt) {
     (info ? '<div class="azb-info">' + info + '</div>' : '') + /* azb-members */ (Array.isArray(d.members)&&d.members.length?'<div class="azb-h">Band members</div><div class="azb-mems">'+d.members.map(function(m){return '<span class="azb-mem"><i>'+esc(String(m.name||'?').charAt(0).toUpperCase())+'</i>'+esc(m.name)+(m.role?' \u00B7 '+esc(m.role):'')+'</span>'}).join('')+'</div>':'') +
     (desc && desc !== title ? '<div class="azb-h">About</div><p class="azb-meta" style="margin:4px 0">' + esc(desc) + '</p>' : '') +
     ex + vid +
-    '<div class="azb-acts">' + (/^\+?[\d\s-]{7,}$/.test(String(con||'').trim()) ? '<a class="azb-btn" href="tel:' + esc(String(con).trim().replace(/[\s-]/g,'')) + '">\uD83D\uDCDE Call</a>' : (con ? jobLink(con) : '')) + '</div>' + /* azb-postcall */
+    '<div class="azb-acts azb-row3" data-ph="' + esc(String(row.author_phone||'')) + '">' + ((kind==='event'||kind==='band') ? '<button type="button" class="azb-xch">\uD83D\uDCAC Chat</button><button type="button" class="azb-xbk">\uD83D\uDCC5 Book now</button>' : '') + (/^\+?[\d\s-]{7,}$/.test(String(con||'').trim()) ? '<a class="azb-btn" href="tel:' + esc(String(con).trim().replace(/[\s-]/g,'')) + '">\uD83D\uDCDE Call</a>' : (con ? jobLink(con) : '')) + '</div>' + /* azb-postcall */
     '<div style="margin-top:10px;font-size:12px;opacity:.85">' + who(row.author_name || 'Member', 'Approved post', kind === 'band' ? '\u2605 Golden Badge' : '', row.data && row.data.author_pic) + '</div>' +
     '</div></div>';
 }
@@ -2183,7 +2183,7 @@ function unlock(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)
 D.addEventListener("pointerdown",unlock,true);
 function ding(){if(!SND)return;try{unlock();if(!AC)return;var t=AC.currentTime;[[880,0],[1318,.13]].forEach(function(p){var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=p[0];g.gain.setValueAtTime(0,t+p[1]);g.gain.linearRampToValueAtTime(.25,t+p[1]+.02);g.gain.exponentialRampToValueAtTime(.001,t+p[1]+.4);o.connect(g);g.connect(AC.destination);o.start(t+p[1]);o.stop(t+p[1]+.45)});if(navigator.vibrate)navigator.vibrate(80)}catch(e){}}
 function cardKey(c){var h=c.querySelector(".azb-name"),g=c.querySelector(".azb-tag"),tg=g?g.textContent:"",a=c.querySelector('a[href^="tel:"]');
-return{title:clean(h?(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.nodeValue:h.textContent):""),kind:/event/i.test(tg)?"event":(/band/i.test(tg)?"band":""),phone:a?String(a.getAttribute("href")).replace(/^tel:/,""):""}}
+return{title:clean(h?(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.nodeValue:h.textContent):""),kind:/event/i.test(tg)?"event":(/band/i.test(tg)?"band":""),phone:(c.querySelector("[data-ph]")&&c.querySelector("[data-ph]").getAttribute("data-ph"))||(a?String(a.getAttribute("href")).replace(/^tel:/,""):"")}}
 function info(b){var c=b.closest(".azb-card");if(!c)return null;var k=cardKey(c),X=window.__azx,i={};try{i=(X&&X.info&&X.info(b))||{}}catch(e){}
 return{title:i.title||k.title,kind:i.kind||k.kind,phone:i.phone||i.tel||k.phone}}
 function shell(){var ov=E("div","ig-ov"),box=E("div","ig-box"),cl=[];ov.appendChild(box);D.body.appendChild(ov);
@@ -2275,5 +2275,10 @@ var n=t;for(var k=0;n&&n!==D.body&&k<6;k++,n=n.parentElement){if((n.id&&n.id.ind
 },true);
 window.azig={openInbox:openInbox,openChat:openChat,openBook:openBook,ding:ding};
 setInterval(pollAll,6000);setTimeout(pollAll,2000);setInterval(function(){paint();setTitle()},1500);
-}catch(e){console.error("azb-ig",e)}})();</script></body>
+}catch(e){console.error("azb-ig",e)}})();</script><style id="azb-tgcss">
+.azb-acts.azb-row3{display:flex!important;gap:8px;flex-wrap:nowrap;margin-top:12px;width:100%;box-sizing:border-box}
+.azb-acts .azb-xch,.azb-acts .azb-xbk,.azb-acts .azb-btn{flex:1 1 0!important;display:flex!important;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 8px!important;border:0!important;border-radius:14px!important;font:700 14px/1 -apple-system,system-ui,sans-serif!important;text-decoration:none!important;cursor:pointer;color:#00121a!important;background:linear-gradient(135deg,#19e3ff,#1e90ff)!important;box-shadow:0 0 12px rgba(0,213,255,.55),0 0 26px rgba(30,144,255,.3)!important;position:relative!important;overflow:visible!important;box-sizing:border-box;max-width:none!important}
+.azb-acts .azb-xbk,.azb-acts .azb-btn{background:#0b1a24!important;color:#7fe9ff!important;border:1.5px solid #00d5ff!important}
+.azb-acts .azb-xch:active,.azb-acts .azb-xbk:active,.azb-acts .azb-btn:active{transform:scale(.95)}
+</style></body>
 </html>
