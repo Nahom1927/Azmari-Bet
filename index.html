@@ -831,7 +831,7 @@ function azNeonPost(row, d, kind, title, desc, loc, con, dt) {
     (info ? '<div class="azb-info">' + info + '</div>' : '') + /* azb-members */ (Array.isArray(d.members)&&d.members.length?'<div class="azb-h">Band members</div><div class="azb-mems">'+d.members.map(function(m){return '<span class="azb-mem"><i>'+esc(String(m.name||'?').charAt(0).toUpperCase())+'</i>'+esc(m.name)+(m.role?' \u00B7 '+esc(m.role):'')+'</span>'}).join('')+'</div>':'') +
     (desc && desc !== title ? '<div class="azb-h">About</div><p class="azb-meta" style="margin:4px 0">' + esc(desc) + '</p>' : '') +
     ex + vid +
-    '<div class="azb-acts azb-row3">' + ((kind==='event'||kind==='band') ? '<button type="button" class="azn-b azn-chat" data-azn-k="'+kind+'" data-azn-t="'+esc(String(name||''))+'" data-azn-p="'+esc(String(row.author_phone||''))+'">\uD83D\uDCAC Chat<i class="azn-bd"></i></button><button type="button" class="azn-b azn-book" data-azn-k="'+kind+'" data-azn-t="'+esc(String(name||''))+'" data-azn-p="'+esc(String(row.author_phone||''))+'">\uD83D\uDCC5 Book now</button>' : '') + (/^\+?[\d\s-]{7,}$/.test(String(con||'').trim()) ? '<a class="azb-btn" href="tel:' + esc(String(con).trim().replace(/[\s-]/g,'')) + '">\uD83D\uDCDE Call</a>' : (con ? jobLink(con) : '')) + '</div>' + /* azb-postcall */
+    '<div class="azb-acts azb-row3">' + (kind==='band' ? '<button type="button" class="azn-b azn-chat" data-azn-k="'+kind+'" data-azn-t="'+esc(String(name||''))+'" data-azn-p="'+esc(String(row.author_phone||''))+'">\uD83D\uDCAC Chat<i class="azn-bd"></i></button><button type="button" class="azn-b azn-book" data-azn-k="'+kind+'" data-azn-t="'+esc(String(name||''))+'" data-azn-p="'+esc(String(row.author_phone||''))+'">\uD83D\uDCC5 Book now</button>' : kind==='event' ? '<div class="aze-row">'+[['chat','\uD83D\uDCAC Chat<i class="aze-n"></i>'],['reserve','\uD83C\uDF9F Reserve'],['group','\uD83D\uDC65 Group']].map(function(a){return '<button type="button" class="aze-b" data-aze="'+a[0]+'" data-aze-t="'+esc(String(name||''))+'" data-aze-p="'+esc(String(row.author_phone||''))+'">'+a[1]+'</button>'}).join('')+'</div>' : '') + (/^\+?[\d\s-]{7,}$/.test(String(con||'').trim()) ? '<a class="azb-btn" href="tel:' + esc(String(con).trim().replace(/[\s-]/g,'')) + '">\uD83D\uDCDE Call</a>' : (con ? jobLink(con) : '')) + '</div>' + /* azb-postcall */
     '<div style="margin-top:10px;font-size:12px;opacity:.85">' + who(row.author_name || 'Member', 'Approved post', kind === 'band' ? '\u2605 Golden Badge' : '', row.data && row.data.author_pic) + '</div>' +
     '</div></div>';
 }
@@ -2207,7 +2207,7 @@ function openVisitor(info,tab){
  w.bx.appendChild(msgs);w.bx.appendChild(comp);w.bx.appendChild(f);show(tab);load();w.timers.push(setInterval(load,4000))}
 
 function openOwner(){
- var w=overlay("Messages","Chats and bookings for your posts"),list=el("div","azn-list"),th=el("div","azn-thr"),cur=null,loadThread=null;w.bx.appendChild(list);w.bx.appendChild(th);
+ var w=overlay("Band messages","Chats and bookings for your bands"),list=el("div","azn-list"),th=el("div","azn-thr"),cur=null,loadThread=null;w.bx.appendChild(list);w.bx.appendChild(th);
  async function loadList(){var r=await rpc("azn_owner_list");if(r.error){list.textContent=r.error.message||"Could not load";return}var L=r.data||[];list.textContent="";if(!L.length)list.appendChild(el("div","azn-mu","No messages yet."));
   L.forEach(function(t){var c=el("button","azn-li");c.appendChild(el("b",null,(t.kind==="band"?"\uD83C\uDFB8 ":"\uD83C\uDF89 ")+(t.title||"")+" \u00B7 "+(t.name||"Visitor")));c.appendChild(el("small",null,t.last||""));if(t.unread>0){var i=el("i","azn-bd",t.unread);i.style.display="block";c.appendChild(i)}c.onclick=function(){openThread(t)};list.appendChild(c)})}
  async function decide(id,s){var r=await rpc("azn_owner_decide",{p_msg:id,p_status:s});if(r.error){toast(r.error.message||"Failed");return}if(loadThread)loadThread()}
@@ -2218,15 +2218,15 @@ function openOwner(){
   loadThread=async function(){var r=await rpc("azn_owner_open",{p_thread:t.id});if(r.error||!r.data)return;paintMsgs(mb,r.data.msgs||[],function(m){return m.sender==="owner"},decide)};
   async function reply(){var b=ip.value.trim();if(!b)return;sd.disabled=true;var r=await rpc("azn_owner_reply",{p_thread:t.id,p_body:b});sd.disabled=false;if(r.error){toast(r.error.message||"Not sent");return}ip.value="";loadThread()}
   sd.onclick=reply;ip.onkeydown=function(e){if(e.key==="Enter")reply()};loadThread()}
- w.back.onclick=function(){cur=null;loadThread=null;th.style.display="none";list.style.display="";w.back.style.display="none";w.title.textContent="Messages";loadList()};
+ w.back.onclick=function(){cur=null;loadThread=null;th.style.display="none";list.style.display="";w.back.style.display="none";w.title.textContent="Band messages";loadList()};
  loadList();w.timers.push(setInterval(function(){if(cur&&loadThread)loadThread();else loadList()},4000))}
 
-var fab=el("button","azn-fab","\uD83D\uDCAC"),fb=el("i","azn-bd","0");fab.appendChild(fb);fab.onclick=openOwner;D.body.appendChild(fab);
+var fab=el("button","azn-fab","\uD83C\uDFB8"),fb=el("i","azn-bd","0");fab.appendChild(fb);fab.onclick=openOwner;D.body.appendChild(fab);
 async function pollOwner(){var r=await rpc("azn_owner_count");if(r.error){isOwner=false;fab.style.display="none";return}isOwner=true;var n=Number(r.data)||0;fab.style.display="flex";fb.textContent=n;fb.style.display=n?"block":"none";if(ownN>=0&&n>ownN)ding();ownN=n}
 function paint(){D.querySelectorAll(".azn-chat").forEach(function(b){var n=0;visList.forEach(function(x){if(x.k===b.getAttribute("data-azn-k")&&String(x.t||"")===String(b.getAttribute("data-azn-t")||""))n+=x.n});var i=b.querySelector(".azn-bd");if(i){i.textContent=n;i.style.display=n?"block":"none"}})}
 async function pollVis(){var r=await rpc("azn_visitor_unread");if(r.error)return;visList=Array.isArray(r.data)?r.data:[];var t=0;visList.forEach(function(x){t+=x.n});if(visTot>=0&&t>visTot)ding();visTot=t;paint()}
 D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".azn-chat,.azn-book");if(!b)return;e.preventDefault();e.stopPropagation();openVisitor({k:b.getAttribute("data-azn-k"),t:b.getAttribute("data-azn-t"),p:b.getAttribute("data-azn-p")},b.classList.contains("azn-book")?"book":"chat")},true);
 setInterval(paint,1500);setInterval(pollOwner,8000);setInterval(pollVis,8000);setTimeout(pollOwner,1500);setTimeout(pollVis,2000);
 }catch(e){console.error("azn-chat",e)}})();</script>
-</body>
+<script src="az-events-chat.js?v=1"></script></body>
 </html>
