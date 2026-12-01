@@ -30,6 +30,7 @@
     '.aze-in{flex:1 1 60%;min-width:0;width:100%;box-sizing:border-box;padding:11px;border-radius:12px;border:1px solid #7a2450;background:#12070f;color:#fff;font-size:16px}',
     '.aze-go{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#ff7a18;color:#210a00;font-weight:800;cursor:pointer}',
     '.aze-empty{opacity:.65;text-align:center;padding:20px}',
+    '.aze-cnt{display:none;flex:1 0 100%;width:100%;box-sizing:border-box;margin:8px 0 0;padding:6px 12px;border-radius:12px;background:#ffd54a;color:#2a0b18;font:800 13px system-ui,sans-serif;text-align:center}',
     '.aze-toast{position:fixed;left:50%;bottom:220px;transform:translateX(-50%);z-index:100000;background:#29121f;color:#fff;border:1px solid #ff7a18;border-radius:14px;padding:10px 16px}'
   ].join('');
   D.head.appendChild(css);
@@ -44,14 +45,25 @@
     } catch (e) { guest = null; return { error: { message: 'No connection' } }; }
   }
   function toast(m) { var t = el('div', 'aze-toast', m); D.body.appendChild(t); setTimeout(function () { t.remove(); }, 3500); }
+  function mkAudio() { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === 'suspended') audio.resume(); return audio; }
   function ding() {
     try {
-      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      var o = audio.createOscillator(), g = audio.createGain(), n = audio.currentTime;
-      o.frequency.value = 660; g.gain.setValueAtTime(0.2, n); g.gain.exponentialRampToValueAtTime(0.001, n + 0.4);
-      o.connect(g); g.connect(audio.destination); o.start(n); o.stop(n + 0.4);
+      var a = mkAudio(), t = a.currentTime;
+      [[880, 0], [1175, 0.16]].forEach(function (p) {
+        var o = a.createOscillator(), g = a.createGain(), st = t + p[1];
+        o.type = 'sine'; o.frequency.value = p[0];
+        g.gain.setValueAtTime(0.0001, st);
+        g.gain.exponentialRampToValueAtTime(0.35, st + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, st + 0.38);
+        o.connect(g); g.connect(a.destination); o.start(st); o.stop(st + 0.4);
+      });
+      if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
     } catch (e) {}
   }
+  ['click', 'touchstart', 'keydown'].forEach(function (ev) {
+    D.addEventListener(ev, function () { try { mkAudio(); } catch (e) {} }, { capture: true, passive: true });
+  });
+  window.azeDing = ding;
   function time(s) { return new Date(s).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
 
   function windowBox(title) {
@@ -264,6 +276,14 @@
       var i = b.querySelector('.aze-n'); if (!i) return;
       if (i.textContent !== String(n)) i.textContent = n;
       i.style.display = n ? 'block' : 'none';
+      var row = b.closest('.aze-row');
+      if (row) {
+        var c = row.previousElementSibling;
+        if (!c || !c.classList.contains('aze-cnt')) { c = D.createElement('div'); c.className = 'aze-cnt'; row.parentNode.insertBefore(c, row); }
+        var txt = n ? '\uD83D\uDCAC ' + n + ' new message' + (n > 1 ? 's' : '') : '';
+        if (c.textContent !== txt) c.textContent = txt;
+        c.style.display = n ? 'block' : 'none';
+      }
     });
   }
   async function pollVisitor() {
