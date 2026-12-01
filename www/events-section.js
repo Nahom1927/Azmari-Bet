@@ -209,6 +209,22 @@
       }
     }
 
+    function azeEsc(v) {
+      return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function azeButtons(item) {
+      var t = azeEsc(item.title || "");
+      var ph = azeEsc(item.organizer_phone || "");
+      return "<div class=\"aze-row\" style=\"margin-top:8px;\">" + [
+        ["chat", "\uD83D\uDCAC Chat<i class=\"aze-n\"></i>"],
+        ["reserve", "\uD83C\uDF9F Reserve"],
+        ["group", "\uD83D\uDC65 Group"]
+      ].map(function (a) {
+        return "<button type=\"button\" class=\"aze-b\" data-aze=\"" + a[0] + "\" data-aze-t=\"" + t + "\" data-aze-p=\"" + ph + "\">" + a[1] + "</button>";
+      }).join("") + "</div>";
+    }
+
     function renderSlide() {
       if (!approvedRanked.length) {
         slideContent.innerHTML = "<p style='margin:0;font-size:13px;'>No admin-approved events in the slideshow yet.</p>";
@@ -220,7 +236,7 @@
         "  <div style='font-size:16px;font-weight:700;'>[" + tierLabel(item.tier) + "] " + item.title + "</div>" +
         "  <div style='font-size:12px;margin-top:4px;'>" + (item.event_date || "TBA") + (item.venue ? " • " + item.venue : "") + " | Host: " + item.organizer_name + "</div>" +
         "  <p style='margin:6px 0 0;font-size:13px;'>" + (item.notes || "") + "</p>" +
-        "</div>";
+        azeButtons(item) + "</div>";
     }
 
     function renderList() {
@@ -237,7 +253,7 @@
           "  </div>" +
           "  <div style='font-size:12px;margin-top:4px;'>" + (item.event_date || "TBA") + (item.venue ? " • " + item.venue : "") + " • Organizer: " + item.organizer_name + " (" + item.organizer_phone + ")</div>" +
           "  <p style='margin:6px 0 0;font-size:13px;'>" + (item.notes || "") + "</p>" +
-          "</article>"
+          azeButtons(item) + "</article>"
         );
       }).join("");
     }
