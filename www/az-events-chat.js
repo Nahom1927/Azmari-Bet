@@ -108,7 +108,7 @@
     paint(box, list, function () {
       if (!list.length) empty(box, 'No messages yet.');
       list.forEach(function (m) {
-        var mine = (m.sender === 'owner') === owner, b = el('div', 'aze-m' + (mine ? ' me' : '')); b.dataset.key = m.key || ''; b.dataset.nm = m.name || (m.sender === 'owner' ? 'Organizer' : 'Visitor');
+        var mine = (m.sender === 'owner') === owner, b = el('div', 'aze-m' + (mine ? ' me' : ''));
         if (m.mtype === 'reserve') {
           b.appendChild(el('div', null, '🎟 Reservation: ' + m.seats + ' people' + (m.body ? '\n' + m.body : '') + '\n' + statusText(m.status)));
           if (owner && m.status === 'pending') b.appendChild(decideButtons(m.id, after));
@@ -123,7 +123,7 @@
     paint(box, list, function () {
       if (!list.length) empty(box, 'No messages in this group yet.');
       list.forEach(function (m) {
-        var b = el('div', 'aze-m' + (m.mine ? ' me' : '') + (m.owner ? ' org' : '')); b.dataset.key = m.key || ''; b.dataset.nm = m.name || '';
+        var b = el('div', 'aze-m' + (m.mine ? ' me' : '') + (m.owner ? ' org' : ''));
         b.appendChild(el('span', 'aze-who', (m.owner ? '⭐ ' : '') + m.name));
         b.appendChild(el('div', null, m.body));
         b.appendChild(el('small', null, time(m.created_at)));
@@ -137,7 +137,7 @@
     w.body.textContent = '';
     var list = el('div', 'aze-scroll'), foot = el('div', 'aze-foot'), text = inp('Message...'), go;
     list.dataset.chat = '1';
-    var name = nameField ? inp('Your name', (prof().name || store('aze_name'))) : null;
+    var name = nameField ? inp('Your name', store('aze_name')) : null;
     async function load() {
       var r = await fetcher(); if (!list.isConnected) return;
       if (r.error) { list.dataset.sig = ''; list.textContent = r.error.message; return; }
@@ -188,7 +188,7 @@
     }
     function reserve() {
       w.load = null; w.body.textContent = '';
-      var f = el('div', 'aze-scroll'), name = inp('Your name', (prof().name || store('aze_name'))), phone = inp('Your phone, 09...', store('aze_phone'), 'tel'),
+      var f = el('div', 'aze-scroll'), name = inp('Your name', store('aze_name')), phone = inp('Your phone, 09...', store('aze_phone'), 'tel'),
         seats = inp('Number of people (1-20)', '1', 'number'), note = inp('Note (optional)', '', 'area');
       seats.min = 1; seats.max = 20;
       [['Name', name], ['Phone', phone], ['Number of people', seats], ['Note', note]].forEach(function (p) {
@@ -307,55 +307,6 @@
     window.addEventListener('resize', function () { var r = fab.getBoundingClientRect(); place(r.left, r.top); });
     window.azeFabDrag = 'v3';
   })();
-  var avCss = D.createElement('style');
-  avCss.textContent = '.aze-av{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;margin-right:6px;vertical-align:middle;overflow:hidden;background:#e8307f;color:#fff;font:800 12px system-ui;font-style:normal}.aze-av img{width:100%;height:100%;object-fit:cover}';
-  D.head.appendChild(avCss);
-  var AV = {}, avBusy = false, lastSig = '';
-  function prof() {
-    var a = null;
-    try { if (typeof acct !== 'undefined' && acct) a = acct; } catch (e) {}
-    if (!a && window.acct) a = window.acct;
-    var pic = a && typeof a.pic === 'string' && a.pic.length < 20000 ? a.pic : '';
-    return { name: a && a.name ? String(a.name) : '', pic: pic };
-  }
-  async function syncProfile() {
-    var p = prof(); if (!p.name && !p.pic) return;
-    var sig = p.name + '|' + p.pic.length + '|' + p.pic.slice(-24); if (sig === lastSig) return;
-    var r = await rpc('aze_avatar_set', { p_pic: p.pic, p_name: p.name });
-    if (!r.error) { lastSig = sig; AV = {}; }
-  }
-  function letter(n) { return (String(n || '?').trim().charAt(0) || '?').toUpperCase(); }
-  function paintAv(sp, info, nm) {
-    var pic = info && info.pic;
-    if (pic && /^data:image\//.test(pic)) {
-      if (sp.dataset.p !== pic) { sp.dataset.p = pic; sp.textContent = ''; var im = D.createElement('img'); im.alt = ''; im.src = pic; sp.appendChild(im); }
-    } else if (sp.dataset.p !== 'L' + letter(nm)) { sp.dataset.p = 'L' + letter(nm); sp.textContent = letter(nm); }
-  }
-  async function decorate() {
-    if (avBusy) return; avBusy = true;
-    try {
-      var need = [];
-      D.querySelectorAll('.aze-m[data-key]').forEach(function (b) {
-        var k = b.dataset.key; if (!k) return;
-        var who = b.querySelector('.aze-who'), sp, wn;
-        if (!who) { who = el('span', 'aze-who'); wn = el('span', 'aze-wn', b.dataset.nm || ''); who.appendChild(wn); b.insertBefore(who, b.firstChild); }
-        sp = who.querySelector('.aze-av'); if (!sp) { sp = el('i', 'aze-av'); who.insertBefore(sp, who.firstChild); }
-        wn = who.querySelector('.aze-wn');
-        var info = AV[k];
-        if (wn && info && info.name) wn.textContent = info.name;
-        paintAv(sp, info, (info && info.name) || b.dataset.nm);
-        if (!(k in AV) && need.indexOf(k) < 0) need.push(k);
-      });
-      if (need.length) {
-        var r = await rpc('aze_avatar_get', { p_keys: need.slice(0, 50) });
-        if (!r.error) { var d = r.data || {}; need.forEach(function (k) { AV[k] = d[k] || {}; }); }
-      }
-    } catch (e) {}
-    avBusy = false;
-  }
-  setInterval(decorate, 1200); setInterval(function () { AV = {}; }, 20000);
-  setInterval(syncProfile, 5000); setTimeout(syncProfile, 3000);
-  window.azeSyncProfile = syncProfile;
   async function pollOwner() {
     var r = await rpc('aze_owner_count');
     if (r.error) { fab.style.display = 'none'; lastOwn = -1; return; }
