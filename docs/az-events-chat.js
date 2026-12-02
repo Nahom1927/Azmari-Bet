@@ -274,37 +274,35 @@
   var fab = btn('aze-fab', '🎉', openOwner), fabN = el('i', 'aze-n');
   fab.title = 'Event messages'; fab.appendChild(fabN); D.body.appendChild(fab);
   (function dragFab() {
-    var KEY = 'aze_fab_pos', sx, sy, ox, oy, moved = false, down = false;
+    var KEY = 'aze_fab_pos', sx = 0, sy = 0, ox = 0, oy = 0, moved = false, down = false;
     fab.style.touchAction = 'none';
-    function clamp(x, y) {
-      var w = fab.offsetWidth || 56, h = fab.offsetHeight || 56;
-      return [Math.max(4, Math.min(window.innerWidth - w - 4, x)), Math.max(4, Math.min(window.innerHeight - h - 4, y))];
-    }
     function place(x, y) {
-      var c = clamp(x, y);
-      fab.style.setProperty('left', c[0] + 'px', 'important');
-      fab.style.setProperty('top', c[1] + 'px', 'important');
-      fab.style.setProperty('right', 'auto', 'important');
-      fab.style.setProperty('bottom', 'auto', 'important');
+      var w = fab.offsetWidth || 56, h = fab.offsetHeight || 56;
+      x = Math.max(4, Math.min(window.innerWidth - w - 4, x));
+      y = Math.max(4, Math.min(window.innerHeight - h - 4, y));
+      ['left:' + x + 'px', 'top:' + y + 'px', 'right:auto', 'bottom:auto'].forEach(function (d) {
+        var kv = d.split(':'); fab.style.setProperty(kv[0], kv[1], 'important');
+      });
     }
-    try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) place(sv.x, sv.y); } catch (e) {}
-    fab.addEventListener('pointerdown', function (e) {
-      down = true; moved = false; sx = e.clientX; sy = e.clientY;
-      var r = fab.getBoundingClientRect(); ox = r.left; oy = r.top;
-      try { fab.setPointerCapture(e.pointerId); } catch (x) {}
-    });
-    fab.addEventListener('pointermove', function (e) {
+    function start(cx, cy) { var r = fab.getBoundingClientRect(); down = true; moved = false; sx = cx; sy = cy; ox = r.left; oy = r.top; }
+    function move(cx, cy) {
       if (!down) return;
-      var dx = e.clientX - sx, dy = e.clientY - sy;
+      var dx = cx - sx, dy = cy - sy;
       if (!moved && Math.abs(dx) + Math.abs(dy) < 8) return;
       moved = true; place(ox + dx, oy + dy);
-    });
+    }
     function end() {
       if (!down) return; down = false;
       if (moved) { var r = fab.getBoundingClientRect(); try { localStorage.setItem(KEY, JSON.stringify({ x: r.left, y: r.top })); } catch (e) {} }
     }
-    fab.addEventListener('pointerup', end);
-    fab.addEventListener('pointercancel', end);
+    try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) place(sv.x, sv.y); } catch (e) {}
+    fab.addEventListener('mousedown', function (e) { start(e.clientX, e.clientY); e.preventDefault(); });
+    D.addEventListener('mousemove', function (e) { move(e.clientX, e.clientY); });
+    D.addEventListener('mouseup', end);
+    fab.addEventListener('touchstart', function (e) { var t = e.touches[0]; start(t.clientX, t.clientY); }, { passive: true });
+    D.addEventListener('touchmove', function (e) { if (!down) return; var t = e.touches[0]; move(t.clientX, t.clientY); if (moved) e.preventDefault(); }, { passive: false });
+    D.addEventListener('touchend', end);
+    D.addEventListener('touchcancel', end);
     fab.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopImmediatePropagation(); moved = false; } }, true);
     window.addEventListener('resize', function () { var r = fab.getBoundingClientRect(); place(r.left, r.top); });
   })();
