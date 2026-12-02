@@ -34,6 +34,13 @@
     '.aze-toast{position:fixed;left:50%;bottom:220px;transform:translateX(-50%);z-index:100000;background:#29121f;color:#fff;border:1px solid #ff7a18;border-radius:14px;padding:10px 16px}'
   ].join('');
   D.head.appendChild(css);
+  var theme = D.createElement('style'); theme.id = 'aze-theme';
+  theme.textContent = [
+    ':root{--az-orange:#ff8a00;--az-orange2:#ff5e00;--az-neon:#00d4ff}',
+    '.aze-fab{background:linear-gradient(135deg,var(--az-orange),var(--az-orange2))!important;border:2px solid var(--az-neon)!important;box-shadow:0 0 6px var(--az-neon),0 0 16px rgba(0,212,255,.6),inset 0 0 8px rgba(0,212,255,.35)!important}',
+    '.aze-fab .aze-n{background:var(--az-neon)!important;color:#00212b!important;box-shadow:0 0 8px var(--az-neon)}'
+  ].join('');
+  D.head.appendChild(theme);
 
   function client() { return window.azSupabase; }
   async function rpc(name, args) {
@@ -74,7 +81,7 @@
     back.style.display = 'none';
     head.appendChild(back); head.appendChild(name); head.appendChild(btn(null, '✕', w.close));
     box.appendChild(head); box.appendChild(tabs); box.appendChild(body); ov.appendChild(box); D.body.appendChild(ov);
-    w.timer = setInterval(function () { if (w.load) w.load(); }, 4000);
+    w.timer = setInterval(function () { if (w.load) w.load(); }, 1500);
     return w;
   }
   /* repaint only when data changed, so taps and scrolling are not disturbed */
@@ -97,6 +104,7 @@
   }
   function statusText(s) { return s === 'accepted' ? '✅ Accepted' : s === 'declined' ? '❌ Declined' : '⏳ Waiting'; }
   function privateMsgs(box, list, owner, after) {
+    list = (list || []).slice().sort(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); });
     paint(box, list, function () {
       if (!list.length) empty(box, 'No messages yet.');
       list.forEach(function (m) {
@@ -111,6 +119,7 @@
     });
   }
   function groupMsgs(box, list, remove) {
+    list = (list || []).slice().sort(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); });
     paint(box, list, function () {
       if (!list.length) empty(box, 'No messages in this group yet.');
       list.forEach(function (m) {
@@ -264,6 +273,41 @@
 
   var fab = btn('aze-fab', '🎉', openOwner), fabN = el('i', 'aze-n');
   fab.title = 'Event messages'; fab.appendChild(fabN); D.body.appendChild(fab);
+  (function dragFab() {
+    var KEY = 'aze_fab_pos', sx, sy, ox, oy, moved = false, down = false;
+    fab.style.touchAction = 'none';
+    function clamp(x, y) {
+      var w = fab.offsetWidth || 56, h = fab.offsetHeight || 56;
+      return [Math.max(4, Math.min(window.innerWidth - w - 4, x)), Math.max(4, Math.min(window.innerHeight - h - 4, y))];
+    }
+    function place(x, y) {
+      var c = clamp(x, y);
+      fab.style.setProperty('left', c[0] + 'px', 'important');
+      fab.style.setProperty('top', c[1] + 'px', 'important');
+      fab.style.setProperty('right', 'auto', 'important');
+      fab.style.setProperty('bottom', 'auto', 'important');
+    }
+    try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) place(sv.x, sv.y); } catch (e) {}
+    fab.addEventListener('pointerdown', function (e) {
+      down = true; moved = false; sx = e.clientX; sy = e.clientY;
+      var r = fab.getBoundingClientRect(); ox = r.left; oy = r.top;
+      try { fab.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    fab.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.abs(dx) + Math.abs(dy) < 8) return;
+      moved = true; place(ox + dx, oy + dy);
+    });
+    function end() {
+      if (!down) return; down = false;
+      if (moved) { var r = fab.getBoundingClientRect(); try { localStorage.setItem(KEY, JSON.stringify({ x: r.left, y: r.top })); } catch (e) {} }
+    }
+    fab.addEventListener('pointerup', end);
+    fab.addEventListener('pointercancel', end);
+    fab.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopImmediatePropagation(); moved = false; } }, true);
+    window.addEventListener('resize', function () { var r = fab.getBoundingClientRect(); place(r.left, r.top); });
+  })();
   async function pollOwner() {
     var r = await rpc('aze_owner_count');
     if (r.error) { fab.style.display = 'none'; lastOwn = -1; return; }
@@ -291,6 +335,6 @@
     unread = r.data || []; var n = unread.reduce(function (a, x) { return a + x.n; }, 0);
     if (lastVis >= 0 && n > lastVis) ding(); lastVis = n; badges();
   }
-  setInterval(badges, 1500); setInterval(pollOwner, 8000); setInterval(pollVisitor, 8000);
+  setInterval(badges, 1500); setInterval(pollOwner, 3000); setInterval(pollVisitor, 3000);
   setTimeout(pollOwner, 1800); setTimeout(pollVisitor, 2600);
 })();
