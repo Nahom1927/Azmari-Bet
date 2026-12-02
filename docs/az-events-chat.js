@@ -275,21 +275,21 @@
   fab.title = 'Event messages'; fab.appendChild(fabN); D.body.appendChild(fab);
   (function dragFab() {
     var KEY = 'aze_fab_pos', sx = 0, sy = 0, ox = 0, oy = 0, moved = false, down = false;
-    fab.style.touchAction = 'none';
+    fab.style.touchAction = 'none'; fab.style.cursor = 'grab'; fab.style.userSelect = 'none';
     function place(x, y) {
       var w = fab.offsetWidth || 56, h = fab.offsetHeight || 56;
       x = Math.max(4, Math.min(window.innerWidth - w - 4, x));
       y = Math.max(4, Math.min(window.innerHeight - h - 4, y));
-      ['left:' + x + 'px', 'top:' + y + 'px', 'right:auto', 'bottom:auto'].forEach(function (d) {
-        var kv = d.split(':'); fab.style.setProperty(kv[0], kv[1], 'important');
-      });
+      fab.style.setProperty('left', x + 'px', 'important');
+      fab.style.setProperty('top', y + 'px', 'important');
+      fab.style.setProperty('right', 'auto', 'important');
+      fab.style.setProperty('bottom', 'auto', 'important');
     }
     function start(cx, cy) { var r = fab.getBoundingClientRect(); down = true; moved = false; sx = cx; sy = cy; ox = r.left; oy = r.top; }
     function move(cx, cy) {
       if (!down) return;
-      var dx = cx - sx, dy = cy - sy;
-      if (!moved && Math.abs(dx) + Math.abs(dy) < 8) return;
-      moved = true; place(ox + dx, oy + dy);
+      if (!moved && Math.abs(cx - sx) + Math.abs(cy - sy) < 8) return;
+      moved = true; place(ox + cx - sx, oy + cy - sy);
     }
     function end() {
       if (!down) return; down = false;
@@ -305,6 +305,7 @@
     D.addEventListener('touchcancel', end);
     fab.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopImmediatePropagation(); moved = false; } }, true);
     window.addEventListener('resize', function () { var r = fab.getBoundingClientRect(); place(r.left, r.top); });
+    window.azeFabDrag = 'v3';
   })();
   async function pollOwner() {
     var r = await rpc('aze_owner_count');
