@@ -6,7 +6,7 @@
     cnt = { owner: false, mine: [], o_total: 0, o: [], v: [] }, base = D.title.replace(/^\(\d+\)\s*/, '');
   function el(t, c, x) { var e = D.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function btn(c, x, fn) { var b = el('button', c, x); b.type = 'button'; if (fn) b.onclick = fn; return b; }
-  function inp(ph, val, type) { var i = el(type === 'area' ? 'textarea' : 'input', 'aze-in'); i.placeholder = ph; i.value = val || ''; if (type && type !== 'area') i.type = type; return i; }
+    function inp(ph, val, type) { var i = el(type === 'area' ? 'textarea' : 'input', 'aze-in'); i.placeholder = ph; i.value = val || ''; if (type && type !== 'area') i.type = type; i.maxLength = type === 'area' ? 600 : type === 'tel' ? 16 : type === 'number' ? 2 : /name/i.test(ph) ? 40 : 600; return i; }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } }
   function norm(s) { return String(s || '').trim().toLowerCase(); }
   function cid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
