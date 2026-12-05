@@ -1,0 +1,186 @@
+<!doctype html><html lang="am"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060b1a">
+<title>Azmari Bet · አዝማሪ ቤት</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<style>
+:root{--bg:#060b1a;--cd:#0d1530;--ln:#1c2750;--fg:#eef1ff;--mu:#8e98c4;--go:#f5b301;--ok:#1fa463;--bad:#d9455f;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 'Noto Sans Ethiopic',system-ui,sans-serif}
+#app{max-width:480px;margin:0 auto;padding:env(safe-area-inset-top,0px) 0 90px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--ln);padding:12px 14px;font:700 21px Georgia,serif;color:var(--go);z-index:5;display:flex;justify-content:space-between;align-items:baseline}
+header small{font:13px sans-serif;color:var(--mu)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav div{display:flex;max-width:480px;margin:0 auto}
+nav button{flex:1;background:none;border:0;color:var(--mu);font-size:21px;padding:8px 0}
+nav button.on{color:var(--go)}nav small{display:block;font-size:11px}
+.st{display:flex;gap:12px;overflow-x:auto;padding:12px 14px;border-bottom:1px solid var(--ln)}
+.s1{flex:0 0 auto;width:62px;text-align:center;font-size:12px}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--go),#c2410c);color:#060b1a;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.s1 .av{width:56px;height:56px;font-size:22px;border:3px solid var(--bg);outline:2px solid var(--go)}
+.ph{display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:600}
+.img{width:100%;aspect-ratio:1;background:linear-gradient(135deg,#1b2a66,#0d1530);background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:12px;font:700 20px Georgia,serif;color:#fff;text-shadow:0 1px 6px #000a}
+.act{display:flex;gap:14px;padding:8px 14px;align-items:center}
+.act button{background:none;border:0;font-size:24px;color:var(--fg);padding:0}
+.pad{padding:0 14px 12px}.mu{color:var(--mu);font-size:13px}.box{padding:14px}
+.bk{margin-left:auto;background:var(--go)!important;color:#060b1a!important;font-size:14px!important;font-weight:700;padding:7px 14px!important;border-radius:8px}
+.btn{background:var(--go);color:#060b1a;border:0;border-radius:8px;padding:9px 14px;font-weight:700;margin:4px 6px 4px 0}
+.btn.g{background:var(--cd);color:var(--fg);border:1px solid var(--ln)}.btn.ok{background:var(--ok);color:#fff}.btn.bad{background:var(--bad);color:#fff}
+input,textarea{width:100%;padding:9px;margin:4px 0;border:1px solid var(--ln);border-radius:8px;background:var(--cd);color:var(--fg);font:inherit}
+input[type=checkbox]{width:auto}
+.row{border:1px solid var(--ln);border-radius:10px;padding:10px;margin:8px 0;background:var(--cd)}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--ln);margin-right:4px}
+.ovl{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);border:1px solid var(--ln);width:100%;max-width:480px;border-radius:16px 16px 0 0;padding:16px;max-height:88vh;overflow:auto}
+</style></head><body>
+<div id="app"></div><nav><div id="nav"></div></nav>
+<script>
+var SB_URL='ls -l ~/Desktop/azmari-social.html ~/Desktop/push-social.sh',SB_KEY='grep -c "__SB_URL__" ~/Desktop/azmari-social.html';
+var sb=supabase.createClient(SB_URL,SB_KEY),me=null,prof=null,tab='home',app=document.getElementById('app');
+function h(t,a){var e=document.createElement(t);a=a||{};for(var k in a){if(k.slice(0,2)==='on')e[k]=a[k];else if(k==='style')e.style.cssText=a[k];else e.setAttribute(k,a[k]);}
+ for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null||c===false)continue;e.appendChild(typeof c==='object'?c:document.createTextNode(c));}return e;}
+function rpc(fn,a){return sb.rpc(fn,a).then(function(r){if(r.error)throw new Error(r.error.message);if(r.data&&r.data.ok===false)throw new Error(r.data.error);return r.data;});}
+function fail(e){alert(e&&e.message?e.message:e);}
+function inp(ph,type,max,val){var i=h('input',{placeholder:ph,type:type||'text',maxlength:String(max||100)});if(val)i.value=val;return i;}
+function sheet(){var o=h('div',{class:'ovl',onclick:function(e){if(e.target===o)o.remove();}}),s=h('div',{class:'sheet'});o.appendChild(s);document.body.appendChild(o);s.close=function(){o.remove();};return s;}
+function av(n){return h('span',{class:'av'},(n||'?').charAt(0).toUpperCase());}
+function bg(e,img){if(img&&img.indexOf('data:image/jpeg;base64,')===0)e.style.backgroundImage='url("'+img+'")';return e;}
+function dig(p){var d=String(p||'').replace(/\D/g,'');if(d.length===10&&d[0]==='0')d='251'+d.slice(1);else if(d.length===9)d='251'+d;return /^2519\d{8}$/.test(d)?d:null;}
+function boot(){return sb.auth.getSession().then(function(r){me=r.data.session?r.data.session.user:null;prof=null;if(!me)return;
+ return sb.from('sg_profiles').select('*').eq('id',me.id).then(function(p){prof=p.data&&p.data[0]||null;});}).then(render);}
+function authSheet(){
+ var s=sheet(),ph=inp('Phone (09… or +2519…)','tel',16),pw=inp('Password (6+ characters)','password',60),nm=inp('Your name (sign up only)','text',40),ow=h('input',{type:'checkbox'});
+ s.appendChild(h('h3',{},'Welcome · እንኳን ደህና መጡ'));[ph,pw,nm].forEach(function(x){s.appendChild(x);});
+ s.appendChild(h('label',{class:'mu'},ow,' I organize events (can open bookings)'));
+ function go(up){var d=dig(ph.value);if(!d)return alert('Invalid phone number');if(pw.value.length<6)return alert('Password too short');
+  if(up&&!nm.value.trim())return alert('Enter your name');
+  var c={email:d+'@phone.azmari-bet.app',password:pw.value};
+  (up?sb.auth.signUp(c):sb.auth.signInWithPassword(c)).then(function(r){if(r.error)throw r.error;
+   if(!r.data.session)throw new Error('Turn off "Confirm email" in Supabase > Authentication > Providers > Email');
+   if(up)return rpc('sg_make_profile',{p_name:nm.value,p_role:ow.checked?'owner':'user'});})
+  .then(function(){s.close();return boot();}).catch(fail);}
+ s.appendChild(h('div',{},h('button',{class:'btn',onclick:function(){go(false);}},'Log in'),h('button',{class:'btn g',onclick:function(){go(true);}},'Sign up')));}
+function need(){if(me&&prof)return true;if(me&&!prof)alert('Profile missing. Sign up again with your name.');else authSheet();return false;}
+function go(t){tab=t;render();window.scrollTo(0,0);}
+function render(){
+ app.innerHTML='';app.appendChild(h('header',{},'Azmari Bet',h('small',{},'አዝማሪ ቤት')));
+ ({home:home,add:add,book:bookings,me:profile})[tab]();
+ var n=document.getElementById('nav');n.innerHTML='';var w=h('div');n.appendChild(w);
+ [['home','🏠','Home','ቤት'],['add','➕','Post','ለጥፍ'],['book','🎟️','Bookings','ቦታ'],['me','👤','Me','እኔ']].forEach(function(x){
+  w.appendChild(h('button',{class:tab===x[0]?'on':'',onclick:function(){go(x[0]);}},x[1],h('small',{},x[2]+' · '+x[3])));});}
+function home(){
+ var box=h('div',{},h('div',{class:'pad mu'},'Loading…'));app.appendChild(box);
+ sb.from('sg_feed').select('*').order('created_at',{ascending:false}).limit(40).then(function(r){
+  box.innerHTML='';if(r.error)return box.appendChild(h('div',{class:'pad'},r.error.message));
+  var seen={},st=h('div',{class:'st'});r.data.forEach(function(p){if(!seen[p.author_name]){seen[p.author_name]=1;st.appendChild(h('div',{class:'s1'},av(p.author_name),h('div',{},p.author_name.slice(0,9))));}});
+  if(r.data.length)box.appendChild(st);else box.appendChild(h('div',{class:'pad mu',style:'padding-top:14px'},'No posts yet. Be the first!'));
+  r.data.forEach(function(p){box.appendChild(card(p));});});}
+function card(p){
+ var c=h('div'),cm=h('div',{class:'pad',style:'display:none'}),inpc=inp('Add a comment…','text',200),open=false;
+ function drawC(){cm.innerHTML='';sb.from('sg_comments').select('*').eq('post_id',p.id).order('id').then(function(r){
+  (r.data||[]).forEach(function(x){cm.appendChild(h('div',{},h('b',{},x.author_name+' '),x.body));});
+  cm.appendChild(inpc);cm.appendChild(h('button',{class:'btn',onclick:function(){if(!need())return;rpc('sg_comment',{p_post:p.id,p_body:inpc.value}).then(function(){inpc.value='';drawC();}).catch(fail);}},'Post'));});}
+ var a=h('div',{class:'act'},
+  h('button',{onclick:function(){if(!need())return;rpc('sg_like',{p_post:p.id}).then(render).catch(fail);}},p.liked?'❤️':'🤍'),
+  h('button',{onclick:function(){open=!open;cm.style.display=open?'block':'none';if(open)drawC();}},'💬'));
+ if(p.bookable&&!(me&&me.id===p.user_id)){a.appendChild(h('button',{class:'bk',onclick:function(){if(p.seats_left>0&&need())bookSheet(p);}},p.seats_left>0?'Book · '+p.price+' ETB':'Sold out'));}
+ c.appendChild(h('div',{class:'ph'},av(p.author_name),p.author_name));
+ c.appendChild(bg(h('div',{class:'img'},p.img?'':p.caption.slice(0,40)),p.img));c.appendChild(a);
+ c.appendChild(h('div',{class:'pad'},h('b',{},p.likes+' likes'),h('div',{},h('b',{},p.author_name+' '),p.caption),
+  p.bookable&&h('div',{class:'mu'},'📅 '+p.event_date+' · '+p.price+' ETB · '+p.seats_left+' of '+p.seats+' seats left'),
+  p.comments_n>0&&h('div',{class:'mu'},p.comments_n+' comments')));
+ c.appendChild(cm);return c;}
+function bookSheet(p){
+ var s=sheet(),nm=inp('Name','text',40,prof.name),ph=inp('Phone (09… or +2519…)','tel',16),pp=inp('People','number',2,'2'),tot=h('div',{class:'mu'});
+ function upd(){tot.textContent='Total: '+((parseInt(pp.value,10)||0)*p.price)+' ETB';}pp.oninput=upd;upd();
+ s.appendChild(h('h3',{},'Book: '+p.caption.slice(0,30)));[nm,ph,pp,tot].forEach(function(x){s.appendChild(x);});
+ s.appendChild(h('button',{class:'btn',onclick:function(){rpc('sg_book',{p_post:p.id,p_name:nm.value,p_phone:ph.value,p_people:parseInt(pp.value,10)})
+  .then(function(r){s.close();paySheet(r.id,r.amount,r.pay_to);}).catch(fail);}},'Request booking'));
+ s.appendChild(h('button',{class:'btn g',onclick:s.close},'Cancel'));}
+function paySheet(id,amount,to){
+ var s=sheet(),ref=inp('Telebirr transaction reference','text',30);   /* PAYMENT TEXT: change here */
+ s.appendChild(h('h3',{},'Payment · ክፍያ'));
+ s.appendChild(h('p',{},'Send ',h('b',{},amount+' ETB'),' by Telebirr to ',h('b',{},to),', then enter the transaction reference. The organizer confirms your booking.'));
+ s.appendChild(ref);
+ s.appendChild(h('button',{class:'btn ok',onclick:function(){rpc('sg_pay_ref',{p_id:id,p_ref:ref.value}).then(function(){s.close();go('book');}).catch(fail);}},'I have paid'));
+ s.appendChild(h('button',{class:'btn g',onclick:function(){s.close();go('book');}},'Pay later'));}
+function add(){
+ var b=h('div',{class:'box'});app.appendChild(b);
+ if(!me||!prof){b.appendChild(h('p',{class:'mu'},'Log in to post.'));b.appendChild(h('button',{class:'btn',onclick:authSheet},'Log in / Sign up'));return;}
+ var img=null,file=h('input',{type:'file',accept:'image/*'}),pv=h('div',{class:'img',style:'color:#8e98c4'},'Photo preview'),
+ cap=h('textarea',{placeholder:'Write a caption…',maxlength:'300',rows:'3'}),on=h('input',{type:'checkbox'}),
+ date=h('input',{type:'date'}),price=inp('Price per person (ETB)','number',5),seats=inp('Seats','number',4),bx=h('div',{style:'display:none'},date,price,seats);
+ file.onchange=function(){var f=file.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
+  var k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.7);bg(pv,img);pv.textContent='';};im.src=r.result;};r.readAsDataURL(f);};
+ on.onchange=function(){bx.style.display=on.checked?'block':'none';};
+ [file,pv,cap].forEach(function(x){b.appendChild(x);});
+ if(prof.role==='owner'){b.appendChild(h('label',{},on,' Open for booking'));b.appendChild(bx);}
+ else b.appendChild(h('p',{class:'mu'},'Only event owners can open bookings.'));
+ b.appendChild(h('button',{class:'btn',onclick:function(){
+  rpc('sg_post_create',{p_caption:cap.value,p_img:img,p_bookable:on.checked,p_date:on.checked?date.value||null:null,
+   p_price:on.checked?parseInt(price.value,10)||null:null,p_seats:on.checked?parseInt(seats.value,10)||null:null}).then(function(){go('home');}).catch(fail);}},'Share'));}
+function bookings(){
+ var b=h('div',{class:'box'});app.appendChild(b);
+ if(!me){b.appendChild(h('button',{class:'btn',onclick:authSheet},'Log in / Sign up'));return;}
+ sb.from('sg_bookings').select('*').order('id',{ascending:false}).limit(60).then(function(r){
+  if(r.error)return b.appendChild(h('div',{},r.error.message));
+  var mine=r.data.filter(function(x){return x.guest_id===me.id;}),req=r.data.filter(function(x){return x.guest_id!==me.id;});
+  b.appendChild(h('h3',{},'My bookings · የኔ ቦታዎች'));if(!mine.length)b.appendChild(h('div',{class:'mu'},'Nothing yet.'));
+  mine.forEach(function(x){var row=h('div',{class:'row'},h('b',{},x.post_title||'Event'),h('div',{class:'mu'},x.people+' people · '+x.amount+' ETB'),
+   h('span',{class:'tag'},x.status),h('span',{class:'tag'},x.pay_status));
+   if(x.status!=='declined'&&x.pay_status!=='paid')row.appendChild(h('div',{},h('button',{class:'btn g',onclick:function(){paySheet(x.id,x.amount,x.pay_to);}},'Enter payment ref')));b.appendChild(row);});
+  b.appendChild(h('h3',{},'Requests · ጥያቄዎች'));if(!req.length)b.appendChild(h('div',{class:'mu'},'No requests.'));
+  req.forEach(function(x){var row=h('div',{class:'row'},h('b',{},x.name+' · '+x.phone),h('div',{class:'mu'},(x.post_title||'Event')+' · '+x.people+' people · '+x.amount+' ETB'),
+   x.pay_ref&&h('div',{class:'mu'},'Ref: '+x.pay_ref),h('span',{class:'tag'},x.status),h('span',{class:'tag'},x.pay_status));
+   function act(a,t,c){return h('button',{class:'btn '+c,onclick:function(){rpc('sg_booking_set',{p_id:x.id,p_action:a}).then(render).catch(fail);}},t);}
+   var d=h('div');if(x.status==='pending'){d.appendChild(act('accept','Accept','ok'));d.appendChild(act('decline','Decline','bad'));}
+   if(x.status!=='declined'&&x.pay_status!=='paid')d.appendChild(act('paid','Mark paid','g'));row.appendChild(d);b.appendChild(row);});});}
+function profile(){
+ var b=h('div',{class:'box'});app.appendChild(b);
+ if(!me){b.appendChild(h('button',{class:'btn',onclick:authSheet},'Log in / Sign up'));return;}
+ b.appendChild(h('div',{class:'ph',style:'padding:0 0 8px;font-size:18px'},av(prof?prof.name:'?'),prof?prof.name:'No profile'));
+ b.appendChild(h('div',{class:'mu',style:'margin-bottom:10px'},prof?prof.phone+' · '+prof.role:''));
+ b.appendChild(h('button',{class:'btn g',onclick:function(){sb.auth.signOut().then(boot);}},'Log out'));}
+boot();
+</script></body></html>
+function add(){
+ var b=h('div',{class:'box'});app.appendChild(b);
+ if(!me||!prof){b.appendChild(h('p',{class:'mu'},'Log in to post.'));b.appendChild(h('button',{class:'btn',onclick:authSheet},'Log in / Sign up'));return;}
+ var img=null,file=h('input',{type:'file',accept:'image/*'}),pv=h('div',{class:'img',style:'color:#8e98c4'},'Photo preview'),
+ cap=h('textarea',{placeholder:'Write a caption…',maxlength:'300',rows:'3'}),on=h('input',{type:'checkbox'}),
+ date=h('input',{type:'date'}),price=inp('Price per person (ETB)','number',5),seats=inp('Seats','number',4),bx=h('div',{style:'display:none'},date,price,seats);
+ file.onchange=function(){var f=file.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
+  var k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.7);bg(pv,img);pv.textContent='';};im.src=r.result;};r.readAsDataURL(f);};
+ on.onchange=function(){bx.style.display=on.checked?'block':'none';};
+ [file,pv,cap].forEach(function(x){b.appendChild(x);});
+ if(prof.role==='owner'){b.appendChild(h('label',{},on,' Open for booking'));b.appendChild(bx);}
+ else b.appendChild(h('p',{class:'mu'},'Only event owners can open bookings.'));
+ b.appendChild(h('button',{class:'btn',onclick:function(){
+  rpc('sg_post_create',{p_caption:cap.value,p_img:img,p_bookable:on.checked,p_date:on.checked?date.value||null:null,
+   p_price:on.checked?parseInt(price.value,10)||null:null,p_seats:on.checked?parseInt(seats.value,10)||null:null}).then(function(){go('home');}).catch(fail);}},'Share'));}
+function bookings(){
+ var b=h('div',{class:'box'});app.appendChild(b);
+ if(!me){b.appendChild(h('button',{class:'btn',onclick:authSheet},'Log in / Sign up'));return;}
+ sb.from('sg_bookings').select('*').order('id',{ascending:false}).limit(60).then(function(r){
+  if(r.error)return b.appendChild(h('div',{},r.error.message));
+  var mine=r.data.filter(function(x){return x.guest_id===me.id;}),req=r.data.filter(function(x){return x.guest_id!==me.id;});
+  b.appendChild(h('h3',{},'My bookings · የኔ ቦታዎች'));if(!mine.length)b.appendChild(h('div',{class:'mu'},'Nothing yet.'));
+  mine.forEach(function(x){var row=h('div',{class:'row'},h('b',{},x.post_title||'Event'),h('div',{class:'mu'},x.people+' people · '+x.amount+' ETB'),
+   h('span',{class:'tag'},x.status),h('span',{class:'tag'},x.pay_status));
+   if(x.status!=='declined'&&x.pay_status!=='paid')row.appendChild(h('div',{},h('button',{class:'btn g',onclick:function(){paySheet(x.id,x.amount,x.pay_to);}},'Enter payment ref')));b.appendChild(row);});
+  b.appendChild(h('h3',{},'Requests · ጥያቄዎች'));if(!req.length)b.appendChild(h('div',{class:'mu'},'No requests.'));
+  req.forEach(function(x){var row=h('div',{class:'row'},h('b',{},x.name+' · '+x.phone),h('div',{class:'mu'},(x.post_title||'Event')+' · '+x.people+' people · '+x.amount+' ETB'),
+   x.pay_ref&&h('div',{class:'mu'},'Ref: '+x.pay_ref),h('span',{class:'tag'},x.status),h('span',{class:'tag'},x.pay_status));
+   function act(a,t,c){return h('button',{class:'btn '+c,onclick:function(){rpc('sg_booking_set',{p_id:x.id,p_action:a}).then(render).catch(fail);}},t);}
+   var d=h('div');if(x.status==='pending'){d.appendChild(act('accept','Accept','ok'));d.appendChild(act('decline','Decline','bad'));}
+   if(x.status!=='declined'&&x.pay_status!=='paid')d.appendChild(act('paid','Mark paid','g'));row.appendChild(d);b.appendChild(row);});});}
+function profile(){
+ var b=h('div',{class:'box'});app.appendChild(b);
+ if(!me){b.appendChild(h('button',{class:'btn',onclick:authSheet},'Log in / Sign up'));return;}
+ b.appendChild(h('div',{class:'ph',style:'padding:0 0 8px;font-size:18px'},av(prof?prof.name:'?'),prof?prof.name:'No profile'));
+ b.appendChild(h('div',{class:'mu',style:'margin-bottom:10px'},prof?prof.phone+' · '+prof.role:''));
+ b.appendChild(h('button',{class:'btn g',onclick:function(){sb.auth.signOut().then(boot);}},'Log out'));}
+boot();
+</script></body></html>
