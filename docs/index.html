@@ -2201,5 +2201,5 @@ async function pollVis(){var r=await rpc("azn_visitor_unread");if(r.error)return
 D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".azn-chat,.azn-book");if(!b)return;e.preventDefault();e.stopPropagation();openVisitor({k:b.getAttribute("data-azn-k"),t:b.getAttribute("data-azn-t"),p:b.getAttribute("data-azn-p")},b.classList.contains("azn-book")?"book":"chat")},true);
 setInterval(paint,1500);setInterval(pollOwner,8000);setInterval(pollVis,8000);setTimeout(pollOwner,1500);setTimeout(pollVis,2000);
 }catch(e){console.error("azn-chat",e)}})();</script>
-<script src="az-chat2.js?v=2"></script><script src="evx.js?v=8"></script><script src="bnd.js?v=13"></script></body>
+<script src="az-chat2.js?v=2"></script><script src="evx.js?v=8"></script><script src="bnd.js?v=14"></script></body>
 </html>

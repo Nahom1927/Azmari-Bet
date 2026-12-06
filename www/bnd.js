@@ -79,9 +79,37 @@ async function rpc(fn, args) {
   var r = await call(fn, args);
   if (r && r.error && /log in to your account/i.test(r.error.message || '')) {
     var n = ls('bnd_name'), p = ls('bnd_phone');
-    if (n && p.replace(/\D/g, '').length >= 9) { var h = await call('evx_hello', { p_name: n, p_phone: p }); if (!h.error) r = await call(fn, args) }
+    var id = await whoIs(n, p); if (id) { var h = await call('evx_hello', { p_name: id.n, p_phone: id.p }); if (!h.error) { ls('bnd_name', id.n); ls('bnd_phone', id.p); r = await call(fn, args) } }
   }
   return r;
+}
+async function whoIs(n, p) {
+  var dig = function (x) { return String(x || '').replace(/\D/g, '') };
+  if (n && dig(p).length >= 9) return { n: n, p: p };
+  var nm = n || '', ph = p || '';
+  try {
+    var c = client(), u = c && await c.auth.getUser(), usr = u && u.data && u.data.user;
+    if (usr) {
+      var m = /^(\d{9,15})@phone\.azmari-bet\.app$/i.exec(usr.email || ''); if (m && dig(ph).length < 9) ph = m[1];
+      var md = usr.user_metadata || {}; nm = nm || md.name || md.full_name || '';
+    }
+  } catch (e) {}
+  if (dig(ph).length < 9 || !nm) {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!/acc|user|phone|name|azmari|evx|profile/i.test(k) || /^sb-|token/i.test(k)) continue;
+        var v = localStorage.getItem(k) || '', o = null; try { o = JSON.parse(v) } catch (e) {}
+        if (o && typeof o === 'object') {
+          var pp = o.phone || o.tel || o.mobile, nn = o.name || o.fullName || o.full_name || o.username;
+          if (dig(ph).length < 9 && dig(pp).length >= 9) ph = String(pp);
+          if (!nm && nn) nm = String(nn);
+        } else if (dig(ph).length < 9 && /^\+?[\d\s-]{9,15}$/.test(v)) ph = v;
+      }
+    } catch (e) {}
+  }
+  if (dig(ph).length < 9) return null;
+  return { n: nm || 'Client', p: ph };
 }
 function ding() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); var o = AC.createOscillator(), g = AC.createGain(), n = AC.currentTime; o.type = 'sine'; o.frequency.value = 880; g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(.25, n + .02); g.gain.exponentialRampToValueAtTime(.0001, n + .4); o.connect(g); g.connect(AC.destination); o.start(); o.stop(n + .42) } catch (e) {} }
 function hm(s) { try { return new Date(s).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) } catch (e) { return '' } }
