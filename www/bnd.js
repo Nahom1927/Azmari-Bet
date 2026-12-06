@@ -379,6 +379,18 @@ function hideOld() {
     });
   } catch (e) {}
 }
+var SYN = '';
+async function syncProfile() {
+  try {
+    var a = JSON.parse(ls('acct') || 'null'); if (!a || !a.name) return;
+    var pic = a.pic && String(a.pic).length < 20000 ? String(a.pic) : null, sig = a.name + '|' + (pic ? pic.length : 0);
+    if (SYN === sig || ls('bnd_sync_sig') === sig) return;
+    var r = await call('bnd_sync_profile', { p_name: a.name, p_pic: pic });
+    if (!r.error) { SYN = sig; ls('bnd_sync_sig', sig) }
+  } catch (e) {}
+}
+D.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#es')) setTimeout(syncProfile, 900) }, true);
+setTimeout(syncProfile, 3000);
 function ensureCall() {
   hideOld();
   tidy();
