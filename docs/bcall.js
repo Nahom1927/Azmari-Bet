@@ -57,10 +57,10 @@
     lookup(a.getAttribute('data-bcall')).then(function (res) {
       if (!res.n) { say('Cannot call: ' + (res.e || 'no number')); return }
       a.setAttribute('href', 'tel:' + res.n);
-      if (MOB) location.href = 'tel:' + res.n; else { try { navigator.clipboard.writeText(res.n) } catch (x) {} say('Number copied: ' + res.n) }
+      if (MOB) say('Number ready - tap Call again'); else { try { navigator.clipboard.writeText(res.n) } catch (x) {} say('Number copied: ' + res.n) }
     });
   }, true);
-  setInterval(fix, 1500); setTimeout(fix, 500);
+  /*bcall-prefetch*/ try { new MutationObserver(function () { clearTimeout(window.__bct); window.__bct = setTimeout(fix, 60) }).observe(D.documentElement, { childList: true, subtree: true }) } catch (e) {} setInterval(fix, 1500); setTimeout(fix, 200);
 })();
 
 ;(function () {
