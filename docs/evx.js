@@ -370,7 +370,7 @@
     '.evx-card .bot{padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}',
     '.evx-chip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--bub)}.evx-chip.pending{background:#fff3cd;color:#7a5a00}.evx-chip.accepted{background:#d6f5e3;color:#0d6b38}.evx-chip.declined,.evx-chip.cancelled{background:#fde0e2;color:#a3202b}',
     '.evx-code{font:700 18px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;padding:8px 12px;border:2px dashed var(--ok);border-radius:10px;color:var(--ok)}',
-    '.evx-act{display:flex;gap:8px;width:100%}.evx-act button{flex:1;min-height:40px;border:0;border-radius:10px;font-weight:700;cursor:pointer;background:var(--bub);color:var(--tx)}.evx-act .ok{background:var(--ok);color:#fff}.evx-act .no{background:var(--rd);color:#fff}.evx-act .cx{flex:0 0 auto;min-height:30px;padding:0 12px;font-size:12px;background:transparent;color:var(--rd);border:1px solid var(--rd);margin-left:auto}.evx-comp{flex:none;position:relative;z-index:5}',
+    '.evx-act{display:flex;gap:8px;width:100%}.evx-act button{flex:1;min-height:40px;border:0;border-radius:10px;font-weight:700;cursor:pointer;background:var(--bub);color:var(--tx)}.evx-act .ok{background:var(--ok);color:#fff}.evx-act .no{background:var(--rd);color:#fff}.evx-act .cx{flex:0 0 auto;min-height:30px;padding:0 12px;font-size:12px;background:transparent;color:var(--rd);border:1px solid var(--rd);margin-left:auto}.evx-comp{flex:none;position:relative;z-index:5}.evx-strip{flex:none;display:none;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--ln);background:var(--bg)}.evx-strip.on{display:flex}.evx-strip .evx-code{font-size:14px;padding:4px 8px;letter-spacing:1px}.evx-strip .xl{margin-left:auto;border:0;background:none;color:var(--rd);font-weight:700;font-size:12px;cursor:pointer;min-height:30px;text-decoration:underline}.evx-mini{align-self:center;color:var(--mu);font-size:12px;margin:4px 0}',
     '.evx-comp{display:flex;align-items:flex-end;gap:8px;padding:8px 12px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ln);background:var(--bg)}',
     '.evx-ta{flex:1;min-width:0;resize:none;border:1px solid var(--ln);border-radius:22px;padding:10px 16px;font-family:inherit;font-size:16px;line-height:1.3;background:var(--bg);color:var(--tx);outline:none;max-height:110px}.evx-ta:focus{border-color:var(--mu)}',
     '.evx-sendbtn{border:0;background:none;color:var(--ac);font-weight:700;font-size:15px;min-height:44px;padding:0 6px;cursor:pointer}.evx-sendbtn:disabled{opacity:.35;cursor:default}',
@@ -519,6 +519,7 @@
   function statusText(code) { return t(code); }
   function bookingCard(m, ctx, again) {
     var b = m.booking, card = el('div', 'evx-card');
+    if (ctx.role === 'visitor' && ctx.activeId && ctx.activeId === b.id) return el('div', 'evx-mini', '\U0001F39F ' + b.seats + ' ' + t(b.seats === 1 ? 'person' : 'people') + ' \u00b7 ' + statusText(b.status));
     var top = el('div', 'top'); top.appendChild(el('span', null, '🎟 ' + t('reservation'))); top.appendChild(el('span', null, hhmm(m.at))); card.appendChild(top);
     var mid = el('div', 'mid'); mid.appendChild(el('b', null, b.seats + ' ' + t(b.seats === 1 ? 'person' : 'people')));
     if (ctx.kind === 'owner' || ctx.kind === 'hub') mid.appendChild(el('p', null, b.name + (b.phone ? ' · ' + b.phone : '')));
@@ -542,7 +543,7 @@
 
   /* ------------------------------------------------ chat view (visitor and organizer) */
   function chatView(ctx) {
-    var wrap = el('div', 'evx-body'), list = el('div', 'evx-msgs'), busy = false, lastTap = 0, lastTapId = 0;
+    var wrap = el('div', 'evx-body'), list = el('div', 'evx-msgs'), busy = false, lastTap = 0, lastTapId = 0, strip = el('div', 'evx-strip'); wrap.appendChild(strip);
     list.setAttribute('aria-live', 'polite');
     var comp = composer({
       onSend: async function (text) {
@@ -566,6 +567,10 @@
       ctx.role = data.role; ctx.data = data;
       if (data.event) { ctx.ev.capacity = data.event.capacity; ctx.ev.open = data.event.open; ctx.ev.taken = data.event.taken; }
       var msgs = data.messages;
+      var tk = null, qq, mbk; if (ctx.role === 'visitor') { for (qq = msgs.length - 1; qq >= 0; qq--) { mbk = msgs[qq].booking; if (msgs[qq].kind === 'booking' && mbk && (mbk.status === 'pending' || mbk.status === 'accepted')) { tk = mbk; break; } } }
+      ctx.activeId = tk ? tk.id : null; strip.textContent = ''; strip.className = 'evx-strip' + (tk ? ' on' : '');
+      if (tk) { strip.appendChild(el('span', 'evx-chip ' + tk.status, statusText(tk.status))); if (tk.code && tk.status === 'accepted') strip.appendChild(el('div', 'evx-code', tk.code)); else strip.appendChild(el('span', null, tk.seats + ' ' + t(tk.seats === 1 ? 'person' : 'people'))); strip.appendChild(btn('xl', t('cancel_res'), function () { decide(tk.id, 'cancelled', function () { view.refresh(true); }); })); }
+
       paint(list, msgs, function () {
         var prev = null, lastMine = -1, i;
         for (i = msgs.length - 1; i >= 0; i--) if (msgs[i].mine && msgs[i].kind !== 'system') { lastMine = i; break; }
