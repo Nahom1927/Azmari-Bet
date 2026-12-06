@@ -68,6 +68,7 @@ var st3 = D.createElement('style'); st3.id = 'bnd-css3'; st3.textContent = [
 'html body .azb-acts:has(.bnd-row)>*:not(.bnd-row):not([data-bnd="call"]){display:none!important}',
 'html body .azb-acts:has(.bnd-row)>a[data-bnd="call"]{display:flex!important;align-items:center!important;justify-content:center!important;flex:1 0 100%!important;width:100%!important;height:38px!important;min-height:38px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;border-radius:12px!important;background:#0b1a24!important;color:#7fe9ff!important;border:1.5px solid #00d5ff!important;box-shadow:0 0 10px rgba(0,213,255,.35)!important;font:700 14px/1 system-ui,sans-serif!important;text-decoration:none!important;cursor:pointer}'
 ].join(''); D.head.appendChild(st3);
+var st4 = D.createElement('style'); st4.id = 'bnd-css4'; st4.textContent = 'html body #azb-ibx-btn{display:none!important}'; D.head.appendChild(st4);
 
 var AVC = ['#e1306c', '#6a5cff', '#f9a03f', '#1a9d57', '#0095f6', '#c13fb3'];
 function av(name, sz) { var n = String(name || '?').trim(), i = 0, k; for (k = 0; k < n.length; k++) i += n.charCodeAt(k); var a = el('span', 'bnd-av', (n.charAt(0) || '?').toUpperCase()); a.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;font-size:' + Math.round(sz * .42) + 'px;background:' + AVC[i % AVC.length]; return a }
