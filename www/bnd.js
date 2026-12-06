@@ -9,6 +9,7 @@ var P = { back: 'M15 18l-6-6 6-6', close: 'M18 6L6 18M6 6l12 12', phone: 'M22 16
 var DARK = '--bg:#000;--bg2:#121212;--tx:#f5f5f5;--mu:#a8a8a8;--ln:#262626;--bub:#262626;--ac:#4cb5f9;--ok:#3ecf7a;--wa:#f5b942';
 var st = D.createElement('style'); st.id = 'bnd-css'; st.textContent = [
 '.azn-fab{display:none!important}',
+'.azb-acts:has(.bnd-row){display:flex!important;flex-wrap:wrap!important;gap:8px!important}','.bnd-row{display:flex;gap:8px;flex:1 0 100%;margin:0}','.bnd-row .aze-b{flex:1 1 0;min-height:44px;border-radius:10px;font:600 13px system-ui,sans-serif}','.azb-acts:has(.bnd-row)>a[data-bnd="call"]{flex:1 0 100%!important;display:flex!important;align-items:center;justify-content:center;min-height:38px;border-radius:12px!important;background:#0b1a24!important;color:#7fe9ff!important;border:1.5px solid #00d5ff!important;box-shadow:0 0 10px rgba(0,213,255,.35)!important;font:700 14px system-ui,sans-serif!important;text-decoration:none!important}',
 '.bnd-b[data-bnd="chat"]{border:0;color:#fff;background:linear-gradient(135deg,#6a5cff,#c13fb3)}',
 '.bnd-ov{--bg:#fff;--bg2:#fafafa;--tx:#262626;--mu:#737373;--ln:#dbdbdb;--bub:#efefef;--ac:#0095f6;--rd:#ed4956;--ok:#1a9d57;--wa:#c27a00;position:fixed;inset:0;z-index:99999;display:flex;justify-content:center;background:var(--bg);color:var(--tx);font:15px/1.35 -apple-system,system-ui,"Segoe UI",sans-serif}',
 '@media (min-width:860px){.bnd-ov{background:rgba(0,0,0,.55);align-items:center}.bnd-pane{height:min(92vh,780px)!important;border-radius:16px;overflow:hidden}}',
@@ -248,7 +249,15 @@ async function openInbox() {
 }
 
 fab = el('button', 'bnd-fab', '\uD83C\uDFB8'); fab.type = 'button'; fab.setAttribute('aria-label', 'Band messages'); fb = el('i', 'bnd-badge', '0'); fab.appendChild(fb); fab.onclick = openInbox; D.body.appendChild(fab);
+function ensureCall() {
+  D.querySelectorAll('.bnd-row').forEach(function (r) {
+    var p = r.parentNode; if (!p || p.querySelector('a[data-bnd="call"]')) return;
+    var c = r.querySelector('[data-bnd="chat"]'), d = c ? dial(c.getAttribute('data-bnd-p')) : '', a = el('a', 'azb-btn', '\uD83D\uDCDE Call');
+    a.setAttribute('data-bnd', 'call'); if (d) a.href = 'tel:' + d; p.appendChild(a);
+  });
+}
 function badges() {
+  ensureCall();
   D.querySelectorAll('[data-bnd="chat"]').forEach(function (b) {
     var n = 0, id = b.getAttribute('data-bnd-id'); inb.forEach(function (t) { if (t.band_key === id) n += t.unread || 0 });
     var i = b.querySelector('.aze-n'); if (i) { i.textContent = n; i.style.display = n ? 'inline-block' : 'none' }
