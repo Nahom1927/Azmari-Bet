@@ -63,6 +63,11 @@ var st2 = D.createElement('style'); st2.id = 'bnd-css2'; st2.textContent = [
 '.azb-acts .bnd-row .aze-b.bnd-b[data-bnd="chat"]{background:linear-gradient(135deg,#6a5cff,#c13fb3)!important;color:#fff!important;border:0!important}',
 '.azb-acts:has(.bnd-row)>a[data-bnd="call"]{flex:1 0 100%!important;width:100%!important;height:38px!important;min-height:38px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;border-radius:12px!important}'
 ].join(''); D.head.appendChild(st2);
+var st3 = D.createElement('style'); st3.id = 'bnd-css3'; st3.textContent = [
+'html body .azb-acts:has(.bnd-row){display:flex!important;flex-wrap:wrap!important;gap:8px!important;position:static!important;height:auto!important;overflow:visible!important;margin-top:12px!important}',
+'html body .azb-acts:has(.bnd-row)>*:not(.bnd-row):not([data-bnd="call"]){display:none!important}',
+'html body .azb-acts:has(.bnd-row)>a[data-bnd="call"]{display:flex!important;align-items:center!important;justify-content:center!important;flex:1 0 100%!important;width:100%!important;height:38px!important;min-height:38px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;border-radius:12px!important;background:#0b1a24!important;color:#7fe9ff!important;border:1.5px solid #00d5ff!important;box-shadow:0 0 10px rgba(0,213,255,.35)!important;font:700 14px/1 system-ui,sans-serif!important;text-decoration:none!important;cursor:pointer}'
+].join(''); D.head.appendChild(st3);
 
 var AVC = ['#e1306c', '#6a5cff', '#f9a03f', '#1a9d57', '#0095f6', '#c13fb3'];
 function av(name, sz) { var n = String(name || '?').trim(), i = 0, k; for (k = 0; k < n.length; k++) i += n.charCodeAt(k); var a = el('span', 'bnd-av', (n.charAt(0) || '?').toUpperCase()); a.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;font-size:' + Math.round(sz * .42) + 'px;background:' + AVC[i % AVC.length]; return a }
@@ -312,7 +317,15 @@ function callGo(n) {
   if (!isMob()) { try { navigator.clipboard.writeText(n) } catch (e) {} toast('Dial ' + n + ' (number copied)'); return }
   var a = D.createElement('a'); a.href = 'tel:' + n; a.style.display = 'none'; D.body.appendChild(a); a.click(); setTimeout(function () { a.remove() }, 600);
 }
+function tidy() {
+  D.querySelectorAll('.bnd-row').forEach(function (r) {
+    var c = r.parentNode, i = 0; while (c && i < 8 && !c.querySelector('.azb-name')) { c = c.parentNode; i++ }
+    if (!c) return;
+    c.querySelectorAll('.azc-row,.azn-b,.azb-xbk,.azb-xch,.azb-xcl').forEach(function (x) { x.style.setProperty('display', 'none', 'important') });
+  });
+}
 function ensureCall() {
+  tidy();
   D.querySelectorAll('.bnd-row').forEach(function (r) {
     var p = r.parentNode; if (!p || p.querySelector('a[data-bnd="call"]')) return;
     var c = r.querySelector('[data-bnd="chat"]'), d = c ? dial(c.getAttribute('data-bnd-p')) : '', a = el('a', 'azb-btn', '\uD83D\uDCDE Call');
