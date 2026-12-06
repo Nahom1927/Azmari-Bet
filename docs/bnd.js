@@ -399,7 +399,7 @@ function ensureCall() {
   tidy();
   D.querySelectorAll('.bnd-row').forEach(function (r) {
     var p = r.parentNode; if (!p || p.querySelector('a[data-bnd="call"]')) return;
-    var c = r.querySelector('[data-bnd="chat"]'), d = c ? dial(c.getAttribute('data-bnd-p')) : '', a = el('a', 'azb-btn', '\uD83D\uDCDE Call');
+    var c = r.querySelector('[data-bnd="chat"],[data-aze="chat"]'), d = c ? dial(c.getAttribute('data-bnd-p') || c.getAttribute('data-aze-p')) : '', a = el('a', 'azb-btn', '\uD83D\uDCDE Call');
     a.setAttribute('data-bnd', 'call'); if (d) a.href = 'tel:' + d; p.appendChild(a);
   });
 }
