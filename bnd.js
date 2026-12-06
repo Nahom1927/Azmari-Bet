@@ -77,6 +77,7 @@ function dlab(s) { var d = new Date(s), n = new Date(), y = new Date(Date.now() 
 function tmShort(s) { try { return dayKey(s) === dayKey(new Date()) ? hm(s) : dlab(s) } catch (e) { return '' } }
 function toast(m) { var t = el('div', 'bnd-toast', m); D.body.appendChild(t); setTimeout(function () { t.remove() }, 3200) }
 function money(n) { return n == null ? '' : Number(n).toLocaleString() + ' ETB' }
+function dial(p) { var d = String(p || '').replace(/\D/g, '').slice(-9); return d.length === 9 ? '+251' + d : '' }
 function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') }
 function shell() {
   if (OV) OV.close();
@@ -100,7 +101,7 @@ async function openChat(o) {
   ttl.appendChild(tb); ttl.appendChild(ts); hd.appendChild(ib(P.back, 'Back', back)); hd.appendChild(avBox); hd.appendChild(ttl); hd.appendChild(callBtn);
   function head(name, sub, phone) {
     tb.textContent = name; ts.textContent = sub; avBox.textContent = ''; avBox.appendChild(ring(name, 34));
-    var dg = String(phone || '').replace(/[^\d+]/g, ''); if (dg.replace(/\D/g, '').length >= 7) { callBtn.href = 'tel:' + dg; callBtn.style.display = 'inline-flex' }
+    var dg = dial(phone); if (dg) { callBtn.href = 'tel:' + dg; callBtn.style.display = 'inline-flex' }
   }
   head(S.name, 'Band', S.phone);
 
@@ -262,7 +263,7 @@ D.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-bnd]'); if (!b) return;
   e.preventDefault(); e.stopPropagation();
   var k = b.getAttribute('data-bnd'), ph = b.getAttribute('data-bnd-p') || '';
-  if (k === 'call') { var dg = String(ph).replace(/[^\d+]/g, ''); if (dg.replace(/\D/g, '').length >= 7) location.href = 'tel:' + dg; else toast('No phone number for this band'); return }
+  if (k === 'call') { var dg = b.tagName === 'A' ? String(b.getAttribute('href') || '').replace(/^tel:/, '') : dial(ph); if (dg) location.href = 'tel:' + dg; else toast('No phone number for this band'); return }
   openChat({ bid: b.getAttribute('data-bnd-id'), title: b.getAttribute('data-bnd-t') || 'Band', phone: ph, tab: k === 'book' ? 'book' : 'chat' });
 }, true);
 setInterval(badges, 1500); setInterval(pollInbox, 4000); setTimeout(pollInbox, 1500);
