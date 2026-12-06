@@ -306,6 +306,12 @@ async function openGroup(o) {
 }
 
 fab = el('button', 'bnd-fab', '\uD83C\uDFB8'); fab.type = 'button'; fab.setAttribute('aria-label', 'Band messages'); fb = el('i', 'bnd-badge', '0'); fab.appendChild(fb); fab.onclick = openInbox; D.body.appendChild(fab);
+function isMob() { return !!window.Capacitor || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform)) }
+function callGo(n) {
+  if (!n) { toast('No phone number for this band'); return }
+  if (!isMob()) { try { navigator.clipboard.writeText(n) } catch (e) {} toast('Dial ' + n + ' (number copied)'); return }
+  var a = D.createElement('a'); a.href = 'tel:' + n; a.style.display = 'none'; D.body.appendChild(a); a.click(); setTimeout(function () { a.remove() }, 600);
+}
 function ensureCall() {
   D.querySelectorAll('.bnd-row').forEach(function (r) {
     var p = r.parentNode; if (!p || p.querySelector('a[data-bnd="call"]')) return;
@@ -328,6 +334,12 @@ async function pollInbox() {
 }
 D.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-bnd]'); if (!b) return;
+  if (b.getAttribute('data-bnd') === 'call') {
+    e.stopPropagation();
+    var cn = b.tagName === 'A' ? String(b.getAttribute('href') || '').replace(/^tel:/, '') : dial(b.getAttribute('data-bnd-p'));
+    if (b.tagName === 'A' && cn && isMob()) return;
+    e.preventDefault(); callGo(cn); return;
+  }
   e.preventDefault(); e.stopPropagation();
   var k = b.getAttribute('data-bnd'), ph = b.getAttribute('data-bnd-p') || '';
   if (k === 'group') { openGroup({ bid: b.getAttribute('data-bnd-id'), title: b.getAttribute('data-bnd-t') || 'Band' }); return }
