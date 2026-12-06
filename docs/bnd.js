@@ -57,6 +57,12 @@ var st = D.createElement('style'); st.id = 'bnd-css'; st.textContent = [
 '.bnd-badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ed4956;color:#fff;font:700 11px/20px system-ui,sans-serif;text-align:center;border:2px solid #fff;display:none}',
 '.bnd-toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:100001;background:#262626;color:#fff;padding:10px 18px;border-radius:22px;font:600 14px system-ui,sans-serif;max-width:88vw;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.4)}'
 ].join(''); D.head.appendChild(st);
+var st2 = D.createElement('style'); st2.id = 'bnd-css2'; st2.textContent = [
+'.azb-acts .bnd-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;flex:1 0 100%!important;width:100%!important;margin:0!important;padding:0!important}',
+'.azb-acts .bnd-row .aze-b.bnd-b{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;max-width:none!important;margin:0!important;padding:0 4px!important;box-sizing:border-box!important;border-radius:10px!important;font:600 13px/1 system-ui,sans-serif!important;white-space:nowrap!important;overflow:visible!important;letter-spacing:0!important;box-shadow:none!important;text-shadow:none!important;background:#fff!important;color:#262626!important;border:1px solid #dbdbdb!important}',
+'.azb-acts .bnd-row .aze-b.bnd-b[data-bnd="chat"]{background:linear-gradient(135deg,#6a5cff,#c13fb3)!important;color:#fff!important;border:0!important}',
+'.azb-acts:has(.bnd-row)>a[data-bnd="call"]{flex:1 0 100%!important;width:100%!important;height:38px!important;min-height:38px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;border-radius:12px!important}'
+].join(''); D.head.appendChild(st2);
 
 var AVC = ['#e1306c', '#6a5cff', '#f9a03f', '#1a9d57', '#0095f6', '#c13fb3'];
 function av(name, sz) { var n = String(name || '?').trim(), i = 0, k; for (k = 0; k < n.length; k++) i += n.charCodeAt(k); var a = el('span', 'bnd-av', (n.charAt(0) || '?').toUpperCase()); a.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;font-size:' + Math.round(sz * .42) + 'px;background:' + AVC[i % AVC.length]; return a }
