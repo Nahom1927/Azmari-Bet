@@ -367,7 +367,15 @@ function badges() {
     var i = b.querySelector('.aze-n'); if (i) { i.textContent = n; i.style.display = n ? 'inline-block' : 'none' }
   });
 }
+var IDD = 0;
+async function ensureId() {
+  if (IDD) return;
+  var id = await whoIs(ls('bnd_name'), ls('bnd_phone')); if (!id) return;
+  var h = await call('evx_hello', { p_name: id.n, p_phone: id.p });
+  if (!h.error) { IDD = 1; ls('bnd_name', id.n); ls('bnd_phone', id.p) }
+}
 async function pollInbox() {
+  await ensureId();
   var r = await rpc('bnd_inbox'); if (r.error || !Array.isArray(r.data)) { fab.style.display = 'none'; return }
   inb = r.data; var n = 0; inb.forEach(function (t) { n += t.unread || 0 });
   fab.style.display = inb.length ? 'flex' : 'none'; fb.textContent = n; fb.style.display = n ? 'block' : 'none';
