@@ -449,7 +449,7 @@ D.addEventListener('click', function (e) {
   var k = b.getAttribute('data-bnd'), ph = b.getAttribute('data-bnd-p') || '';
   if (k === 'group') { openGroup({ bid: b.getAttribute('data-bnd-id'), title: b.getAttribute('data-bnd-t') || 'Band' }); return }
   if (k === 'group') { var u = location.href.split('#')[0], tt = b.getAttribute('data-bnd-t') || 'Band'; if (navigator.share) { navigator.share({ title: tt, url: u }).catch(function () {}) } else { try { navigator.clipboard.writeText(u); toast('Link copied') } catch (x) { toast(u) } } return }
-  if (k === 'call') { var dg = b.tagName === 'A' ? String(b.getAttribute('href') || '').replace(/^tel:/, '') : dial(ph); if (dg) location.href = 'tel:' + dg; else toast('No phone number for this band'); return }
+  if (k === 'call') { var dg = b.tagName === 'A' ? String(b.getAttribute('href') || '').replace(/^tel:/, '') : dial(ph); if (!dg) { var cc = b.closest && b.closest('.azb-card'), ce = cc && cc.querySelector('[data-aze-p]'); dg = ce ? dial(ce.getAttribute('data-aze-p')) : '' } if (dg) location.href = 'tel:' + dg; else toast('No phone number for this band'); return }
   openChat({ bid: b.getAttribute('data-bnd-id'), title: b.getAttribute('data-bnd-t') || 'Band', phone: ph, tab: k === 'book' ? 'book' : 'chat' });
 }, true);
 setInterval(badges, 1500); setInterval(pollInbox, 4000); setTimeout(pollInbox, 1500);
