@@ -254,6 +254,57 @@ async function openInbox() {
   paint(); w.timers.push(setInterval(paint, 5000));
 }
 
+async function openGroup(o) {
+  var w = shell(), S = { bid: o.bid, name: o.title || 'Band', owner: false, cnt: -1, err: 0 };
+  var hd = el('div', 'bnd-hd'), avBox = el('span'), ttl = el('div', 'bnd-ttl'), tb = el('b', null, S.name), ts = el('small', null, 'Group room \u00B7 public to this band');
+  ttl.appendChild(tb); ttl.appendChild(ts); avBox.appendChild(ring(S.name, 34));
+  hd.appendChild(ib(P.back, 'Back', w.close)); hd.appendChild(avBox); hd.appendChild(ttl);
+  var note = el('div', 'bnd-note', 'Group room: everyone who opens this band can read these messages. Private chats are separate.');
+  var msgs = el('div', 'bnd-msgs'), comp = el('div', 'bnd-comp'), body = el('div', 'bnd-body'), ta = el('textarea', 'bnd-ta'), sd = el('button', 'bnd-sendbtn', 'Send');
+  ta.rows = 1; ta.placeholder = 'Message...'; sd.type = 'button'; sd.disabled = true; comp.appendChild(ta); comp.appendChild(sd);
+  body.appendChild(msgs); body.appendChild(comp); w.pn.appendChild(hd); w.pn.appendChild(note); w.pn.appendChild(body);
+  ta.oninput = function () { sd.disabled = !ta.value.trim(); ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 110) + 'px' };
+  function paint(L) {
+    var sig = L.map(function (m) { return m.id }).join(',') + '|' + S.owner;
+    if (msgs._sig === sig) return;
+    var near = !msgs._sig || msgs.scrollHeight - msgs.scrollTop - msgs.clientHeight < 80; msgs._sig = sig; msgs.textContent = '';
+    if (!L.length) { var em = el('div', 'bnd-empty'); em.appendChild(el('div', 'big', '\uD83D\uDC65')); em.appendChild(el('b', null, 'Be the first to say something.')); msgs.appendChild(em) }
+    var prev = 0;
+    L.forEach(function (m) {
+      var at = new Date(m.at).getTime();
+      if (!prev || at - prev > 36e5 || dayKey(at) !== dayKey(prev)) msgs.appendChild(el('div', 'bnd-sep', dlab(m.at) + ' ' + hm(m.at)));
+      prev = at;
+      var row = el('div', 'bnd-m ' + (m.mine ? 'me' : 'them')), bb = el('div', 'bnd-b');
+      if (!m.mine) { var nm = el('div', null, (m.name || 'Guest') + (m.is_owner ? ' \u00B7 Band' : '')); nm.style.cssText = 'font-size:11px;font-weight:700;opacity:.7;margin-bottom:2px'; bb.appendChild(nm) }
+      bb.appendChild(D.createTextNode(m.body || '')); row.appendChild(bb);
+      if (m.mine || S.owner) {
+        var dl = el('button', 'bnd-st', 'Delete'); dl.type = 'button'; dl.style.cssText = 'border:0;background:none;cursor:pointer;margin:0';
+        dl.onclick = async function () { if (!window.confirm('Delete this message?')) return; var d = await rpc('bnd_group_delete', { p_id: m.id }); if (d.error) toast(d.error.message || 'Failed'); load() };
+        row.appendChild(dl);
+      }
+      msgs.appendChild(row);
+    });
+    if (near) msgs.scrollTop = msgs.scrollHeight;
+  }
+  async function load() {
+    var r = await rpc('bnd_group_list', { p_band: S.bid, p_limit: 150 });
+    if (r.error || !Array.isArray(r.data)) { if (!S.err) { S.err = 1; msgs._sig = ''; msgs.textContent = ''; msgs.appendChild(el('div', 'bnd-empty', (r.error && r.error.message) || 'Could not load the group')) } return }
+    S.err = 0; var c = 0; r.data.forEach(function (m) { if (!m.mine) c++ }); if (S.cnt >= 0 && c > S.cnt) ding(); S.cnt = c; paint(r.data);
+  }
+  async function send() {
+    var b = ta.value.trim(); if (!b) return; sd.disabled = true; ta.value = ''; ta.style.height = 'auto';
+    var tmp = el('div', 'bnd-m me'), tbb = el('div', 'bnd-b', b); tbb.style.opacity = '.6'; tmp.appendChild(tbb); msgs.appendChild(tmp); msgs.scrollTop = msgs.scrollHeight;
+    var r = await rpc('bnd_group_send', { p_band: S.bid, p_body: b });
+    tmp.remove(); if (r.error) { ta.value = b; sd.disabled = false; toast(r.error.message || 'Not sent'); return } load();
+  }
+  sd.onclick = send; ta.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } };
+  var rb = await rpc('bnd_band', { p_band: S.bid });
+  if (rb.error) { toast(rb.error.message || 'Band not found'); w.close(); return }
+  S.owner = !!rb.data.is_owner; S.name = rb.data.name || S.name; tb.textContent = S.name; avBox.textContent = ''; avBox.appendChild(ring(S.name, 34));
+  if (S.owner) ts.textContent = 'Group room \u00B7 you moderate';
+  load(); w.timers.push(setInterval(load, 4000));
+}
+
 fab = el('button', 'bnd-fab', '\uD83C\uDFB8'); fab.type = 'button'; fab.setAttribute('aria-label', 'Band messages'); fb = el('i', 'bnd-badge', '0'); fab.appendChild(fb); fab.onclick = openInbox; D.body.appendChild(fab);
 function ensureCall() {
   D.querySelectorAll('.bnd-row').forEach(function (r) {
@@ -279,6 +330,7 @@ D.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-bnd]'); if (!b) return;
   e.preventDefault(); e.stopPropagation();
   var k = b.getAttribute('data-bnd'), ph = b.getAttribute('data-bnd-p') || '';
+  if (k === 'group') { openGroup({ bid: b.getAttribute('data-bnd-id'), title: b.getAttribute('data-bnd-t') || 'Band' }); return }
   if (k === 'group') { var u = location.href.split('#')[0], tt = b.getAttribute('data-bnd-t') || 'Band'; if (navigator.share) { navigator.share({ title: tt, url: u }).catch(function () {}) } else { try { navigator.clipboard.writeText(u); toast('Link copied') } catch (x) { toast(u) } } return }
   if (k === 'call') { var dg = b.tagName === 'A' ? String(b.getAttribute('href') || '').replace(/^tel:/, '') : dial(ph); if (dg) location.href = 'tel:' + dg; else toast('No phone number for this band'); return }
   openChat({ bid: b.getAttribute('data-bnd-id'), title: b.getAttribute('data-bnd-t') || 'Band', phone: ph, tab: k === 'book' ? 'book' : 'chat' });
