@@ -370,7 +370,7 @@
     '.evx-card .bot{padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}',
     '.evx-chip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--bub)}.evx-chip.pending{background:#fff3cd;color:#7a5a00}.evx-chip.accepted{background:#d6f5e3;color:#0d6b38}.evx-chip.declined,.evx-chip.cancelled{background:#fde0e2;color:#a3202b}',
     '.evx-code{font:700 18px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;padding:8px 12px;border:2px dashed var(--ok);border-radius:10px;color:var(--ok)}',
-    '.evx-act{display:flex;gap:8px;width:100%}.evx-act button{flex:1;min-height:40px;border:0;border-radius:10px;font-weight:700;cursor:pointer;background:var(--bub);color:var(--tx)}.evx-act .ok{background:var(--ok);color:#fff}.evx-act .no{background:var(--rd);color:#fff}',
+    '.evx-act{display:flex;gap:8px;width:100%}.evx-act button{flex:1;min-height:40px;border:0;border-radius:10px;font-weight:700;cursor:pointer;background:var(--bub);color:var(--tx)}.evx-act .ok{background:var(--ok);color:#fff}.evx-act .no{background:var(--rd);color:#fff}.evx-act .cx{flex:0 0 auto;min-height:30px;padding:0 12px;font-size:12px;background:transparent;color:var(--rd);border:1px solid var(--rd);margin-left:auto}.evx-comp{flex:none;position:relative;z-index:5}',
     '.evx-comp{display:flex;align-items:flex-end;gap:8px;padding:8px 12px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ln);background:var(--bg)}',
     '.evx-ta{flex:1;min-width:0;resize:none;border:1px solid var(--ln);border-radius:22px;padding:10px 16px;font-family:inherit;font-size:16px;line-height:1.3;background:var(--bg);color:var(--tx);outline:none;max-height:110px}.evx-ta:focus{border-color:var(--mu)}',
     '.evx-sendbtn{border:0;background:none;color:var(--ac);font-weight:700;font-size:15px;min-height:44px;padding:0 6px;cursor:pointer}.evx-sendbtn:disabled{opacity:.35;cursor:default}',
@@ -530,7 +530,7 @@
       act.appendChild(btn('ok', t('accept'), function () { decide(b.id, 'accepted', again); }));
       act.appendChild(btn('no', t('decline'), function () { decide(b.id, 'declined', again); }));
     } else if ((b.status === 'pending' || b.status === 'accepted') && ctx.role === 'visitor') {
-      act.appendChild(btn('no', t('cancel_res'), function () { decide(b.id, 'cancelled', again); }));
+      act.appendChild(btn('no cx', t('cancel_res'), function () { decide(b.id, 'cancelled', again); }));
     }
     if (act.firstChild) bot.appendChild(act);
     card.appendChild(bot); return card;
