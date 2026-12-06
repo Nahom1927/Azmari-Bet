@@ -9,6 +9,7 @@ var P = { back: 'M15 18l-6-6 6-6', close: 'M18 6L6 18M6 6l12 12', phone: 'M22 16
 var DARK = '--bg:#000;--bg2:#121212;--tx:#f5f5f5;--mu:#a8a8a8;--ln:#262626;--bub:#262626;--ac:#4cb5f9;--ok:#3ecf7a;--wa:#f5b942';
 var st = D.createElement('style'); st.id = 'bnd-css'; st.textContent = [
 '.azn-fab{display:none!important}',
+'.bnd-b[data-bnd="chat"]{border:0;color:#fff;background:linear-gradient(135deg,#6a5cff,#c13fb3)}',
 '.bnd-ov{--bg:#fff;--bg2:#fafafa;--tx:#262626;--mu:#737373;--ln:#dbdbdb;--bub:#efefef;--ac:#0095f6;--rd:#ed4956;--ok:#1a9d57;--wa:#c27a00;position:fixed;inset:0;z-index:99999;display:flex;justify-content:center;background:var(--bg);color:var(--tx);font:15px/1.35 -apple-system,system-ui,"Segoe UI",sans-serif}',
 '@media (min-width:860px){.bnd-ov{background:rgba(0,0,0,.55);align-items:center}.bnd-pane{height:min(92vh,780px)!important;border-radius:16px;overflow:hidden}}',
 ':root[data-theme="dark"] .bnd-ov{' + DARK + '}',
@@ -263,6 +264,7 @@ D.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-bnd]'); if (!b) return;
   e.preventDefault(); e.stopPropagation();
   var k = b.getAttribute('data-bnd'), ph = b.getAttribute('data-bnd-p') || '';
+  if (k === 'group') { var u = location.href.split('#')[0], tt = b.getAttribute('data-bnd-t') || 'Band'; if (navigator.share) { navigator.share({ title: tt, url: u }).catch(function () {}) } else { try { navigator.clipboard.writeText(u); toast('Link copied') } catch (x) { toast(u) } } return }
   if (k === 'call') { var dg = b.tagName === 'A' ? String(b.getAttribute('href') || '').replace(/^tel:/, '') : dial(ph); if (dg) location.href = 'tel:' + dg; else toast('No phone number for this band'); return }
   openChat({ bid: b.getAttribute('data-bnd-id'), title: b.getAttribute('data-bnd-t') || 'Band', phone: ph, tab: k === 'book' ? 'book' : 'chat' });
 }, true);
