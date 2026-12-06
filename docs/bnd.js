@@ -466,3 +466,57 @@ D.addEventListener('click', function (e) {
 setInterval(badges, 1500); setInterval(pollInbox, 4000); setTimeout(pollInbox, 1500);
 D.addEventListener('visibilitychange', function () { if (!D.hidden) pollInbox() }); window.addEventListener('focus', pollInbox);
 } catch (e) { console.error('bnd', e) } })();
+
+;(function () {
+  var D = document, cache = {}, failAt = {}, busy = {};
+  function dial9(p) { var d = String(p || '').replace(/\D/g, '').slice(-9); return d.length === 9 ? '+251' + d : '' }
+  function client() {
+    if (window.azSupabase && window.azSupabase.rpc) return window.azSupabase;
+    if (window.azSb && window.azSb.rpc) return window.azSb;
+    for (var k in window) { try { var o = window[k]; if (o && o.rpc && o.auth) return o } catch (e) {} }
+    return null;
+  }
+  function say(m) {
+    var t = D.createElement('div'); t.textContent = m;
+    t.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:100000;background:#071a2e;color:#e8f6ff;border:1px solid #00d5ff;border-radius:14px;padding:10px 16px;font:600 14px system-ui;max-width:85%;text-align:center';
+    D.body.appendChild(t); setTimeout(function () { t.remove() }, 3500);
+  }
+  async function lookup(id) {
+    if (cache[id]) return { n: cache[id] };
+    var c = client(); if (!c) return { n: '', e: 'not connected yet, try again' };
+    try {
+      var r = await c.rpc('bnd_call_number', { p_id: id });
+      if (r.error) return { n: '', e: r.error.message || 'lookup error' };
+      var n = dial9(r.data); if (n) cache[id] = n;
+      return { n: n, e: n ? '' : 'no number saved on this post' };
+    } catch (x) { return { n: '', e: String((x && x.message) || x) } }
+  }
+  function fix() {
+    D.querySelectorAll('.bnd-row').forEach(function (r) {
+      var p = r.parentNode, c = r.querySelector('[data-aze-id]'); if (!p || !c) return;
+      var id = c.getAttribute('data-aze-id'); if (!id) return;
+      var a = p.querySelector('a[data-bcall]'), old = p.querySelector('a[data-bnd="call"]');
+      if (!a) {
+        a = D.createElement('a'); a.className = old ? old.className : 'azb-btn';
+        a.setAttribute('data-bcall', id); a.textContent = '\uD83D\uDCDE Call';
+        var f = dial9(c.getAttribute('data-aze-p')); if (f) a.setAttribute('href', 'tel:' + f);
+        p.appendChild(a);
+      }
+      if (old) old.style.setProperty('display', 'none', 'important');
+      if (!a.getAttribute('href') && !busy[id] && (!failAt[id] || Date.now() - failAt[id] > 15000)) {
+        busy[id] = 1;
+        lookup(id).then(function (res) { busy[id] = 0; if (res.n) a.setAttribute('href', 'tel:' + res.n); else failAt[id] = Date.now() });
+      }
+    });
+  }
+  D.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-bcall]'); if (!a) return;
+    e.stopPropagation();
+    if (a.getAttribute('href')) return;
+    e.preventDefault();
+    lookup(a.getAttribute('data-bcall')).then(function (res) {
+      if (res.n) { a.setAttribute('href', 'tel:' + res.n); location.href = 'tel:' + res.n } else say('Cannot call: ' + (res.e || 'no number'));
+    });
+  }, true);
+  setInterval(fix, 1500); setTimeout(fix, 500);
+})();
