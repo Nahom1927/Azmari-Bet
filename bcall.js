@@ -62,3 +62,14 @@
   }, true);
   setInterval(fix, 1500); setTimeout(fix, 500);
 })();
+
+;(function () {
+  function hideInbox() {
+    document.querySelectorAll('button,a,div').forEach(function (n) {
+      if (n.children.length > 3) return;
+      var t = (n.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+      if (t === 'my booking inbox' || t === '\u{1F4E5} my booking inbox') n.style.setProperty('display', 'none', 'important');
+    });
+  }
+  setInterval(hideInbox, 700); setTimeout(hideInbox, 200);
+})();
