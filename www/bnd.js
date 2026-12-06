@@ -371,7 +371,7 @@ async function openGroup(o) {
 fab = el('button', 'bnd-fab', '\uD83C\uDFB8'); fab.type = 'button'; fab.setAttribute('aria-label', 'Band messages'); fb = el('i', 'bnd-badge', '0'); fab.appendChild(fb); fab.onclick = openInbox; D.body.appendChild(fab);
 function isMob() { return !!window.Capacitor || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform)) }
 function callGo(n) {
-  if (!n) { toast('No phone number for this band'); return }
+  if (!n) { void 0; return }
   if (!isMob()) { try { navigator.clipboard.writeText(n) } catch (e) {} toast('Dial ' + n + ' (number copied)'); return }
   var a = D.createElement('a'); a.href = 'tel:' + n; a.style.display = 'none'; D.body.appendChild(a); a.click(); setTimeout(function () { a.remove() }, 600);
 }
@@ -450,7 +450,7 @@ async function pollInbox() {
 }
 D.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-bnd]'); if (!b) return;
-  if (b.getAttribute('data-bnd') === 'call') {
+  if (b.getAttribute('data-bnd') === 'call') { return; /*bnd-nocall*/
     e.stopPropagation();
     var cn = b.tagName === 'A' ? String(b.getAttribute('href') || '').replace(/^tel:/, '') : dial(b.getAttribute('data-bnd-p'));
     if (b.tagName === 'A' && cn && isMob()) return;
@@ -460,7 +460,7 @@ D.addEventListener('click', function (e) {
   var k = b.getAttribute('data-bnd'), ph = b.getAttribute('data-bnd-p') || '';
   if (k === 'group') { openGroup({ bid: b.getAttribute('data-bnd-id'), title: b.getAttribute('data-bnd-t') || 'Band' }); return }
   if (k === 'group') { var u = location.href.split('#')[0], tt = b.getAttribute('data-bnd-t') || 'Band'; if (navigator.share) { navigator.share({ title: tt, url: u }).catch(function () {}) } else { try { navigator.clipboard.writeText(u); toast('Link copied') } catch (x) { toast(u) } } return }
-  if (k === 'call') { var dg = b.tagName === 'A' ? String(b.getAttribute('href') || '').replace(/^tel:/, '') : dial(ph); if (!dg) { var cc = b.closest && b.closest('.azb-card'), ce = cc && cc.querySelector('[data-aze-p]'); dg = ce ? dial(ce.getAttribute('data-aze-p')) : '' } if (dg) location.href = 'tel:' + dg; else toast('No phone number for this band'); return }
+  if (k === 'call') { var dg = b.tagName === 'A' ? String(b.getAttribute('href') || '').replace(/^tel:/, '') : dial(ph); if (!dg) { var cc = b.closest && b.closest('.azb-card'), ce = cc && cc.querySelector('[data-aze-p]'); dg = ce ? dial(ce.getAttribute('data-aze-p')) : '' } if (dg) location.href = 'tel:' + dg; else void 0; return }
   openChat({ bid: b.getAttribute('data-bnd-id'), title: b.getAttribute('data-bnd-t') || 'Band', phone: ph, tab: k === 'book' ? 'book' : 'chat' });
 }, true);
 setInterval(badges, 1500); setInterval(pollInbox, 4000); setTimeout(pollInbox, 1500);
