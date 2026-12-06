@@ -89,10 +89,10 @@ async function openChat(o) {
     toast('Request sent'); form.style.display = 'none'; fp.value = ''; fn.value = ''; fm.value = ''; load();
   };
   async function sendText() {
-    var b = ip.value.trim(); if (!b) return; sd.disabled = true;
+    var b = ip.value.trim(); if (!b) return; sd.disabled = true; ip.value = ''; var tmp = el('div', 'bnd-m me'), tb = el('div', 'bnd-bb', b); tb.style.opacity = '.6'; tb.appendChild(el('div', 'bnd-t', '\u23F3 sending')); tmp.appendChild(tb); msgs.appendChild(tmp); msgs.scrollTop = msgs.scrollHeight;
     var r = await rpc('bnd_send', { p_band: S.bid, p_thread: S.tid, p_kind: 'text', p_body: b, p_date: null, p_time: null, p_place: null, p_type: null, p_price: null, p_note: null });
-    sd.disabled = false; if (r.error) { fail(r.error); return }
-    if (r.data && r.data.thread) S.tid = r.data.thread; ip.value = ''; load();
+    sd.disabled = false; if (r.error) { tmp.remove(); ip.value = b; fail(r.error); return }
+    if (r.data && r.data.thread) S.tid = r.data.thread; tmp.remove(); load();
   }
   sd.onclick = sendText; ip.onkeydown = function (e) { if (e.key === 'Enter') sendText() };
 
@@ -144,7 +144,7 @@ async function openChat(o) {
   async function load() {
     if (!S.tid && S.bid) { var ri = await rpc('bnd_inbox'); if (!ri.error && Array.isArray(ri.data)) ri.data.forEach(function (t) { if (t.band_key === S.bid) S.tid = t.id }) }
     if (!S.tid) { paintMsgs([]); return }
-    var r = await rpc('bnd_thread', { p_thread: S.tid }); if (r.error || !r.data) return;
+    var r = await rpc('bnd_thread', { p_thread: S.tid }); if (r.error || !r.data) { if (r.error && !msgs._err) { msgs._err = 1; msgs._sig = ''; msgs.textContent = ''; msgs.appendChild(el('div', 'bnd-mu', r.error.message || 'Could not load the chat')); if (/log in to your account/i.test(r.error.message || '')) idb.style.display = 'flex' } return } msgs._err = 0;
     var d = r.data; S.role = d.role; S.bid = d.thread.band_key; S.booked = d.band.booked_dates || []; S.open = d.band.open;
     ti.textContent = d.role === 'owner' ? d.thread.title + ' \u00B7 ' + (d.thread.client_name || 'Client') : d.thread.title;
     sb.textContent = d.role === 'owner' ? 'Client chat' : 'Chat with the band';
@@ -192,7 +192,7 @@ async function pollInbox() {
   var r = await rpc('bnd_inbox'); if (r.error || !Array.isArray(r.data)) { fab.style.display = 'none'; return }
   inb = r.data; var n = 0; inb.forEach(function (t) { n += t.unread || 0 });
   fab.style.display = inb.length ? 'flex' : 'none'; fb.textContent = n; fb.style.display = n ? 'block' : 'none';
-  if (tot >= 0 && n > tot) ding(); tot = n; badges();
+  if (tot >= 0 && n > tot) ding(); tot = n; badges(); try { D.title = (n ? '(' + n + ') ' : '') + D.title.replace(/^\(\d+\)\s*/, '') } catch (e) {}
 }
 D.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-bnd]'); if (!b) return;
@@ -201,5 +201,5 @@ D.addEventListener('click', function (e) {
   if (k === 'call') { var dg = String(b.getAttribute('data-bnd-p') || '').replace(/[^\d+]/g, ''); if (dg.replace(/\D/g, '').length >= 7) location.href = 'tel:' + dg; else toast('No phone number for this band'); return }
   openChat({ bid: b.getAttribute('data-bnd-id'), title: b.getAttribute('data-bnd-t') || 'Band', tab: k === 'book' ? 'book' : '' });
 }, true);
-setInterval(badges, 1500); setInterval(pollInbox, 8000); setTimeout(pollInbox, 2000);
+setInterval(badges, 1500); setInterval(pollInbox, 4000); setTimeout(pollInbox, 1500); D.addEventListener('visibilitychange', function () { if (!D.hidden) pollInbox() }); window.addEventListener('focus', pollInbox);
 } catch (e) { console.error('bnd', e) } })();
