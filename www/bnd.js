@@ -101,6 +101,7 @@ async function rpc(fn, args) {
 }
 async function whoIs(n, p) {
   var dig = function (x) { return String(x || '').replace(/\D/g, '') };
+  try { var ac = JSON.parse(localStorage.getItem('acct') || 'null'); if (ac && dig(ac.phone).length >= 9) return { n: String(ac.name || n || 'Client'), p: String(ac.phone) } } catch (e) {}
   if (n && dig(p).length >= 9) return { n: n, p: p };
   var nm = n || '', ph = p || '';
   try {
