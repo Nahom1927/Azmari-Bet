@@ -70,6 +70,21 @@ var st3 = D.createElement('style'); st3.id = 'bnd-css3'; st3.textContent = [
 ].join(''); D.head.appendChild(st3);
 var st4 = D.createElement('style'); st4.id = 'bnd-css4'; st4.textContent = 'html body #azb-ibx-btn{display:none!important}'; D.head.appendChild(st4);
 
+var st5 = D.createElement('style'); st5.id = 'bnd-css5'; st5.textContent = [
+'.bnd-ov.bnd-ov.bnd-ov.bnd-ov{--bg:#06101d;--bg2:#0a1c33;--tx:#e8f6ff;--mu:#7fa8c4;--ln:#123a63;--bub:#0e2742;--ac:#19e3ff;--rd:#ff4d6d;--ok:#19e3a0;--wa:#f5b942}',
+'@media (min-width:860px){.bnd-ov.bnd-ov.bnd-ov.bnd-ov{background:rgba(0,8,20,.7)}}',
+'.bnd-ov .bnd-m.me .bnd-b,.bnd-ov .bnd-tabs button.on,.bnd-ov .bnd-cta,.azb-acts .bnd-row .aze-b.bnd-b[data-bnd="chat"]{background:linear-gradient(135deg,#00c8ff,#1f5cff)!important;color:#fff!important}',
+'.bnd-ring{background:linear-gradient(45deg,#19e3ff,#1f5cff 55%,#0a2a6b)!important}',
+'.bnd-ov .bnd-av{background:linear-gradient(135deg,#0a3d91,#1e90ff)!important}',
+'.bnd-fab{background:#071a2e!important;border:2px solid #00d5ff!important;color:#7fe9ff!important;box-shadow:0 0 16px rgba(0,213,255,.55)!important}',
+'.bnd-badge{background:#00d5ff!important;color:#00121a!important;border-color:#071a2e!important}',
+'.bnd-ov .bnd-dot{background:#00d5ff;color:#00121a}',
+'.bnd-ov .bnd-code{color:#19e3ff;border-color:#19e3ff}',
+'.bnd-toast{background:#071a2e!important;border:1px solid #00d5ff;color:#e8f6ff!important}',
+'.bnd-pop{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(92vw,420px);z-index:100002;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#071a2e;color:#e8f6ff;border:1.5px solid #00d5ff;border-radius:16px;box-shadow:0 0 18px rgba(0,213,255,.5);text-align:left;cursor:pointer;font:14px system-ui,sans-serif;animation:bndpop .25s ease-out}',
+'.bnd-ptx{flex:1;min-width:0}.bnd-ptx b,.bnd-ptx span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bnd-ptx span{color:#7fe9ff;font-size:13px}',
+'@keyframes bndpop{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}'
+].join(''); D.head.appendChild(st5);
 var AVC = ['#e1306c', '#6a5cff', '#f9a03f', '#1a9d57', '#0095f6', '#c13fb3'];
 function av(name, sz) { var n = String(name || '?').trim(), i = 0, k; for (k = 0; k < n.length; k++) i += n.charCodeAt(k); var a = el('span', 'bnd-av', (n.charAt(0) || '?').toUpperCase()); a.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;font-size:' + Math.round(sz * .42) + 'px;background:' + AVC[i % AVC.length]; return a }
 function ring(name, sz) { var r = el('span', 'bnd-ring'); r.appendChild(av(name, sz)); return r }
@@ -387,11 +402,24 @@ async function ensureId() {
   var h = await call('evx_hello', { p_name: id.n, p_phone: id.p });
   if (!h.error) { IDD = 1; ls('bnd_name', id.n); ls('bnd_phone', id.p) }
 }
+var PREV = null;
+function showPop(t) {
+  var old = D.querySelector('.bnd-pop'); if (old) old.remove();
+  var owner = t.role === 'owner', name = owner ? (t.peer || 'Client') : t.title, p = el('button', 'bnd-pop'), tx = el('div', 'bnd-ptx');
+  p.type = 'button'; p.appendChild(ring(name, 38)); tx.appendChild(el('b', null, name)); tx.appendChild(el('span', null, t.last || 'New message')); p.appendChild(tx);
+  p.onclick = function () { p.remove(); openChat({ tid: t.id, bid: t.band_key, title: t.title, fromInbox: true }) };
+  D.body.appendChild(p); setTimeout(function () { p.remove() }, 7000);
+}
+function popNew() {
+  var cur = {}; inb.forEach(function (t) { cur[t.id] = t.unread || 0 });
+  if (PREV) inb.forEach(function (t) { if ((t.unread || 0) > (PREV[t.id] || 0) && !OV) showPop(t) });
+  PREV = cur;
+}
 async function pollInbox() {
   await ensureId();
   var r = await rpc('bnd_inbox'); if (r.error || !Array.isArray(r.data)) { fab.style.display = 'none'; return }
   inb = r.data; var n = 0; inb.forEach(function (t) { n += t.unread || 0 });
-  fab.style.display = inb.length ? 'flex' : 'none'; fb.textContent = n; fb.style.display = n ? 'block' : 'none';
+  var pend = 0; inb.forEach(function (t) { if (t.role === 'owner') pend += t.pending || 0 }); fab.style.display = (n > 0 || pend > 0) ? 'flex' : 'none'; popNew(); fb.textContent = n; fb.style.display = n ? 'block' : 'none';
   if (tot >= 0 && n > tot) ding(); tot = n; badges(); try { D.title = (n ? '(' + n + ') ' : '') + D.title.replace(/^\(\d+\)\s*/, '') } catch (e) {}
 }
 D.addEventListener('click', function (e) {
