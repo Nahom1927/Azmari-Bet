@@ -87,6 +87,17 @@ var st5 = D.createElement('style'); st5.id = 'bnd-css5'; st5.textContent = [
 ].join(''); D.head.appendChild(st5);
 var stAz = D.createElement('style'); stAz.id = 'bnd-aze'; stAz.textContent = '.azb-acts .bnd-row .aze-b.bnd-b[data-aze="chat"]{background:linear-gradient(135deg,#00c8ff,#1f5cff)!important;color:#fff!important;border:0!important}'; D.head.appendChild(stAz);
 var stC = D.createElement('style'); stC.id = 'bnd-circle'; stC.textContent = '.aze-n{min-width:20px!important;height:20px!important;padding:0 4px!important;border-radius:999px!important;line-height:20px!important;font-size:11px!important;box-shadow:0 0 0 2px #071a2e!important}.bnd-fab{display:none!important}'; D.head.appendChild(stC);
+var stP = D.createElement('style'); stP.id = 'bnd-prof'; stP.textContent = '.bnd-pf{position:fixed;inset:0;z-index:99999;background:rgba(3,10,20,.82);display:flex;align-items:center;justify-content:center;padding:20px}.bnd-pf>div{background:#071a2e;border:1px solid #00d5ff;border-radius:18px;padding:22px;max-width:320px;width:100%;text-align:center;color:#e8f6ff;box-shadow:0 0 24px rgba(0,213,255,.35)}.bnd-pf .pp{width:120px;height:120px;border-radius:50%;margin:0 auto 12px;overflow:hidden;background:#0d2a44;display:flex;align-items:center;justify-content:center;font-size:44px;border:2px solid #00d5ff}.bnd-pf .pp img{width:100%;height:100%;object-fit:cover}.bnd-pf b{display:block;font-size:18px;margin-bottom:14px}.bnd-pf button{border:0;border-radius:12px;min-height:40px;padding:0 22px;font-weight:700;background:linear-gradient(135deg,#00c8ff,#1f5cff);color:#fff;cursor:pointer}'; D.head.appendChild(stP);
+D.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('button.av[data-act="prof"]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+  var nm = b.getAttribute('data-v') || '', im = b.querySelector('img'), ov = D.createElement('div'), card = D.createElement('div'), pp = D.createElement('div'), nb = D.createElement('b'), cl = D.createElement('button');
+  ov.className = 'bnd-pf'; pp.className = 'pp';
+  if (im && im.src) { var i2 = D.createElement('img'); i2.src = im.src; i2.alt = ''; pp.appendChild(i2) } else { pp.textContent = (nm.charAt(0) || '?').toUpperCase() }
+  nb.textContent = nm; cl.type = 'button'; cl.textContent = 'Close';
+  cl.onclick = function () { ov.remove() }; ov.onclick = function (ev) { if (ev.target === ov) ov.remove() };
+  card.appendChild(pp); card.appendChild(nb); card.appendChild(cl); ov.appendChild(card); D.body.appendChild(ov);
+}, true);
 var AVC = ['#e1306c', '#6a5cff', '#f9a03f', '#1a9d57', '#0095f6', '#c13fb3'];
 function av(name, sz) { var n = String(name || '?').trim(), i = 0, k; for (k = 0; k < n.length; k++) i += n.charCodeAt(k); var a = el('span', 'bnd-av', (n.charAt(0) || '?').toUpperCase()); a.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;font-size:' + Math.round(sz * .42) + 'px;background:' + AVC[i % AVC.length]; return a }
 function ring(name, sz) { var r = el('span', 'bnd-ring'); r.appendChild(av(name, sz)); return r }
