@@ -353,7 +353,19 @@ function tidy() {
     c.querySelectorAll('.azc-row,.azn-b,.azb-xbk,.azb-xch,.azb-xcl').forEach(function (x) { x.style.setProperty('display', 'none', 'important') });
   });
 }
+function hideOld() {
+  try {
+    D.querySelectorAll('#azb-ibx-btn,button,a,[role="button"],div,span').forEach(function (x) {
+      if (x.children.length > 3 || x.getAttribute('data-bnd-hid')) return;
+      var t = (x.textContent || '').replace(/[^a-z ]/gi, '').trim().toLowerCase();
+      if (t === 'my booking inbox' || x.id === 'azb-ibx-btn') {
+        var h = x.closest('button,a,[role="button"]') || x; h.style.setProperty('display', 'none', 'important'); x.setAttribute('data-bnd-hid', '1');
+      }
+    });
+  } catch (e) {}
+}
 function ensureCall() {
+  hideOld();
   tidy();
   D.querySelectorAll('.bnd-row').forEach(function (r) {
     var p = r.parentNode; if (!p || p.querySelector('a[data-bnd="call"]')) return;
