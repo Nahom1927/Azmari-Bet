@@ -835,7 +835,22 @@
     openEvent({ title: (b.getAttribute('data-aze-t') || '').trim(), phone: b.getAttribute('data-aze-p') || '', id: b.getAttribute('data-aze-id') || '' }, b.getAttribute('data-aze'));
   }, true);
 
-  function badges() {
+  var POPN = -1, st9 = D.createElement('style'); st9.id = 'evx-neon'; st9.textContent = [
+'.evx-ov.evx-ov.evx-ov.evx-ov{--bg:#06101d;--bg2:#0a1c33;--tx:#e8f6ff;--mu:#7fa8c4;--ln:#123a63;--bub:#0e2742;--ac:#19e3ff;--rd:#ff4d6d;--ok:#19e3a0;--wa:#f5b942}',
+'.evx-fab{background:#071a2e!important;border:2px solid #00d5ff!important;color:#7fe9ff!important;box-shadow:0 0 16px rgba(0,213,255,.55)!important}',
+'.evx-badge{background:#00d5ff!important;color:#00121a!important;border-color:#071a2e!important}',
+'.evx-pop{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(92vw,420px);z-index:100002;display:block;padding:12px 16px;background:#071a2e;color:#e8f6ff;border:1.5px solid #00d5ff;border-radius:16px;box-shadow:0 0 18px rgba(0,213,255,.5);text-align:left;cursor:pointer;font:600 14px system-ui,sans-serif}'
+].join(''); D.head.appendChild(st9);
+function evxPop(n) {
+  if (POPN >= 0 && n > POPN && !isOpen()) {
+    var old = D.querySelector('.evx-pop'); if (old) old.remove();
+    var p = el('button', 'evx-pop', '\uD83D\uDCAC New event message'); p.type = 'button';
+    p.onclick = function () { p.remove(); openInbox() };
+    D.body.appendChild(p); setTimeout(function () { p.remove() }, 7000);
+  }
+  POPN = n;
+}
+function badges() {
     var map = {}; S.inbox.forEach(function (x) { if (x.role === 'visitor' && x.unread) { var k = String(x.title || '').trim().toLowerCase(); map[k] = (map[k] || 0) + x.unread; } });
     Array.prototype.forEach.call(D.querySelectorAll('[data-aze="chat"]'), function (b) {
       var i = b.querySelector('.aze-n'); if (!i) return; var n = map[(b.getAttribute('data-aze-t') || '').trim().toLowerCase()] || 0;
@@ -846,8 +861,8 @@
     if (!S.fab) {
       S.fab = btn('evx-fab', null, openInbox, t('messages')); S.fab.appendChild(icon(P.plane)); S.fabN = el('i', 'evx-badge'); S.fabN.style.display = 'none'; S.fab.appendChild(S.fabN); D.body.appendChild(S.fab);
     }
-    S.fab.style.display = acct() && S.hasInbox && !isOpen() ? 'flex' : 'none';
-    var n = Math.max(S.pulseN, 0); S.fabN.textContent = n > 99 ? '99+' : n; S.fabN.style.display = n ? 'block' : 'none';
+    S.fab.style.display = acct() && S.hasInbox && !isOpen() && S.pulseN > 0 ? 'flex' : 'none';
+    var n = Math.max(S.pulseN, 0); evxPop(n); S.fabN.textContent = n > 99 ? '99+' : n; S.fabN.style.display = n ? 'block' : 'none';
   }
   async function pulse() {
     if (D.hidden || !acct()) { updateFab(); return; }
