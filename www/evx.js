@@ -641,7 +641,7 @@
       ctx.thread = r.data.thread; toast('✅ ' + t('req_sent')); loadInbox(); goChat();
     });
     view.refresh = async function () {
-      var r = ctx.thread ? await rpc('evx_thread', { p_thread: ctx.thread, p_limit: 1 }) : await rpc('evx_event', { p_title: ctx.ev.title, p_phone: ctx.ev.phone });
+      var r = ctx.thread ? await rpc('evx_thread', { p_thread: ctx.thread, p_limit: 1 }) : await rpc('evx_event', { p_title: ctx.ev.title, p_phone: ctx.ev.phone, p_id: ctx.ev.event_key });
       if (r.error || !r.data) return;
       var e = r.data.event || r.data; ctx.ev.capacity = e.capacity; ctx.ev.open = e.open; ctx.ev.taken = e.taken; sync();
     };
@@ -805,7 +805,7 @@
   async function openEvent(info, tab) {
     show(); loadInbox();
     if (!acct()) { loginScreen(); return; }
-    var r = await rpc('evx_event', { p_title: info.title, p_phone: info.phone });
+    var r = await rpc('evx_event', { p_title: info.title, p_phone: info.phone, p_id: info.id || null });
     if (r.error) { toast(nice(r.error)); if (!S.ctx) mainHero(); return; }
     var ev = { event_key: r.data.event_key, title: r.data.title || info.title, phone: info.phone, capacity: r.data.capacity, open: r.data.open, taken: r.data.taken };
     if (r.data.is_owner) { openHub(ev, { chat: 'chats', reserve: 'bookings', group: 'group' }[tab] || 'bookings'); return; }
@@ -818,7 +818,7 @@
   D.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-aze]'); if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    openEvent({ title: (b.getAttribute('data-aze-t') || '').trim(), phone: b.getAttribute('data-aze-p') || '' }, b.getAttribute('data-aze'));
+    openEvent({ title: (b.getAttribute('data-aze-t') || '').trim(), phone: b.getAttribute('data-aze-p') || '', id: b.getAttribute('data-aze-id') || '' }, b.getAttribute('data-aze'));
   }, true);
 
   function badges() {
