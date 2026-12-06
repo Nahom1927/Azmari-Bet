@@ -1069,7 +1069,34 @@ if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){window
   <script src="azmari-store.js?v=2611288"></script>
   <script src="azmari-sections-backend.js"></script>
 </body>
-<style id="azb-dkfix-css">:root[data-theme="dark"] .azbl-pill{background:#0f2a5c!important;color:#8fd3ff!important;border:1px solid #1c4a9a!important}</style><script id="azb-dkfix">(function(){var t;function lum(c){var m=c.match(/[\d.]+/g);if(!m||(m.length>3&&+m[3]===0))return 0;return(.299*m[0]+.587*m[1]+.114*m[2])/255}function run(){document.querySelectorAll(".card a,.card button,.card span,.card div").forEach(function(e){if(e.classList.contains("azbl-pill")||e.children.length>3)return;var r=e.getBoundingClientRect();if(!r.height||r.height>64||!e.textContent.trim()||e.textContent.length>60)return;if(lum(getComputedStyle(e).backgroundColor)>.85)e.classList.add("azbl-pill")})}function q(){clearTimeout(t);t=setTimeout(run,60)}new MutationObserver(q).observe(document.body,{childList:true,subtree:true});document.addEventListener("click",q,true);setTimeout(run,300)})();</script><script id="azb-pic">(function(){
+<style id="azb-dkfix-css">:root[data-theme="dark"] .azbl-pill{background:#0f2a5c!important;color:#8fd3ff!important;border:1px solid #1c4a9a!important}</style><script id="azb-dkfix">(function(){var t;function lum(c){var m=c.match(/[\d.]+/g);if(!m||(m.length>3&&+m[3]===0))return 0;return(.299*m[0]+.587*m[1]+.114*m[2])/255}function run(){document.querySelectorAll(".card a,.card button,.card span,.card div").forEach(function(e){if(e.classList.contains("azbl-pill")||e.children.length>3)return;var r=e.getBoundingClientRect();if(!r.height||r.height>64||!e.textContent.trim()||e.textContent.length>60)return;if(lum(getComputedStyle(e).backgroundColor)>.85)e.classList.add("azbl-pill")})}function q(){clearTimeout(t);t=setTimeout(run,60)}new MutationObserver(q).observe(document.body,{childList:true,subtree:true});document.addEventListener("click",q,true);setTimeout(run,300)})();</script><style id="azb-pro3-css">
+.azb-p{background:linear-gradient(180deg,#10284d,#0b1c36)!important;color:#e6f4ff!important;border:1px solid #1f4a7a!important;border-radius:999px!important;font-size:13px!important;font-weight:600!important;padding:6px 14px!important;min-height:34px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 6px rgba(0,0,0,.25);transition:border-color .15s,transform .15s}
+.azb-p:hover{border-color:#27c4ff!important;transform:translateY(-1px)}
+.azb-cd{display:inline-block!important;font-size:10px!important;line-height:1.3!important;padding:1px 8px!important;margin:3px 0 8px!important;border-radius:999px!important;background:#0b1c36!important;color:#27c4ff!important;border:1px solid #1f4a7a!important}
+</style><script id="azb-pro3-js">(function(){var t,busy=false,mo;
+function run(){if(busy)return;busy=true;if(mo)mo.disconnect();
+try{
+document.querySelectorAll(".dev .azb-p").forEach(function(x){x.classList.remove("azb-p")});
+document.querySelectorAll("a,button").forEach(function(e){
+if(e.classList.contains("azb-p")||e.closest(".dev")||e.children.length>3)return;
+var tx=(e.textContent||"").replace(/[^\w+ ]/g,"").trim();
+if(/^(Call|Share|Map|Maps)$/i.test(tx)||/^\+?[\d ]{9,}$/.test(tx))e.classList.add("azb-p")});
+var cd=null;
+document.querySelectorAll("span,div,small,b").forEach(function(e){
+if(cd||e.children.length)return;
+var tx=(e.textContent||"").replace(/[^\w ]/g,"").trim();
+if(tx.length<30&&/(days? left|Last day|Expired)/i.test(tx))cd=e});
+if(cd){cd.classList.add("azb-cd");
+var info=null,best=1e9;
+document.querySelectorAll("div,p,span,small").forEach(function(e){
+var tx=e.textContent||"";
+if(tx.indexOf("Date:")>-1&&tx.length<200&&tx.length<best&&!e.contains(cd)){info=e;best=tx.length}});
+if(info&&info.nextElementSibling!==cd)info.insertAdjacentElement("afterend",cd)}
+}catch(x){}
+busy=false;if(mo)mo.observe(document.body,{childList:true,subtree:true})}
+function q(){clearTimeout(t);t=setTimeout(run,80)}
+mo=new MutationObserver(q);mo.observe(document.body,{childList:true,subtree:true});
+document.addEventListener("click",q,true);setTimeout(run,300)})();</script><script id="azb-pic">(function(){
 var small="",last="";
 function mk(){try{if(!window.acct&&typeof acct==="undefined")return;var src=acct&&acct.pic;if(!src){small="";last="";return}if(src===last)return;last=src;
 var im=new Image();im.onload=function(){try{var c=document.createElement("canvas");c.width=c.height=96;var x=c.getContext("2d"),s=Math.min(im.width,im.height),sx=(im.width-s)/2,sy=(im.height-s)/2;x.drawImage(im,sx,sy,s,s,0,0,96,96);small=c.toDataURL("image/jpeg",.7)}catch(e){}};im.src=src}catch(e){}}
@@ -2201,5 +2228,5 @@ async function pollVis(){var r=await rpc("azn_visitor_unread");if(r.error)return
 D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".azn-chat,.azn-book");if(!b)return;e.preventDefault();e.stopPropagation();openVisitor({k:b.getAttribute("data-azn-k"),t:b.getAttribute("data-azn-t"),p:b.getAttribute("data-azn-p")},b.classList.contains("azn-book")?"book":"chat")},true);
 setInterval(paint,1500);setInterval(pollOwner,8000);setInterval(pollVis,8000);setTimeout(pollOwner,1500);setTimeout(pollVis,2000);
 }catch(e){console.error("azn-chat",e)}})();</script>
-<script src="az-chat2.js?v=2"></script><script src="evx.js?v=9"></script><script src="bnd.js?v=26"></script></body>
+<script src="evx.js?v=9"></script><script src="bnd.js?v=25"></script></body>
 </html>

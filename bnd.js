@@ -411,7 +411,7 @@ function ensureCall() {
   D.querySelectorAll('.bnd-row').forEach(function (r) {
     var p = r.parentNode; if (!p || p.querySelector('a[data-bnd="call"]')) return;
     var c = r.querySelector('[data-bnd="chat"],[data-aze="chat"]'), d = c ? dial(c.getAttribute('data-bnd-p') || c.getAttribute('data-aze-p')) : '', a = el('a', 'azb-btn', '\uD83D\uDCDE Call');
-    a.setAttribute('data-bnd', 'call'); if (d) a.href = 'tel:' + d; else if (c && c.getAttribute('data-aze-id') && typeof call === 'function') { call('bnd_call_number', { p_id: c.getAttribute('data-aze-id') }).then(function (r) { var z = r && !r.error && r.data ? dial(r.data) : ''; if (z) a.href = 'tel:' + z }).catch(function () {}) } p.appendChild(a);
+    a.setAttribute('data-bnd', 'call'); if (d) a.href = 'tel:' + d; p.appendChild(a);
   });
 }
 function badges() {
@@ -454,13 +454,7 @@ D.addEventListener('click', function (e) {
     e.stopPropagation();
     var cn = b.tagName === 'A' ? String(b.getAttribute('href') || '').replace(/^tel:/, '') : dial(b.getAttribute('data-bnd-p'));
     if (b.tagName === 'A' && cn && isMob()) return;
-    e.preventDefault();
-    if (!cn) {
-      var cx = b.closest && b.closest('.azb-acts'), ce2 = cx && cx.querySelector('[data-aze-id]'), pid = ce2 ? ce2.getAttribute('data-aze-id') : '';
-      cn = ce2 ? dial(ce2.getAttribute('data-aze-p')) : '';
-      if (!cn && pid && typeof call === 'function') { call('bnd_call_number', { p_id: pid }).then(function (r) { var z = r && !r.error && r.data ? dial(r.data) : ''; if (z) b.href = 'tel:' + z; callGo(z) }).catch(function () { callGo('') }); return }
-    }
-    callGo(cn); return;
+    e.preventDefault(); callGo(cn); return;
   }
   e.preventDefault(); e.stopPropagation();
   var k = b.getAttribute('data-bnd'), ph = b.getAttribute('data-bnd-p') || '';
