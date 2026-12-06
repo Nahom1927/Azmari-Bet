@@ -85,6 +85,7 @@ var st5 = D.createElement('style'); st5.id = 'bnd-css5'; st5.textContent = [
 '.bnd-ptx{flex:1;min-width:0}.bnd-ptx b,.bnd-ptx span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bnd-ptx span{color:#7fe9ff;font-size:13px}',
 '@keyframes bndpop{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}'
 ].join(''); D.head.appendChild(st5);
+var stAz = D.createElement('style'); stAz.id = 'bnd-aze'; stAz.textContent = '.azb-acts .bnd-row .aze-b.bnd-b[data-aze="chat"]{background:linear-gradient(135deg,#00c8ff,#1f5cff)!important;color:#fff!important;border:0!important}'; D.head.appendChild(stAz);
 var AVC = ['#e1306c', '#6a5cff', '#f9a03f', '#1a9d57', '#0095f6', '#c13fb3'];
 function av(name, sz) { var n = String(name || '?').trim(), i = 0, k; for (k = 0; k < n.length; k++) i += n.charCodeAt(k); var a = el('span', 'bnd-av', (n.charAt(0) || '?').toUpperCase()); a.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;font-size:' + Math.round(sz * .42) + 'px;background:' + AVC[i % AVC.length]; return a }
 function ring(name, sz) { var r = el('span', 'bnd-ring'); r.appendChild(av(name, sz)); return r }
