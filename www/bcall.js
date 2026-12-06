@@ -24,7 +24,7 @@
       return { n: n, e: n ? '' : 'no number saved on this post' };
     } catch (x) { return { n: '', e: String((x && x.message) || x) } }
   }
-  var st = D.createElement('style'); st.textContent = 'a[data-bnd="call"]{display:none!important}'; D.head.appendChild(st);
+  /*bcall-v2*/
   var STYLE = 'display:flex;align-items:center;justify-content:center;flex:0 0 100%;width:100%;box-sizing:border-box;min-height:44px;margin-top:8px;border:1.5px solid #00d5ff;border-radius:14px;background:#071a2e;color:#7fe9ff;font:700 14px/1 -apple-system,system-ui,sans-serif;text-decoration:none;box-shadow:0 0 12px rgba(0,213,255,.35)';
   function fix() {
     D.querySelectorAll('.bnd-row').forEach(function (r) {
@@ -37,6 +37,7 @@
         var f = dial9(c.getAttribute('data-aze-p')); if (f) a.setAttribute('href', 'tel:' + f);
         p.style.setProperty('flex-wrap', 'wrap', 'important');
         r.insertAdjacentElement('afterend', a);
+        var od = p.querySelector('a[data-bnd="call"]'); if (od) od.style.setProperty('display', 'none', 'important');
       }
       if (!a.getAttribute('href') && !busy[id] && (!failAt[id] || Date.now() - failAt[id] > 15000)) {
         busy[id] = 1;
