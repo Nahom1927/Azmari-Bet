@@ -519,6 +519,7 @@
   function statusText(code) { return t(code); }
   function bookingCard(m, ctx, again) {
     var b = m.booking, card = el('div', 'evx-card');
+    if (b.status === 'cancelled' || b.status === 'declined') { var gone = el('span'); gone.style.display = 'none'; return gone; }
     if (ctx.role === 'visitor' && ctx.activeId && ctx.activeId === b.id) return el('div', 'evx-mini', '\U0001F39F ' + b.seats + ' ' + t(b.seats === 1 ? 'person' : 'people') + ' \u00b7 ' + statusText(b.status));
     var top = el('div', 'top'); top.appendChild(el('span', null, '🎟 ' + t('reservation'))); top.appendChild(el('span', null, hhmm(m.at))); card.appendChild(top);
     var mid = el('div', 'mid'); mid.appendChild(el('b', null, b.seats + ' ' + t(b.seats === 1 ? 'person' : 'people')));
