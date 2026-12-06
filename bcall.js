@@ -73,3 +73,5 @@
   }
   setInterval(hideInbox, 700); setTimeout(hideInbox, 200);
 })();
+
+;(function(){var s=document.createElement('style');s.textContent='a[data-bnd="call"]{display:none!important}';document.head.appendChild(s)})(); /*bcall-hideold*/
