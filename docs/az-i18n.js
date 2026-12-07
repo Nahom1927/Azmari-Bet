@@ -91,7 +91,7 @@
     var l = cur();
     if (obs) obs.disconnect();
     try {
-      var roots = document.querySelectorAll("#azacc, .tile, h2");
+      var roots = document.querySelectorAll("#azacc, #azu, .tile, h2");
       for (var i = 0; i < roots.length; i++) {
         var w = document.createTreeWalker(roots[i], NodeFilter.SHOW_TEXT, null, false), n;
         while ((n = w.nextNode())) {
@@ -100,7 +100,7 @@
           doText(n, l);
         }
       }
-      var ins = document.querySelectorAll("#azacc input");
+      var ins = document.querySelectorAll("#azacc input, #azu input");
       for (var j = 0; j < ins.length; j++) doAttr(ins[j], l);
     } catch (e) { }
     if (obs && document.body) obs.observe(document.body, { childList: true, subtree: true, characterData: true });
