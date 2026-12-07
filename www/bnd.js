@@ -86,18 +86,6 @@ var st5 = D.createElement('style'); st5.id = 'bnd-css5'; st5.textContent = [
 '@keyframes bndpop{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}'
 ].join(''); D.head.appendChild(st5);
 var stAz = D.createElement('style'); stAz.id = 'bnd-aze'; stAz.textContent = '.azb-acts .bnd-row .aze-b.bnd-b[data-aze="chat"]{background:linear-gradient(135deg,#00c8ff,#1f5cff)!important;color:#fff!important;border:0!important}'; D.head.appendChild(stAz);
-var stC = D.createElement('style'); stC.id = 'bnd-circle'; stC.textContent = '.aze-n{min-width:20px!important;height:20px!important;padding:0 4px!important;border-radius:999px!important;line-height:20px!important;font-size:11px!important;box-shadow:0 0 0 2px #071a2e!important}.bnd-fab{display:none!important}'; D.head.appendChild(stC);
-var stP = D.createElement('style'); stP.id = 'bnd-prof'; stP.textContent = '.bnd-pf{position:fixed;inset:0;z-index:99999;background:rgba(3,10,20,.82);display:flex;align-items:center;justify-content:center;padding:20px}.bnd-pf>div{background:#071a2e;border:1px solid #00d5ff;border-radius:18px;padding:22px;max-width:320px;width:100%;text-align:center;color:#e8f6ff;box-shadow:0 0 24px rgba(0,213,255,.35)}.bnd-pf .pp{width:120px;height:120px;border-radius:50%;margin:0 auto 12px;overflow:hidden;background:#0d2a44;display:flex;align-items:center;justify-content:center;font-size:44px;border:2px solid #00d5ff}.bnd-pf .pp img{width:100%;height:100%;object-fit:cover}.bnd-pf b{display:block;font-size:18px;margin-bottom:14px}.bnd-pf button{border:0;border-radius:12px;min-height:40px;padding:0 22px;font-weight:700;background:linear-gradient(135deg,#00c8ff,#1f5cff);color:#fff;cursor:pointer}'; D.head.appendChild(stP);
-D.addEventListener('click', function (e) {
-  var b = e.target.closest && e.target.closest('button.av[data-act="prof"]'); if (!b) return;
-  e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-  var nm = b.getAttribute('data-v') || '', im = b.querySelector('img'), ov = D.createElement('div'), card = D.createElement('div'), pp = D.createElement('div'), nb = D.createElement('b'), cl = D.createElement('button');
-  ov.className = 'bnd-pf'; pp.className = 'pp';
-  if (im && im.src) { var i2 = D.createElement('img'); i2.src = im.src; i2.alt = ''; pp.appendChild(i2) } else { pp.textContent = (nm.charAt(0) || '?').toUpperCase() }
-  nb.textContent = nm; cl.type = 'button'; cl.textContent = 'Close';
-  cl.onclick = function () { ov.remove() }; ov.onclick = function (ev) { if (ev.target === ov) ov.remove() };
-  card.appendChild(pp); card.appendChild(nb); card.appendChild(cl); ov.appendChild(card); D.body.appendChild(ov);
-}, true);
 var AVC = ['#e1306c', '#6a5cff', '#f9a03f', '#1a9d57', '#0095f6', '#c13fb3'];
 function av(name, sz) { var n = String(name || '?').trim(), i = 0, k; for (k = 0; k < n.length; k++) i += n.charCodeAt(k); var a = el('span', 'bnd-av', (n.charAt(0) || '?').toUpperCase()); a.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;font-size:' + Math.round(sz * .42) + 'px;background:' + AVC[i % AVC.length]; return a }
 function ring(name, sz) { var r = el('span', 'bnd-ring'); r.appendChild(av(name, sz)); return r }
@@ -409,9 +397,17 @@ function ensureCall() {
   hideOld();
   tidy();
   D.querySelectorAll('.bnd-row').forEach(function (r) {
-    var p = r.parentNode; if (!p || p.querySelector('a[data-bnd="call"]')) return;
-    var c = r.querySelector('[data-bnd="chat"],[data-aze="chat"]'), d = c ? dial(c.getAttribute('data-bnd-p') || c.getAttribute('data-aze-p')) : '', a = el('a', 'azb-btn', '\uD83D\uDCDE Call');
-    a.setAttribute('data-bnd', 'call'); if (d) a.href = 'tel:' + d; p.appendChild(a);
+    var p = r.parentNode; if (!p) return;
+    var src = r.querySelector('[data-aze="chat"],[data-aze-p]') || r.querySelector('button');
+    var card = r.closest('.azb-card') || p.closest('.azb-card');
+    var raw = (src && (src.getAttribute('data-aze-p') || src.getAttribute('data-bnd-p'))) || (card && card.querySelector('[data-aze-p]') && card.querySelector('[data-aze-p]').getAttribute('data-aze-p')) || '';
+    var a = p.querySelector('a[data-bnd="call"]');
+    if (!a) a = el('a', 'azb-btn', '\uD83D\uDCDE Call');
+    a.setAttribute('data-bnd', 'call');
+    a.setAttribute('data-bnd-p', raw);
+    var d = dial(raw);
+    if (d) a.setAttribute('href', 'tel:' + d); else a.removeAttribute('href');
+    if (!a.parentNode) p.appendChild(a);
   });
 }
 function badges() {
@@ -450,73 +446,18 @@ async function pollInbox() {
 }
 D.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-bnd]'); if (!b) return;
-  if (b.getAttribute('data-bnd') === 'call') { return; /*bnd-nocall*/
+  if (b.getAttribute('data-bnd') === 'call') {
     e.stopPropagation();
-    var cn = b.tagName === 'A' ? String(b.getAttribute('href') || '').replace(/^tel:/, '') : dial(b.getAttribute('data-bnd-p'));
-    if (b.tagName === 'A' && cn && isMob()) return;
-    e.preventDefault(); callGo(cn); return;
+    var cn = (b.tagName === 'A' ? String(b.getAttribute('href') || '').replace(/^tel:/, '') : '') || dial(b.getAttribute('data-bnd-p'));
+    e.preventDefault(); e.stopImmediatePropagation(); callGo(cn); return;
   }
   e.preventDefault(); e.stopPropagation();
   var k = b.getAttribute('data-bnd'), ph = b.getAttribute('data-bnd-p') || '';
   if (k === 'group') { openGroup({ bid: b.getAttribute('data-bnd-id'), title: b.getAttribute('data-bnd-t') || 'Band' }); return }
   if (k === 'group') { var u = location.href.split('#')[0], tt = b.getAttribute('data-bnd-t') || 'Band'; if (navigator.share) { navigator.share({ title: tt, url: u }).catch(function () {}) } else { try { navigator.clipboard.writeText(u); toast('Link copied') } catch (x) { toast(u) } } return }
-  if (k === 'call') { var dg = b.tagName === 'A' ? String(b.getAttribute('href') || '').replace(/^tel:/, '') : dial(ph); if (!dg) { var cc = b.closest && b.closest('.azb-card'), ce = cc && cc.querySelector('[data-aze-p]'); dg = ce ? dial(ce.getAttribute('data-aze-p')) : '' } if (dg) location.href = 'tel:' + dg; else void 0; return }
+  if (k === 'call') { var dg = b.tagName === 'A' ? String(b.getAttribute('href') || '').replace(/^tel:/, '') : dial(ph); if (dg) location.href = 'tel:' + dg; else void 0; return }
   openChat({ bid: b.getAttribute('data-bnd-id'), title: b.getAttribute('data-bnd-t') || 'Band', phone: ph, tab: k === 'book' ? 'book' : 'chat' });
 }, true);
 setInterval(badges, 1500); setInterval(pollInbox, 4000); setTimeout(pollInbox, 1500);
 D.addEventListener('visibilitychange', function () { if (!D.hidden) pollInbox() }); window.addEventListener('focus', pollInbox);
 } catch (e) { console.error('bnd', e) } })();
-
-;(function () {
-  var D = document, cache = {}, failAt = {}, busy = {};
-  function dial9(p) { var d = String(p || '').replace(/\D/g, '').slice(-9); return d.length === 9 ? '+251' + d : '' }
-  function client() {
-    if (window.azSupabase && window.azSupabase.rpc) return window.azSupabase;
-    if (window.azSb && window.azSb.rpc) return window.azSb;
-    for (var k in window) { try { var o = window[k]; if (o && o.rpc && o.auth) return o } catch (e) {} }
-    return null;
-  }
-  function say(m) {
-    var t = D.createElement('div'); t.textContent = m;
-    t.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:100000;background:#071a2e;color:#e8f6ff;border:1px solid #00d5ff;border-radius:14px;padding:10px 16px;font:600 14px system-ui;max-width:85%;text-align:center';
-    D.body.appendChild(t); setTimeout(function () { t.remove() }, 3500);
-  }
-  async function lookup(id) {
-    if (cache[id]) return { n: cache[id] };
-    var c = client(); if (!c) return { n: '', e: 'not connected yet, try again' };
-    try {
-      var r = await c.rpc('bnd_call_number', { p_id: id });
-      if (r.error) return { n: '', e: r.error.message || 'lookup error' };
-      var n = dial9(r.data); if (n) cache[id] = n;
-      return { n: n, e: n ? '' : 'no number saved on this post' };
-    } catch (x) { return { n: '', e: String((x && x.message) || x) } }
-  }
-  function fix() {
-    D.querySelectorAll('.bnd-row').forEach(function (r) {
-      var p = r.parentNode, c = r.querySelector('[data-aze-id]'); if (!p || !c) return;
-      var id = c.getAttribute('data-aze-id'); if (!id) return;
-      var a = p.querySelector('a[data-bcall]'), old = p.querySelector('a[data-bnd="call"]');
-      if (!a) {
-        a = D.createElement('a'); a.className = old ? old.className : 'azb-btn';
-        a.setAttribute('data-bcall', id); a.textContent = '\uD83D\uDCDE Call';
-        var f = dial9(c.getAttribute('data-aze-p')); if (f) a.setAttribute('href', 'tel:' + f);
-        p.appendChild(a);
-      }
-      if (old) old.style.setProperty('display', 'none', 'important');
-      if (!a.getAttribute('href') && !busy[id] && (!failAt[id] || Date.now() - failAt[id] > 15000)) {
-        busy[id] = 1;
-        lookup(id).then(function (res) { busy[id] = 0; if (res.n) a.setAttribute('href', 'tel:' + res.n); else failAt[id] = Date.now() });
-      }
-    });
-  }
-  D.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[data-bcall]'); if (!a) return;
-    e.stopPropagation();
-    if (a.getAttribute('href')) return;
-    e.preventDefault();
-    lookup(a.getAttribute('data-bcall')).then(function (res) {
-      if (res.n) { a.setAttribute('href', 'tel:' + res.n); location.href = 'tel:' + res.n } else say('Cannot call: ' + (res.e || 'no number'));
-    });
-  }, true);
-  setInterval(fix, 1500); setTimeout(fix, 500);
-})();
