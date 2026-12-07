@@ -503,11 +503,6 @@ const o=S.open;return `<h2>${t("zone")} <span class="badge ok">${t("paid")}</spa
 <div class="card legend"><h3>🏆 Golden board</h3><p class="mu">Top students by attendance and tasks this month.</p><p class="mu">No ranking yet. The school will publish it.</p></div>${academyCoursesHTML()}`},
 store(){return `<div id="shop-root"></div>`},
 jobs(){const seek=S.jobs==="seek";return `<h2>${t("jobs")}</h2>${chips(["Job seekers","Job offers"],seek?"Job seekers":"Job offers","jt")}
-${seek?`${mediaUI("seek")}<button class="btn" data-act="seekpay">Create profile · 100 birr (${t("free")} 1st month)</button>`
-:jobsOffer()}`},
-bands(){return `<h2>Bands</h2><div class="card legend"><div class="pic g">🥁</div><h3>Azmari band name</h3><span class="badge">★ Golden Badge · Azmari</span><p class="mu">Krar · Masinko · Vocal · Addis Ababa</p>${who("Meron Bekele","Lead vocal","Leader")}${who("Yonas Haile","Masinko")}${who("Dawit Alemu","Krar")}<button class="btn gd" data-act="call">Book this band</button></div><div class="card"><h3>Wedding band</h3><p class="mu">Bahir Dar</p>${who("Eyob Tesfaye","Keyboard · band leader")}${who("Hana Getachew","Vocal")}</div>${mediaUI("band")}`},
-store(){return `<div id="shop-root"></div>`},
-jobs(){const seek=S.jobs==="seek";return `<h2>${t("jobs")}</h2>${chips(["Job seekers","Job offers"],seek?"Job seekers":"Job offers","jt")}
 ${seek?`${azRenderPublicCards("seek")}${mediaUI("seek")}<button class="btn" data-act="seekpay">Create profile · 100 birr (${t("free")} 1st month)</button>`
 :jobsOffer()}`},
 bands(){return `<h2>Bands</h2>${azBandTop()}${azRenderPublicCards("band")}${mediaUI("band")}`},
