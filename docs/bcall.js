@@ -39,6 +39,12 @@
         r.insertAdjacentElement('afterend', a);
         var od = p.querySelector('a[data-bnd="call"]'); if (od) od.style.setProperty('display', 'none', 'important');
       }
+      // bcall-local-phone-fallback
+      if (!a.getAttribute('href')) {
+        var localPhone = dial9(c.getAttribute('data-aze-p'));
+        if (localPhone) a.setAttribute('href', 'tel:' + localPhone);
+      }
+
       if (!a.getAttribute('href') && !busy[id] && (!failAt[id] || Date.now() - failAt[id] > 15000)) {
         busy[id] = 1;
         lookup(id).then(function (res) { busy[id] = 0; if (res.n) a.setAttribute('href', 'tel:' + res.n); else failAt[id] = Date.now() });
