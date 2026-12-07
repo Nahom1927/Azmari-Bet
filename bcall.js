@@ -118,3 +118,14 @@
     location.href = h;
   }, true);
 })();
+
+;(function(){ /*bcall-neon*/
+  var s = document.createElement('style');
+  var P = 'html body .azb-acts:has(.bnd-row)>';
+  s.textContent = P + 'a[data-bnd="call"][data-bnd="call"][data-bnd="call"]{display:none!important}'
+    + P + 'a[data-bcall][data-bcall][data-bcall]{display:flex!important;align-items:center!important;justify-content:center!important;flex:1 0 100%!important;width:100%!important;box-sizing:border-box!important;min-height:44px!important;height:auto!important;margin:0!important;position:static!important;opacity:1!important;visibility:visible!important;'
+    + 'border:1.5px solid #00d5ff!important;border-radius:14px!important;background:#071a2e!important;color:#9af0ff!important;'
+    + 'font:700 14px/1 -apple-system,system-ui,sans-serif!important;text-decoration:none!important;text-shadow:0 0 8px #00d5ff!important;'
+    + 'box-shadow:0 0 6px #00d5ff,0 0 16px rgba(0,213,255,.55),inset 0 0 10px rgba(0,213,255,.22)!important}';
+  document.head.appendChild(s);
+})();

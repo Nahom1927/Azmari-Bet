@@ -393,7 +393,7 @@ async function syncProfile() {
 }
 D.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#es')) setTimeout(syncProfile, 900) }, true);
 setTimeout(syncProfile, 3000);
-function ensureCall() {
+function ensureCall() { hideOld(); tidy(); return; /*bnd-nocall*/
   hideOld();
   tidy();
   D.querySelectorAll('.bnd-row').forEach(function (r) {
