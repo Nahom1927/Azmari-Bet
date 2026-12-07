@@ -304,6 +304,8 @@
   } catch (e) { }
   
   (function () { try { var st = document.createElement("style"); st.id = "azfix3"; st.textContent = "html body #azacc .c{background:#f4f8ff!important;color:#0b1f4d!important}html body #azacc .ln,html body #azacc button.ln{color:#0b1f4d!important;font-weight:600!important;text-decoration:underline!important}html body #azacc label,html body #azacc .s,html body #azacc .rules,html body #azacc .chk,html body #azacc h1,html body #azacc h2,html body #azacc h3,html body #azacc .x{color:#0b1f4d!important}html body #azacc input{color:#0b1f4d!important;background:#fff!important;border:1px solid #9db4d6!important}html body #azacc .eye{background:#dde8f7!important;color:#0b1f4d!important}html body #azacc .rules li.ok{color:#0a7a3d!important}html body #azacc .err{color:#c0182f!important}"; document.head.appendChild(st); } catch (e) { } })();
+  
+  (function () { try { var st = document.createElement("style"); st.id = "azfix4"; st.textContent = "html body #azacc input[type=checkbox]{-webkit-appearance:checkbox!important;appearance:auto!important;width:22px!important;height:22px!important;min-width:22px;margin:0;padding:0;background:revert!important;border:revert!important;accent-color:#0a58c2;cursor:pointer}html body #azacc .chk{cursor:pointer;align-items:center}"; document.head.appendChild(st); } catch (e) { } })();
   window.azAccount = { open: open, close: close };
   try { var q = new URLSearchParams(location.search).get("acct"); if (q) document.addEventListener("DOMContentLoaded", function () { open(q === "1" ? "signup" : q); }); } catch (e) { }
 })();
