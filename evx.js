@@ -629,50 +629,7 @@
   }
 
   /* ------------------------------------------------ reserve view (visitor) */
-  function isBandCtx(ctx) {
-    try { return !!D.querySelector('.bnd-b[data-aze-id="' + String(ctx.ev.event_key).replace(/"/g, '') + '"]'); } catch (e) { return false; }
-  }
-  function bandBookView(ctx, goChat) {
-    var a = acct() || {}, form = el('div', 'evx-form'), view = { el: form };
-    function lab(x) { return el('label', null, x); }
-    var type = el('select', 'evx-f');
-    ['Wedding', 'Concert', 'Party', 'Church / worship', 'Corporate event', 'Other'].forEach(function (o) { var op = el('option', null, o); op.value = o; type.appendChild(op); });
-    var name = el('input', 'evx-f'), phone = el('input', 'evx-f'), date = el('input', 'evx-f'), time = el('input', 'evx-f'),
-        place = el('input', 'evx-f'), hours = el('input', 'evx-f'), price = el('input', 'evx-f'), note = el('textarea', 'evx-f'),
-        go = btn('evx-cta', 'Send booking request');
-    name.value = a.name || ''; phone.value = a.phone || ''; name.readOnly = phone.readOnly = true;
-    date.type = 'date'; try { date.min = new Date().toISOString().slice(0, 10); } catch (e) {}
-    time.type = 'time'; hours.type = 'number'; hours.min = 1; hours.max = 24; hours.value = 3;
-    price.type = 'number'; price.min = 0; price.placeholder = 'Your price offer (ETB)';
-    place.placeholder = 'Venue / city'; place.maxLength = 80; note.rows = 3; note.maxLength = 200; note.placeholder = 'Notes (songs, equipment, ...)';
-    form.appendChild(el('div', 'evx-note', '\uD83C\uDFB8 Band booking \u00b7 ' + ctx.ev.title));
-    form.appendChild(lab('Event type')); form.appendChild(type);
-    form.appendChild(lab('Date')); form.appendChild(date);
-    form.appendChild(lab('Start time')); form.appendChild(time);
-    form.appendChild(lab('Place')); form.appendChild(place);
-    form.appendChild(lab('Hours of performance')); form.appendChild(hours);
-    form.appendChild(lab('Price offer (ETB)')); form.appendChild(price);
-    form.appendChild(lab('Your name')); form.appendChild(name);
-    form.appendChild(lab('Your phone')); form.appendChild(phone);
-    form.appendChild(lab('Notes')); form.appendChild(note); form.appendChild(go);
-    go.addEventListener('click', async function () {
-      if (!date.value || !place.value.trim()) { toast('Choose the date and write the place'); return; }
-      var bad = blocked(note.value + ' ' + place.value, true); if (bad) { toast(t('blocked') + bad); return; }
-      var line = '\uD83C\uDFB8 ' + type.value + ' \u00b7 ' + date.value + (time.value ? ' ' + time.value : '') + ' \u00b7 ' + place.value.trim() +
-        ' \u00b7 ' + (hours.value || '?') + 'h' + (price.value ? ' \u00b7 ' + price.value + ' ETB' : '');
-      go.disabled = true;
-      var r = await rpc('evx_send', { p_event: ctx.ev.event_key, p_thread: ctx.thread || null, p_kind: 'booking', p_body: '', p_seats: 1, p_note: line.slice(0, 300) });
-      if (r.error) { toast(nice(r.error)); go.disabled = false; return; }
-      ctx.thread = r.data.thread;
-      var full = 'Booking request: ' + line + (note.value.trim() ? ' \u00b7 Notes: ' + note.value.trim() : '');
-      await rpc('evx_send', { p_event: ctx.ev.event_key, p_thread: ctx.thread, p_kind: 'text', p_body: full.slice(0, 600), p_seats: null, p_note: null });
-      toast('\u2705 Booking request sent'); loadInbox(); goChat();
-    });
-    view.refresh = function () {};
-    return view;
-  }
   function reserveView(ctx, goChat) {
-    if (isBandCtx(ctx)) return bandBookView(ctx, goChat);
     var a = acct() || {}, seats = 1, form = el('div', 'evx-form'), view = { el: form };
     var avail = el('div', 'evx-avail'), stepB = el('div', 'evx-step'), num = el('b', null, '1');
     var minus = btn(null, '−', function () { seats = Math.max(1, seats - 1); sync(); }, '−'), plus = btn(null, '+', function () { seats = Math.min(20, seats + 1); sync(); }, '+');
@@ -894,10 +851,10 @@ function evxPop(n) {
   POPN = n;
 }
 function badges() {
-    var map = {}; S.inbox.forEach(function (x) { if (x.role === 'visitor' && x.unread) { var k = x.event_key ? String(x.event_key) : String(x.title || '').trim().toLowerCase(); map[k] = (map[k] || 0) + x.unread; } });
+    var map = {}; S.inbox.forEach(function (x) { if (x.role === 'visitor' && x.unread) { var k = String(x.title || '').trim().toLowerCase(); map[k] = (map[k] || 0) + x.unread; } });
     Array.prototype.forEach.call(D.querySelectorAll('[data-aze="chat"]'), function (b) {
-      var i = b.querySelector('.aze-n'); if (!i) return; var n = map[b.getAttribute('data-aze-id') || ''] || map[(b.getAttribute('data-aze-t') || '').trim().toLowerCase()] || 0;
-      var lb = n > 9 ? '9+' : String(n); if (i.textContent !== lb) i.textContent = lb; i.style.display = n ? 'block' : 'none';
+      var i = b.querySelector('.aze-n'); if (!i) return; var n = map[(b.getAttribute('data-aze-t') || '').trim().toLowerCase()] || 0;
+      if (i.textContent !== String(n)) i.textContent = n; i.style.display = n ? 'block' : 'none';
     });
   }
   function updateFab() {
