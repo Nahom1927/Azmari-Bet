@@ -104,3 +104,17 @@
   }
   setInterval(place, 700); setTimeout(place, 300);
 })();
+
+;(function(){ /*bcall-direct*/
+  var MOB = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+  if (!MOB) return;
+  window.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[data-bcall]'); if (!a) return;
+    var h = a.getAttribute('href'); if (!h || h.indexOf('tel:') !== 0) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    var t = document.createElement('div'); t.textContent = 'Calling ' + h.slice(4);
+    t.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:100000;background:#071a2e;color:#e8f6ff;border:1px solid #00d5ff;border-radius:14px;padding:10px 16px;font:600 14px system-ui';
+    document.body.appendChild(t); setTimeout(function () { t.remove() }, 2500);
+    location.href = h;
+  }, true);
+})();
