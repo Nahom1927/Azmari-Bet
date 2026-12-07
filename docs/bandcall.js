@@ -69,3 +69,11 @@
   try { new MutationObserver(function () { clearTimeout(window.__bc2t); window.__bc2t = setTimeout(fix, 60); }).observe(D.documentElement, { childList: true, subtree: true }); } catch (e) {}
   setInterval(fix, 1500); setTimeout(fix, 200);
 })();
+
+;(function(){ /*bandcall-dedupe*/
+  var s = document.createElement('style');
+  var P = 'html body .azb-acts:has(.bnd-row)>';
+  s.textContent = P + 'a[data-bcall][data-bcall][data-bcall][data-bcall][data-bcall][data-bcall],'
+    + P + 'a[data-bnd="call"][data-bnd="call"][data-bnd="call"][data-bnd="call"][data-bnd="call"][data-bnd="call"]{display:none!important}';
+  document.head.appendChild(s);
+})();
