@@ -77,3 +77,11 @@
     + P + 'a[data-bnd="call"][data-bnd="call"][data-bnd="call"][data-bnd="call"][data-bnd="call"][data-bnd="call"]{display:none!important}';
   document.head.appendChild(s);
 })();
+
+;(function(){ /*bandcall-soft*/
+  var s = document.createElement('style');
+  s.textContent = 'html body .azb-acts:has(.bnd-row)>a[data-bcall2][data-bcall2][data-bcall2][data-bcall2]{'
+    + 'text-shadow:0 0 3px rgba(0,229,255,.5)!important;'
+    + 'box-shadow:0 0 2px rgba(0,229,255,.5),0 0 6px rgba(0,229,255,.33),0 0 13px rgba(0,229,255,.18),inset 0 0 6px rgba(0,229,255,.13)!important}';
+  document.head.appendChild(s);
+})();
