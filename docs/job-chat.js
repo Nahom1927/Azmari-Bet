@@ -196,7 +196,7 @@
         fab.onclick = openInbox; document.body.appendChild(fab);
       }
       fab.textContent = '💬 Job chats' + (n ? ' · ' + n : '');
-      fab.style.display = has && !box ? '' : 'none';
+      fab.style.display = n > 0 && !box ? '' : 'none';
     } catch (x) {}
   }
 
@@ -225,4 +225,5 @@
   });
   var tm; try { new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(inject, 100); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (x) {}
   setTimeout(inject, 400); setTimeout(refreshFab, 1500); setInterval(refreshFab, 30000);
+  document.addEventListener('click', function () { setTimeout(refreshFab, 1200); });
 })();
