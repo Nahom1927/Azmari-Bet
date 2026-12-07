@@ -123,7 +123,7 @@
       b.type = "button";
       b.className = "btn azlogin";
       b.textContent = "🔑 Email login & password";
-      b.onclick = open;
+      b.onclick = function () { if (window.azAccount && window.azAccount.open) { var o = document.querySelector(".sheet, [role=dialog]"); window.azAccount.open("login"); } else { open(); } };
       d.appendChild(b);
     }
     new MutationObserver(function (list) {
