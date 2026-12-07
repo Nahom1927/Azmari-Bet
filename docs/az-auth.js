@@ -82,7 +82,7 @@
   function fail(e) {
     try { console.warn("azu auth error", e); } catch (x) { }
     var m = String((e && e.message) || ""), l = m.toLowerCase(), s = e && e.status, out;
-    if (/invalid login/.test(l)) out = "Email or password is wrong.";
+    if (/anonymous/.test(l)) out = "You are using a guest session. Log in or create an account first."; else if (/invalid login/.test(l)) out = "Email or password is wrong.";
     else if (/already/.test(l)) out = "This email already has an account. Log in or reset your password.";
     else if (/rate limit|too many|over_/.test(l) || s === 429) out = "Too many tries. Please wait a few minutes and try again.";
     else if (/not confirmed/.test(l)) out = "Please confirm your email first. Use Create account to get a new code.";
@@ -282,7 +282,7 @@ ${pwField("New password", "u-p", "new-password")}${RULES}
     build(); go(mode === "signup" ? "signup" : "login");
     c.auth.getSession().then(function (r) {
       var s = r.data && r.data.session;
-      if (s && root && (V === "login" || V === "signup")) { S.email = (s.user && s.user.email) || ""; go("account"); }
+      if (s && s.user && s.user.email && !s.user.is_anonymous && root && (V === "login" || V === "signup")) { S.email = s.user.email; go("account"); }
     }).catch(function () { });
   }
 
