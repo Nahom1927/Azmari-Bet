@@ -81,3 +81,5 @@
 })();
 
 ;(function(){var s=document.createElement('style');s.textContent='a[data-bnd="call"]{display:none!important}';document.head.appendChild(s)})(); /*bcall-hideold*/
+
+;(function(){var s=document.createElement('style');s.textContent='html body .azb-acts:has(.bnd-row)>a[data-bcall]{display:flex!important;align-items:center!important;justify-content:center!important;flex:1 0 100%!important;width:100%!important;box-sizing:border-box!important;min-height:44px!important;margin:0!important;border:1.5px solid #00d5ff!important;border-radius:14px!important;background:#071a2e!important;color:#7fe9ff!important;font:700 14px/1 -apple-system,system-ui,sans-serif!important;text-decoration:none!important;box-shadow:0 0 12px rgba(0,213,255,.35)!important;position:static!important;height:auto!important;opacity:1!important;visibility:visible!important}';document.head.appendChild(s)})(); /*bcall-show*/
