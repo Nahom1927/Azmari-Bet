@@ -83,3 +83,24 @@
 ;(function(){var s=document.createElement('style');s.textContent='a[data-bnd="call"]{display:none!important}';document.head.appendChild(s)})(); /*bcall-hideold*/
 
 ;(function(){var s=document.createElement('style');s.textContent='html body .azb-acts:has(.bnd-row)>a[data-bcall]{display:flex!important;align-items:center!important;justify-content:center!important;flex:1 0 100%!important;width:100%!important;box-sizing:border-box!important;min-height:44px!important;margin:0!important;border:1.5px solid #00d5ff!important;border-radius:14px!important;background:#071a2e!important;color:#7fe9ff!important;font:700 14px/1 -apple-system,system-ui,sans-serif!important;text-decoration:none!important;box-shadow:0 0 12px rgba(0,213,255,.35)!important;position:static!important;height:auto!important;opacity:1!important;visibility:visible!important}';document.head.appendChild(s)})(); /*bcall-show*/
+
+;(function(){ /*bcall-regrow*/
+  var s = document.createElement('style');
+  s.textContent = '.bcall-regrow{display:flex!important;flex-wrap:nowrap;align-items:center;gap:8px;width:100%;margin:8px 0}'
+    + '.bcall-regrow .azu-sel{flex:1 1 0!important;min-width:0!important;width:auto!important;max-width:none!important;margin:0!important}'
+    + '.bcall-regrow [data-azb="reg"]{flex:0 0 auto!important;width:auto!important;margin:0!important;white-space:nowrap}';
+  document.head.appendChild(s);
+  function place() {
+    var sel = document.querySelector('.azu-sel'); if (!sel || !sel.parentNode) return;
+    var regs = document.querySelectorAll('[data-azb="reg"]'); if (!regs.length) return;
+    var row = sel.parentNode.classList.contains('bcall-regrow') ? sel.parentNode : null;
+    if (!row) {
+      row = document.createElement('div'); row.className = 'bcall-regrow';
+      sel.parentNode.insertBefore(row, sel); row.appendChild(sel);
+    }
+    var mine = row.querySelector('[data-azb="reg"]');
+    if (!mine) { mine = regs[0]; row.appendChild(mine); }
+    for (var i = 0; i < regs.length; i++) if (regs[i] !== mine) regs[i].style.setProperty('display', 'none', 'important');
+  }
+  setInterval(place, 700); setTimeout(place, 300);
+})();
