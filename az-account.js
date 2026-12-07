@@ -194,7 +194,7 @@
     sb.auth.verifyOtp({ email: st.email, token: code, type: "email" }).then(function (r) {
       if (r.error) { busy(false, "Verify"); return msg("That code is wrong or expired. Try again or send a new one."); }
       if (st.flow === "signup") {
-        return sb.auth.updateUser({ password: st.pw, data: { full_name: st.name, az_name: st.name, phone: st.phone, az_phone: "+251" + st.phone } }).then(function (u) {
+        return sb.auth.updateUser({ password: st.pw, data: { full_name: st.name, az_name: st.name, phone: st.phone, az_phone: "0" + st.phone } }).then(function (u) {
           busy(false, "Verify");
           if (u.error) return msg(friendly(u.error));
           st.pw = ""; st.doneMsg = "Your account is ready. You are signed in."; st.step = "done"; render();
@@ -238,7 +238,7 @@
     var n = $("#azn").value.trim(), p = phoneDigits($("#azph").value);
     if (n.length < 2) return msg("Enter your full name."); if (!phoneOk(p)) return setErr("e-azph", "Enter a valid Ethiopian phone number");
     busy(true); msg("");
-    sb.auth.updateUser({ data: { full_name: n, az_name: n, phone: p, az_phone: "+251" + p } }).then(function (r) {
+    sb.auth.updateUser({ data: { full_name: n, az_name: n, phone: p, az_phone: "0" + p } }).then(function (r) {
       busy(false, "Save"); msg(r.error ? friendly(r.error) : "Saved ✓");
       if (!r.error) { st.name = n; st.phone = p; }
     }).catch(function (e) { busy(false, "Save"); msg(friendly(e)); });
@@ -269,6 +269,39 @@
     } else go(mode || "signup");
   }
 
+  
+  function syncAcct(u) {
+    try {
+      if (!u || typeof acct === "undefined") return;
+      var md = u.user_metadata || {};
+      var n = md.az_name || md.full_name || md.name || "";
+      var p = phoneDigits(md.az_phone || md.phone || "");
+      if (!n || !p) return;
+      acct = { name: String(n), phone: "0" + p, email: u.email || "", pic: (acct && acct.pic) || null, ts: Date.now() };
+      localStorage.setItem("acct", JSON.stringify(acct));
+      if (typeof acBtn === "function") acBtn();
+      if (typeof render === "function") render();
+    } catch (e) { }
+  }
+  try {
+    if (sb) sb.auth.onAuthStateChange(function (ev, sess) {
+      if (sess && (ev === "SIGNED_IN" || ev === "USER_UPDATED")) setTimeout(function () { syncAcct(sess.user); }, 0);
+    });
+  } catch (e) { }
+  try {
+    var origOpen = window.openAcct;
+    if (sb && typeof origOpen === "function") {
+      window.openAcct = function () {
+        var self = this, args = arguments;
+        if (typeof acct !== "undefined" && acct) return origOpen.apply(self, args);
+        sb.auth.getSession().then(function (r) {
+          var u = r.data && r.data.session && r.data.session.user;
+          if (u) { syncAcct(u); if (typeof acct !== "undefined" && acct) return origOpen.apply(self, args); return origOpen.apply(self, args); }
+          open("login");
+        }).catch(function () { open("login"); });
+      };
+    }
+  } catch (e) { }
   window.azAccount = { open: open, close: close };
   try { var q = new URLSearchParams(location.search).get("acct"); if (q) document.addEventListener("DOMContentLoaded", function () { open(q === "1" ? "signup" : q); }); } catch (e) { }
 })();
