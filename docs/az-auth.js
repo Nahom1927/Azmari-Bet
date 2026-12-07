@@ -327,7 +327,7 @@ ${oldOpen ? '<button class="btn alt" data-a="guest">← Back to profile</button>
       if (u && u.email && !u.is_anonymous) {
         S.email = u.email; S.guest = false;
         S.name = (u.user_metadata && (u.user_metadata.az_name || u.user_metadata.full_name)) || "";
-        go("chpw");
+        if (window.azProfile) { close(); window.azProfile.open(); } else go("chpw");
       } else { S.guest = !!(u && u.is_anonymous); go("auth"); }
     }).catch(function () { if (root) go("auth"); });
   }
@@ -349,7 +349,7 @@ ${oldOpen ? '<button class="btn alt" data-a="guest">← Back to profile</button>
           if (!c) return p.apply(self, args);
           c.auth.getSession().then(function (r) {
             var u = r.data && r.data.session && r.data.session.user;
-            if (u && u.email && !u.is_anonymous) return p.apply(self, args);
+            if (u && u.email && !u.is_anonymous && !window.azProfile) return p.apply(self, args);
             open("login");
           }).catch(function () { open("login"); });
         };
@@ -358,5 +358,5 @@ ${oldOpen ? '<button class="btn alt" data-a="guest">← Back to profile</button>
     } catch (e) { }
   }
   var n = 0, iv = setInterval(function () { install(); if (++n > 20) clearInterval(iv); }, 500);
-  window.azAuth = { open: open, close: close };
+  window.azAuth = { open: open, close: close, legacy: function () { if (oldOpen) oldOpen(); } };
 })();
