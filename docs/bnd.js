@@ -185,12 +185,12 @@ async function openChat(o) {
   tc.onclick = function () { setTab('chat') }; tg.onclick = function () { setTab('book') };
 
   /* gig form */
-  var avail = el('div', 'bnd-avail'), fd = el('input', 'bnd-f'), ft = el('input', 'bnd-f'), fp = el('input', 'bnd-f'), fy = el('select', 'bnd-f'), fm = el('input', 'bnd-f'), fn = el('textarea', 'bnd-f');
+  var avail = el('div', 'bnd-avail'), fd = el('input', 'bnd-f'), ft = el('input', 'bnd-f'), fp = el('input', 'bnd-f'), fy = el('select', 'bnd-f'), fm = el('input', 'bnd-f'), fh = el('input', 'bnd-f'), fn = el('textarea', 'bnd-f');
   fd.type = 'date'; fd.min = today(); ft.type = 'time'; fp.placeholder = 'Where is the event?'; fm.type = 'number'; fm.min = '0'; fm.inputMode = 'numeric'; fm.placeholder = 'Optional'; fn.rows = 3; fn.placeholder = 'Notes (optional)';
   ['Wedding', 'Party', 'Corporate', 'Concert', 'Other'].forEach(function (t) { var op = el('option', null, t); op.value = t; fy.appendChild(op) });
   function fld(l, i) { form.appendChild(el('label', null, l)); form.appendChild(i) }
-  form.appendChild(avail); fld('Event date', fd); fld('Start time', ft); fld('Place', fp); fld('Type of event', fy); fld('Your offer (ETB)', fm); fld('Notes', fn);
-  var warn = el('div', 'bnd-warn'), go = el('button', 'bnd-cta', 'Send gig request'); go.type = 'button'; form.appendChild(warn); form.appendChild(go);
+  form.appendChild(avail); fh.type = 'number'; fh.min = '1'; fh.max = '24'; fh.inputMode = 'numeric'; fh.placeholder = 'e.g. 3'; fld('Event date', fd); fld('Start time', ft); fld('Duration (hours)', fh); fld('Venue or area', fp); fld('Type of event', fy); fld('Budget (ETB, optional)', fm); fld('Message to the band', fn);
+  var warn = el('div', 'bnd-warn'), go = el('button', 'bnd-cta', 'Send booking request'); go.type = 'button'; form.appendChild(warn); form.appendChild(go);
   form.appendChild(el('div', 'bnd-note', 'The band can accept, decline or send you a counter-offer.'));
   function paintAvail() { avail.textContent = S.open ? (S.booked.length ? '\uD83D\uDCC5 Booked: ' + S.booked.slice(0, 6).join(', ') : '\u2705 No confirmed dates yet') : '\u26D4 This band is not taking requests right now'; go.style.display = S.open ? '' : 'none' }
   function checkDate() { paintAvail(); var bad = fd.value && S.booked.indexOf(fd.value) >= 0; warn.textContent = bad ? 'The band is already booked on that date.' : ''; go.disabled = !!bad }
@@ -198,10 +198,10 @@ async function openChat(o) {
   go.onclick = async function () {
     if (!fd.value) { toast('Choose the event date'); return } if (!fp.value.trim()) { toast('Write the place'); return }
     go.disabled = true;
-    var r = await rpc('bnd_send', { p_band: S.bid, p_thread: S.tid, p_kind: 'gig', p_body: null, p_date: fd.value, p_time: ft.value || null, p_place: fp.value.trim(), p_type: fy.value, p_price: fm.value ? parseInt(fm.value, 10) : null, p_note: fn.value.trim() || null });
+    var r = await rpc('bnd_send', { p_band: S.bid, p_thread: S.tid, p_kind: 'gig', p_body: null, p_date: fd.value, p_time: ft.value || null, p_place: fp.value.trim(), p_type: fy.value, p_price: fm.value ? parseInt(fm.value, 10) : null, p_note: ((fh.value ? 'Duration: ' + fh.value + ' h' + (fn.value.trim() ? '\n' : '') : '') + fn.value.trim()) || null });
     go.disabled = false; if (r.error) { fail(r.error); return }
     if (r.data && r.data.thread) S.tid = r.data.thread;
-    toast('Request sent'); fp.value = ''; fn.value = ''; fm.value = ''; setTab('chat'); load();
+    toast('Request sent'); fp.value = ''; fn.value = ''; fm.value = ''; fh.value = ''; setTab('chat'); load();
   };
 
   /* messages */
