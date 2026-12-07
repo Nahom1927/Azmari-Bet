@@ -202,7 +202,14 @@ ${oldOpen ? '<button class="btn alt" data-a="guest">← Back to profile</button>
     try {
       if (S.guest) {
         var r1 = await sb().auth.updateUser({ email: em, data: meta });
-        wait(false); if (r1.error) return fail(r1.error);
+        if (r1.error) { wait(false); return fail(r1.error); }
+        var ru = r1.data && r1.data.user;
+        if (ru && ru.email && ru.email.toLowerCase() === em && !ru.new_email) {
+          var r2 = await sb().auth.updateUser({ password: pw });
+          wait(false); if (r2.error) return fail(r2.error);
+          return done("Your account is ready.", true);
+        }
+        wait(false);
         S.pw = pw; S.mode = "email_change"; go("verify"); startCd(); return;
       }
       var r = await sb().auth.signUp({ email: em, password: pw, options: { data: meta } });
