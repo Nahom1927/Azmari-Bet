@@ -25,7 +25,7 @@
   function job(row, d, kind, title, desc, loc, con, dt, edit) {
     var tel = dial(con || row.author_phone);
     var greet = encodeURIComponent('Hello, I saw your job "' + String(title || '').slice(0, 60) + '" on Azmari-Bet and I am interested.');
-    return '<div class="azb-cn" style="' + CARD + '">' + head('Job offer', 'ti-briefcase')
+    return '<div class="azb-cn" data-jc-post="' + e(row.id) + '" data-jc-kind="job" style="' + CARD + '">' + head('Job offer', 'ti-briefcase')
       + '<div style="font-size:18px;font-weight:500;margin-bottom:6px">' + e(title) + '</div>'
       + '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px">' + pill('ti-map-pin', loc) + pill('ti-calendar', ago(dt || row.created_at)) + '</div>'
       + (function () { var b = [['Pay', d.pay ? 'ETB ' + d.pay : ''], ['When', d.when]].filter(function (x) { return x[1]; }); return b.length ? '<div style="display:flex;gap:8px;margin-bottom:10px">' + b.map(function (x) { return '<div style="flex:1;background:#0b1c36;border:1px solid #1b3f86;border-radius:10px;padding:8px 10px"><div style="font-size:11px;color:#9db4d8">' + x[0] + '</div><div style="font-size:14px;font-weight:500">' + e(x[1]) + '</div></div>'; }).join('') + '</div>' : ''; })()
@@ -46,7 +46,7 @@
     var th = photos.slice(0, 3).map(function (u) { return '<img src="' + e(u) + '" alt="" loading="lazy" style="width:30%;max-width:110px;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid #1b3f86">'; }).join('');
     var tel = dial(con || row.author_phone);
     var greet = encodeURIComponent('Hello ' + name + ', I saw your profile on Azmari-Bet.');
-    return '<div class="azb-cn" style="' + CARD + '">' + head('Job seeker', 'ti-user-search')
+    return '<div class="azb-cn" data-jc-post="' + e(row.id) + '" data-jc-kind="seek" style="' + CARD + '">' + head('Job seeker', 'ti-user-search')
       + '<div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">' + av
       + '<div><div style="font-size:17px;font-weight:500">' + e(name) + '</div><div style="margin-top:3px">' + pill('ti-map-pin', loc) + '</div></div></div>'
       + (th ? '<div style="display:flex;gap:8px;margin-bottom:10px">' + th + '</div>' : '')
