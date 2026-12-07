@@ -28,6 +28,7 @@
     return '<div class="azb-cn" style="' + CARD + '">' + head('Job offer', 'ti-briefcase')
       + '<div style="font-size:18px;font-weight:500;margin-bottom:6px">' + e(title) + '</div>'
       + '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px">' + pill('ti-map-pin', loc) + pill('ti-calendar', ago(dt || row.created_at)) + '</div>'
+      + (function () { var b = [['Pay', d.pay ? 'ETB ' + d.pay : ''], ['When', d.when]].filter(function (x) { return x[1]; }); return b.length ? '<div style="display:flex;gap:8px;margin-bottom:10px">' + b.map(function (x) { return '<div style="flex:1;background:#0b1c36;border:1px solid #1b3f86;border-radius:10px;padding:8px 10px"><div style="font-size:11px;color:#9db4d8">' + x[0] + '</div><div style="font-size:14px;font-weight:500">' + e(x[1]) + '</div></div>'; }).join('') + '</div>' : ''; })()
       + (desc && desc !== title ? '<p style="font-size:14px;line-height:1.5;margin:0 0 12px;color:#cfe0ff">' + e(desc) + '</p>' : '')
       + edit
       + '<div class="azb-acts" style="display:flex;gap:8px">'
@@ -49,6 +50,7 @@
       + '<div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">' + av
       + '<div><div style="font-size:17px;font-weight:500">' + e(name) + '</div><div style="margin-top:3px">' + pill('ti-map-pin', loc) + '</div></div></div>'
       + (th ? '<div style="display:flex;gap:8px;margin-bottom:10px">' + th + '</div>' : '')
+      + (function () { var p = pill('ti-music', d.skill) + pill('ti-clock', d.exp ? d.exp + ' years' : '') + pill('ti-cash', d.price ? 'From ETB ' + d.price : '') + (d.avail ? pill('ti-circle-check', 'Available now', '#5fd49a') : ''); return p ? '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px">' + p + '</div>' : ''; })()
       + (desc ? '<p style="font-size:14px;line-height:1.5;margin:0 0 12px;color:#cfe0ff">' + e(desc) + '</p>' : '')
       + '<div style="margin-bottom:10px">' + pill('ti-calendar', ago(dt || row.created_at)) + '</div>'
       + edit
