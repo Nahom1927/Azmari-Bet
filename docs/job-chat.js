@@ -193,7 +193,7 @@
       if (has) r.data.forEach(function (t) { n += t.unread || 0; });
       if (!fab) {
         fab = el('button', BTN + ';position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9998;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.4)');
-        fab.onclick = openInbox; document.body.appendChild(fab);
+        fab.id = 'jc-fab'; fab.onclick = openInbox; document.body.appendChild(fab);
       }
       fab.textContent = '💬 Job chats' + (n ? ' · ' + n : '');
       fab.style.display = n > 0 && !box ? '' : 'none';
@@ -226,4 +226,5 @@
   var tm; try { new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(inject, 100); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (x) {}
   setTimeout(inject, 400); setTimeout(refreshFab, 1500); setInterval(refreshFab, 30000);
   document.addEventListener('click', function () { setTimeout(refreshFab, 1200); });
+  (function () { var st = document.createElement('style'); st.id = 'jc-fab-css'; st.textContent = '#jc-fab{background:linear-gradient(160deg,rgba(90,200,255,.32),rgba(20,90,255,.14) 55%,rgba(130,225,255,.22))!important;border:1px solid rgba(90,205,255,.7)!important;color:#dff6ff!important;padding:7px 13px!important;font-size:10.5px!important;gap:4px!important;font-weight:600;letter-spacing:.2px;-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);text-shadow:0 0 6px rgba(0,190,255,.9);box-shadow:0 0 9px rgba(0,170,255,.55),0 0 20px rgba(0,120,255,.3),inset 0 2px 4px rgba(255,255,255,.4),inset 0 -5px 9px rgba(0,90,255,.3)!important;transition:transform .3s cubic-bezier(.34,1.8,.5,1);animation:jcJelly 3.2s ease-in-out infinite}#jc-fab:active{animation:none;transform:scale(.92,1.1)}@keyframes jcJelly{0%,100%{transform:scale(1,1)}50%{transform:scale(1.045,.955)}}@media (prefers-reduced-motion:reduce){#jc-fab{animation:none}}'; document.head.appendChild(st); })();
 })();
