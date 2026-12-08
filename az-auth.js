@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  var EMAIL_OK = false;
   var root = null, V = "load", T = "login", email = "", guest = false, busy = false, lockUntil = 0, tick = null;
   var orig = null, origClose = null, oldOpen = null, reload = false;
 
@@ -50,7 +51,7 @@
     if (/already|registered|exists/.test(l)) return "This email may already have an account. Try logging in.";
     if (/same.?password|different from the old/.test(l)) return "Choose a password you have not used before.";
     if (/weak|pwned|password should/.test(l)) return "Choose a longer password with letters and numbers.";
-    if (/sending|smtp|confirmation email|recovery email|email change/.test(l)) { lockUntil = Date.now() + 45000; return "We can't send emails right now. Please try again in a minute, or use Google."; }
+    if (/sending|smtp|confirmation email|recovery email|email change/.test(l)) return "We can't send emails right now. Please use Google, or try again later.";
     if (/expired|otp|token/.test(l)) return "That code is wrong or has expired. Ask for a new one.";
     if (/provider|oauth/.test(l)) return "Google sign-in is not ready yet. Use your email instead.";
     if (/anonymous/.test(l)) return "You are using a guest session. Log in or create an account.";
@@ -66,17 +67,24 @@
   var CODE = '<label for="u-c">6-digit code</label><input id="u-c" class="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••">';
   function tabs() { return '<div class="tabs"><button type="button" data-a="tab-login" class="' + (T === "login" ? "on" : "") + '">Log in</button><button type="button" data-a="tab-signup" class="' + (T === "signup" ? "on" : "") + '">Create account</button></div>'; }
 
+  function NOMAIL() {
+    return '<h2>Forgot your password?</h2><p class="s">Reset codes by email are not available yet, so there is nothing to wait for.</p>' +
+      '<p class="s">The quickest way back in: tap <b>Continue with Google</b> and choose the same email address. No password is needed.</p>' + MSG +
+      '<button type="button" class="gb" data-a="google">Continue with Google</button>' +
+      '<button type="button" class="ln" data-a="tab-login">\u2190 Back to log in</button>';
+  }
   var VIEWS = {
     load: function () { return '<p class="s ctr" style="padding:30px 0">Loading…</p>'; },
     auth: function () {
       if (T === "login") return tabs() + '<h2>Welcome back</h2>' + EM() + pwField("Password", "current-password") + MSG +
         '<button type="button" class="btn" id="u-go" data-a="login" data-l="Log in">Log in</button>' + GB +
         '<button type="button" class="ln" data-a="v-forgot">Forgot password?</button>';
-      return tabs() + '<h2>Create account</h2>' + (guest ? '<p class="s">Your guest data will be kept.</p>' : '<p class="s">Free. Just email and password.</p>') +
+      return tabs() + '<h2>Create account</h2>' + (guest && EMAIL_OK ? '<p class="s">Your guest data will be kept.</p>' : '<p class="s">Free. Just email and password.</p>') +
         EM() + pwField("Password", "new-password") + '<p class="hint">At least 8 characters, with a letter and a number.</p>' + MSG +
         '<button type="button" class="btn" id="u-go" data-a="signup" data-l="Create account">Create account</button>' + GB;
     },
     forgot: function () {
+      if (!EMAIL_OK) return NOMAIL();
       return '<h2>Forgot password?</h2><p class="s">Enter your email and we will send a 6-digit code.</p>' + EM() + MSG +
         '<button type="button" class="btn" id="u-go" data-a="send" data-l="Send code">Send code</button>' +
         '<button type="button" class="ln" data-a="tab-login">← Back to log in</button>';
@@ -132,7 +140,7 @@
       if (!okEmail(em)) return say("Enter a valid email address.");
       if (!okPw(pw)) return say("Use at least 8 characters, with a letter and a number.");
       var a = sb().auth;
-      if (guest) {
+      if (guest && EMAIL_OK) {
         var r1 = chk(await a.updateUser({ email: em, password: pw })), u1 = r1.data && r1.data.user;
         if (u1 && u1.new_email) return say("Check your email to confirm this address, then log in.", true);
         return done("Your account is ready.", true);
