@@ -98,7 +98,7 @@
       h += '<h2>Log in</h2><p class="s">Welcome back.</p>' +
         '<label for="azid">Email or phone</label><input id="azid" type="text" autocomplete="username" placeholder="you@example.com or 9XX XXX XXX">' +
         eyeField("azp0", "Password", "Your password") + '<div class="err" id="e-all"></div><button class="btn" id="azgo" data-a="login">Log in</button>' +
-        '<div style="display:flex;justify-content:space-between"><button class="ln" data-a="to-forgot">Forgot password?</button><button class="ln" data-a="to-signup">New here? Create account</button></div>';
+        '<div style="display:flex;justify-content:space-between"><button class="ln" data-a="to-forgot">Forgot password?</button></div>';
     } else if (m === "profile") {
       h += '<h2>Edit profile</h2><p class="s">' + esc(st.email || "") + '</p>' +
         '<label for="azn">Full name</label><input id="azn" type="text" value="' + esc(st.name) + '">' +
@@ -156,7 +156,7 @@
     liveCheck();
   }
 
-  function go(mode, step) { st.mode = mode; st.step = step || "form"; render(); }
+  function go(mode, step) { if (mode === "signup") mode = "login"; st.mode = mode; st.step = step || "form"; render(); }
   function close() { if (root) { root.className = ""; root.innerHTML = ""; } }
   function busy(on, label) { st.busy = on; var b = $("#azgo"); if (b) { b.disabled = on; if (label) b.textContent = on ? "Please wait…" : label; } }
   function friendly(e) {
