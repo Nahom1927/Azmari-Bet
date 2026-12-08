@@ -10,7 +10,7 @@ button{cursor:pointer}.b{background:#0a66ff;border-color:#0a66ff}.rm{background:
 </style></head><body>
 <h1>Admin · Posts</h1>
 <div id="lg"><div class="bar"><input id="em" type="email" placeholder="Admin email"><input id="pw" type="password" placeholder="Password"><button class="b" id="in">Log in</button></div></div>
-<div id="ap" hidden><div class="bar"><select id="st"><option value="">All</option><option>pending</option><option>approved</option><option>rejected</option><option>removed</option></select><button id="rl">Reload</button><button id="out">Log out</button></div><div id="ls"></div></div>
+<div id="ap" hidden><div class="bar"><select id="st"><option value="">All</option><option>pending</option><option>approved</option><option>removed</option></select><button id="rl">Reload</button><button id="out">Log out</button></div><div id="ls"></div></div>
 <div class="err" id="er"></div>
 <script>
 var sb=supabase.createClient("https://rnqizccrzbolsynfsxbu.supabase.co","sb_publishable_1pbzO1FOGTjIjjE-yF7d1A__OFPESB2");
@@ -23,9 +23,9 @@ async function load(){
  (r.data||[]).forEach(function(p){
   var d=document.createElement("div");d.className="row";
   var i=document.createElement("div");
-  var b=document.createElement("b");var dd=p.data&&typeof p.data==="object"?p.data:{};b.textContent=(p.title||dd.title||dd.band_name||dd.name||dd.desc||"(no title)");
+  var b=document.createElement("b");b.textContent=(p.title||"(no title)");
   var m=document.createElement("div");m.className="mu";
-  m.textContent=p.kind+" · "+p.author_name+" · "+p.author_phone+" · "+p.status+" · "+String(p.created_at).slice(0,10)+(p.payment_status?" \u00b7 pay: "+p.payment_status:"")+(dd.loc?" \u00b7 "+dd.loc:"");
+  m.textContent=p.kind+" · "+p.author_name+" · "+p.author_phone+" · "+p.status+" · "+String(p.created_at).slice(0,10);
   i.appendChild(b);i.appendChild(m);
   var bt=document.createElement("button");var rem=p.status==="removed";
   bt.textContent=rem?"Restore":"Remove";bt.className=rem?"rs":"rm";
@@ -33,9 +33,7 @@ async function load(){
    if(!confirm((rem?"Restore":"Remove")+" this post?"))return;
    var x=await sb.rpc("admin_remove_post",{p_id:p.id,p_restore:rem});
    if(x.error){err(x.error.message);return}load()};
-  d.appendChild(i);var ac=document.createElement("div");ac.style.cssText="display:flex;gap:6px;flex-wrap:wrap";
-if(p.status==="pending"){[["Approve",true,"rs"],["Reject",false,"rm"]].forEach(function(z){var k=document.createElement("button");k.textContent=z[0];k.className=z[2];k.onclick=async function(){if(!confirm(z[0]+" this post?"))return;var y=await sb.rpc("app_admin_decide_post",{p_id:p.id,p_approve:z[1]});if(y.error){err(y.error.message);return}load()};ac.appendChild(k)})}
-ac.appendChild(bt);d.appendChild(ac);box.appendChild(d)})}
+  d.appendChild(i);d.appendChild(bt);box.appendChild(d)})}
 $("in").onclick=async function(){
  err("");var a=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
  if(a.error){err(a.error.message);return}load()};
