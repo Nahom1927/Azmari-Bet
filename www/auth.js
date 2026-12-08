@@ -36,6 +36,7 @@
     }
 
     function showLogin() {
+      if (!window.azAuth && (window.__azW = (window.__azW || 0) + 1) < 30 && location.hash.indexOf("error_description=") < 0) { setTimeout(showLogin, 100); return; }
       if (!window.__azRedir && window.azAuth && window.azAuth.open) {
         window.__azRedir = 1;
         try { window.azAuth.open("login"); } finally { window.__azRedir = 0; }
