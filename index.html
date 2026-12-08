@@ -533,7 +533,12 @@ const AZ_FRAMES=[
 {k:"sports",n:"Sports",f:[["teams","Teams"],["date","Date"],["price","Ticket price (birr)"],["gate","Gate time"]]},
 {k:"workshop",n:"Workshop / Training",f:[["topic","Topic"],["speaker","Speaker"],["date","Date"],["seats","Seats"],["fee","Fee (birr)"],["incl","What is included"]]},
 {k:"cultural",n:"Religious / Cultural",f:[["occasion","Occasion"],["date","Date"],["fee","Free or donation"]]},
-{k:"expo",n:"Business / Expo",f:[["company","Company"],["date","Date"],["price","Ticket price (birr)"],["schedule","Schedule"]]}];
+{k:"expo",n:"Business / Expo",f:[["company","Company"],["date","Date"],["price","Ticket price (birr)"],["schedule","Schedule"]]},
+{k:"hotel",n:"Hotel",f:[["venue","Hotel name"],["date","Date"],["time","Time"],["price","Price (birr)"],["phone","Booking phone"]]},
+{k:"restaurant",n:"Restaurant",f:[["venue","Restaurant name"],["date","Date"],["time","Time"],["menu","Menu / special"],["price","Price (birr)"]]},
+{k:"bar",n:"Bar",f:[["venue","Bar name"],["date","Date"],["time","Time"],["music","Music / DJ"],["price","Entry fee (birr)"]]},
+{k:"siga",n:"Siga bet (ሥጋ ቤት)",f:[["venue","Place name"],["date","Date"],["menu","Special (kitfo, tibs...)"],["price","Price (birr)"]]},
+{k:"guesthouse",n:"Guest house",f:[["venue","Guest house name"],["location","Location"],["price","Price per night (birr)"],["phone","Booking phone"]]}];
 function azPolicy(){
   const tiers=TIERS.map(x=>x.n+": "+fmt(x.p)+" birr for "+x.d+" days ("+x.x+")").join("; ");
   const items=[
@@ -555,7 +560,7 @@ function azPolicy(){
 }
 
 /* AZ-SLIDER */
-Object.assign(L.en,{fr_concert:"Concert / Music",fr_party:"Wedding / Party",fr_sports:"Sports",fr_workshop:"Workshop / Training",fr_cultural:"Religious / Cultural",fr_expo:"Business / Expo",tpl:"Event template",pol:"Payment policy",close:"Close",crop:"Crop photo (8:9)",cropUse:"Use photo",cropCancel:"Cancel",cropHint:"Drag to move, slide to zoom",call:"Call",share:"Share",map:"Map"});
+Object.assign(L.en,{fr_concert:"Concert / Music",fr_hotel:"Hotel",fr_restaurant:"Restaurant",fr_bar:"Bar",fr_siga:"Siga bet (ሥጋ ቤት)",fr_guesthouse:"Guest house",fr_party:"Wedding / Party",fr_sports:"Sports",fr_workshop:"Workshop / Training",fr_cultural:"Religious / Cultural",fr_expo:"Business / Expo",tpl:"Event template",pol:"Payment policy",close:"Close",crop:"Crop photo (8:9)",cropUse:"Use photo",cropCancel:"Cancel",cropHint:"Drag to move, slide to zoom",call:"Call",share:"Share",map:"Map"});
 Object.assign(L.am,{fr_concert:"ኮንሰርት / ሙዚቃ",fr_party:"ሠርግ / ድግስ",fr_sports:"ስፖርት",fr_workshop:"ወርክሾፕ / ስልጠና",fr_cultural:"ሃይማኖታዊ / ባህላዊ",fr_expo:"ንግድ / ኤክስፖ",tpl:"የዝግጅት ቅጽ",pol:"የክፍያ ፖሊሲ",close:"ዝጋ",crop:"ፎቶ ቁረጥ (8:9)",cropUse:"ፎቶውን ተጠቀም",cropCancel:"ሰርዝ",cropHint:"ለማንቀሳቀስ ጎትት፣ ለማጉላት ስላይድ አድርግ",call:"ደውል",share:"አጋራ",map:"ካርታ"});
 Object.assign(L.om,{fr_concert:"Sagantaa / Muuziqaa",fr_party:"Cidha / Ayyaana",fr_sports:"Ispoortii",fr_workshop:"Mara baruumsaa / Leenjii",fr_cultural:"Amantii / Aadaa",fr_expo:"Daldala / Ekispoo",tpl:"Bifa taateewwanii",pol:"Imaammata kaffaltii",close:"Cufi",crop:"Suuraa muddi (8:9)",cropUse:"Suuraa fayyadami",cropCancel:"Haqi",cropHint:"Harkisuun sosocho'i, suutuun guddisi",call:"Bilbili",share:"Qoodi",map:"Kaartaa"});
 Object.assign(L.so,{fr_concert:"Riwaayad / Muusik",fr_party:"Aroos / Xaflad",fr_sports:"Isboorti",fr_workshop:"Aqoon-isweydaarsi / Tababar",fr_cultural:"Diini / Dhaqan",fr_expo:"Ganacsi / Bandhig",tpl:"Qaabka dhacdada",pol:"Siyaasadda lacag-bixinta",close:"Xidh",crop:"Gooy sawirka (8:9)",cropUse:"Isticmaal sawirka",cropCancel:"Jooji",cropHint:"Jiid si aad u dhaqaajiso, sliide si aad u weyso",call:"Wac",share:"La wadaag",map:"Khariidad"});
