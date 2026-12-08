@@ -537,7 +537,7 @@ const AZ_FRAMES=[
 {k:"hotel",n:"Hotel",f:[["venue","Hotel name"],["date","Date"],["time","Time"],["price","Price (birr)"],["phone","Booking phone"]]},
 {k:"restaurant",n:"Restaurant",f:[["venue","Restaurant name"],["date","Date"],["time","Time"],["menu","Menu / special"],["price","Price (birr)"]]},
 {k:"bar",n:"Bar",f:[["venue","Bar name"],["date","Date"],["time","Time"],["music","Music / DJ"],["price","Entry fee (birr)"]]},
-{k:"siga",n:"Siga bet (ሥጋ ቤት)",f:[["venue","Place name"],["date","Date"],["menu","Special (kitfo, tibs...)"],["price","Price (birr)"]]},
+{k:"siga",n:"Siga bet (ሥጋ ቤት)",f:[["venue","Place name"],["date","Date"],["menu","Special (kitfo, tibs...)"],["price","Price per kilo (birr)"]]},
 {k:"guesthouse",n:"Guest house",f:[["venue","Guest house name"],["location","Location"],["price","Price per night (birr)"],["phone","Booking phone"]]}];
 function azPolicy(){
   const tiers=TIERS.map(x=>x.n+": "+fmt(x.p)+" birr for "+x.d+" days ("+x.x+")").join("; ");
