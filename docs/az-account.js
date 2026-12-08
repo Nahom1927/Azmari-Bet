@@ -35,7 +35,7 @@
 #azacc .chk{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:13px;color:#b9d2ee}\
 @media (prefers-color-scheme:light){#azacc .c{background:rgba(255,255,255,.72);color:#10233f}#azacc label,#azacc .s,#azacc .rules,#azacc .chk{color:#44607f}#azacc input{color:#10233f!important;background:rgba(0,0,0,.05)!important;border-color:rgba(0,0,0,.18)!important}#azacc .pre,#azacc .eye{background:rgba(0,0,0,.07);color:#10233f}}";
 
-  var st = { mode: "signup", step: "form", email: "", busy: false, pw: "", name: "", phone: "", agree: false };
+  var st = { mode: "login", step: "form", email: "", busy: false, pw: "", name: "", phone: "", agree: false };
 
   function phoneDigits(v) { var d = String(v || "").replace(/\D/g, ""); if (d.indexOf("251") === 0) d = d.slice(3); if (d.charAt(0) === "0") d = d.slice(1); return d.slice(0, 9); }
   function phoneFmt(d) { return d.replace(/(\d{3})(\d{0,3})(\d{0,3})/, function (m, a, b, c) { return [a, b, c].filter(Boolean).join(" "); }); }
