@@ -1,4 +1,4 @@
-/* Azmari Bet - Shop (Jiji-style posting), buyer/seller chat, live location.
+/* Azmari - Shop (Jiji-style posting), buyer/seller chat, live location.
    Self-contained: mounts only inside <div id="shop-root"> and uses its own CSS (css/shop.css). */
 (function () {
   'use strict';

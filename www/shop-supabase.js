@@ -1,4 +1,4 @@
-/* Azmari Bet shop: Supabase adapter. Loads BEFORE shop-chat-location.js and stands in for the old server. */
+/* Azmari shop: Supabase adapter. Loads BEFORE shop-chat-location.js and stands in for the old server. */
 (function () {
   'use strict';
   const SUPA_URL = 'https://rnqizccrzbolsynfsxbu.supabase.co';
