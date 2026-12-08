@@ -148,10 +148,10 @@
       <div class="az-sec-panel">
         ${quickNavHtml}
         <div class="az-sec-head">
-          <h2 class="az-sec-title">Azmari Bet Home</h2>
+          <h2 class="az-sec-title">Azmari Home</h2>
           <span class="az-sec-pill">${esc(backendBadge)}</span>
         </div>
-        <p style="margin:0 0 10px;color:#334155;">Welcome to Azmari Bet (አዝማሪ ቤት). Jump directly to music lessons, the instrument marketplace, live events, or backend tools.</p>
+        <p style="margin:0 0 10px;color:#334155;">Welcome to Azmari (አዝማሪ). Jump directly to music lessons, the instrument marketplace, live events, or backend tools.</p>
         <div class="az-sec-cards">
           <div class="az-sec-card">
             <h4>🎓 Academy</h4>

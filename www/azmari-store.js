@@ -1,4 +1,4 @@
-/* Azmari Bet Store v3: Supabase, self-styled. Mounts inside <div id="shop-root">. */
+/* Azmari Store v3: Supabase, self-styled. Mounts inside <div id="shop-root">. */
 (function () {
 'use strict';
 const SB_URL = 'https://rnqizccrzbolsynfsxbu.supabase.co', SB_KEY = 'sb_publishable_1pbzO1FOGTjIjjE-yF7d1A__OFPESB2';

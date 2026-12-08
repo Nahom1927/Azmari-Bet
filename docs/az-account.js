@@ -1,4 +1,4 @@
-/* az-account.js v1 - central account screens for Azmari Bet.
+/* az-account.js v1 - central account screens for Azmari.
    Opt-in: opens with azAccount.open() or ?acct=1 in the URL. Changes no other file.
    Uses window.azSupabase (made in payments.js). */
 (function () {

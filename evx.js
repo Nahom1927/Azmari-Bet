@@ -1,5 +1,5 @@
 /* =====================================================================
-   EVX - Event chat + booking for Azmari Bet  (v1.0)
+   EVX - Event chat + booking for Azmari  (v1.0)
    One file. Add with:  <script src="evx.js"></script>
    - Works with the existing event cards: buttons with data-aze="chat|reserve|group"
      data-aze-t="<event title>"  data-aze-p="<organizer phone>"
@@ -29,7 +29,7 @@
       group_hint: 'Group room: everyone who opens this event can read these messages.',
       group_empty: 'Be the first to say something.', del: 'Delete', del_q: 'Delete this message?',
       today: 'Today', yesterday: 'Yesterday', now: 'now', m: 'm', h: 'h', d: 'd',
-      login: 'Create your account first', login2: 'You need your Azmari Bet account to chat and reserve.', open_acct: 'Open account',
+      login: 'Create your account first', login2: 'You need your Azmari account to chat and reserve.', open_acct: 'Open account',
       conn: 'No connection. Try again.', loading: 'App is still loading…', notinstalled: 'Event chat is not set up yet (run evx.sql in Supabase).',
       manage: 'Your event', bookings: 'Bookings', chats: 'Chats', settings: 'Settings',
       seats_conf: 'Confirmed seats', capacity: 'Total seats (empty = no limit)', open_res: 'Accept new reservations',
@@ -51,7 +51,7 @@
       group_hint: 'የቡድን ክፍል፦ ይህን ዝግጅት የሚከፍቱ ሁሉ እነዚህን መልእክቶች ያያሉ።',
       group_empty: 'መጀመሪያ ይጻፉ።', del: 'ሰርዝ', del_q: 'ይህ መልእክት ይሰረዝ?',
       today: 'ዛሬ', yesterday: 'ትናንት', now: 'አሁን', m: 'ደ', h: 'ሰ', d: 'ቀ',
-      login: 'መጀመሪያ መለያዎን ይክፈቱ', login2: 'ለመወያየትና ቦታ ለማስያዝ የአዝማሪ ቤት መለያ ያስፈልጋል።', open_acct: 'መለያ ክፈት',
+      login: 'መጀመሪያ መለያዎን ይክፈቱ', login2: 'ለመወያየትና ቦታ ለማስያዝ የአዝማሪ መለያ ያስፈልጋል።', open_acct: 'መለያ ክፈት',
       conn: 'ግንኙነት የለም። እንደገና ይሞክሩ።', loading: 'መተግበሪያው እየተጫነ ነው…', notinstalled: 'የዝግጅት ውይይት ገና አልተዘጋጀም።',
       manage: 'ዝግጅትዎ', bookings: 'ቦታ ማስያዣዎች', chats: 'ውይይቶች', settings: 'ቅንብሮች',
       seats_conf: 'የተረጋገጡ ቦታዎች', capacity: 'ጠቅላላ ቦታ (ባዶ = ገደብ የለም)', open_res: 'አዲስ ማስያዣ ተቀበል',
