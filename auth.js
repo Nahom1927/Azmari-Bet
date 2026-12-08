@@ -36,6 +36,11 @@
     }
 
     function showLogin() {
+      if (!window.__azRedir && window.azAuth && window.azAuth.open) {
+        window.__azRedir = 1;
+        try { window.azAuth.open("login"); } finally { window.__azRedir = 0; }
+        return;
+      }
       sheet('<h3>Student login</h3>' +
         '<label for="aze">Email</label><input id="aze" type="email" autocomplete="email">' +
         '<label for="azp">Password</label><input id="azp" type="password" autocomplete="current-password">' +
@@ -123,7 +128,7 @@
       b.type = "button";
       b.className = "btn azlogin";
       b.textContent = "🔑 Email login & password";
-      b.onclick = open;
+      b.onclick = function () { if (window.azAccount && window.azAccount.open) { var o = document.querySelector(".sheet, [role=dialog]"); window.azAccount.open("login"); } else { open(); } };
       d.appendChild(b);
     }
     new MutationObserver(function (list) {
