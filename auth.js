@@ -36,6 +36,11 @@
     }
 
     function showLogin() {
+      if (!window.__azRedir && window.azAuth && window.azAuth.open) {
+        window.__azRedir = 1;
+        try { window.azAuth.open("login"); } finally { window.__azRedir = 0; }
+        return;
+      }
       sheet('<h3>Student login</h3>' +
         '<label for="aze">Email</label><input id="aze" type="email" autocomplete="email">' +
         '<label for="azp">Password</label><input id="azp" type="password" autocomplete="current-password">' +
