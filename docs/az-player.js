@@ -210,9 +210,9 @@
   function paintAdd() {
     var el = $("#pl-add"); if (!el) return;
     if (S.tab === "audio") el.innerHTML = '<label class="pl-btn"><input type="file" id="pl-file" accept="audio/*" multiple hidden>＋ Add songs from your phone</label><div class="pl-in"><input id="pl-url" type="url" placeholder="Or paste a direct MP3 link"><button type="button" data-pl="addurl">Add</button></div>';
-    else if (S.tab === "yt") el.innerHTML = '<div class="pl-in"><input id="pl-yurl" type="url" placeholder="Paste a YouTube link"><button type="button" data-pl="addyt">Play</button></div>';
+    else if (S.tab === "yt") el.innerHTML = '<div class="pl-in"><input id="pl-yurl" type="url" placeholder="Paste a YouTube link"><button type="button" data-pl="addyt">Play</button></div><button type="button" class="pl-btn" data-pl="openyt" style="width:100%;background:transparent">Open in the YouTube app (plays with the screen off on Premium)</button>';
     else el.innerHTML = "";
-    var n = $("#pl-note"); if (n) n.textContent = S.tab === "audio" ? "Songs from your phone stay until you close the app. Links are remembered. Audio keeps playing with the screen locked." : S.tab === "yt" ? "YouTube plays inside the app and pauses when you lock the phone or leave this screen." : "Live stream. It reconnects by itself if the signal drops.";
+    var n = $("#pl-note"); if (n) n.textContent = S.tab === "audio" ? "Songs from your phone stay until you close the app. Links are remembered. Audio keeps playing with the screen locked." : S.tab === "yt" ? "YouTube pauses when the phone locks. To keep listening with the screen off, use the YouTube app button (needs YouTube Premium) or add the song as an audio file you own." : "Live stream. It reconnects by itself if the signal drops.";
   }
   function paintList() {
     var el = $("#pl-list"); if (!el) return; var h = "";
@@ -270,6 +270,7 @@
     else if (a === "del") { e.stopPropagation(); del(i); }
     else if (a === "addurl") addUrl();
     else if (a === "addyt") addYT();
+    else if (a === "openyt") { var ot = S.Y[S.yi]; if (ot) window.open("https://www.youtube.com/watch?v=" + ot.id, "_blank"); }
   });
   D.addEventListener("change", function (e) { if (e.target && e.target.id === "pl-file") { addFiles(e.target.files || []); e.target.value = ""; } });
   D.addEventListener("input", function (e) {
