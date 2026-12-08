@@ -163,7 +163,7 @@
     var m = (e && e.message) || "";
     if (/rate|too many|seconds/i.test(m)) return "Too many tries. Please wait a minute and try again.";
     if (/network|fetch/i.test(m)) return "No connection. Check your internet and try again.";
-    return window.__azLastErr ? ("Error " + window.__azLastErr) : "Something went wrong. Please try again.";
+    return window.__azLastErr ? ("Error " + window.__azLastErr) : "We could not send your code right now. Please try again later, or use Continue with Google.";
   }
 
   function sendCode(email, create) {
