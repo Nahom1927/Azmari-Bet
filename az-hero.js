@@ -34,7 +34,7 @@
 
 /* azimg: logo as plain <img> (works in Safari and all browsers) */
 (function () {
-  var WEBP = "images/in-2003c1ba59.png", PNG = "images/in-2003c1ba59.png";
+  var WEBP = "images/az-logo.png", PNG = "images/az-logo.png";
   function swap() {
     var list = document.querySelectorAll(".lg, .wlg");
     for (var i = 0; i < list.length; i++) {
