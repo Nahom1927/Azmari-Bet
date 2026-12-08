@@ -297,8 +297,8 @@
         sb.auth.getSession().then(function (r) {
           var u = r.data && r.data.session && r.data.session.user;
           if (u) { syncAcct(u); if (typeof acct !== "undefined" && acct) return origOpen.apply(self, args); return origOpen.apply(self, args); }
-          open("login");
-        }).catch(function () { open("login"); });
+          return origOpen.apply(self, args);
+        }).catch(function () { return origOpen.apply(self, args); });
       };
     }
   } catch (e) { }
