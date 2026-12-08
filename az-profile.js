@@ -61,7 +61,7 @@
     setTimeout(function () { if (t.parentNode) t.remove(); }, k === "bad" ? 5500 : 2600);
   }
   function flash() {
-    var ph = q("#p-ph"); if (ph) { ph.classList.remove("shot"); void ph.offsetWidth; ph.classList.add("shot"); }
+    var ph = q("#p-ph-wrap"); if (ph) { ph.classList.remove("shot"); void ph.offsetWidth; ph.classList.add("shot"); }
     try { if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) { }
     var f = document.createElement("div"); f.className = "azp-flash"; document.body.appendChild(f);
     setTimeout(function () { f.remove(); }, 600);
@@ -156,7 +156,7 @@
       + '<div class="menu" id="p-menu" hidden><button type="button" data-a="take">📸 Take a photo</button><button type="button" data-a="gallery">🖼 Choose photo</button></div>'
       + '<input type="file" id="p-f1" accept="image/*" capture="user" hidden><input type="file" id="p-f2" accept="image/*" hidden>'
       + '<label for="p-n">Full name</label><input id="p-n" type="text" autocomplete="name" value="' + esc(n) + '">'
-      + '<label for="p-ph2">Phone</label><div class="row"><span class="pre">🇪🇹 +251</span><input id="p-ph" type="tel" inputmode="tel" autocomplete="tel-national" value="' + esc(fmt(d)) + '"></div>'
+      + '<label for="p-ph">Phone</label><div class="row"><span class="pre">🇪🇹 +251</span><input id="p-ph" type="tel" inputmode="tel" autocomplete="tel-national" value="' + esc(fmt(d)) + '"></div>'
       + '<div class="err" id="p-err" role="alert"></div>'
       + '<button type="button" class="btn" id="p-save" data-a="save" disabled>Save changes</button>'
       + '<details><summary>Change password</summary><div class="row"><input id="p-p" type="password" autocomplete="new-password" placeholder="New password"><button type="button" class="eye" data-a="eye" aria-label="Show or hide password">👁</button></div>'
