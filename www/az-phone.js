@@ -70,5 +70,5 @@
   }).observe(document.documentElement, { childList: true, subtree: true });
 
   /* for other screens: await azPhone.get() -> "+251..." or null */
-  window.azPhone = { get: async function () { await load(); return S.phone; }, paint: paint, load: load };
+  window.azPhone = { get: async function () { await load(); return S.phone; } };
 })();
