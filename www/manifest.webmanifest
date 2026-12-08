@@ -1,8 +1,8 @@
 {
   "id": "/Azmari-Bet/",
-  "name": "Azmari Bet · አዝማሪ ቤት",
-  "short_name": "Azmari Bet",
-  "description": "Azmari Bet · አዝማሪ ቤት",
+  "name": "Azmari · አዝማሪ",
+  "short_name": "Azmari",
+  "description": "Azmari · አዝማሪ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
