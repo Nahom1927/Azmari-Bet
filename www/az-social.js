@@ -3,7 +3,7 @@
   "use strict";
   var D = document;
   /* ---- CONFIG: adjust if your cards use other classes ---- */
-  var BAND_BTN = ".azn-chat,.azn-book";                       /* buttons that exist inside band cards */
+  var BAND_BTN = ".azs-none";                       /* buttons that exist inside band cards */
   var EVENT_BTN = "[class*='evx'] button,button[class*='evx']"; /* buttons inside event cards */
   var CARD_UP = "[data-id],[data-band-id],[data-event-id],article,.card,li"; /* how to find the card from a button */
 
@@ -80,3 +80,83 @@
   }
   function toast(t) { try { if (window.toast) return window.toast(t); } catch (e) { } alert(t); }
 
+  function like(k) {
+    var c = sb(), had = !!mine[k], cur = counts[k] || { likes: 0, comments: 0 };
+    if (!c) { var lc = local("likes"); if (had) delete lc[k]; else lc[k] = 1; save("likes", lc); mine[k] = !had; cur.likes = Math.max(0, cur.likes + (had ? -1 : 1)); counts[k] = cur; paint(k); return; }
+    who().then(function (u) {
+      if (!u) return toast("Please log in to like");
+      mine[k] = !had; cur.likes = Math.max(0, cur.likes + (had ? -1 : 1)); counts[k] = cur; paint(k);
+      var q = had ? c.from("az_likes").delete().eq("item_key", k).eq("user_id", u.id) : c.from("az_likes").insert({ item_key: k, user_id: u.id });
+      q.then(function (r) { if (r && r.error) { mine[k] = had; cur.likes += had ? 1 : -1; paint(k); } });
+    });
+  }
+  function share(k, card) {
+    var t = card.querySelector("h1,h2,h3,h4,b,strong"), title = card.getAttribute("data-azs-title") || (t ? t.textContent.trim() : "Azmari Bet");
+    var url = location.href.split("#")[0] + "#" + encodeURIComponent(k);
+    if (navigator.share) navigator.share({ title: title, text: title + " · Azmari Bet", url: url }).catch(function () { });
+    else { try { navigator.clipboard.writeText(url); toast("Link copied"); } catch (e) { toast(url); } }
+  }
+  function comments(k) {
+    var c = sb(), sh = D.createElement("div"); sh.className = "azs-sh";
+    sh.innerHTML = '<div class="azs-pn"><div class="azs-hd"><span>Comments</span><button type="button" aria-label="Close">×</button></div><div class="azs-ls"><div class="azs-e">Loading…</div></div><div class="azs-f"><input maxlength="500" placeholder="Write a comment…"><button type="button">Send</button></div></div>';
+    D.body.appendChild(sh);
+    var ls = sh.querySelector(".azs-ls"), inp = sh.querySelector("input");
+    function draw(a) {
+      ls.innerHTML = a.length ? a.map(function (x) { return '<div class="azs-c">' + (uid && x.user_id === uid.id ? '<i data-d="' + x.id + '">delete</i>' : "") + "<small>" + esc(x.name || "User") + "</small>" + esc(x.body) + "</div>"; }).join("") : '<div class="azs-e">No comments yet. Be the first.</div>';
+      ls.scrollTop = ls.scrollHeight;
+    }
+    function load() {
+      if (!c) return draw(local("com")[k] || []);
+      who().then(function () { c.from("az_comments").select("*").eq("item_key", k).order("created_at").limit(200).then(function (r) { draw((r && r.data) || []); }); });
+    }
+    function bump(d) { var cur = counts[k] || { likes: 0, comments: 0 }; cur.comments = Math.max(0, cur.comments + d); counts[k] = cur; paint(k); }
+    function send() {
+      var v = inp.value.trim(); if (!v) return;
+      if (!c) { var a = local("com"); (a[k] = a[k] || []).push({ id: Date.now(), name: "You", body: v }); save("com", a); inp.value = ""; bump(1); return load(); }
+      who().then(function (u) {
+        if (!u) return toast("Please log in to comment");
+        var nm = (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || (u.email || "").split("@")[0];
+        c.from("az_comments").insert({ item_key: k, user_id: u.id, name: nm, body: v }).then(function (r) { if (r && r.error) return toast("Could not send"); inp.value = ""; bump(1); load(); });
+      });
+    }
+    sh.addEventListener("click", function (e) {
+      if (e.target === sh || e.target.closest(".azs-hd button")) return sh.remove();
+      if (e.target.closest(".azs-f button")) return send();
+      var d = e.target.closest("[data-d]");
+      if (d && c) c.from("az_comments").delete().eq("id", d.getAttribute("data-d")).then(function () { bump(-1); load(); });
+    });
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") send(); });
+    load();
+  }
+
+  function addBar(card, type, anchor, key) {
+    if (anchor ? (anchor.nextElementSibling && anchor.nextElementSibling.classList.contains("azs")) : card.querySelector(".azs")) return;
+    var k = key || itemKey(card, type), bar = D.createElement("div");
+    bar.className = "azs"; bar.setAttribute("data-k", k);
+    bar.innerHTML = '<button type="button" class="l">' + sp() + ic("heart") + "<b>Like</b><em class=z>0</em></button>" +
+      '<button type="button" class="m">' + sp() + ic("chat") + "<b>Comment</b><em class=z>0</em></button>" +
+      '<button type="button" class="s">' + sp() + ic("share") + "<b>Share</b></button>";
+    bar.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var b = e.target.closest("button"); if (!b) return;
+      b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+      if (b.classList.contains("l")) like(k); else if (b.classList.contains("m")) comments(k); else share(k, card);
+    });
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor.nextSibling); else card.appendChild(bar); want(k);
+  }
+  function scan() {
+    var ac = D.querySelectorAll(".azb-acts");
+    for (var j = 0; j < ac.length; j++) { var bb = ac[j].querySelector("[data-id]"); if (!bb || ac[j].closest(".azs-sh")) continue; var cd = ac[j].parentNode; cd.setAttribute("data-azs-title", bb.getAttribute("data-name") || ""); addBar(cd, "band", ac[j], "band:" + bb.getAttribute("data-id")); }
+    var q = [[BAND_BTN, "band"], [EVENT_BTN, "event"]];
+    q.forEach(function (p) {
+      var bs; try { bs = D.querySelectorAll(p[0]); } catch (e) { return; }
+      for (var i = 0; i < bs.length; i++) {
+        if (bs[i].closest(".azs") || bs[i].closest(".azs-sh") || bs[i].closest("#azm")) continue;
+        var card = bs[i].closest(CARD_UP); if (card) addBar(card, p[1]);
+      }
+    });
+  }
+  var raf = 0;
+  new MutationObserver(function () { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; scan(); }); }).observe(D.documentElement, { childList: true, subtree: true });
+  scan();
+})();
