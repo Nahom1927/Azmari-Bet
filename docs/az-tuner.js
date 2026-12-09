@@ -167,37 +167,37 @@
     var $ = function (s) { return root.querySelector(s); };
 
     root.innerHTML =
-      '<div class="azt-seg" data-r="seg"></div><div class="azt-dial"></div>' +
-      '<div class="azt-note" data-r="n">\u2013</div><div class="azt-hz" data-r="h"></div><div class="azt-c" data-r="c"></div><div class="azt-m" data-r="m"></div>' +
-      '<div data-r="keys"></div><div class="azt-str" data-r="str"></div><div class="azt-hint" data-r="hint"></div>' +
-      '<button type="button" class="azt-go" data-r="go">\uD83C\uDFA4 Start listening</button>' +
-      '<button type="button" class="azt-ref" data-r="ref" style="display:none">\uD83D\uDD0A Hear this note</button>' +
+      '<div class="azt-seg" data-azt-r="seg"></div><div class="azt-dial"></div>' +
+      '<div class="azt-note" data-azt-r="n">\u2013</div><div class="azt-hz" data-azt-r="h"></div><div class="azt-c" data-azt-r="c"></div><div class="azt-m" data-azt-r="m"></div>' +
+      '<div data-azt-r="keys"></div><div class="azt-str" data-azt-r="str"></div><div class="azt-hint" data-azt-r="hint"></div>' +
+      '<button type="button" class="azt-go" data-azt-r="go">\uD83C\uDFA4 Start listening</button>' +
+      '<button type="button" class="azt-ref" data-azt-r="ref" style="display:none">\uD83D\uDD0A Hear this note</button>' +
       '<div class="azt-tip">Hold the phone close to the instrument. Play one string at a time.</div>';
     $(".azt-dial").appendChild(dial());
 
-    function put(r, html, k) { var e = $('[data-r="' + r + '"]'); if (!e) return; var kk = r + "|" + (k === undefined ? html : k); if (cache[r] === kk) return; cache[r] = kk; e.innerHTML = html; }
+    function put(r, html, k) { var e = $('[data-azt-r="' + r + '"]'); if (!e) return; var kk = r + "|" + (k === undefined ? html : k); if (cache[r] === kk) return; cache[r] = kk; e.innerHTML = html; }
     function drawSeg() {
-      var h = ""; MODES.forEach(function (m, i) { h += '<button type="button" data-i="' + i + '" class="' + (i === mi ? "on" : "") + '">' + m.name + "</button>"; });
-      $('[data-r="seg"]').innerHTML = h;
+      var h = ""; MODES.forEach(function (m, i) { h += '<button type="button" data-azt-i="' + i + '" class="' + (i === mi ? "on" : "") + '">' + m.name + "</button>"; });
+      $('[data-azt-r="seg"]').innerHTML = h;
     }
     function drawBody() {
       var m = MODES[mi], h = "", i;
       cache = {};
       if (m.kind === "strings") {
-        m.strings.forEach(function (s, k) { h += '<button type="button" data-s="' + k + '" class="' + (tuned[mi + ":" + k] ? "done" : "") + (lock === k ? " lock" : "") + '">' + s.n.replace(/\d+$/, "") + "<small>" + s.n.replace(/^\D+/, "") + " \u00B7 " + s.f.toFixed(1) + "</small></button>"; });
+        m.strings.forEach(function (s, k) { h += '<button type="button" data-azt-s="' + k + '" class="' + (tuned[mi + ":" + k] ? "done" : "") + (lock === k ? " lock" : "") + '">' + s.n.replace(/\d+$/, "") + "<small>" + s.n.replace(/^\D+/, "") + " \u00B7 " + s.f.toFixed(1) + "</small></button>"; });
       }
-      $('[data-r="str"]').innerHTML = h;
+      $('[data-azt-r="str"]').innerHTML = h;
       var kh = "";
       if (m.kind === "scale") {
         kh = '<div class="azt-hint">Choose the key (root note) of your krar</div><div class="azt-keys">';
-        NAMES.forEach(function (n, k) { kh += '<button type="button" data-k="' + k + '" class="' + (k === key ? "on" : "") + '">' + n + "</button>"; });
+        NAMES.forEach(function (n, k) { kh += '<button type="button" data-azt-k="' + k + '" class="' + (k === key ? "on" : "") + '">' + n + "</button>"; });
         kh += "</div>";
       }
-      $('[data-r="keys"]').innerHTML = kh;
+      $('[data-azt-r="keys"]').innerHTML = kh;
       var hint = m.kind === "strings" ? "Tap a string to hear it and lock it. Tap again to go back to auto." :
         m.kind === "scale" ? "Notes in this key: " + m.scale.map(function (d) { return NAMES[(key + d) % 12]; }).join("  ") : "Tunes to the nearest note. No key needed.";
-      $('[data-r="hint"]').textContent = hint;
-      $('[data-r="ref"]').style.display = (m.kind === "strings") ? "none" : "block";
+      $('[data-azt-r="hint"]').textContent = hint;
+      $('[data-azt-r="ref"]').style.display = (m.kind === "strings") ? "none" : "block";
     }
     function idle() { put("n", "\u2013"); put("h", listening ? "Listening\u2026" : "Tap Start listening"); put("c", ""); put("m", listening ? "Play one string" : ""); }
 
@@ -207,7 +207,7 @@
       try { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
       stream = an = buf = src = null; hist = []; active = false; isOk = false; shown = target = 0; cur = null;
       root.className = "azt"; var g = $(".azt-nd"); if (g) g.setAttribute("transform", "rotate(0 150 150)");
-      var b = $('[data-r="go"]'); if (b) { b.className = "azt-go"; b.textContent = "\uD83C\uDFA4 Start listening"; }
+      var b = $('[data-azt-r="go"]'); if (b) { b.className = "azt-go"; b.textContent = "\uD83C\uDFA4 Start listening"; }
       if (root.isConnected) idle();
     }
     function start() {
@@ -222,7 +222,7 @@
         an = ac.createAnalyser(); an.fftSize = 8192; an.smoothingTimeConstant = 0;
         src.connect(an); buf = new Float32Array(an.fftSize);
         listening = true; lastGood = 0;
-        var b = $('[data-r="go"]'); b.className = "azt-go stop"; b.textContent = "\u25A0 Stop";
+        var b = $('[data-azt-r="go"]'); b.className = "azt-go stop"; b.textContent = "\u25A0 Stop";
         idle(); raf = requestAnimationFrame(frame);
       }).catch(function () { put("m", "Microphone blocked. Allow it in your browser settings, then try again."); });
     }
@@ -264,13 +264,13 @@
     function play(kind, f) { var len = tone(kind, f); silentUntil = performance.now() + len * 700; hist = []; active = false; target = 0; }
 
     root.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest("button"); if (!b || !root.contains(b)) return;
+      var b = e.target.closest && e.target.closest("button"); if (!b || !root.contains(b)) return; e.stopPropagation();
       var m = MODES[mi];
-      if (b.hasAttribute("data-i")) { mi = parseInt(b.getAttribute("data-i"), 10); lock = -1; hist = []; active = false; target = 0; drawSeg(); drawBody(); idle(); return; }
-      if (b.hasAttribute("data-k")) { key = parseInt(b.getAttribute("data-k"), 10); hist = []; drawBody(); return; }
-      if (b.hasAttribute("data-s")) { var k = parseInt(b.getAttribute("data-s"), 10); lock = lock === k ? -1 : k; drawBody(); if (lock >= 0) play(m.tone, m.strings[lock].f); return; }
-      if (b.getAttribute("data-r") === "go") { listening ? stop() : start(); return; }
-      if (b.getAttribute("data-r") === "ref") { if (cur && cur.tf) play(m.tone, cur.tf); else put("m", "Play a note first, then tap Hear this note."); }
+      if (b.hasAttribute("data-azt-i")) { mi = parseInt(b.getAttribute("data-azt-i"), 10); lock = -1; hist = []; active = false; target = 0; drawSeg(); drawBody(); idle(); return; }
+      if (b.hasAttribute("data-azt-k")) { key = parseInt(b.getAttribute("data-azt-k"), 10); hist = []; drawBody(); return; }
+      if (b.hasAttribute("data-azt-s")) { var k = parseInt(b.getAttribute("data-azt-s"), 10); lock = lock === k ? -1 : k; drawBody(); if (lock >= 0) play(m.tone, m.strings[lock].f); return; }
+      if (b.getAttribute("data-azt-r") === "go") { listening ? stop() : start(); return; }
+      if (b.getAttribute("data-azt-r") === "ref") { if (cur && cur.tf) play(m.tone, cur.tf); else put("m", "Play a note first, then tap Hear this note."); }
     });
     drawSeg(); drawBody(); idle();
   }
