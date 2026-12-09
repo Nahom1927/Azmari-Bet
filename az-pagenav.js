@@ -1,4 +1,4 @@
-/* Back arrow and X on every page opened from More (and an X on More itself) */
+/* Back arrow and X on every page opened from More (and an X on More itself), Instagram style */
 (function () {
   var MAIN = { home: 1, academy: 1, store: 1, events: 1, more: 1 };
   var cur = "home", prev = [], silent = false, q = 0;

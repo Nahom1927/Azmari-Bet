@@ -1,4 +1,4 @@
-/* Azmari tuner v2: new full tuner (Guitar, Bass, Krar). Replaces the old Tuner page content. */
+/* Azmari tuner v5: Guitar, Bass, Krar C4-C5, Begena C1-C3. Replaces the old Tuner page content. */
 (function () {
   var NAMES = ["C", "C\u266F", "D", "D\u266F", "E", "F", "F\u266F", "G", "G\u266F", "A", "A\u266F", "B"];
   var SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -11,9 +11,8 @@
     { id: "b4", name: "Bass 4", kind: "strings", tone: "bass", strings: S(["E1", "A1", "D2", "G2"]) },
     { id: "b5", name: "Bass 5", kind: "strings", tone: "bass", strings: S(["B0", "E1", "A1", "D2", "G2"]) },
     { id: "b7", name: "Bass 7", kind: "strings", tone: "bass", strings: S(["B0", "E1", "A1", "D2", "G2", "C3", "F3"]) },
-    { id: "kt", name: "Krar Tizita", kind: "scale", tone: "krar", scale: [0, 2, 4, 7, 9] },
-    { id: "km", name: "Krar Tizita minor", kind: "scale", tone: "krar", scale: [0, 2, 3, 7, 8] },
-    { id: "kf", name: "Krar free", kind: "free", tone: "krar" }
+    { id: "kr", name: "Krar C4\u2013C5", kind: "strings", tone: "krar", strings: S(["C4", "C#4", "D4", "D#4", "E4", "F4", "F#4", "G4", "G#4", "A4", "A#4", "B4", "C5"]) },
+    { id: "bg", name: "Begena C1\u2013C3", kind: "strings", tone: "begena", strings: S(["C1","C#1","D1","D#1","E1","F1","F#1","G1","G#1","A1","A#1","B1","C2","C#2","D2","D#2","E2","F2","F#2","G2","G#2","A2","A#2","B2","C3"]) }
   ];
 
   /*DETECT*/
@@ -75,7 +74,7 @@
 
   var OK = 5, LEAVE = 8;
   var css =
-    ".azt-host>*:not(h2):not(.azt){display:none!important}" +
+    ".azt-host>*:not(h2):not(.azt):not(.azn-bar){display:none!important}" +
     ".azt{--c:#8fa6c4;color:#e0efff;margin:6px 0 24px;border-radius:22px;padding:14px 14px 18px;border:1px solid rgba(25,217,255,.28);" +
     "background:radial-gradient(120% 70% at 50% 0%,rgba(10,63,184,.55) 0%,rgba(7,18,61,.92) 55%,rgba(3,10,34,.96) 100%);box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);transition:box-shadow .2s}" +
     ".azt.ok{--c:#22e07a;box-shadow:0 0 0 1px rgba(34,224,122,.55),0 0 34px rgba(34,224,122,.28),0 10px 40px rgba(0,0,0,.45)}.azt.near{--c:#ffb020}.azt.far{--c:#ff4d5e}" +
@@ -151,10 +150,14 @@
       len = 3.2; lp.frequency.value = 1800;
       var low = f < 90, amps = low ? [0.7, 1, 0.8, 0.5, 0.3, 0.18] : [1, 0.55, 0.3, 0.16, 0.08, 0.04];
       for (i = 1; i <= 6; i++) partial(ac, lp, f * i, amps[i - 1] * 0.8, t0, len / Math.pow(i, 0.35), "sine");
+    } else if (kind === "begena") {
+      len = 3.6; lp.frequency.value = 2200;
+      var am = f < 90 ? [0.55, 1, 0.9, 0.65, 0.45, 0.3, 0.2, 0.12] : [1, 0.7, 0.5, 0.35, 0.22, 0.14, 0.08, 0.05];
+      for (i = 1; i <= 8; i++) partial(ac, lp, f * i, am[i - 1] * 0.7, t0, len / Math.pow(i, 0.3), "sine");
+      partial(ac, lp, f * 3, 0.12, t0, 0.9, "sawtooth", 0);
     } else {
       len = 1.5; lp.frequency.setValueAtTime(3600, t0); lp.frequency.exponentialRampToValueAtTime(900, t0 + 0.5);
-      partial(ac, lp, f, 0.55, t0, len, "sawtooth", -5);
-      partial(ac, lp, f, 0.55, t0, len, "sawtooth", 5);
+      partial(ac, lp, f, 0.9, t0, len, "sawtooth", 0);
       partial(ac, lp, f * 2, 0.2, t0, 0.35, "square");
       partial(ac, lp, f * 3, 0.12, t0, 0.2, "triangle");
     }
@@ -172,7 +175,7 @@
       '<div data-azt-r="keys"></div><div class="azt-str" data-azt-r="str"></div><div class="azt-hint" data-azt-r="hint"></div>' +
       '<button type="button" class="azt-go" data-azt-r="go">\uD83C\uDFA4 Start listening</button>' +
       '<button type="button" class="azt-ref" data-azt-r="ref" style="display:none">\uD83D\uDD0A Hear this note</button>' +
-      '<div class="azt-tip">Hold the phone close to the instrument. Play one string at a time.</div>';
+      '<div class="azt-tip">Hold the phone close to the instrument. Play one string at a time. \u00B7 v5 \u00B7 A4 = 440 Hz</div>';
     $(".azt-dial").appendChild(dial());
 
     function put(r, html, k) { var e = $('[data-azt-r="' + r + '"]'); if (!e) return; var kk = r + "|" + (k === undefined ? html : k); if (cache[r] === kk) return; cache[r] = kk; e.innerHTML = html; }
@@ -281,7 +284,7 @@
     var hs = document.querySelectorAll("h2");
     for (var i = 0; i < hs.length; i++) {
       var h = hs[i];
-      if (h.textContent.trim() !== "Tuner") continue;
+      var isT = /^tuner$/i.test(h.textContent.trim()); if (!isT) { var vv = ""; try { if (typeof view === "string") vv = view; } catch (e) {} if (!(vv === "tuner" && i === 0)) continue; }
       var p = h.parentNode;
       if (!p || p.querySelector(".azt")) continue;
       var root = document.createElement("div"); root.className = "azt";
