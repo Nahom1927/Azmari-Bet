@@ -4,7 +4,7 @@
   var D = document;
   /* ---- CONFIG: adjust if your cards use other classes ---- */
   var BAND_BTN = ".azs-none";                       /* buttons that exist inside band cards */
-  var EVENT_BTN = "[class*='evx'] button,button[class*='evx']"; /* buttons inside event cards */
+  var EVENT_BTN = ".azs-none"; /* buttons inside event cards */
   var CARD_UP = "[data-id],[data-band-id],[data-event-id],article,.card,li"; /* how to find the card from a button */
 
   function sb() {
@@ -146,7 +146,7 @@
   }
   function scan() {
     var ac = D.querySelectorAll(".azb-acts");
-    for (var j = 0; j < ac.length; j++) { var bb = ac[j].querySelector("[data-id]"); if (!bb || ac[j].closest(".azs-sh")) continue; var cd = ac[j].parentNode; cd.setAttribute("data-azs-title", bb.getAttribute("data-name") || ""); addBar(cd, "band", ac[j], "band:" + bb.getAttribute("data-id")); }
+    for (var j = 0; j < ac.length; j++) { var a = ac[j]; if (a.closest(".azs-sh")) continue; var cd = a.closest(".azb-card") || a.parentNode, bb = a.querySelector("[data-bnd-id],[data-id]"), nm = cd.querySelector(".azb-name"), tg = cd.querySelector(".azb-tag"), tx = nm ? nm.textContent.trim() : "", ty = (/band/i.test(tg ? tg.textContent : "") || (bb && bb.hasAttribute("data-bnd-id"))) ? "band" : "event", id = bb ? (bb.getAttribute("data-bnd-id") || bb.getAttribute("data-id")) : ""; cd.setAttribute("data-azs-title", tx); addBar(cd, ty, a, ty + ":" + (id || hash(tx || cd.textContent.slice(0, 80)))); }
     var q = [[BAND_BTN, "band"], [EVENT_BTN, "event"]];
     q.forEach(function (p) {
       var bs; try { bs = D.querySelectorAll(p[0]); } catch (e) { return; }
