@@ -1,49 +1,37 @@
-/* Neon cyan glass: tabs (event + band) and Like / Comment / Share bar. Style only. */
-
-/* ---- tabs ---- */
-body .evx-tabs button,
-body .bnd-tabs button {
+/* Neon cyan glass. Style only. */
+body .evx-tabs, body .bnd-tabs { gap: 10px !important; padding: 10px 12px !important; }
+body .evx-tabs button, body .bnd-tabs button {
+  display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
+  gap: 4px !important; min-height: 74px !important; padding: 8px 10px !important;
   background: linear-gradient(180deg, rgba(14,34,56,.85), rgba(6,16,30,.92)) !important;
-  border: 1.5px solid rgba(25,217,255,.55) !important;
-  border-radius: 20px !important;
-  color: #fff !important;
-  min-height: 42px !important;
-  font-weight: 700 !important;
+  border: 2px solid rgba(25,217,255,.55) !important; border-radius: 22px !important;
+  color: #fff !important; font-size: 15px !important; font-weight: 700 !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.06) !important;
 }
-body .evx-tabs button.on,
-body .bnd-tabs button.on {
+body .evx-tabs button svg, body .bnd-tabs button svg { width: 28px; height: 28px; color: #7fe9ff; flex: none; }
+body .evx-tabs button.on, body .bnd-tabs button.on {
   background: linear-gradient(180deg, #00e5ff 0%, #0aa2ff 45%, #0a5fd0 100%) !important;
   border-color: rgba(190,250,255,.9) !important;
-  color: #fff !important;
-  box-shadow: 0 0 16px rgba(0,220,255,.75), 0 0 34px rgba(0,160,255,.35), inset 0 1px 0 rgba(255,255,255,.35) !important;
+  box-shadow: 0 0 18px rgba(0,220,255,.8), 0 0 38px rgba(0,160,255,.35), inset 0 1px 0 rgba(255,255,255,.35) !important;
 }
+body .evx-tabs button.on svg, body .bnd-tabs button.on svg { color: #fff; }
 
-/* ---- Like / Comment / Share ---- */
-body .azsoc {
-  gap: 0 !important;
-  margin-top: 12px !important;
-  padding-top: 10px !important;
-  border-top: 2px solid rgba(25,150,255,.45) !important;
+.az-callnow {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin: 0 12px 10px; height: 58px; border-radius: 29px; text-decoration: none; flex: none;
+  background: linear-gradient(180deg, rgba(14,34,56,.85), rgba(6,16,30,.92));
+  border: 2px solid #19d9ff; color: #fff; font-size: 20px; font-weight: 700;
+  box-shadow: 0 0 14px rgba(25,217,255,.45), inset 0 1px 0 rgba(255,255,255,.08);
 }
-body .azsoc > button,
-body .azsoc > button.on {
-  background: none !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  color: #fff !important;
-  font-weight: 700 !important;
-  height: 46px !important;
+.az-callnow svg { width: 26px; height: 26px; color: #19d9ff; }
+
+body .azsoc { gap: 0 !important; margin-top: 12px !important; padding-top: 12px !important; border-top: 2px solid rgba(25,150,255,.45) !important; }
+body .azsoc > button, body .azsoc > button.on {
+  position: relative !important; background: none !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; color: #fff !important; font-weight: 700 !important; font-size: 17px !important; height: 48px !important;
 }
-body .azsoc > button + button {
-  border-left: 2px solid rgba(25,150,255,.45) !important;
+body .azsoc > button + button::before {
+  content: ""; position: absolute; left: 0; top: 22%; height: 56%; width: 2px; background: rgba(25,150,255,.6);
 }
-body .azsoc > button svg {
-  color: #19d9ff !important;
-  filter: drop-shadow(0 0 4px rgba(25,217,255,.6)) !important;
-}
-/* liked state: heart filled cyan */
-body .azsoc > button.on svg {
-  fill: #19d9ff !important;
-}
+body .azsoc > button svg { width: 28px !important; height: 28px !important; color: #19d9ff !important; filter: drop-shadow(0 0 4px rgba(25,217,255,.6)) !important; }
+body .azsoc > button.on svg { fill: #19d9ff !important; }
