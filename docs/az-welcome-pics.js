@@ -1,8 +1,8 @@
 /* Welcome card: non-stop flowing belt of collages (10% from top, 40% from bottom), seamless loop */
 (function () {
   if (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  var SRC = ["img/welcome1.jpg?v=1", "img/welcome2.jpg?v=1", "img/welcome3.jpg?v=1"];
-  var SECONDS = 36; /* time for one full loop: bigger = slower */
+  var SRC = ["img/welcome1.jpg?v=1", "img/welcome2.jpg?v=1", "img/welcome3.jpg?v=1", "img/welcome4.jpg?v=1", "img/welcome5.jpg?v=1"];
+  var SECONDS = 60; /* time for one full loop: bigger = slower */
   var st = document.createElement("style");
   st.textContent =
     ".azw-pics{position:absolute;left:0;right:0;top:10%;bottom:40%;z-index:0;pointer-events:none;overflow:hidden;opacity:.6;" +
