@@ -5,7 +5,7 @@
   function $(s) { return D.querySelector(s); }
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(s) { if (!isFinite(s) || s < 0) s = 0; var m = Math.floor(s / 60), r = Math.floor(s % 60); return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r; }
-  var ART = ""; try { ART = new URL("images/az-logo2.png", location.href).href; } catch (e) { }
+  var ART = ""; try { ART = new URL("images/az-logo3.png", location.href).href; } catch (e) { }
   var SECURE = location.protocol === "https:";
   var HLS = false; try { HLS = !!D.createElement("audio").canPlayType("application/vnd.apple.mpegurl"); } catch (e) { }
   /* fallback stations if the directory cannot be reached */

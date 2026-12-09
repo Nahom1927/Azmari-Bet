@@ -11,7 +11,7 @@
       var e = t[i];
       if (e.firstElementChild && e.firstElementChild.classList.contains("azwl")) continue;
       var img = D.createElement("img");
-      img.className = "azwl"; img.alt = "Azmari"; img.src = "images/az-logo2.png";
+      img.className = "azwl"; img.alt = "Azmari"; img.src = "images/az-logo3.png";
       e.insertBefore(img, e.firstChild);
     }
   }
