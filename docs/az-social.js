@@ -40,7 +40,13 @@
     ".azs-pn{width:100%;max-height:78vh;display:flex;flex-direction:column;border-radius:22px 22px 0 0;background:#050d2b;border:1.5px solid #1d7dff;color:#eaf4ff;padding:14px;box-shadow:0 0 24px rgba(30,125,255,.6)}" +
     ".azs-hd{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:8px}.azs-hd button{border:0;background:none;color:#27e1ff;font-size:22px;cursor:pointer}" +
     ".azs-ls{flex:1;overflow-y:auto;min-height:90px}.azs-c{padding:9px 10px;border-radius:12px;background:#04122e;border:1px solid rgba(29,125,255,.4);margin-bottom:6px;font-size:14px}.azs-c small{display:block;color:#8fb0e0;font-size:11px}.azs-c i{float:right;color:#ff7a7a;font-style:normal;cursor:pointer}" +
-    ".azs-f{display:flex;gap:8px;margin-top:8px}.azs-f input{flex:1;min-width:0;height:42px;border-radius:21px;border:1.5px solid #1d7dff;background:#04122e;color:#fff;padding:0 14px;font-size:14px;outline:0}.azs-f button{height:42px;padding:0 16px;border-radius:21px;border:0;background:linear-gradient(135deg,#27e1ff,#1e6bff);color:#fff;font-weight:800;cursor:pointer}.azs-e{color:#8fb0e0;text-align:center;padding:14px;font-size:13px}";
+    ".azs-f{display:flex;gap:8px;margin-top:8px}.azs-f input{flex:1;min-width:0;height:42px;border-radius:21px;border:1.5px solid #1d7dff;background:#04122e;color:#fff;padding:0 14px;font-size:14px;outline:0}.azs-f button{height:42px;padding:0 16px;border-radius:21px;border:0;background:linear-gradient(135deg,#27e1ff,#1e6bff);color:#fff;font-weight:800;cursor:pointer}.azs-e{color:#8fb0e0;text-align:center;padding:14px;font-size:13px}" +
+    ".azs{margin:8px 0 0!important;padding:0!important}" +
+    ".azs .sp{display:none!important}" +
+    ".azs>button,.azs>button.on{box-shadow:none!important;text-shadow:none!important;background:linear-gradient(180deg,#1b7fe8 0,#0a55c8 60%,#0a44a0 100%)!important;border:1.5px solid rgba(110,230,255,.55)!important;color:#fff!important;font-size:15px!important;height:50px!important}" +
+    ".azs>button.on{background:linear-gradient(180deg,#e0457f 0,#c01459 60%,#8a0e3f 100%)!important;border-color:rgba(255,155,192,.7)!important}" +
+    ".azs>button svg,.azs>button.on svg{filter:none!important}" +
+    ".azb-card .azb-acts:empty{display:none!important}";
   D.head.appendChild(css);
 
   var counts = {}, mine = {}, uid = null, queue = {}, timer = 0;
