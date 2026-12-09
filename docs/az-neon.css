@@ -35,3 +35,35 @@ body .azsoc > button + button::before {
 }
 body .azsoc > button svg { width: 28px !important; height: 28px !important; color: #19d9ff !important; filter: drop-shadow(0 0 4px rgba(25,217,255,.6)) !important; }
 body .azsoc > button.on svg { fill: #19d9ff !important; }
+
+/* ===== band/post card: tabs, Call, Like bar (v3) ===== */
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:not(#azn){
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:4px!important;height:74px!important;min-height:74px!important;padding:8px 6px!important;
+  background:linear-gradient(180deg,rgba(14,34,56,.85),rgba(6,16,30,.92))!important;
+  border:2px solid rgba(25,217,255,.55)!important;border-radius:22px!important;
+  color:#fff!important;font-size:15px!important;font-weight:700!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important}
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:not(#azn) svg.azn{width:28px;height:28px;color:#7fe9ff;flex:none}
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b[data-bnd="chat"]:not(#azn),
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b[data-aze="chat"]:not(#azn){
+  background:linear-gradient(180deg,#00e5ff 0%,#0aa2ff 45%,#0a5fd0 100%)!important;
+  border-color:rgba(190,250,255,.9)!important;
+  box-shadow:0 0 18px rgba(0,220,255,.8),0 0 38px rgba(0,160,255,.35),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b[data-bnd="chat"]:not(#azn) svg.azn,
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b[data-aze="chat"]:not(#azn) svg.azn{color:#fff}
+
+html body .azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]):not(#azn){
+  gap:12px!important;height:58px!important;min-height:58px!important;border-radius:29px!important;
+  background:linear-gradient(180deg,rgba(14,34,56,.85),rgba(6,16,30,.92))!important;
+  border:2px solid #19d9ff!important;color:#fff!important;font-size:20px!important;font-weight:700!important;
+  box-shadow:0 0 14px rgba(25,217,255,.45),inset 0 1px 0 rgba(255,255,255,.08)!important}
+html body .azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]) svg.azn{width:26px;height:26px;color:#19d9ff;flex:none}
+
+html body .azsoc:not(#azn){gap:0!important;margin-top:12px!important;padding-top:12px!important;border-top:2px solid rgba(25,150,255,.45)!important}
+html body .azsoc:not(#azn)>button,html body .azsoc:not(#azn)>button.on{
+  position:relative!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  color:#fff!important;font-weight:700!important;font-size:17px!important;height:48px!important}
+html body .azsoc:not(#azn)>button+button::before{content:"";position:absolute;left:0;top:22%;height:56%;width:2px;background:rgba(25,150,255,.6)}
+html body .azsoc:not(#azn)>button svg{width:28px!important;height:28px!important;color:#19d9ff!important;filter:drop-shadow(0 0 4px rgba(25,217,255,.6))!important}
+html body .azsoc:not(#azn)>button.on svg{fill:#19d9ff!important}

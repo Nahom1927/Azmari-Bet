@@ -39,3 +39,44 @@
   }
   setInterval(run, 400); run();
 })();
+
+/* band/post card tabs + Call (v4) */
+(function () {
+  "use strict";
+  var D = document;
+  function svg(p) { return '<svg class="azn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg>"; }
+  var P = {
+    chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.3A8 8 0 1 1 21 12z"/>',
+    cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/>',
+    group: '<circle cx="12" cy="8" r="3"/><path d="M6 20v-1a6 6 0 0 1 12 0v1"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/>',
+    phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'
+  };
+  function kind(b) {
+    var s = ((b.getAttribute("data-bnd") || "") + " " + (b.getAttribute("data-aze") || "") + " " + b.textContent).toLowerCase();
+    return /chat/.test(s) ? "chat" : /book|reserv/.test(s) ? "cal" : /group/.test(s) ? "group" : "";
+  }
+  function tabs() {
+    var bs = D.querySelectorAll(".azb-acts .bnd-row .aze-b.bnd-b"), i;
+    for (i = 0; i < bs.length; i++) {
+      var b = bs[i];
+      if (b.querySelector("svg.azn")) continue;
+      var k = kind(b); if (!k) continue;
+      var w = D.createTreeWalker(b, NodeFilter.SHOW_TEXT, null), n, list = [];
+      while ((n = w.nextNode())) list.push(n);
+      list.forEach(function (t) { t.nodeValue = t.nodeValue.replace(/^[^\p{L}\p{N}]+/u, ""); });
+      b.insertAdjacentHTML("afterbegin", svg(P[k]));
+    }
+  }
+  function calls() {
+    var as = D.querySelectorAll(".azb-acts>a[data-bcall],.azb-acts>a[data-bcall2]"), i;
+    for (i = 0; i < as.length; i++) {
+      var a = as[i];
+      if (a.offsetParent === null || a.querySelector("svg.azn")) continue;
+      var txt = a.textContent.replace(/^[^\p{L}\p{N}]+/u, "").trim();
+      if (txt === "Call") txt = "Call Now";
+      a.innerHTML = svg(P.phone) + "<span></span>";
+      a.lastChild.textContent = txt;
+    }
+  }
+  setInterval(function () { try { tabs(); calls(); } catch (e) {} }, 400);
+})();
