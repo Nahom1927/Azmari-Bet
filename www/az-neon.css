@@ -156,3 +156,11 @@ html body .azb-card .chips>a[href*="google.com/maps"]:not(#azn):not(#azn){
   background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237fe9ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z'/%3E%3Ccircle cx='12' cy='10' r='2.3'/%3E%3C/svg%3E")!important;
   background-repeat:no-repeat!important;background-position:center!important;background-size:18px 18px!important;
   box-shadow:0 0 10px rgba(25,217,255,.35)!important}
+
+/* ===== v9: smaller map pin, light-gray form text (dark theme) ===== */
+html body .azb-card .chips>a[href*="google.com/maps"]:not(#azn):not(#azn):not(#azn){
+  width:20px!important;height:20px!important;border-width:1px!important;background-size:11px 11px!important}
+html[data-theme="dark"] body :is(label,textarea,select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=button]):not([type=submit]):not([type=file])):not(#azn):not(#azn){
+  color:#e5e7eb!important;-webkit-text-fill-color:#e5e7eb!important}
+html[data-theme="dark"] body :is(textarea,input):not(#azn):not(#azn)::placeholder{
+  color:#9aa4b2!important;-webkit-text-fill-color:#9aa4b2!important;opacity:1!important}
