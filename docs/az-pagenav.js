@@ -4,9 +4,10 @@
   var cur = "home", prev = [], silent = false, q = 0;
   var st = document.createElement("style");
   st.textContent =
-    ".azn-bar{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:6px 2px 8px;pointer-events:none}" +
-    ".azn-b{pointer-events:auto;width:42px;height:42px;border-radius:50%;border:1px solid rgba(25,217,255,.6);background:rgba(2,18,38,.78);color:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 0 12px rgba(25,217,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}" +
-    ".azn-b:active{transform:scale(.94)}" +
+    ".azn-bar{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;height:48px;margin:0 0 6px;padding:0;pointer-events:none;border-bottom:1px solid rgba(143,166,196,.2)}" +
+    ".azn-b{pointer-events:auto;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,transform .1s}" +
+    ".azn-b svg{width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}" +
+    ".azn-b:active{background:rgba(143,166,196,.22);transform:scale(.92)}" +
     '.azn-bar[data-mode="more"] [data-azn="back"]{visibility:hidden}';
   document.head.appendChild(st);
 
@@ -53,7 +54,7 @@
     for (i = 0; i < bars.length; i++) if (bars[i] !== bar) bars[i].parentNode.removeChild(bars[i]);
     if (!bar) {
       bar = document.createElement("div"); bar.className = "azn-bar";
-      bar.innerHTML = '<button type="button" class="azn-b" data-azn="back" aria-label="Back">\u2190</button><button type="button" class="azn-b" data-azn="x" aria-label="Close">\u2715</button>';
+      bar.innerHTML = '<button type="button" class="azn-b" data-azn="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5L7.5 12 15 19.5"/></svg></button><button type="button" class="azn-b" data-azn="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
       bar.querySelector('[data-azn="back"]').onclick = back;
       bar.querySelector('[data-azn="x"]').onclick = close;
       h.insertBefore(bar, h.firstChild);
