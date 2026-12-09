@@ -8,7 +8,7 @@
   var CARD_UP = "[data-id],[data-band-id],[data-event-id],article,.card,li"; /* how to find the card from a button */
 
   function sb() {
-    var c = [window.sb, window.supabaseClient, window._sb, window.db, window.supa];
+    var c = [window.azSupabase, window.sb, window.supabaseClient, window._sb, window.db, window.supa];
     for (var i = 0; i < c.length; i++) if (c[i] && c[i].from) return c[i];
     return null;
   }
