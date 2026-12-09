@@ -9,7 +9,7 @@
     YT: []        /* {id:"VIDEOID", t:"Song title"} */
   };
   var LS = "azpl_v1", D = document;
-  var ART = ""; try { ART = new URL("images/az-logo.png", location.href).href; } catch (e) { }
+  var ART = ""; try { ART = new URL("images/az-logo2.png", location.href).href; } catch (e) { }
   var au = new Audio(); au.preload = "metadata"; au.setAttribute("playsinline", "");
   var S = { tab: "audio", A: [], Y: [], ai: -1, yi: -1, mode: "", want: false, rep: false, yt: null, ytT: 0, fmTry: 0, drag: false, k: "" };
   var buf = false, ytQ = [], ytLoading = false;
@@ -204,7 +204,7 @@
       st.innerHTML = '<div id="pl-yt"></div><div class="pl-ph" id="pl-ph">Paste a YouTube link below or pick a song</div>';
       if (S.mode === "yt" && S.yi >= 0 && S.Y[S.yi]) mountYT(S.want);
     } else {
-      st.innerHTML = '<img src="images/az-logo.png" alt=""><div class="eq"><i></i><i></i><i></i><i></i><i></i></div>' + (S.tab === "fm" ? '<span class="pl-live">● LIVE</span>' : "");
+      st.innerHTML = '<img src="images/az-logo2.png" alt=""><div class="eq"><i></i><i></i><i></i><i></i><i></i></div>' + (S.tab === "fm" ? '<span class="pl-live">● LIVE</span>' : "");
     }
   }
   function paintAdd() {
