@@ -831,7 +831,7 @@ function azNeonPost(row, d, kind, title, desc, loc, con, dt) {
   var tick = '<svg class="azb-tick" viewBox="0 0 24 24" width="22" height="22" role="img" aria-label="Approved"><circle cx="12" cy="12" r="11" fill="#27c4ff"/><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="#04101f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var vid = /^https:\/\//i.test(vurl) ? '<video class="azb-vid" controls preload="metadata" playsinline src="' + esc(vurl) + '"></video>' : '';
   var ex = ''; try { ex = azEvExtra(kind, row, d) || ''; } catch (e) {}
-  var gl=d.gold===true&&(Date.now()-(Date.parse(dt)||0))<12960000000; /* azb-goldcard */ return '<div class="azb-card azb-neon'+(gl?' azb-gold':'')+'">'+(gl?'<span class="azg-badge">\u2605 GOLD</span><span class="azg-rain" aria-hidden="true"></span>':'')+ss+'<div class="azb-body">' +
+  var gl=d.gold===true&&(Date.now()-(Date.parse(dt)||0))<12960000000; /* azb-goldcard */ return '<div class="azb-card azb-neon'+(gl?' azb-gold':'')+'" data-pid="'+esc(row.id||"")+'">'+(gl?'<span class="azg-badge">\u2605 GOLD</span><span class="azg-rain" aria-hidden="true"></span>':'')+ss+'<div class="azb-body">' +
     '<span class="azb-tag">' + (TAGS[kind] || 'Post') + '</span>' +
     '<h3 class="azb-name">' + esc(name) + tick + '</h3><div class="azb-sub2">Approved by admin</div>' +
     (info ? '<div class="azb-info">' + info + '</div>' : '') + /* azb-members */ (Array.isArray(d.members)&&d.members.length?'<div class="azb-h">Band members</div><div class="azb-mems">'+d.members.map(function(m){return '<span class="azb-mem"><i>'+esc(String(m.name||'?').charAt(0).toUpperCase())+'</i>'+esc(m.name)+(m.role?' \u00B7 '+esc(m.role):'')+'</span>'}).join('')+'</div>':'') +
@@ -2248,7 +2248,7 @@ setInterval(paint,1500);setInterval(pollOwner,8000);setInterval(pollVis,8000);se
 
 <script defer src="az-tuner.js?v=6"></script>
 <script defer src="az-pagenav.js?v=4"></script>
-<script defer src="az-postowner.js?v=1"></script>
+<script defer src="az-postowner.js?v=2"></script>
 <script src="az-neon.js?v=6"></script>
 </body>
 </html>
