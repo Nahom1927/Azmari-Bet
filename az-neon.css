@@ -142,3 +142,17 @@ html body .azn-call:not(#azn):not(#azn){
   height:26px!important;min-height:26px!important;line-height:22px!important;
   border-radius:13px!important;font-size:13px!important}
 html body .azn-call:not(#azn):not(#azn) svg.azn{width:14px!important;height:14px!important;margin-right:6px!important}
+
+/* ===== v8: remove Share next to Map, Map pin to the card corner ===== */
+html body .azb-card .chips:has(>a[href*="google.com/maps"])>button[onclick^="azShare"]:not(#azn):not(#azn){display:none!important}
+html body .azb-card .chips:has(>a[href*="google.com/maps"]):not(:has(>:not(a[href*="google.com/maps"]):not(button[onclick^="azShare"]))):not(#azn):not(#azn){
+  margin:0!important;height:0!important;min-height:0!important;overflow:visible!important}
+html body .azb-card .chips>a[href*="google.com/maps"]:not(#azn):not(#azn){
+  position:absolute!important;top:10px!important;right:10px!important;z-index:3!important;
+  box-sizing:border-box!important;width:34px!important;height:34px!important;min-width:0!important;padding:0!important;margin:0!important;
+  font-size:0!important;line-height:0!important;color:transparent!important;text-decoration:none!important;
+  border-radius:50%!important;border:1.5px solid rgba(25,217,255,.6)!important;
+  background-color:rgba(8,22,38,.92)!important;
+  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237fe9ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z'/%3E%3Ccircle cx='12' cy='10' r='2.3'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:center!important;background-size:18px 18px!important;
+  box-shadow:0 0 10px rgba(25,217,255,.35)!important}
