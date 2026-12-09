@@ -4,7 +4,7 @@
   var cur = "home", prev = [], silent = false, q = 0;
   var st = document.createElement("style");
   st.textContent =
-    ".azn-bar{position:sticky;top:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:6px 2px 8px;pointer-events:none}" +
+    ".azn-bar{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:6px 2px 8px;pointer-events:none}" +
     ".azn-b{pointer-events:auto;width:42px;height:42px;border-radius:50%;border:1px solid rgba(25,217,255,.6);background:rgba(2,18,38,.78);color:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 0 12px rgba(25,217,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}" +
     ".azn-b:active{transform:scale(.94)}" +
     '.azn-bar[data-mode="more"] [data-azn="back"]{visibility:hidden}';
