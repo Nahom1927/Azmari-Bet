@@ -3,8 +3,8 @@
   "use strict";
   var D = document;
   /* ---- CONFIG: adjust if your cards use other classes ---- */
-  var BAND_BTN = ".azs-none";                       /* buttons that exist inside band cards */
-  var EVENT_BTN = ".azs-none"; /* buttons inside event cards */
+  var BAND_BTN = ".azsoc-none";                       /* buttons that exist inside band cards */
+  var EVENT_BTN = ".azsoc-none"; /* buttons inside event cards */
   var CARD_UP = "[data-id],[data-band-id],[data-event-id],article,.card,li"; /* how to find the card from a button */
 
   function sb() {
@@ -29,30 +29,31 @@
 
   var css = D.createElement("style");
   css.textContent =
-    ".azs{display:flex;gap:10px;margin:16px 0 4px;padding:14px 0 6px}" +
-    ".azs>button{position:relative;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;height:54px;padding:0 10px;border-radius:30px;font-family:inherit;font-weight:800;font-size:15px;color:#fff;cursor:pointer;border:1.5px solid rgba(110,230,255,.9);background:linear-gradient(180deg,#1b8cff 0,#0a5de0 55%,#0a46b8 100%);box-shadow:0 0 14px rgba(30,160,255,.9),0 6px 18px rgba(0,110,255,.55),inset 0 2px 5px rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,40,140,.45);transition:transform .12s}" +
-    ".azs>button svg{flex:none;color:#bff4ff;filter:drop-shadow(0 0 5px #27e1ff)}.azs>button em{font-style:normal;font-size:12px;min-width:18px;padding:2px 6px;border-radius:10px;background:rgba(2,18,60,.55);color:#bff4ff}.azs>button em:empty,.azs>button em.z{display:none}" +
-    ".azs>button:active{transform:scale(.94)}" +
-    ".azs>button.on{border-color:#ff9bc0;background:linear-gradient(180deg,#ff5d95 0,#e0185f 60%,#9d0f45 100%);box-shadow:0 0 16px rgba(255,70,130,.9),0 6px 18px rgba(255,40,110,.5),inset 0 2px 5px rgba(255,255,255,.45)}.azs>button.on svg{color:#fff;fill:#fff;filter:drop-shadow(0 0 6px #ff9bc0)}" +
-    ".azs .sp{position:absolute;left:50%;top:-13px;width:46px;height:14px;margin-left:-23px;pointer-events:none;opacity:.55;transition:opacity .2s}.azs .sp i{position:absolute;bottom:0;left:50%;width:3px;height:10px;margin-left:-1.5px;border-radius:2px;background:#4fe6ff;box-shadow:0 0 6px #27e1ff}.azs .sp i:nth-child(1){transform:translateX(-17px) rotate(-38deg)}.azs .sp i:nth-child(3){transform:translateX(17px) rotate(38deg)}.azs .sp i:nth-child(2){height:12px}" +
-    ".azs>button.pop .sp{animation:azspark .5s ease-out}@keyframes azspark{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:.55;transform:translateY(-5px) scale(1.35)}}" +
-    ".azs-sh{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.6);display:flex;align-items:flex-end}" +
-    ".azs-pn{width:100%;max-height:78vh;display:flex;flex-direction:column;border-radius:22px 22px 0 0;background:#050d2b;border:1.5px solid #1d7dff;color:#eaf4ff;padding:14px;box-shadow:0 0 24px rgba(30,125,255,.6)}" +
-    ".azs-hd{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:8px}.azs-hd button{border:0;background:none;color:#27e1ff;font-size:22px;cursor:pointer}" +
-    ".azs-ls{flex:1;overflow-y:auto;min-height:90px}.azs-c{padding:9px 10px;border-radius:12px;background:#04122e;border:1px solid rgba(29,125,255,.4);margin-bottom:6px;font-size:14px}.azs-c small{display:block;color:#8fb0e0;font-size:11px}.azs-c i{float:right;color:#ff7a7a;font-style:normal;cursor:pointer}" +
-    ".azs-f{display:flex;gap:8px;margin-top:8px}.azs-f input{flex:1;min-width:0;height:42px;border-radius:21px;border:1.5px solid #1d7dff;background:#04122e;color:#fff;padding:0 14px;font-size:14px;outline:0}.azs-f button{height:42px;padding:0 16px;border-radius:21px;border:0;background:linear-gradient(135deg,#27e1ff,#1e6bff);color:#fff;font-weight:800;cursor:pointer}.azs-e{color:#8fb0e0;text-align:center;padding:14px;font-size:13px}" +
-    ".azs{margin:8px 0 0!important;padding:0!important}" +
-    ".azs .sp{display:none!important}" +
-    ".azs>button,.azs>button.on{box-shadow:none!important;text-shadow:none!important;background:linear-gradient(180deg,#1b7fe8 0,#0a55c8 60%,#0a44a0 100%)!important;border:1.5px solid rgba(110,230,255,.55)!important;color:#fff!important;font-size:15px!important;height:50px!important}" +
-    ".azs>button.on{background:linear-gradient(180deg,#e0457f 0,#c01459 60%,#8a0e3f 100%)!important;border-color:rgba(255,155,192,.7)!important}" +
-    ".azs>button svg,.azs>button.on svg{filter:none!important}" +
+    ".azsoc{display:flex;gap:10px;margin:16px 0 4px;padding:14px 0 6px}" +
+    ".azsoc>button{position:relative;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;height:54px;padding:0 10px;border-radius:30px;font-family:inherit;font-weight:800;font-size:15px;color:#fff;cursor:pointer;border:1.5px solid rgba(110,230,255,.9);background:linear-gradient(180deg,#1b8cff 0,#0a5de0 55%,#0a46b8 100%);box-shadow:0 0 14px rgba(30,160,255,.9),0 6px 18px rgba(0,110,255,.55),inset 0 2px 5px rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,40,140,.45);transition:transform .12s}" +
+    ".azsoc>button svg{flex:none;color:#bff4ff;filter:drop-shadow(0 0 5px #27e1ff)}.azsoc>button em{font-style:normal;font-size:12px;min-width:18px;padding:2px 6px;border-radius:10px;background:rgba(2,18,60,.55);color:#bff4ff}.azsoc>button em:empty,.azsoc>button em.z{display:none}" +
+    ".azsoc>button:active{transform:scale(.94)}" +
+    ".azsoc>button.on{border-color:#ff9bc0;background:linear-gradient(180deg,#ff5d95 0,#e0185f 60%,#9d0f45 100%);box-shadow:0 0 16px rgba(255,70,130,.9),0 6px 18px rgba(255,40,110,.5),inset 0 2px 5px rgba(255,255,255,.45)}.azsoc>button.on svg{color:#fff;fill:#fff;filter:drop-shadow(0 0 6px #ff9bc0)}" +
+    ".azsoc .sp{position:absolute;left:50%;top:-13px;width:46px;height:14px;margin-left:-23px;pointer-events:none;opacity:.55;transition:opacity .2s}.azsoc .sp i{position:absolute;bottom:0;left:50%;width:3px;height:10px;margin-left:-1.5px;border-radius:2px;background:#4fe6ff;box-shadow:0 0 6px #27e1ff}.azsoc .sp i:nth-child(1){transform:translateX(-17px) rotate(-38deg)}.azsoc .sp i:nth-child(3){transform:translateX(17px) rotate(38deg)}.azsoc .sp i:nth-child(2){height:12px}" +
+    ".azsoc>button.pop .sp{animation:azsocpark .5s ease-out}@keyframes azsocpark{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:.55;transform:translateY(-5px) scale(1.35)}}" +
+    ".azsoc-sh{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.6);display:flex;align-items:flex-end}" +
+    ".azsoc-pn{width:100%;max-height:78vh;display:flex;flex-direction:column;border-radius:22px 22px 0 0;background:#050d2b;border:1.5px solid #1d7dff;color:#eaf4ff;padding:14px;box-shadow:0 0 24px rgba(30,125,255,.6)}" +
+    ".azsoc-hd{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:8px}.azsoc-hd button{border:0;background:none;color:#27e1ff;font-size:22px;cursor:pointer}" +
+    ".azsoc-ls{flex:1;overflow-y:auto;min-height:90px}.azsoc-c{padding:9px 10px;border-radius:12px;background:#04122e;border:1px solid rgba(29,125,255,.4);margin-bottom:6px;font-size:14px}.azsoc-c small{display:block;color:#8fb0e0;font-size:11px}.azsoc-c i{float:right;color:#ff7a7a;font-style:normal;cursor:pointer}" +
+    ".azsoc-f{display:flex;gap:8px;margin-top:8px}.azsoc-f input{flex:1;min-width:0;height:42px;border-radius:21px;border:1.5px solid #1d7dff;background:#04122e;color:#fff;padding:0 14px;font-size:14px;outline:0}.azsoc-f button{height:42px;padding:0 16px;border-radius:21px;border:0;background:linear-gradient(135deg,#27e1ff,#1e6bff);color:#fff;font-weight:800;cursor:pointer}.azsoc-e{color:#8fb0e0;text-align:center;padding:14px;font-size:13px}" +
+    ".azsoc{margin:8px 0 0!important;padding:0!important}" +
+    ".azsoc .sp{display:none!important}" +
+    ".azsoc{min-height:0!important;height:auto!important}" +
+    ".azsoc>button,.azsoc>button.on{box-shadow:none!important;text-shadow:none!important;background:linear-gradient(180deg,#1b7fe8 0,#0a55c8 60%,#0a44a0 100%)!important;border:1.5px solid rgba(110,230,255,.55)!important;color:#fff!important;font-size:15px!important;height:50px!important}" +
+    ".azsoc>button.on{background:linear-gradient(180deg,#e0457f 0,#c01459 60%,#8a0e3f 100%)!important;border-color:rgba(255,155,192,.7)!important}" +
+    ".azsoc>button svg,.azsoc>button.on svg{filter:none!important}" +
     ".azb-card .azb-acts:empty{display:none!important}" +
-    ".azs{gap:6px!important;background:none!important;border:0!important;box-shadow:none!important;position:relative;z-index:2}" +
-    ".azs>button{flex:1 1 0!important;min-width:0!important;padding:0 6px!important;gap:5px!important;font-size:14px!important;overflow:hidden!important;white-space:nowrap!important;justify-content:center!important}" +
-    ".azs>button svg{width:20px!important;height:20px!important;flex:none!important}" +
-    ".azs>button b{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:800}" +
-    ".azs>button em{position:static!important;flex:none!important;font-size:11px!important;min-width:16px;padding:1px 5px!important;margin:0!important}" +
-    ".azs>button:not(.on){background:linear-gradient(180deg,#1b7fe8 0,#0a55c8 60%,#0a44a0 100%)!important}";
+    ".azsoc{gap:6px!important;background:none!important;border:0!important;box-shadow:none!important;position:relative;z-index:2}" +
+    ".azsoc>button{flex:1 1 0!important;min-width:0!important;padding:0 6px!important;gap:5px!important;font-size:14px!important;overflow:hidden!important;white-space:nowrap!important;justify-content:center!important}" +
+    ".azsoc>button svg{width:20px!important;height:20px!important;flex:none!important}" +
+    ".azsoc>button b{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:800}" +
+    ".azsoc>button em{position:static!important;flex:none!important;font-size:11px!important;min-width:16px;padding:1px 5px!important;margin:0!important}" +
+    ".azsoc>button:not(.on){background:linear-gradient(180deg,#1b7fe8 0,#0a55c8 60%,#0a44a0 100%)!important}";
   D.head.appendChild(css);
 
   var counts = {}, mine = {}, uid = null, queue = {}, timer = 0;
@@ -81,7 +82,7 @@
   }
   function want(k) { queue[k] = 1; if (!timer) timer = setTimeout(flush, 150); }
   function paint(k) {
-    var bs = D.querySelectorAll('.azs[data-k="' + k.replace(/"/g, "") + '"]');
+    var bs = D.querySelectorAll('.azsoc[data-k="' + k.replace(/"/g, "") + '"]');
     for (var i = 0; i < bs.length; i++) {
       var c = counts[k] || { likes: 0, comments: 0 };
       var l = bs[i].querySelector(".l"), m = bs[i].querySelector(".m");
@@ -103,18 +104,18 @@
     });
   }
   function share(k, card) {
-    var t = card.querySelector("h1,h2,h3,h4,b,strong"), title = card.getAttribute("data-azs-title") || (t ? t.textContent.trim() : "Azmari Bet");
+    var t = card.querySelector("h1,h2,h3,h4,b,strong"), title = card.getAttribute("data-azsoc-title") || (t ? t.textContent.trim() : "Azmari Bet");
     var url = location.href.split("#")[0] + "#" + encodeURIComponent(k);
     if (navigator.share) navigator.share({ title: title, text: title + " · Azmari Bet", url: url }).catch(function () { });
     else { try { navigator.clipboard.writeText(url); toast("Link copied"); } catch (e) { toast(url); } }
   }
   function comments(k) {
-    var c = sb(), sh = D.createElement("div"); sh.className = "azs-sh";
-    sh.innerHTML = '<div class="azs-pn"><div class="azs-hd"><span>Comments</span><button type="button" aria-label="Close">×</button></div><div class="azs-ls"><div class="azs-e">Loading…</div></div><div class="azs-f"><input maxlength="500" placeholder="Write a comment…"><button type="button">Send</button></div></div>';
+    var c = sb(), sh = D.createElement("div"); sh.className = "azsoc-sh";
+    sh.innerHTML = '<div class="azsoc-pn"><div class="azsoc-hd"><span>Comments</span><button type="button" aria-label="Close">×</button></div><div class="azsoc-ls"><div class="azsoc-e">Loading…</div></div><div class="azsoc-f"><input maxlength="500" placeholder="Write a comment…"><button type="button">Send</button></div></div>';
     D.body.appendChild(sh);
-    var ls = sh.querySelector(".azs-ls"), inp = sh.querySelector("input");
+    var ls = sh.querySelector(".azsoc-ls"), inp = sh.querySelector("input");
     function draw(a) {
-      ls.innerHTML = a.length ? a.map(function (x) { return '<div class="azs-c">' + (uid && x.user_id === uid.id ? '<i data-d="' + x.id + '">delete</i>' : "") + "<small>" + esc(x.name || "User") + "</small>" + esc(x.body) + "</div>"; }).join("") : '<div class="azs-e">No comments yet. Be the first.</div>';
+      ls.innerHTML = a.length ? a.map(function (x) { return '<div class="azsoc-c">' + (uid && x.user_id === uid.id ? '<i data-d="' + x.id + '">delete</i>' : "") + "<small>" + esc(x.name || "User") + "</small>" + esc(x.body) + "</div>"; }).join("") : '<div class="azsoc-e">No comments yet. Be the first.</div>';
       ls.scrollTop = ls.scrollHeight;
     }
     function load() {
@@ -132,8 +133,8 @@
       });
     }
     sh.addEventListener("click", function (e) {
-      if (e.target === sh || e.target.closest(".azs-hd button")) return sh.remove();
-      if (e.target.closest(".azs-f button")) return send();
+      if (e.target === sh || e.target.closest(".azsoc-hd button")) return sh.remove();
+      if (e.target.closest(".azsoc-f button")) return send();
       var d = e.target.closest("[data-d]");
       if (d && c) c.from("az_comments").delete().eq("id", d.getAttribute("data-d")).then(function () { bump(-1); load(); });
     });
@@ -142,9 +143,9 @@
   }
 
   function addBar(card, type, anchor, key) {
-    if (anchor ? (anchor.nextElementSibling && anchor.nextElementSibling.classList.contains("azs")) : card.querySelector(".azs")) return;
+    if (anchor ? (anchor.nextElementSibling && anchor.nextElementSibling.classList.contains("azsoc")) : card.querySelector(".azsoc")) return;
     var k = key || itemKey(card, type), bar = D.createElement("div");
-    bar.className = "azs"; bar.setAttribute("data-k", k);
+    bar.className = "azsoc"; bar.setAttribute("data-k", k);
     bar.innerHTML = '<button type="button" class="l">' + sp() + ic("heart") + "<b>Like</b><em class=z>0</em></button>" +
       '<button type="button" class="m">' + sp() + ic("chat") + "<b>Comment</b><em class=z>0</em></button>" +
       '<button type="button" class="s">' + sp() + ic("share") + "<b>Share</b></button>";
@@ -159,7 +160,6 @@
       if (b.classList.contains("l")) like(k); else if (b.classList.contains("m")) comments(k); else share(k, card);
     });
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor.nextSibling); else card.appendChild(bar); want(k); setTimeout(function () { tidy(bar); }, 300); setTimeout(function () { tidy(bar); }, 1500);
-    if (!window.__azsD) { window.__azsD = 1; setTimeout(function () { try { var d = D.createElement("pre"); d.style.cssText = "font:10px/1.3 monospace;color:#9fe;background:#001;padding:4px;margin:4px 0;white-space:pre-wrap;word-break:break-all"; d.textContent = diag(bar); bar.parentNode.insertBefore(d, bar.nextSibling); } catch (e) { } }, 1800); }
   }
   function diag(bar) {
     var t = "", e = bar, i, cs;
@@ -170,19 +170,19 @@
   function tidy(bar) {
     try {
       var n = bar.nextElementSibling;
-      while (n) { var nx = n.nextElementSibling; if (!n.classList.contains("azs") && !(n.textContent || "").trim() && !n.querySelector("img,video,iframe,canvas,svg,button,input,a") && n.offsetHeight > 24) n.style.setProperty("display", "none", "important"); n = nx; }
+      while (n) { var nx = n.nextElementSibling; if (!n.classList.contains("azsoc") && !(n.textContent || "").trim() && !n.querySelector("img,video,iframe,canvas,svg,button,input,a") && n.offsetHeight > 24) n.style.setProperty("display", "none", "important"); n = nx; }
       var p = bar.parentNode, c = bar.closest(".azb-card");
-      [p, c].forEach(function (e) { if (e && e.querySelector(".azs")) { e.style.setProperty("min-height", "0", "important"); e.style.setProperty("height", "auto", "important"); e.style.setProperty("aspect-ratio", "auto", "important"); } });
+      [p, c].forEach(function (e) { if (e && e.querySelector(".azsoc")) { e.style.setProperty("min-height", "0", "important"); e.style.setProperty("height", "auto", "important"); e.style.setProperty("aspect-ratio", "auto", "important"); } });
     } catch (e) { }
   }
   function scan() {
     var ac = D.querySelectorAll(".azb-acts");
-    for (var j = 0; j < ac.length; j++) { var a = ac[j]; if (a.closest(".azs-sh")) continue; var cd = a.closest(".azb-card") || a.parentNode, bb = a.querySelector("[data-bnd-id],[data-id]"), nm = cd.querySelector(".azb-name"), tg = cd.querySelector(".azb-tag"), tx = nm ? nm.textContent.trim() : "", ty = (/band/i.test(tg ? tg.textContent : "") || (bb && bb.hasAttribute("data-bnd-id"))) ? "band" : "event", id = bb ? (bb.getAttribute("data-bnd-id") || bb.getAttribute("data-id")) : ""; cd.setAttribute("data-azs-title", tx); addBar(cd, ty, a, ty + ":" + (id || hash(tx || cd.textContent.slice(0, 80)))); }
+    for (var j = 0; j < ac.length; j++) { var a = ac[j]; if (a.closest(".azsoc-sh")) continue; var cd = a.closest(".azb-card") || a.parentNode, bb = a.querySelector("[data-bnd-id],[data-id]"), nm = cd.querySelector(".azb-name"), tg = cd.querySelector(".azb-tag"), tx = nm ? nm.textContent.trim() : "", ty = (/band/i.test(tg ? tg.textContent : "") || (bb && bb.hasAttribute("data-bnd-id"))) ? "band" : "event", id = bb ? (bb.getAttribute("data-bnd-id") || bb.getAttribute("data-id")) : ""; cd.setAttribute("data-azsoc-title", tx); addBar(cd, ty, a, ty + ":" + (id || hash(tx || cd.textContent.slice(0, 80)))); }
     var q = [[BAND_BTN, "band"], [EVENT_BTN, "event"]];
     q.forEach(function (p) {
       var bs; try { bs = D.querySelectorAll(p[0]); } catch (e) { return; }
       for (var i = 0; i < bs.length; i++) {
-        if (bs[i].closest(".azs") || bs[i].closest(".azs-sh") || bs[i].closest("#azm")) continue;
+        if (bs[i].closest(".azsoc") || bs[i].closest(".azsoc-sh") || bs[i].closest("#azm")) continue;
         var card = bs[i].closest(CARD_UP); if (card) addBar(card, p[1]);
       }
     });
