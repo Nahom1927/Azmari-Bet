@@ -74,7 +74,6 @@
 
   var OK = 5, LEAVE = 8;
   var css =
-    ".azt-host>*:not(h2):not(.azt):not(.azn-bar){display:none!important}" +
     ".azt{--c:#8fa6c4;color:#e0efff;margin:6px 0 24px;border-radius:22px;padding:14px 14px 18px;border:1px solid rgba(25,217,255,.28);" +
     "background:radial-gradient(120% 70% at 50% 0%,rgba(10,63,184,.55) 0%,rgba(7,18,61,.92) 55%,rgba(3,10,34,.96) 100%);box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);transition:box-shadow .2s}" +
     ".azt.ok{--c:#22e07a;box-shadow:0 0 0 1px rgba(34,224,122,.55),0 0 34px rgba(34,224,122,.28),0 10px 40px rgba(0,0,0,.45)}.azt.near{--c:#ffb020}.azt.far{--c:#ff4d5e}" +
@@ -279,17 +278,28 @@
   }
 
   var q = 0;
+  function hideOthers(p, h, root) {
+    for (var c = p.firstElementChild; c; c = c.nextElementSibling) {
+      if (c === h || c === root || c.classList.contains("azn-bar") || c.getAttribute("data-azt-h")) continue;
+      c.setAttribute("data-azt-h", "1"); c.style.setProperty("display", "none", "important");
+    }
+  }
   function inject() {
     q = 0;
+    if (!document.querySelector(".azt")) { var hid = document.querySelectorAll("[data-azt-h]"); for (var z = 0; z < hid.length; z++) { hid[z].removeAttribute("data-azt-h"); hid[z].style.removeProperty("display"); } }
+    var old = document.querySelectorAll(".azt-host");
+    for (var o = 0; o < old.length; o++) old[o].classList.remove("azt-host");
     var hs = document.querySelectorAll("h2");
     for (var i = 0; i < hs.length; i++) {
       var h = hs[i];
       var isT = /^tuner$/i.test(h.textContent.trim()); if (!isT) { var vv = ""; try { if (typeof view === "string") vv = view; } catch (e) {} if (!(vv === "tuner" && i === 0)) continue; }
-      var p = h.parentNode;
-      if (!p || p.querySelector(".azt")) continue;
-      var root = document.createElement("div"); root.className = "azt";
-      p.classList.add("azt-host");
+      var p = h.parentNode; if (!p) continue;
+      var root = null;
+      for (var c = p.firstElementChild; c; c = c.nextElementSibling) if (c.classList.contains("azt")) { root = c; break; }
+      if (root) { hideOthers(p, h, root); continue; }
+      root = document.createElement("div"); root.className = "azt";
       p.insertBefore(root, h.nextSibling);
+      hideOthers(p, h, root);
       make(root);
     }
   }
