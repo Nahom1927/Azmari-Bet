@@ -111,6 +111,54 @@
     }, function () { b.disabled = false; say("Not deleted. Check your connection."); });
   }
 
+  var mine = {}, mineAt = 0, loading = false, cq = 0;
+  function loadMine(cb) {
+    var tk = toks();
+    if (!tk.length || !sb() || !sb().rpc) { mine = {}; mineAt = Date.now(); cb(); return; }
+    if (loading) return; loading = true;
+    Promise.all(tk.map(function (t) {
+      return Promise.resolve(sb().rpc("app_my_posts_by_token", { p_tokens: [t] })).then(function (r) { return (r && r.data || []).map(function (p) { p.__t = t; return p; }); }, function () { return []; });
+    })).then(function (a) {
+      var m = {}; a.forEach(function (g) { g.forEach(function (p) { m[p.id] = p; }); });
+      mine = m; mineAt = Date.now(); loading = false; cb();
+    }, function () { loading = false; mineAt = Date.now(); });
+  }
+  function openEditor(p) {
+    if (!ov) { ov = document.createElement("div"); ov.className = "azpo"; document.body.appendChild(ov); document.documentElement.style.overflow = "hidden"; }
+    edit(p);
+  }
+  function decorate() {
+    cq = 0;
+    var cards = document.querySelectorAll(".azb-card[data-pid]"); if (!cards.length) return;
+    if (Date.now() - mineAt > 60000) { loadMine(decorate); return; }
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i], id = c.getAttribute("data-pid"), p = mine[id];
+      if (!p || p.status === "removed" || c.querySelector(".azpo-cb")) continue;
+      var f = info(p), canE = f.edit && FIELDS[p.kind];
+      var w = document.createElement("div"); w.className = "azpo-cb";
+      w.style.cssText = "position:absolute;top:8px;right:8px;z-index:5;display:flex;gap:6px";
+      var bs = "width:38px;height:38px;border-radius:50%;border:1px solid rgba(25,217,255,.6);background:rgba(2,18,38,.85);color:#fff;font-size:17px;cursor:pointer;padding:0";
+      w.innerHTML = (canE ? '<button type="button" data-ce aria-label="Edit post" style="' + bs + '">\u270E</button>' : "") + '<button type="button" data-cd aria-label="Delete post" style="' + bs + ';border-color:rgba(255,77,94,.7)">\uD83D\uDDD1</button>';
+      if (getComputedStyle(c).position === "static") c.style.position = "relative";
+      (function (p, c, w) {
+        w.addEventListener("click", function (e) {
+          e.stopPropagation(); e.preventDefault();
+          var b = e.target.closest("button"); if (!b) return;
+          if (b.hasAttribute("data-ce")) openEditor(p);
+          else if (b.hasAttribute("data-cd")) {
+            if (!confirm("Delete this post? This cannot be undone.")) return;
+            b.disabled = true;
+            Promise.resolve(sb().rpc("app_owner_delete_post", { p_id: p.id, p_token: p.__t })).then(function (r) {
+              if (r && r.error) { b.disabled = false; say("Not deleted: " + r.error.message); return; }
+              p.status = "removed"; if (c.parentNode) c.parentNode.removeChild(c); say("Post deleted");
+            }, function () { b.disabled = false; say("Not deleted. Check your connection."); });
+          }
+        }, true);
+      })(p, c, w);
+      c.appendChild(w);
+    }
+  }
+  new MutationObserver(function () { if (!cq) cq = requestAnimationFrame(decorate); }).observe(document.documentElement, { childList: true, subtree: true });
   var q = 0;
   function inject() {
     q = 0;
