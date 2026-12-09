@@ -307,9 +307,9 @@ html[dir="rtl"] .course-pct{margin-left:0;margin-right:auto}
 .pmu-vid{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;margin:0 0 4px;border-radius:999px;border:1px solid #1b3f86;background:#10284d;color:#8fd3ff;font:inherit;font-size:13px;cursor:pointer}
 input[type=checkbox]{-webkit-appearance:none;appearance:none;width:18px!important;height:18px!important;min-width:18px!important;flex:none!important;margin:0!important;padding:0!important;border:1.5px solid #3b6cc4!important;border-radius:5px!important;background:#0b1c36!important;display:inline-grid;place-content:center;cursor:pointer;vertical-align:middle}
 input[type=checkbox]:checked{background:#2f7bff!important;border-color:#2f7bff!important}
-input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}</style><style id="az-ck2">input[type=checkbox]{min-height:18px!important;max-height:18px!important;height:18px!important;align-self:center}</style><style id="azb-kill3">#azb-mybtn,#azi-btn,#azb-ibx-btn{display:none!important}</style><style id="azb-nologo">img[src*="az-logo"],.hero use[*|href="#logo"],.hero svg:has(use[*|href="#logo"]){display:none!important}</style><script src="az-nosignup.js?v=2"></script><style id="azb-normalw">html body #azacc .c:has([data-a="logout"]) *{font-weight:400!important}html body #azacc .c:has([data-a="logout"]) :is(h1,h2,h3,h4,.t,.ttl,.title,.hd){font-weight:700!important}</style><script src="az-nologinscreen.js?v=1"></script><script defer src="az-music.js?v=20"></script></head>
+input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}</style><style id="az-ck2">input[type=checkbox]{min-height:18px!important;max-height:18px!important;height:18px!important;align-self:center}</style><style id="azb-kill3">#azb-mybtn,#azi-btn,#azb-ibx-btn{display:none!important}</style><style id="azb-nologo">img[src*="az-logo"],.hero use[*|href="#logo"],.hero svg:has(use[*|href="#logo"]){display:none!important}</style><style id="azb-normalw">html body #azacc .c:has([data-a="logout"]) *{font-weight:400!important}html body #azacc .c:has([data-a="logout"]) :is(h1,h2,h3,h4,.t,.ttl,.title,.hd){font-weight:700!important}</style><script src="az-nologinscreen.js?v=1"></script><script defer src="az-music.js?v=20"></script></head>
 <body>
-<script src="az-splash.js?v=4"></script>
+<script src="az-splash.js?v=5"></script>
 <div class="stars" id="s1"></div><div class="stars b" id="s2"></div>
 <div id="app">
 <div class="top"><svg class="lgs" aria-hidden="true"><use href="#logo"/></svg><h1>Azmari<small>አዝማሪ</small></h1>
@@ -2241,11 +2241,12 @@ async function pollVis(){var r=await rpc("azn_visitor_unread");if(r.error)return
 D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".azn-chat,.azn-book");if(!b)return;e.preventDefault();e.stopPropagation();openVisitor({k:b.getAttribute("data-azn-k"),t:b.getAttribute("data-azn-t"),p:b.getAttribute("data-azn-p")},b.classList.contains("azn-book")?"book":"chat")},true);
 setInterval(paint,1500);setInterval(pollOwner,8000);setInterval(pollVis,8000);setTimeout(pollOwner,1500);setTimeout(pollVis,2000);
 }catch(e){console.error("azn-chat",e)}})();</script>
-<script src="evx.js?v=9"></script><script src="bnd.js?v=33"></script><script src="bcall.js?v=12" defer></script><script src="bandcall.js?v=3" defer></script><script src="post-edit.js?v=1" defer></script><script src="cards-new.js?v=3" defer></script><script src="job-chat.js?v=6" defer></script><script src="fields.js?v=1" defer></script><script src="az-account.js?v=11" defer></script><script src="az-i18n.js?v=1"></script><script defer src="az-profile.js?v=2"></script><script defer src="az-auth.js?v=22"></script>
+<script src="evx.js?v=9"></script><script src="bnd.js?v=33"></script><script src="bcall.js?v=12" defer></script><script src="bandcall.js?v=3" defer></script><script src="post-edit.js?v=1" defer></script><script src="cards-new.js?v=3" defer></script><script src="job-chat.js?v=6" defer></script><script src="fields.js?v=1" defer></script><script src="az-account.js?v=12" defer></script><script src="az-i18n.js?v=1"></script><script defer src="az-profile.js?v=2"></script><script defer src="az-auth.js?v=22"></script>
 <script defer src="az-nologin.js?v=1"></script>
 <script defer src="az-phone.js?v=1"></script>
 <script defer src="az-google.js"></script>
 <script defer src="az-guestguard.js"></script>
 <script src="az-winlogo.js?v=1"></script>
+<script src="az-newuser.js?v=1"></script>
 </body>
 </html>
