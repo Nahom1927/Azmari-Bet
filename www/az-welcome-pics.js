@@ -1,68 +1,51 @@
-/* Welcome card: looping collage with overlapping transitions, fades out after the last letter */
+/* Welcome card: non-stop flowing belt of collages (10% from top, 40% from bottom), seamless loop */
 (function () {
   if (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  if (!Element.prototype.animate) return;
   var SRC = ["img/welcome1.jpg?v=1", "img/welcome2.jpg?v=1", "img/welcome3.jpg?v=1"];
-  var STEP = 1900, TRANS = 1100, MINLIFE = 4200, EASE = "cubic-bezier(.4,0,.2,1)";
-  var KINDS = [
-    [{ opacity: 0, transform: "scale(1.12)" }, { opacity: 1, transform: "scale(1)" }],
-    [{ opacity: 0, transform: "translateX(14%)" }, { opacity: 1, transform: "translateX(0)" }],
-    [{ opacity: 0, filter: "blur(10px)", transform: "scale(1.08)" }, { opacity: 1, filter: "blur(0px)", transform: "scale(1)" }],
-    [{ opacity: 1, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0 0 0)" }]
-  ];
+  var SECONDS = 36; /* time for one full loop: bigger = slower */
   var st = document.createElement("style");
   st.textContent =
-    ".azw-pics{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit;opacity:.55;transition:opacity .9s ease}" +
-    ".azw-pics.off{opacity:0}" +
-    ".azw-pics.ok::after{content:'';position:absolute;inset:0;z-index:99;background:linear-gradient(90deg,rgba(7,18,61,.55),rgba(7,18,61,.15))}" +
-    ".azw-s{position:absolute;inset:0;opacity:0;will-change:transform,opacity}" +
-    ".azw-s img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}" +
+    ".azw-pics{position:absolute;left:0;right:0;top:10%;bottom:40%;z-index:0;pointer-events:none;overflow:hidden;opacity:.6;" +
+    "-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}" +
+    ".azw-pics::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(7,18,61,.5),rgba(7,18,61,.12))}" +
+    ".azw-belt{display:flex;height:100%;width:max-content;will-change:transform;animation:azwflow " + SECONDS + "s linear infinite}" +
+    ".azw-belt img{display:block;height:100%;width:auto;flex:none}" +
+    "@keyframes azwflow{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}" +
     ".hero .notes{z-index:1!important}" +
     ".hero>.wrow,.hero>p,.hero>.eq{position:relative;z-index:2}" +
     ".hero .lg{z-index:2}";
   document.head.appendChild(st);
-  var q = 0;
+  var good = null, loading = false, q = 0;
+  function load(cb) {
+    if (good) return cb(good);
+    if (loading) return;
+    loading = true;
+    var out = [], n = 0;
+    SRC.forEach(function (s, k) {
+      var i = new Image();
+      i.onload = function () { out[k] = s; if (++n === SRC.length) fin(); };
+      i.onerror = function () { if (++n === SRC.length) fin(); };
+      i.src = s;
+    });
+    function fin() { good = out.filter(Boolean); loading = false; cb(good); }
+  }
   function run() {
     q = 0;
     var h = document.querySelector(".hero");
-    if (!h || h.getAttribute("data-azw") || h.querySelector(".azw-pics")) return;
-    h.setAttribute("data-azw", "1");
-    var ws = h.querySelectorAll("h2 .w"), idx = ws.length - 1;
-    if (ws.length) { var v = parseInt(ws[ws.length - 1].style.getPropertyValue("--i"), 10); if (!isNaN(v)) idx = v; }
-    var life = Math.min(6000, Math.max(MINLIFE, idx * 90 + 900));
-    var box = document.createElement("div");
-    box.className = "azw-pics"; box.setAttribute("aria-hidden", "true");
-    var slides = [];
-    var ready = SRC.map(function (src) {
-      return new Promise(function (res) {
-        var w = document.createElement("div"); w.className = "azw-s";
-        var i = new Image(); i.decoding = "async"; i.alt = "";
-        var s = { w: w, i: i, dead: false };
-        i.onload = function () { box.classList.add("ok"); res(); };
-        i.onerror = function () { s.dead = true; if (w.parentNode) w.parentNode.removeChild(w); res(); };
-        i.src = src; w.appendChild(i); box.appendChild(w); slides.push(s);
-      });
-    });
-    h.insertBefore(box, h.firstChild);
-    Promise.race([Promise.all(ready), new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
-      var live = slides.filter(function (s) { return !s.dead; });
-      if (!live.length) { if (box.parentNode) box.parentNode.removeChild(box); return; }
-      var k = 0, z = 1, stopped = false, t = 0;
-      function show() {
-        if (stopped) return;
-        var s = live[k % live.length];
-        z++; s.w.style.zIndex = z;
-        s.w.getAnimations().forEach(function (a) { a.cancel(); });
-        s.i.getAnimations().forEach(function (a) { a.cancel(); });
-        s.w.animate(KINDS[k % KINDS.length], { duration: TRANS, easing: EASE, fill: "both" });
-        s.i.animate([{ transform: "scale(1)" }, { transform: "scale(1.12)" }], { duration: STEP * 2 + TRANS, easing: "linear", fill: "both" });
-        k++; t = setTimeout(show, STEP);
+    if (!h || h.querySelector(".azw-pics")) return;
+    load(function (list) {
+      h = document.querySelector(".hero");
+      if (!h || h.querySelector(".azw-pics") || !list.length) return;
+      var box = document.createElement("div");
+      box.className = "azw-pics"; box.setAttribute("aria-hidden", "true");
+      var belt = document.createElement("div"); belt.className = "azw-belt";
+      for (var r = 0; r < 2; r++) {
+        list.forEach(function (s) {
+          var i = new Image(); i.decoding = "async"; i.alt = ""; i.src = s; belt.appendChild(i);
+        });
       }
-      show();
-      setTimeout(function () {
-        stopped = true; clearTimeout(t); box.classList.add("off");
-        setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 1000);
-      }, life);
+      box.appendChild(belt);
+      h.insertBefore(box, h.firstChild);
     });
   }
   new MutationObserver(function () { if (!q) q = requestAnimationFrame(run); }).observe(document.documentElement, { childList: true, subtree: true });
