@@ -6,7 +6,7 @@
   st.textContent =
     ".azw-pics{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit;transition:opacity .7s ease}" +
     ".azw-pics.off{opacity:0}" +
-    ".azw-pics::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,18,61,.55),rgba(7,18,61,.15))}" +
+    ".azw-pics.ok::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,18,61,.55),rgba(7,18,61,.15))}" +
     ".azw-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}" +
     ".azw-pics img.on{opacity:.55}" +
     ".hero .notes{z-index:1!important}" +
@@ -25,7 +25,7 @@
     var box = document.createElement("div");
     box.className = "azw-pics"; box.setAttribute("aria-hidden", "true");
     var ims = SRC.map(function (s) {
-      var i = new Image(); i.decoding = "async"; i.alt = ""; i.src = s;
+      var i = new Image(); i.decoding = "async"; i.alt = ""; i.onload = function () { box.classList.add("ok"); }; i.src = s;
       i.onerror = function () { if (i.parentNode) i.parentNode.removeChild(i); };
       box.appendChild(i); return i;
     });
