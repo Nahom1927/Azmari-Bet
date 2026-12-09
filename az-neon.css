@@ -164,3 +164,19 @@ html[data-theme="dark"] body :is(label,textarea,select,input:not([type=checkbox]
   color:#e5e7eb!important;-webkit-text-fill-color:#e5e7eb!important}
 html[data-theme="dark"] body :is(textarea,input):not(#azn):not(#azn)::placeholder{
   color:#9aa4b2!important;-webkit-text-fill-color:#9aa4b2!important;opacity:1!important}
+
+/* ===== v10: round locked map pin, bottom-right; light blue-white form text ===== */
+html body .azb-card:has(.chips>a[href*="google.com/maps"]):not(#azn){position:relative!important}
+html body .azb-card .chips>a[href*="google.com/maps"]:not(#azn):not(#azn):not(#azn):not(#azn){
+  position:absolute!important;top:auto!important;left:auto!important;bottom:10px!important;right:10px!important;
+  display:block!important;flex:none!important;box-sizing:border-box!important;
+  width:24px!important;min-width:24px!important;max-width:24px!important;
+  height:24px!important;min-height:24px!important;max-height:24px!important;
+  aspect-ratio:1/1!important;padding:0!important;margin:0!important;
+  border-radius:50%!important;border:1px solid rgba(25,217,255,.6)!important;
+  background-size:13px 13px!important;background-repeat:no-repeat!important;background-position:center!important;
+  font-size:0!important;line-height:0!important;overflow:hidden!important;transform:none!important}
+html[data-theme="dark"] body :is(label,textarea,select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=button]):not([type=submit]):not([type=file])):not(#azn):not(#azn):not(#azn){
+  color:#e0efff!important;-webkit-text-fill-color:#e0efff!important;caret-color:#7fe9ff!important}
+html[data-theme="dark"] body :is(textarea,input):not(#azn):not(#azn):not(#azn)::placeholder{
+  color:#8fa6c4!important;-webkit-text-fill-color:#8fa6c4!important;opacity:1!important}
