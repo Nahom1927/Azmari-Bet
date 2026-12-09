@@ -367,7 +367,7 @@
     '.evx-card{width:min(300px,78%);border:1px solid var(--ln);border-radius:16px;background:var(--bg);color:var(--tx);overflow:hidden;margin-top:4px}',
     '.evx-m.me .evx-card{margin-left:auto}.evx-card .top{padding:12px 14px;background:linear-gradient(135deg,#f9a03f,#e1306c 60%,#833ab4);color:#fff;font-weight:700;display:flex;justify-content:space-between;align-items:center}',
     '.evx-card .mid{padding:12px 14px;border-bottom:2px dashed var(--ln)}.evx-card .mid b{font-size:22px}.evx-card .mid p{margin:4px 0 0;color:var(--mu);white-space:pre-wrap;word-break:break-word}',
-    '.evx-card .bot{padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}',
+    '.evx-card .evx-bot{padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}',
     '.evx-chip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--bub)}.evx-chip.pending{background:#fff3cd;color:#7a5a00}.evx-chip.accepted{background:#d6f5e3;color:#0d6b38}.evx-chip.declined,.evx-chip.cancelled{background:#fde0e2;color:#a3202b}',
     '.evx-code{font:700 18px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;padding:8px 12px;border:2px dashed var(--ok);border-radius:10px;color:var(--ok)}',
     '.evx-act{display:flex;gap:8px;width:100%}.evx-act button{flex:1;min-height:40px;border:0;border-radius:10px;font-weight:700;cursor:pointer;background:var(--bub);color:var(--tx)}.evx-act .ok{background:var(--ok);color:#fff}.evx-act .no{background:var(--rd);color:#fff}.evx-act .cx{flex:0 0 auto;min-height:30px;padding:0 12px;font-size:12px;background:transparent;color:var(--rd);border:1px solid var(--rd);margin-left:auto}.evx-comp{flex:none;position:relative;z-index:5}.evx-strip{order:-1;flex:none;display:none;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--ln);background:var(--bg)}.evx-strip.on{display:flex}.evx-strip .evx-code{font-size:14px;padding:4px 8px;letter-spacing:1px}.evx-strip .xl{margin-left:auto;border:0;background:none;color:var(--rd);font-weight:700;font-size:12px;cursor:pointer;min-height:30px;text-decoration:underline}.evx-mini{display:none!important;align-self:center;color:var(--mu);font-size:12px;margin:4px 0}.evx-gone{display:flex;align-items:center;gap:6px;margin-top:4px}.evx-x{border:0;background:var(--bub);color:var(--mu);width:24px;height:24px;border-radius:50%;font-size:16px;line-height:1;cursor:pointer;padding:0}',
@@ -533,14 +533,12 @@
     var mid = el('div', 'mid'); mid.appendChild(el('b', null, b.seats + ' ' + t(b.seats === 1 ? 'person' : 'people')));
     if (ctx.kind === 'owner' || ctx.kind === 'hub') mid.appendChild(el('p', null, b.name + (b.phone ? ' · ' + b.phone : '')));
     if (b.note) mid.appendChild(el('p', null, b.note)); card.appendChild(mid);
-    var bot = el('div', 'bot'); bot.appendChild(el('span', 'evx-chip ' + b.status, statusText(b.status === 'pending' ? 'pending' : b.status)));
-    if (b.code && b.status === 'accepted') { var cd = el('div', 'evx-code', b.code); cd.setAttribute('aria-label', t('code') + ' ' + b.code); bot.appendChild(cd); }
+    var bot = el('div', 'evx-bot'); if (ctx.role === 'owner') bot.appendChild(el('span', 'evx-chip ' + b.status, statusText(b.status === 'pending' ? 'pending' : b.status)));
+    if (ctx.role === 'owner' && b.code && b.status === 'accepted') { var cd = el('div', 'evx-code', b.code); cd.setAttribute('aria-label', t('code') + ' ' + b.code); bot.appendChild(cd); }
     var act = el('div', 'evx-act');
     if (b.status === 'pending' && ctx.role === 'owner') {
       act.appendChild(btn('ok', t('accept'), function () { decide(b.id, 'accepted', again); }));
       act.appendChild(btn('no', t('decline'), function () { decide(b.id, 'declined', again); }));
-    } else if ((b.status === 'pending' || b.status === 'accepted') && ctx.role === 'visitor') {
-      act.appendChild(btn('no cx', t('cancel_res'), function () { decide(b.id, 'cancelled', again); }));
     }
     if (act.firstChild) bot.appendChild(act);
     card.appendChild(bot); return card;
