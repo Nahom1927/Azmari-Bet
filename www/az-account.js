@@ -156,7 +156,7 @@
     liveCheck();
   }
 
-  function go(mode, step) { if (mode === "signup") mode = "login"; st.mode = mode; st.step = step || "form"; render(); }
+  function go(mode, step) { if (mode === "signup" && !window.__azNew) mode = "login"; st.mode = mode; st.step = step || "form"; render(); }
   function close() { if (root) { root.className = ""; root.innerHTML = ""; } }
   function busy(on, label) { st.busy = on; var b = $("#azgo"); if (b) { b.disabled = on; if (label) b.textContent = on ? "Please wait…" : label; } }
   function friendly(e) {
