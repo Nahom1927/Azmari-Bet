@@ -46,7 +46,13 @@
     ".azs>button,.azs>button.on{box-shadow:none!important;text-shadow:none!important;background:linear-gradient(180deg,#1b7fe8 0,#0a55c8 60%,#0a44a0 100%)!important;border:1.5px solid rgba(110,230,255,.55)!important;color:#fff!important;font-size:15px!important;height:50px!important}" +
     ".azs>button.on{background:linear-gradient(180deg,#e0457f 0,#c01459 60%,#8a0e3f 100%)!important;border-color:rgba(255,155,192,.7)!important}" +
     ".azs>button svg,.azs>button.on svg{filter:none!important}" +
-    ".azb-card .azb-acts:empty{display:none!important}";
+    ".azb-card .azb-acts:empty{display:none!important}" +
+    ".azs{gap:6px!important;background:none!important;border:0!important;box-shadow:none!important;position:relative;z-index:2}" +
+    ".azs>button{flex:1 1 0!important;min-width:0!important;padding:0 6px!important;gap:5px!important;font-size:14px!important;overflow:hidden!important;white-space:nowrap!important;justify-content:center!important}" +
+    ".azs>button svg{width:20px!important;height:20px!important;flex:none!important}" +
+    ".azs>button b{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:800}" +
+    ".azs>button em{position:static!important;flex:none!important;font-size:11px!important;min-width:16px;padding:1px 5px!important;margin:0!important}" +
+    ".azs>button:not(.on){background:linear-gradient(180deg,#1b7fe8 0,#0a55c8 60%,#0a44a0 100%)!important}";
   D.head.appendChild(css);
 
   var counts = {}, mine = {}, uid = null, queue = {}, timer = 0;
@@ -142,13 +148,31 @@
     bar.innerHTML = '<button type="button" class="l">' + sp() + ic("heart") + "<b>Like</b><em class=z>0</em></button>" +
       '<button type="button" class="m">' + sp() + ic("chat") + "<b>Comment</b><em class=z>0</em></button>" +
       '<button type="button" class="s">' + sp() + ic("share") + "<b>Share</b></button>";
+    var lp = 0;
+    bar.addEventListener("touchstart", function () { clearTimeout(lp); lp = setTimeout(function () { diag(bar); }, 1500); }, { passive: true });
+    bar.addEventListener("touchend", function () { clearTimeout(lp); });
+    bar.addEventListener("touchmove", function () { clearTimeout(lp); }, { passive: true });
     bar.addEventListener("click", function (e) {
       e.stopPropagation();
       var b = e.target.closest("button"); if (!b) return;
       b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
       if (b.classList.contains("l")) like(k); else if (b.classList.contains("m")) comments(k); else share(k, card);
     });
-    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor.nextSibling); else card.appendChild(bar); want(k);
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor.nextSibling); else card.appendChild(bar); want(k); setTimeout(function () { tidy(bar); }, 300); setTimeout(function () { tidy(bar); }, 1500);
+  }
+  function diag(bar) {
+    var t = "", e = bar, i, cs;
+    for (i = 0; e && i < 7; i++, e = e.parentNode) { if (!e.tagName) break; cs = getComputedStyle(e); t += i + " " + e.tagName.toLowerCase() + "." + String(e.className).slice(0, 40) + " h=" + e.offsetHeight + " bg=" + cs.backgroundColor + " pb=" + cs.paddingBottom + " mh=" + cs.minHeight + "\n"; }
+    t += "--after bar:\n"; for (e = bar.nextElementSibling, i = 0; e && i < 5; e = e.nextElementSibling, i++) t += e.tagName.toLowerCase() + "." + String(e.className).slice(0, 40) + " h=" + e.offsetHeight + "\n";
+    alert(t);
+  }
+  function tidy(bar) {
+    try {
+      var n = bar.nextElementSibling;
+      while (n) { var nx = n.nextElementSibling; if (!n.classList.contains("azs") && !(n.textContent || "").trim() && !n.querySelector("img,video,iframe,canvas,svg,button,input,a") && n.offsetHeight > 24) n.style.setProperty("display", "none", "important"); n = nx; }
+      var p = bar.parentNode, c = bar.closest(".azb-card");
+      [p, c].forEach(function (e) { if (e && e.querySelector(".azs")) { e.style.setProperty("min-height", "0", "important"); e.style.setProperty("height", "auto", "important"); e.style.setProperty("aspect-ratio", "auto", "important"); } });
+    } catch (e) { }
   }
   function scan() {
     var ac = D.querySelectorAll(".azb-acts");
