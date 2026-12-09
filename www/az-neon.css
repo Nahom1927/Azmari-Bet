@@ -88,3 +88,26 @@ body .bnd-ov .bnd-tabs:not(#azn) button.on{
   background:linear-gradient(180deg,rgba(14,34,56,.85),rgba(6,16,30,.92))!important;
   border-color:rgba(120,235,255,.95)!important;box-shadow:none!important}
 body .bnd-tabs:not(#azn) button.on svg{color:#7fe9ff!important}
+
+/* ===== v5: band card buttons look like the event tabs ===== */
+html body .azb-acts:has(.bnd-row) .bnd-row:not(#azn){gap:8px!important}
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:not(#azn){
+  flex-direction:row!important;gap:8px!important;height:52px!important;min-height:52px!important;
+  padding:0 10px!important;border:0!important;border-radius:12px!important;
+  background:#fff!important;color:#1f2937!important;font-size:15px!important;font-weight:600!important;box-shadow:none!important}
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:not(#azn) svg.azn{display:none!important}
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:not(#azn)::before{font-size:15px;line-height:1}
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:nth-child(1):not(#azn)::before{content:"💬"}
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:nth-child(2):not(#azn)::before{content:"🎟️"}
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:nth-child(3):not(#azn)::before{content:"👥"}
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:nth-child(1):not(#azn),
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b[data-bnd="chat"]:not(#azn),
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b[data-aze="chat"]:not(#azn){
+  background:linear-gradient(90deg,#7a5af0,#c04aa8)!important;color:#fff!important;box-shadow:none!important}
+
+html body .azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]):not(#azn){
+  height:46px!important;min-height:46px!important;border-radius:23px!important;gap:8px!important;
+  background:rgba(8,22,38,.95)!important;border:2px solid #19d9ff!important;color:#fff!important;
+  font-size:16px!important;font-weight:700!important;box-shadow:0 0 12px rgba(25,217,255,.45)!important}
+html body .azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]):not(#azn) svg.azn{display:none!important}
+html body .azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]):not(#azn)::before{content:"📞";font-size:16px}
