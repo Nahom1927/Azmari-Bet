@@ -73,7 +73,7 @@
       var a = as[i];
       if (a.offsetParent === null || a.querySelector("svg.azn")) continue;
       var txt = a.textContent.replace(/^[^\p{L}\p{N}]+/u, "").trim();
-      if (txt === "Call") txt = "Call Now";
+      if (txt === "Call Now") txt = "Call";
       a.innerHTML = svg(P.phone) + "<span></span>";
       a.lastChild.textContent = txt;
     }
