@@ -3,6 +3,8 @@
   if (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   var SRC = ["img/welcome1.jpg?v=1", "img/welcome2.jpg?v=1", "img/welcome3.jpg?v=1", "img/welcome4.jpg?v=1", "img/welcome5.jpg?v=1"];
   var SEC_PER_PIC = 12;   /* bigger = slower belt */
+  var CONTRAST = 0.72;  /* 1 = original, lower = flatter */
+  var SAT = 0.9;        /* 1 = original colors */
   var DIM = 0.72;         /* darkness under text: 0 = none, 1 = black */
   var PAD_X = 12, PAD_Y = 8;
   var st = document.createElement("style");
@@ -10,7 +12,7 @@
     ".azw-pics{position:absolute;left:0;right:0;top:10%;bottom:40%;z-index:0;pointer-events:none;overflow:hidden;opacity:1;" +
     "-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}" +
     ".azw-belt{display:flex;height:100%;width:max-content;will-change:transform;animation:azwflow 60s linear infinite}" +
-    ".azw-belt img{display:block;height:100%;width:auto;flex:none}" +
+    ".azw-belt img{display:block;height:100%;width:auto;flex:none;filter:contrast(" + CONTRAST + ") saturate(" + SAT + ")}" +
     "@keyframes azwflow{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}" +
     ".azw-dim{position:absolute;z-index:2;border-radius:14px;background:rgba(5,14,48," + DIM + ");filter:blur(10px);pointer-events:none}" +
     ".hero .notes{z-index:1!important}" +
