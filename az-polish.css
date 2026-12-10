@@ -188,3 +188,18 @@ html body .azn-bar .azn-b:active{
 html body .azn-bar .azn-b::before,
 html body .azn-bar .azn-b::after{display:none!important;content:none!important}
 html body .azn-bar .azn-b:active{opacity:.6!important}
+
+/* v21: beat az-neon's :not(#azn) rule - no frame on page-nav back/close (icons stay) */
+html body .azn-bar .azn-b:not(#azn):not(#azn2),
+html body .azn-bar .azn-b:not(#azn):not(#azn2):hover,
+html body .azn-bar .azn-b:not(#azn):not(#azn2):focus,
+html body .azn-bar .azn-b:not(#azn):not(#azn2):active{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html body .azn-bar .azn-b:not(#azn):not(#azn2)::before,
+html body .azn-bar .azn-b:not(#azn):not(#azn2)::after{display:none!important;content:none!important}
