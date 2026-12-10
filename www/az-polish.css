@@ -207,3 +207,15 @@ html body .azn-bar .azn-b:not(#azn):not(#azn2)::after{display:none!important;con
 /* v22: no logo on the welcome card (title, tagline, bars and date stay) */
 html body .card.hero .wbadge:not(#azx),
 html body .card.hero .wlg:not(#azx){display:none!important}
+
+/* v23: responsive width - cards fill the screen with a tiny gap (buttons untouched) */
+:root{--azg:8px}
+@media not all and (min-width:900px) and (min-height:560px){
+  html body #app{max-width:none!important;width:100%!important;margin:0!important}
+  html body .bot,html body #nav{max-width:none!important;width:100%!important;left:0!important;transform:none!important}
+  html body #view{padding-left:var(--azg)!important;padding-right:var(--azg)!important}
+  html body #view{padding-left:max(var(--azg),env(safe-area-inset-left,0px))!important;padding-right:max(var(--azg),env(safe-area-inset-right,0px))!important}
+}
+@media (min-width:900px) and (min-height:560px){
+  html body #view{max-width:none!important;padding-left:var(--azg)!important;padding-right:var(--azg)!important}
+}
