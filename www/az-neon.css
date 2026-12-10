@@ -45,13 +45,13 @@ html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:not(#azn){
   color:#fff!important;font-size:15px!important;font-weight:700!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important}
 html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:not(#azn) svg.azn{width:28px;height:28px;color:#7fe9ff;flex:none}
-html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b[data-bnd="chat"]:not(#azn),
-html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b[data-aze="chat"]:not(#azn){
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b.on:not(#azn),
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:active:not(#azn){
   background:linear-gradient(180deg,#00e5ff 0%,#0aa2ff 45%,#0a5fd0 100%)!important;
   border-color:rgba(190,250,255,.9)!important;
   box-shadow:0 0 18px rgba(0,220,255,.8),0 0 38px rgba(0,160,255,.35),inset 0 1px 0 rgba(255,255,255,.35)!important}
-html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b[data-bnd="chat"]:not(#azn) svg.azn,
-html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b[data-aze="chat"]:not(#azn) svg.azn{color:#fff}
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b.on:not(#azn) svg.azn,
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:active:not(#azn) svg.azn{color:#fff}
 
 html body .azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]):not(#azn){
   gap:12px!important;height:58px!important;min-height:58px!important;border-radius:29px!important;
@@ -71,16 +71,16 @@ html body .azsoc:not(#azn)>button.on svg{fill:#19d9ff!important}
 /* ===== v4: equal sizes, Chat light off ===== */
 html body .azb-acts:has(.bnd-row) .bnd-row:not(#azn){gap:10px!important}
 html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:not(#azn),
-html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b[data-bnd="chat"]:not(#azn),
-html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b[data-aze="chat"]:not(#azn){
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b.on:not(#azn),
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:active:not(#azn){
   box-sizing:border-box!important;width:100%!important;min-width:0!important;
   height:74px!important;min-height:74px!important;padding:8px 10px!important;
   border:2px solid rgba(25,217,255,.55)!important;border-radius:22px!important;
   font-size:15px!important;font-weight:700!important;
   background:linear-gradient(180deg,rgba(14,34,56,.85),rgba(6,16,30,.92))!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important}
-html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b[data-bnd="chat"]:not(#azn) svg.azn,
-html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b[data-aze="chat"]:not(#azn) svg.azn{color:#7fe9ff!important}
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b.on:not(#azn) svg.azn,
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:active:not(#azn) svg.azn{color:#7fe9ff!important}
 
 body .bnd-tabs:not(#azn){gap:10px!important;padding:10px 12px!important}
 body .bnd-tabs:not(#azn) button.on,
@@ -101,8 +101,8 @@ html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:nth-child(1):not(#azn)::
 html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:nth-child(2):not(#azn)::before{content:"🎟️"}
 html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:nth-child(3):not(#azn)::before{content:"👥"}
 html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:nth-child(1):not(#azn),
-html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b[data-bnd="chat"]:not(#azn),
-html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b[data-aze="chat"]:not(#azn){
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b.on:not(#azn),
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:active:not(#azn){
   background:linear-gradient(90deg,#7a5af0,#c04aa8)!important;color:#fff!important;box-shadow:none!important}
 
 html body .azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]):not(#azn){
@@ -180,3 +180,30 @@ html[data-theme="dark"] body :is(label,textarea,select,input:not([type=checkbox]
   color:#e0efff!important;-webkit-text-fill-color:#e0efff!important;caret-color:#7fe9ff!important}
 html[data-theme="dark"] body :is(textarea,input):not(#azn):not(#azn):not(#azn)::placeholder{
   color:#8fa6c4!important;-webkit-text-fill-color:#8fa6c4!important;opacity:1!important}
+
+/* ===== v9: highlight follows the pressed button ===== */
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b.az-press:not(#azn),
+body .evx-tabs button:active, body .bnd-tabs button:active,
+body .evx-tabs button.az-press, body .bnd-tabs button.az-press{
+  background:linear-gradient(180deg,#00e5ff 0%,#0aa2ff 45%,#0a5fd0 100%)!important;
+  border-color:rgba(190,250,255,.9)!important;
+  box-shadow:0 0 18px rgba(0,220,255,.8),0 0 38px rgba(0,160,255,.35),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html body .azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b.az-press:not(#azn) svg.azn,
+body .evx-tabs button.az-press svg, body .bnd-tabs button.az-press svg{color:#fff}
+
+/* ===== v9: inside chat buttons = same neon look, compact ===== */
+html body .azc-b:not(#azn), html body .azn-b:not(#azn){
+  display:inline-flex!important;align-items:center;justify-content:center;gap:6px;
+  min-height:42px;padding:8px 14px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(14,34,56,.85),rgba(6,16,30,.92))!important;
+  border:1.5px solid rgba(25,217,255,.55)!important;
+  color:#fff!important;font-size:14px;font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important}
+html body .azc-b:not(#azn) svg, html body .azn-b:not(#azn) svg{width:20px;height:20px;color:#7fe9ff;flex:none}
+html body .azc-b.on:not(#azn), html body .azc-b:active:not(#azn),
+html body .azn-b:active:not(#azn), html body .azc-b.az-press:not(#azn), html body .azn-b.az-press:not(#azn){
+  background:linear-gradient(180deg,#00e5ff 0%,#0aa2ff 45%,#0a5fd0 100%)!important;
+  border-color:rgba(190,250,255,.9)!important;
+  box-shadow:0 0 14px rgba(0,220,255,.7),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html body .azc-b.on:not(#azn) svg, html body .azc-b:active:not(#azn) svg,
+html body .azn-b:active:not(#azn) svg{color:#fff}
