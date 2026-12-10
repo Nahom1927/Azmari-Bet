@@ -891,11 +891,32 @@ async function azLoadPublicPosts(force) {
   if (!force && Date.now() - AZ_POSTS_LAST_FETCH < 20000) return;
   AZ_POSTS_LOADING = true;
   try {
-    const r = await sb.rpc("app_list_posts");
-    if (!r.error && Array.isArray(r.data)) {
+    if (!AZ_PUBLIC_POSTS || !AZ_PUBLIC_POSTS.length) {
+      try {
+        const c = JSON.parse(localStorage.getItem("azposts:v1") || "null");
+        if (Array.isArray(c) && c.length) { AZ_PUBLIC_POSTS = c; if (typeof render === "function") render(); }
+      } catch (e) {}
+    }
+    let r = null;
+    for (let n = 0; n < 3; n++) {
+      try {
+        r = await Promise.race([
+          sb.rpc("app_list_posts"),
+          new Promise(function (_, no) { setTimeout(function () { no(new Error("timeout")); }, 12000); })
+        ]);
+      } catch (e) { r = null; }
+      if (r && !r.error && Array.isArray(r.data)) break;
+      r = null;
+      await new Promise(function (ok) { setTimeout(ok, 2500 * (n + 1)); });
+    }
+    if (r) {
       AZ_PUBLIC_POSTS = r.data;
       AZ_POSTS_LAST_FETCH = Date.now();
+      try { localStorage.setItem("azposts:v1", JSON.stringify(r.data)); } catch (e) {}
       if (typeof render === "function") render();
+    } else if ((!AZ_PUBLIC_POSTS || !AZ_PUBLIC_POSTS.length) && !window.__azPostsErr) {
+      window.__azPostsErr = 1;
+      if (typeof toast === "function") toast("Couldn't load posts. Check your connection.");
     }
   } catch (e) {}
   finally {
