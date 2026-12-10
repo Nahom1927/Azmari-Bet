@@ -300,3 +300,28 @@ html body .azb-acts.azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:active:not(#azn
 html body .evx-tabs.evx-tabs>*:active:not(#azn) svg.azn,html body .bnd-tabs.bnd-tabs>*:active:not(#azn) svg.azn,
 html body .azb-acts.azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]):active:not(#azn) svg.azn{transform:translateY(-2px)!important}
 @media (prefers-reduced-motion:reduce){html body .azb-acts *,html body .evx-tabs *,html body .bnd-tabs *{transition:none!important}}
+
+/* v32: four-button row on azn cards - Chat, Reserve, Group, Call (style only) */
+html body .azb-acts.azb-row3:not(#azn):not(#azn):not(#azn){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;align-items:stretch!important}
+html body .azb-acts.azb-row3>.azn-row:not(#azn):not(#azn):not(#azn){display:contents!important}
+html body .azb-acts.azb-row3 .azn-row>.azn-tab:not(#azn):not(#azn):not(#azn),
+html body .azb-acts.azb-row3>a.azn-call:not(#azn):not(#azn):not(#azn){
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:3px!important;box-sizing:border-box!important;width:auto!important;min-width:0!important;margin:0!important;
+  height:58px!important;min-height:58px!important;padding:6px 2px!important;border-radius:16px!important;
+  font-size:clamp(11px,3.1vw,13px)!important;font-weight:700!important;line-height:1.1!important;text-decoration:none!important;white-space:nowrap!important;
+  transition:transform .16s cubic-bezier(.3,1.5,.5,1),box-shadow .16s!important;-webkit-tap-highlight-color:transparent}
+html body .azb-acts.azb-row3 .azn-row>.azn-tab:not(#azn):not(#azn):not(#azn) svg.azn,
+html body .azb-acts.azb-row3>a.azn-call:not(#azn):not(#azn):not(#azn) svg.azn{
+  display:block!important;width:24px!important;height:24px!important;flex:none!important;transition:transform .16s cubic-bezier(.3,1.5,.5,1)!important}
+/* Call = filled blue */
+html body .azb-acts.azb-row3>a.azn-call:not(#azn):not(#azn):not(#azn){
+  background:linear-gradient(180deg,#00e5ff 0%,#0aa2ff 45%,#0a5fd0 100%)!important;color:#fff!important;
+  border:2px solid rgba(190,250,255,.9)!important;box-shadow:0 0 14px rgba(0,220,255,.6),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html body .azb-acts.azb-row3>a.azn-call:not(#azn):not(#azn):not(#azn) svg.azn{color:#fff!important}
+/* press motion */
+html body .azb-acts.azb-row3 .azn-row>.azn-tab:active:not(#azn):not(#azn):not(#azn),
+html body .azb-acts.azb-row3>a.azn-call:active:not(#azn):not(#azn):not(#azn){transform:scale(.94)!important}
+html body .azb-acts.azb-row3 .azn-row>.azn-tab:active:not(#azn):not(#azn):not(#azn) svg.azn,
+html body .azb-acts.azb-row3>a.azn-call:active:not(#azn):not(#azn):not(#azn) svg.azn{transform:translateY(-2px)!important}
+@media (prefers-reduced-motion:reduce){html body .azb-acts.azb-row3 *{transition:none!important}}
