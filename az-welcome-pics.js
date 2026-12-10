@@ -2,7 +2,7 @@
 (function () {
   if (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   var SRC = ["img/welcome1.jpg?v=4", "img/welcome2.jpg?v=4"];
-  var SEC_PER_PIC = 12;   /* bigger = slower belt */
+  var SEC_PER_PIC = 24;   /* bigger = slower belt */
   var CONTRAST = 0.72;  /* 1 = original, lower = flatter */
   var SAT = 0.9;        /* 1 = original colors */
   var DIM = 0.72;         /* darkness under text: 0 = none, 1 = black */

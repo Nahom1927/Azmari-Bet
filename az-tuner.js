@@ -20,7 +20,7 @@
     var rms = 0, i, n = buf.length;
     for (i = 0; i < n; i++) rms += buf[i] * buf[i];
     rms = Math.sqrt(rms / n);
-    if (rms < 0.006) return 0;
+    if (rms < 0.002) return 0;
     var D = 2, m = Math.floor(n / D), x = new Float32Array(m);
     for (i = 0; i < m; i++) x[i] = (buf[i * D] + buf[i * D + 1]) / 2;
     var fs = sr / D, tauMax = Math.floor(fs / 24), tauMin = Math.floor(fs / 900);
@@ -217,7 +217,7 @@
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.isSecureContext) { put("m", "The microphone is not available on this page."); return; }
       var ac = ctx(); if (!ac) { put("m", "Audio is not supported in this browser."); return; }
       put("m", "Allow the microphone\u2026");
-      navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (s) {
+      navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }).then(function (s) {
         if (!root.isConnected) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
         stream = s; ac.resume();
         src = ac.createMediaStreamSource(s);
