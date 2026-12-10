@@ -121,3 +121,32 @@
     b.__azt = setTimeout(function () { b.classList.remove('az-press'); }, 220);
   }, { passive: true });
 })();
+
+/* v12: pause off-screen animations; cancel costly glow effects on weak phones */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var SEL = '.xs,.stars,.hero,.azcr,.azb-card,.sec';
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle('az-off', !e.isIntersecting); });
+  }, { rootMargin: '120px' });
+  var seen = new WeakSet();
+  function watch(root) {
+    var list = root.querySelectorAll ? Array.prototype.slice.call(root.querySelectorAll(SEL)) : [];
+    if (root.matches && root.matches(SEL)) list.push(root);
+    list.forEach(function (el) { if (!seen.has(el)) { seen.add(el); io.observe(el); } });
+  }
+  var HEAVY = /^(azgl|azgl2|azglow|azbGlow|hue|glowp|azPulse|azpf)$/;
+  function lite() {
+    if (!document.documentElement.classList.contains('az-lite') || !document.getAnimations) return;
+    document.getAnimations().forEach(function (a) {
+      if (a.animationName && HEAVY.test(a.animationName)) a.cancel();
+    });
+  }
+  var t;
+  function later() { clearTimeout(t); t = setTimeout(function () { watch(document); lite(); }, 400); }
+  function start() {
+    watch(document); lite();
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
