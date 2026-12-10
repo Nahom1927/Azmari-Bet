@@ -255,12 +255,15 @@
     rd.play().catch(function () { status("Stream error"); });
     drawList();
   }
+  var stepI = -1;
   function stepStation(d) {
     var L = S.st.length ? S.st : PRESETS;
     if (!L.length) return;
-    var i = -1; for (var j = 0; j < L.length; j++) if (L[j].u === S.radio) i = j;
+    var nu = function (u) { return String(u || "").replace(/^http:/i, "https:"); };
+    var i = -1; for (var j = 0; j < L.length; j++) if (nu(L[j].u) === nu(S.radio)) i = j;
+    if (i < 0 && stepI >= 0 && stepI < L.length) i = stepI;
     i = i < 0 ? 0 : (i + d + L.length) % L.length;
-    playRadio(L[i].u, L[i].n);
+    stepI = i; playRadio(L[i].u, L[i].n);
   }
   function toggleRadio() {
     if (!rd.src) {
