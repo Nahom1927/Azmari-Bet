@@ -150,3 +150,20 @@
   }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
+
+/* v13: timers sleep while the app is hidden (music, alerts, auth, phone-verify, payments, sync exempt) */
+(function () {
+  var _si = window.setInterval;
+  var KEEP = /az-music|azalerts|az-auth|auth\.js|az-phone|payments|az-account|az-login|sync\.js/i;
+  window.setInterval = function (fn, ms) {
+    if (typeof fn !== 'function') return _si.apply(window, arguments);
+    var keep = false;
+    try { keep = KEEP.test(new Error().stack || ''); } catch (e) {}
+    if (keep) return _si.apply(window, arguments);
+    var args = Array.prototype.slice.call(arguments, 2);
+    return _si.call(window, function () {
+      if (document.hidden) return;
+      return fn.apply(this, args);
+    }, ms);
+  };
+})();
