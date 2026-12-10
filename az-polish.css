@@ -158,3 +158,6 @@ html body .lb button, html body .bk-x, html body .azn-bk, html body .azs-back{
   text-shadow:none!important;filter:none!important;color:#fff!important;
 }
 html body .lb button:active, html body .bk-x:active, html body .azn-bk:active, html body .azs-back:active{opacity:.55}
+
+/* v16b: top bar icons without box */
+html body button.ib{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
