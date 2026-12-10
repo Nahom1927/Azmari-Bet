@@ -435,7 +435,7 @@ let adTm=null;
 function adInit(){clearInterval(adTm);const el=document.getElementById("adt");if(!el)return;const dots=[...document.querySelectorAll("#add i")];let k=0,hold=false;const go=n=>{k=(n+AD.length)%AD.length;el.scrollTo({left:k*el.clientWidth,behavior:"smooth"})};el.addEventListener("scroll",()=>{const n=Math.round(el.scrollLeft/el.clientWidth);k=n;dots.forEach((d,i)=>d.classList.toggle("on",i===n))},{passive:true});["pointerdown","touchstart","mouseenter","focusin"].forEach(ev=>el.addEventListener(ev,()=>hold=true,{passive:true}));["pointerup","touchend","mouseleave","focusout"].forEach(ev=>el.addEventListener(ev,()=>{setTimeout(()=>hold=false,2500)},{passive:true}));adTm=setInterval(()=>{if(hold||!document.getElementById("adt"))return;go(k+1)},4000)}
 const wv=(x,o=0)=>Array.from(String(x)).map((c,i0)=>{const i=i0+o;return c===" "?`<span class="sp"> </span>`:`<span class="w" aria-hidden="true" style="--i:${i}">${esc(c)}</span>`}).join("");
 const wl=x=>{const a=String(x).trim(),k=a.indexOf(" ");return k<0?wv(a):`<span class="l1">${wv(a.slice(0,k))}</span><span class="l2">${wv(a.slice(k+1),k+1)}</span>`};
-var SND={on:true,ctx:null,src:null,g:null,buf:null,busy:false,playing:false,bd:60/72*4};
+var SND={on:false,ctx:null,src:null,g:null,buf:null,busy:false,playing:false,bd:60/72*4};
 try{if(localStorage.getItem("snd")==="0")SND.on=false}catch(e){}
 var SR=22050;
 /* Slow Ethio-jazz: A tizita-minor 12/8 groove. Light mono loop, pure-JS synthesis (no audio node graph). */
