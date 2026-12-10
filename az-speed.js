@@ -108,3 +108,16 @@
     });
   }
 })();
+
+/* v9: iOS :active support + short press highlight on event/band buttons */
+(function () {
+  document.addEventListener('touchstart', function () {}, { passive: true });
+  var SEL = '.evx-tabs button,.bnd-tabs button,.bnd-row .aze-b,.azc-b,.azn-b';
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest && e.target.closest(SEL);
+    if (!b) return;
+    b.classList.add('az-press');
+    clearTimeout(b.__azt);
+    b.__azt = setTimeout(function () { b.classList.remove('az-press'); }, 220);
+  }, { passive: true });
+})();
