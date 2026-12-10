@@ -246,3 +246,6 @@ html body .top:not(#azx)>.lgs{width:24px!important;height:36px!important}
 html body .bot:not(#azx){padding-top:2px!important}
 html body .bot button:not(#azx){padding:3px 2px!important;min-height:44px!important;line-height:1.2!important}
 html body .bot button span:not(#azx){line-height:1!important}
+
+/* v28: logo height follows the two-line name (English + Amharic) */
+html body .top:not(#azx)>.lgs{align-self:stretch!important;height:auto!important;width:26px!important}
