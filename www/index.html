@@ -721,7 +721,7 @@ Object.assign(L.so,{ev_left:"{n} maalmood ayaa hadhay",ev_last:"Maalinta ugu dam
 Object.assign(L.ti,{ev_left:"{n} መዓልቲ ተሪፉ",ev_last:"ናይ መወዳእታ መዓልቲ",ev_exp:"ግዜኡ ሓሊፉ"});
 Object.assign(L.ar,{ev_left:"متبقي {n} أيام",ev_last:"اليوم الأخير",ev_exp:"انتهى"});
 function azCount(kind,row,d){
-  if(kind!=="event"||!d)return "";
+  if(kind!=="event"||!d)return "";try{var me=JSON.parse(localStorage.getItem("acct")||"null"),a=String(me&&me.phone||"").replace(/\D/g,"").slice(-9),b=String(row.author_phone||d.con||"").replace(/\D/g,"").slice(-9);if(a.length<9||a!==b)return ""}catch(e){return ""}
   var T=TIERS.find(function(x){return x.k===Number(d.tier)});if(!T)return "";
   var s=new Date(row.visible_from||row.created_at||"").getTime();if(!s)return "";
   var ms=s+T.d*864e5-Date.now(),n=Math.ceil(ms/864e5);
