@@ -331,3 +331,7 @@ html body .azb-acts .aze-b:not(#azn):not(#azn),html body .azb-acts .azn-tab:not(
 html body .azb-acts .aze-n:not(#azn):not(#azn){position:absolute!important;top:-6px!important;right:-3px!important;z-index:3!important;min-width:18px!important;height:18px!important;padding:0 5px!important;box-sizing:border-box!important;border-radius:9px!important;background:#ed4956!important;color:#fff!important;font:700 11px/18px system-ui,sans-serif!important;font-style:normal!important;text-align:center!important}
 html body .azb-acts .aze-n:empty:not(#azn){display:none!important}
 html body .azx-dup:not(#azn):not(#azn){display:none!important}
+
+/* v34: no flashing inbox button or duplicate Call */
+html body #azb-mybtn:not(#azn):not(#azn),html body #azb-ibx-btn:not(#azn):not(#azn){display:none!important}
+html body .azb-acts a[data-bcall]~a[data-bcall2]:not(#azn):not(#azn):not(#azn):not(#azn){display:none!important}
