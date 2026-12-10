@@ -6,7 +6,7 @@
   var st = document.createElement('style');
   st.textContent =
     'button,a,[onclick],[role=button],.tab,.card,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}' +
-    'button:active,[role=button]:active{transform:scale(.97);transition:transform 60ms}';
+    'button:active,[role=button]:active{opacity:.85}';
   document.head.appendChild(st);
 
   /* 2. Lazy-load every image */
