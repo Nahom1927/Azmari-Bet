@@ -249,3 +249,10 @@ html body .bot button span:not(#azx){line-height:1!important}
 
 /* v28: logo height follows the two-line name (English + Amharic) */
 html body .top:not(#azx)>.lgs{align-self:stretch!important;height:auto!important;width:26px!important}
+
+/* v29: compact pro header - no unused height */
+html body .top:not(#azx){padding-top:calc(env(safe-area-inset-top,0px) + 3px)!important;padding-bottom:3px!important;min-height:0!important}
+html body .top h1:not(#azx){font-size:17px!important;line-height:1.05!important;margin:0!important;padding:0!important}
+html body .top h1 small:not(#azx){margin:0!important;line-height:1.05!important}
+html body .top .ib:not(#azx){margin-top:0!important;margin-bottom:0!important;padding-top:4px!important;padding-bottom:4px!important;min-height:34px!important}
+@media (max-width:380px){html body .top h1:not(#azx){font-size:15px!important}}
