@@ -325,3 +325,9 @@ html body .azb-acts.azb-row3>a.azn-call:active:not(#azn):not(#azn):not(#azn){tra
 html body .azb-acts.azb-row3 .azn-row>.azn-tab:active:not(#azn):not(#azn):not(#azn) svg.azn,
 html body .azb-acts.azb-row3>a.azn-call:active:not(#azn):not(#azn):not(#azn) svg.azn{transform:translateY(-2px)!important}
 @media (prefers-reduced-motion:reduce){html body .azb-acts.azb-row3 *{transition:none!important}}
+
+/* v33: keep the new-message badge visible; hide the duplicate Call */
+html body .azb-acts .aze-b:not(#azn):not(#azn),html body .azb-acts .azn-tab:not(#azn):not(#azn){position:relative!important;overflow:visible!important}
+html body .azb-acts .aze-n:not(#azn):not(#azn){position:absolute!important;top:-6px!important;right:-3px!important;z-index:3!important;min-width:18px!important;height:18px!important;padding:0 5px!important;box-sizing:border-box!important;border-radius:9px!important;background:#ed4956!important;color:#fff!important;font:700 11px/18px system-ui,sans-serif!important;font-style:normal!important;text-align:center!important}
+html body .azb-acts .aze-n:empty:not(#azn){display:none!important}
+html body .azx-dup:not(#azn):not(#azn){display:none!important}
