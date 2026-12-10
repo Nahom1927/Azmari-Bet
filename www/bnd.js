@@ -129,7 +129,7 @@ async function whoIs(n, p) {
   if (dig(ph).length < 9) return null;
   return { n: nm || 'Client', p: ph };
 }
-function ding() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); var o = AC.createOscillator(), g = AC.createGain(), n = AC.currentTime; o.type = 'sine'; o.frequency.value = 880; g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(.25, n + .02); g.gain.exponentialRampToValueAtTime(.0001, n + .4); o.connect(g); g.connect(AC.destination); o.start(); o.stop(n + .42) } catch (e) {} }
+function ding() { try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]) } catch (e) {} try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); var o = AC.createOscillator(), g = AC.createGain(), n = AC.currentTime; o.type = 'sine'; o.frequency.value = 880; g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(.25, n + .02); g.gain.exponentialRampToValueAtTime(.0001, n + .4); o.connect(g); g.connect(AC.destination); o.start(); o.stop(n + .42) } catch (e) {} }
 function hm(s) { try { return new Date(s).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) } catch (e) { return '' } }
 function dayKey(s) { var d = new Date(s); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate() }
 function dlab(s) { var d = new Date(s), n = new Date(), y = new Date(Date.now() - 864e5); if (dayKey(d) === dayKey(n)) return 'Today'; if (dayKey(d) === dayKey(y)) return 'Yesterday'; try { return d.toLocaleDateString([], { day: 'numeric', month: 'short' }) } catch (e) { return '' } }

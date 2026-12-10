@@ -114,8 +114,9 @@
     sh.innerHTML = '<div class="azsoc-pn"><div class="azsoc-hd"><span>Comments</span><button type="button" aria-label="Close">×</button></div><div class="azsoc-ls"><div class="azsoc-e">Loading…</div></div><div class="azsoc-f"><input maxlength="500" placeholder="Write a comment…"><button type="button">Send</button></div></div>';
     D.body.appendChild(sh);
     var ls = sh.querySelector(".azsoc-ls"), inp = sh.querySelector("input");
+    var mod = false;
     function draw(a) {
-      ls.innerHTML = a.length ? a.map(function (x) { return '<div class="azsoc-c">' + (uid && x.user_id === uid.id ? '<i data-d="' + x.id + '">delete</i>' : "") + "<small>" + esc(x.name || "User") + "</small>" + esc(x.body) + "</div>"; }).join("") : '<div class="azsoc-e">No comments yet. Be the first.</div>';
+      ls.innerHTML = a.length ? a.map(function (x) { return '<div class="azsoc-c">' + (mod || (uid && x.user_id === uid.id) ? '<i data-d="' + x.id + '">delete</i>' : "") + "<small>" + esc(x.name || "User") + "</small>" + esc(x.body) + "</div>"; }).join("") : '<div class="azsoc-e">No comments yet. Be the first.</div>';
       ls.scrollTop = ls.scrollHeight;
     }
     function load() {
@@ -140,6 +141,7 @@
     });
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") send(); });
     load();
+    if (c) who().then(function () { c.rpc("az_can_moderate", { p_key: k }).then(function (r) { if (r && r.data === true) { mod = true; load(); } }); });
   }
 
   function addBar(card, type, anchor, key) {

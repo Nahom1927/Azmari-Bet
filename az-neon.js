@@ -120,4 +120,6 @@
     });
   }
   setInterval(function () { try { run(); } catch (e) {} }, 400);
+  var wait = 0;
+  new MutationObserver(function () { if (wait) return; wait = 1; requestAnimationFrame(function () { wait = 0; try { run(); } catch (e) {} }); }).observe(D.documentElement, { childList: true, subtree: true });
 })();
