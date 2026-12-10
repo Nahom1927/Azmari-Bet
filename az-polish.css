@@ -203,3 +203,135 @@ html body .azn-bar .azn-b:not(#azn):not(#azn2):active{
 }
 html body .azn-bar .azn-b:not(#azn):not(#azn2)::before,
 html body .azn-bar .azn-b:not(#azn):not(#azn2)::after{display:none!important;content:none!important}
+
+/* v22: no logo on the welcome card (title, tagline, bars and date stay) */
+html body .card.hero .wbadge:not(#azx),
+html body .card.hero .wlg:not(#azx){display:none!important}
+
+/* v23: responsive width - cards fill the screen with a tiny gap (buttons untouched) */
+:root{--azg:8px}
+@media not all and (min-width:900px) and (min-height:560px){
+  html body #app{max-width:none!important;width:100%!important;margin:0!important}
+  html body .bot,html body #nav{max-width:none!important;width:100%!important;left:0!important;transform:none!important}
+  html body #view{padding-left:var(--azg)!important;padding-right:var(--azg)!important}
+  html body #view{padding-left:max(var(--azg),env(safe-area-inset-left,0px))!important;padding-right:max(var(--azg),env(safe-area-inset-right,0px))!important}
+}
+@media (min-width:900px) and (min-height:560px){
+  html body #view{max-width:none!important;padding-left:var(--azg)!important;padding-right:var(--azg)!important}
+}
+
+/* v24: top bar - Amharic name same size as English, logo gap halved; side gap 4px */
+:root{--azg:4px}
+html body .top h1 small:not(#azx){font-size:inherit!important;font-weight:inherit!important;line-height:inherit!important}
+
+/* v25: logo spacing that works without flex gap (old WebViews); no flashing on event buttons */
+html body .top:not(#azx){gap:0!important}
+html body .top:not(#azx)>*{margin-inline-end:8px}
+html body .top:not(#azx)>*:last-child{margin-inline-end:0}
+html body .top:not(#azx)>.lgs{flex:none;margin-inline-end:4px}
+@media (max-width:380px){
+  html body .top:not(#azx)>*{margin-inline-end:5px}
+  html body .top:not(#azx)>.lgs{margin-inline-end:3px}
+}
+html body .aze-row .aze-b,html body .aze-row .aze-b *,
+html body .aze-row .aze-b::before,html body .aze-row .aze-b::after{animation:none!important}
+
+/* v26: top bar - almost no space between the English and Amharic name */
+html body .top h1:not(#azx){line-height:1!important}
+html body .top h1 small:not(#azx){line-height:1!important;margin:1px 0 0!important;padding:0!important}
+
+/* v27: smaller header and footer (less unused height) */
+html body .top:not(#azx){padding-top:calc(env(safe-area-inset-top,0px) + 5px)!important;padding-bottom:5px!important}
+html body .top:not(#azx)>.lgs{width:24px!important;height:36px!important}
+html body .bot:not(#azx){padding-top:2px!important}
+html body .bot button:not(#azx){padding:3px 2px!important;min-height:44px!important;line-height:1.2!important}
+html body .bot button span:not(#azx){line-height:1!important}
+
+/* v28: logo height follows the two-line name (English + Amharic) */
+html body .top:not(#azx)>.lgs{align-self:stretch!important;height:auto!important;width:26px!important}
+
+/* v29: compact pro header - no unused height */
+html body .top:not(#azx){padding-top:calc(env(safe-area-inset-top,0px) + 3px)!important;padding-bottom:3px!important;min-height:0!important}
+html body .top h1:not(#azx){font-size:17px!important;line-height:1.05!important;margin:0!important;padding:0!important}
+html body .top h1 small:not(#azx){margin:0!important;line-height:1.05!important}
+html body .top .ib:not(#azx){margin-top:0!important;margin-bottom:0!important;padding-top:4px!important;padding-bottom:4px!important;min-height:34px!important}
+@media (max-width:380px){html body .top h1:not(#azx){font-size:15px!important}}
+
+/* v30: header and footer same height (52px + safe areas) */
+:root{--azbar:52px}
+html body .top:not(#azx){box-sizing:border-box!important;height:calc(var(--azbar) + env(safe-area-inset-top,0px))!important;padding-top:env(safe-area-inset-top,0px)!important;padding-bottom:0!important;align-items:center!important}
+html body .top select:not(#azx){max-height:38px!important;padding-top:0!important;padding-bottom:0!important}
+html body .top .ib:not(#azx){min-height:0!important;height:38px!important}
+html body .bot:not(#azx){box-sizing:border-box!important;height:calc(var(--azbar) + env(safe-area-inset-bottom,0px))!important;padding-top:0!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;align-items:stretch!important}
+html body .bot button:not(#azx){height:100%!important;min-height:0!important;padding-top:2px!important;padding-bottom:2px!important;justify-content:center!important}
+
+/* v31: one row of four - Chat, Reserve/Booking, Group, Call (style only) */
+html body .azb-acts.azb-acts:has(.bnd-row):not(#azn){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;align-items:stretch!important}
+html body .azb-acts.azb-acts:has(.bnd-row)>.bnd-row:not(#azn){display:contents!important}
+html body .azb-acts.azb-acts:has(.bnd-row)>*:not(.bnd-row):not([data-bcall]):not([data-bcall2]):not(#azn){grid-column:1/-1!important}
+html body .evx-tabs.evx-tabs:not(#azn),html body .bnd-tabs.bnd-tabs:not(#azn){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;align-items:stretch!important}
+
+html body .azb-acts.azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:not(#azn),
+html body .evx-tabs.evx-tabs>*:not(#azn),html body .bnd-tabs.bnd-tabs>*:not(#azn),
+html body .azb-acts.azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]):not(#azn){
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:3px!important;box-sizing:border-box!important;width:auto!important;min-width:0!important;margin:0!important;
+  height:58px!important;min-height:58px!important;padding:6px 2px!important;border-radius:16px!important;
+  font-size:clamp(11px,3.1vw,13px)!important;font-weight:700!important;line-height:1.1!important;text-decoration:none!important;white-space:nowrap!important;
+  transition:transform .16s cubic-bezier(.3,1.5,.5,1),box-shadow .16s,background .16s!important;-webkit-tap-highlight-color:transparent}
+html body .azb-acts.azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:not(#azn) svg.azn,
+html body .evx-tabs.evx-tabs>*:not(#azn) svg.azn,html body .bnd-tabs.bnd-tabs>*:not(#azn) svg.azn,
+html body .azb-acts.azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]):not(#azn) svg.azn{
+  width:24px!important;height:24px!important;flex:none!important;transition:transform .16s cubic-bezier(.3,1.5,.5,1)!important}
+
+/* Call = filled blue */
+html body .azb-acts.azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]):not(#azn),
+html body .evx-tabs.evx-tabs>.az-callnow:not(#azn),html body .bnd-tabs.bnd-tabs>.az-callnow:not(#azn){
+  background:linear-gradient(180deg,#00e5ff 0%,#0aa2ff 45%,#0a5fd0 100%)!important;color:#fff!important;
+  border:2px solid rgba(190,250,255,.9)!important;
+  box-shadow:0 0 14px rgba(0,220,255,.6),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html body .evx-tabs.evx-tabs>.az-callnow:not(#azn) svg.azn,html body .bnd-tabs.bnd-tabs>.az-callnow:not(#azn) svg.azn{color:#fff!important}
+
+/* press motion */
+html body .azb-acts.azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:active:not(#azn),
+html body .evx-tabs.evx-tabs>*:active:not(#azn),html body .bnd-tabs.bnd-tabs>*:active:not(#azn),
+html body .azb-acts.azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]):active:not(#azn){transform:scale(.94)!important}
+html body .azb-acts.azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:active:not(#azn) svg.azn,
+html body .evx-tabs.evx-tabs>*:active:not(#azn) svg.azn,html body .bnd-tabs.bnd-tabs>*:active:not(#azn) svg.azn,
+html body .azb-acts.azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]):active:not(#azn) svg.azn{transform:translateY(-2px)!important}
+@media (prefers-reduced-motion:reduce){html body .azb-acts *,html body .evx-tabs *,html body .bnd-tabs *{transition:none!important}}
+
+/* v32: four-button row on azn cards - Chat, Reserve, Group, Call (style only) */
+html body .azb-acts.azb-row3:not(#azn):not(#azn):not(#azn){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;align-items:stretch!important}
+html body .azb-acts.azb-row3>.azn-row:not(#azn):not(#azn):not(#azn){display:contents!important}
+html body .azb-acts.azb-row3 .azn-row>.azn-tab:not(#azn):not(#azn):not(#azn),
+html body .azb-acts.azb-row3>a.azn-call:not(#azn):not(#azn):not(#azn){
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:3px!important;box-sizing:border-box!important;width:auto!important;min-width:0!important;margin:0!important;
+  height:58px!important;min-height:58px!important;padding:6px 2px!important;border-radius:16px!important;
+  font-size:clamp(11px,3.1vw,13px)!important;font-weight:700!important;line-height:1.1!important;text-decoration:none!important;white-space:nowrap!important;
+  transition:transform .16s cubic-bezier(.3,1.5,.5,1),box-shadow .16s!important;-webkit-tap-highlight-color:transparent}
+html body .azb-acts.azb-row3 .azn-row>.azn-tab:not(#azn):not(#azn):not(#azn) svg.azn,
+html body .azb-acts.azb-row3>a.azn-call:not(#azn):not(#azn):not(#azn) svg.azn{
+  display:block!important;width:24px!important;height:24px!important;flex:none!important;transition:transform .16s cubic-bezier(.3,1.5,.5,1)!important}
+/* Call = filled blue */
+html body .azb-acts.azb-row3>a.azn-call:not(#azn):not(#azn):not(#azn){
+  background:linear-gradient(180deg,#00e5ff 0%,#0aa2ff 45%,#0a5fd0 100%)!important;color:#fff!important;
+  border:2px solid rgba(190,250,255,.9)!important;box-shadow:0 0 14px rgba(0,220,255,.6),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html body .azb-acts.azb-row3>a.azn-call:not(#azn):not(#azn):not(#azn) svg.azn{color:#fff!important}
+/* press motion */
+html body .azb-acts.azb-row3 .azn-row>.azn-tab:active:not(#azn):not(#azn):not(#azn),
+html body .azb-acts.azb-row3>a.azn-call:active:not(#azn):not(#azn):not(#azn){transform:scale(.94)!important}
+html body .azb-acts.azb-row3 .azn-row>.azn-tab:active:not(#azn):not(#azn):not(#azn) svg.azn,
+html body .azb-acts.azb-row3>a.azn-call:active:not(#azn):not(#azn):not(#azn) svg.azn{transform:translateY(-2px)!important}
+@media (prefers-reduced-motion:reduce){html body .azb-acts.azb-row3 *{transition:none!important}}
+
+/* v33: keep the new-message badge visible; hide the duplicate Call */
+html body .azb-acts .aze-b:not(#azn):not(#azn),html body .azb-acts .azn-tab:not(#azn):not(#azn){position:relative!important;overflow:visible!important}
+html body .azb-acts .aze-n:not(#azn):not(#azn){position:absolute!important;top:-6px!important;right:-3px!important;z-index:3!important;min-width:18px!important;height:18px!important;padding:0 5px!important;box-sizing:border-box!important;border-radius:9px!important;background:#ed4956!important;color:#fff!important;font:700 11px/18px system-ui,sans-serif!important;font-style:normal!important;text-align:center!important}
+html body .azb-acts .aze-n:empty:not(#azn){display:none!important}
+html body .azx-dup:not(#azn):not(#azn){display:none!important}
+
+/* v34: no flashing inbox button or duplicate Call */
+html body #azb-mybtn:not(#azn):not(#azn),html body #azb-ibx-btn:not(#azn):not(#azn){display:none!important}
+html body .azb-acts a[data-bcall]~a[data-bcall2]:not(#azn):not(#azn):not(#azn):not(#azn){display:none!important}
