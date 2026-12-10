@@ -149,3 +149,12 @@ button[aria-label*="back" i]:active, button[aria-label*="close" i]:active,
 button[data-a="back"]:active, button[data-a="close"]:active{
   opacity:.55;background:none!important;
 }
+
+/* v16: no box on known back / X buttons */
+html body .lb button, html body .bk-x, html body .azn-bk, html body .azs-back{
+  background:none!important;background-image:none!important;border:0!important;
+  box-shadow:none!important;border-radius:0!important;outline:0!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  text-shadow:none!important;filter:none!important;color:#fff!important;
+}
+html body .lb button:active, html body .bk-x:active, html body .azn-bk:active, html body .azs-back:active{opacity:.55}
