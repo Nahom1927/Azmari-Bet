@@ -256,10 +256,11 @@
     drawList();
   }
   function stepStation(d) {
-    if (!S.st.length) return;
-    var i = -1; for (var j = 0; j < S.st.length; j++) if (S.st[j].u === S.radio) i = j;
-    i = i < 0 ? 0 : (i + d + S.st.length) % S.st.length;
-    playRadio(S.st[i].u, S.st[i].n);
+    var L = S.st.length ? S.st : PRESETS;
+    if (!L.length) return;
+    var i = -1; for (var j = 0; j < L.length; j++) if (L[j].u === S.radio) i = j;
+    i = i < 0 ? 0 : (i + d + L.length) % L.length;
+    playRadio(L[i].u, L[i].n);
   }
   function toggleRadio() {
     if (!rd.src) {
