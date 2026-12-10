@@ -219,3 +219,9 @@ html body .card.hero .wlg:not(#azx){display:none!important}
 @media (min-width:900px) and (min-height:560px){
   html body #view{max-width:none!important;padding-left:var(--azg)!important;padding-right:var(--azg)!important}
 }
+
+/* v24: top bar - Amharic name same size as English, logo gap halved; side gap 4px */
+:root{--azg:4px}
+html body .top h1 small:not(#azx){font-size:inherit!important;font-weight:inherit!important;line-height:inherit!important}
+html body .top .lgs:not(#azx){margin-right:-4px}
+@media (max-width:380px){html body .top .lgs:not(#azx){margin-right:-2px}}
