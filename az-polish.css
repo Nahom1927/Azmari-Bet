@@ -239,3 +239,10 @@ html body .aze-row .aze-b::before,html body .aze-row .aze-b::after{animation:non
 /* v26: top bar - almost no space between the English and Amharic name */
 html body .top h1:not(#azx){line-height:1!important}
 html body .top h1 small:not(#azx){line-height:1!important;margin:1px 0 0!important;padding:0!important}
+
+/* v27: smaller header and footer (less unused height) */
+html body .top:not(#azx){padding-top:calc(env(safe-area-inset-top,0px) + 5px)!important;padding-bottom:5px!important}
+html body .top:not(#azx)>.lgs{width:24px!important;height:36px!important}
+html body .bot:not(#azx){padding-top:2px!important}
+html body .bot button:not(#azx){padding:3px 2px!important;min-height:44px!important;line-height:1.2!important}
+html body .bot button span:not(#azx){line-height:1!important}
