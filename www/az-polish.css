@@ -264,3 +264,39 @@ html body .top select:not(#azx){max-height:38px!important;padding-top:0!importan
 html body .top .ib:not(#azx){min-height:0!important;height:38px!important}
 html body .bot:not(#azx){box-sizing:border-box!important;height:calc(var(--azbar) + env(safe-area-inset-bottom,0px))!important;padding-top:0!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;align-items:stretch!important}
 html body .bot button:not(#azx){height:100%!important;min-height:0!important;padding-top:2px!important;padding-bottom:2px!important;justify-content:center!important}
+
+/* v31: one row of four - Chat, Reserve/Booking, Group, Call (style only) */
+html body .azb-acts.azb-acts:has(.bnd-row):not(#azn){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;align-items:stretch!important}
+html body .azb-acts.azb-acts:has(.bnd-row)>.bnd-row:not(#azn){display:contents!important}
+html body .azb-acts.azb-acts:has(.bnd-row)>*:not(.bnd-row):not([data-bcall]):not([data-bcall2]):not(#azn){grid-column:1/-1!important}
+html body .evx-tabs.evx-tabs:not(#azn),html body .bnd-tabs.bnd-tabs:not(#azn){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;align-items:stretch!important}
+
+html body .azb-acts.azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:not(#azn),
+html body .evx-tabs.evx-tabs>*:not(#azn),html body .bnd-tabs.bnd-tabs>*:not(#azn),
+html body .azb-acts.azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]):not(#azn){
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:3px!important;box-sizing:border-box!important;width:auto!important;min-width:0!important;margin:0!important;
+  height:58px!important;min-height:58px!important;padding:6px 2px!important;border-radius:16px!important;
+  font-size:clamp(11px,3.1vw,13px)!important;font-weight:700!important;line-height:1.1!important;text-decoration:none!important;white-space:nowrap!important;
+  transition:transform .16s cubic-bezier(.3,1.5,.5,1),box-shadow .16s,background .16s!important;-webkit-tap-highlight-color:transparent}
+html body .azb-acts.azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:not(#azn) svg.azn,
+html body .evx-tabs.evx-tabs>*:not(#azn) svg.azn,html body .bnd-tabs.bnd-tabs>*:not(#azn) svg.azn,
+html body .azb-acts.azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]):not(#azn) svg.azn{
+  width:24px!important;height:24px!important;flex:none!important;transition:transform .16s cubic-bezier(.3,1.5,.5,1)!important}
+
+/* Call = filled blue */
+html body .azb-acts.azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]):not(#azn),
+html body .evx-tabs.evx-tabs>.az-callnow:not(#azn),html body .bnd-tabs.bnd-tabs>.az-callnow:not(#azn){
+  background:linear-gradient(180deg,#00e5ff 0%,#0aa2ff 45%,#0a5fd0 100%)!important;color:#fff!important;
+  border:2px solid rgba(190,250,255,.9)!important;
+  box-shadow:0 0 14px rgba(0,220,255,.6),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html body .evx-tabs.evx-tabs>.az-callnow:not(#azn) svg.azn,html body .bnd-tabs.bnd-tabs>.az-callnow:not(#azn) svg.azn{color:#fff!important}
+
+/* press motion */
+html body .azb-acts.azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:active:not(#azn),
+html body .evx-tabs.evx-tabs>*:active:not(#azn),html body .bnd-tabs.bnd-tabs>*:active:not(#azn),
+html body .azb-acts.azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]):active:not(#azn){transform:scale(.94)!important}
+html body .azb-acts.azb-acts:has(.bnd-row) .bnd-row .aze-b.bnd-b:active:not(#azn) svg.azn,
+html body .evx-tabs.evx-tabs>*:active:not(#azn) svg.azn,html body .bnd-tabs.bnd-tabs>*:active:not(#azn) svg.azn,
+html body .azb-acts.azb-acts:has(.bnd-row)>a:is([data-bcall],[data-bcall2]):active:not(#azn) svg.azn{transform:translateY(-2px)!important}
+@media (prefers-reduced-motion:reduce){html body .azb-acts *,html body .evx-tabs *,html body .bnd-tabs *{transition:none!important}}
