@@ -125,3 +125,27 @@ button:active{transform:none !important;opacity:.85}
 
 /* v13: lite mode hides the falling-notes background (many endless animations) */
 html.az-lite #azb-notes{display:none!important}
+
+/* v14: Instagram-style back / close icons - no circle, no frame */
+button.x,
+button[class*="back" i], button[class*="close" i],
+button[aria-label*="back" i], button[aria-label*="close" i],
+button[data-a="back"], button[data-a="close"]{
+  background:none!important;border:0!important;box-shadow:none!important;
+  border-radius:0!important;outline:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  display:inline-flex!important;align-items:center;justify-content:center;
+  width:44px!important;height:44px!important;min-width:0!important;min-height:0!important;padding:0!important;
+  color:#fff!important;font-size:26px;font-weight:300;line-height:1;
+}
+button.x svg, button[class*="back" i] svg, button[class*="close" i] svg,
+button[aria-label*="back" i] svg, button[aria-label*="close" i] svg,
+button[data-a="back"] svg, button[data-a="close"] svg{
+  width:26px!important;height:26px!important;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;filter:none!important;
+}
+button.x:active, button[class*="back" i]:active, button[class*="close" i]:active,
+button[aria-label*="back" i]:active, button[aria-label*="close" i]:active,
+button[data-a="back"]:active, button[data-a="close"]:active{
+  opacity:.55;background:none!important;
+}
