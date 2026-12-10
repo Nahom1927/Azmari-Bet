@@ -271,7 +271,7 @@
   rd.addEventListener("playing", function () { status("Radio playing"); });
   rd.addEventListener("waiting", function () { if (S.mode === "radio") status("Buffering…"); });
   rd.addEventListener("error", function () { if (S.mode === "radio") status("Can't play this station"); });
-  window.azRadio = { toggle: toggleRadio, playing: function () { return S.mode === "radio" && !rd.paused; }, on: function (fn) { ["play", "pause", "playing", "ended", "error"].forEach(function (e) { rd.addEventListener(e, fn); }); } };
+  window.azRadio = { toggle: toggleRadio, step: stepStation, playing: function () { return S.mode === "radio" && !rd.paused; }, on: function (fn) { ["play", "pause", "playing", "ended", "error"].forEach(function (e) { rd.addEventListener(e, fn); }); } };
 
   /* ---- sleep timer, share ---- */
   function setSleep(min) { S.sleepEnd = min ? Date.now() + min * 60000 : 0; status(min ? "Sleep in " + min + " min" : "Sleep timer off"); tick(); }
