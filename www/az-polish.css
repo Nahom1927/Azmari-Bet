@@ -223,5 +223,15 @@ html body .card.hero .wlg:not(#azx){display:none!important}
 /* v24: top bar - Amharic name same size as English, logo gap halved; side gap 4px */
 :root{--azg:4px}
 html body .top h1 small:not(#azx){font-size:inherit!important;font-weight:inherit!important;line-height:inherit!important}
-html body .top .lgs:not(#azx){margin-right:-4px}
-@media (max-width:380px){html body .top .lgs:not(#azx){margin-right:-2px}}
+
+/* v25: logo spacing that works without flex gap (old WebViews); no flashing on event buttons */
+html body .top:not(#azx){gap:0!important}
+html body .top:not(#azx)>*{margin-inline-end:8px}
+html body .top:not(#azx)>*:last-child{margin-inline-end:0}
+html body .top:not(#azx)>.lgs{flex:none;margin-inline-end:4px}
+@media (max-width:380px){
+  html body .top:not(#azx)>*{margin-inline-end:5px}
+  html body .top:not(#azx)>.lgs{margin-inline-end:3px}
+}
+html body .aze-row .aze-b,html body .aze-row .aze-b *,
+html body .aze-row .aze-b::before,html body .aze-row .aze-b::after{animation:none!important}
