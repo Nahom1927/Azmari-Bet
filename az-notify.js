@@ -30,6 +30,7 @@
       return;
     }
     var q = r.kind === "evx" ? 'button[data-aze="chat"]' : 'button[data-bnd="chat"]', bs = D.querySelectorAll(q), i, b, k, t = r.title.toLowerCase();
+    if (r.group) { bs = D.querySelectorAll(r.kind === "evx" ? 'button[data-aze="group"]' : 'button[data-bnd="group"]'); try { localStorage.setItem("azn2-gseen", new Date().toISOString()); } catch (e) {} }
     for (i = 0; i < bs.length; i++) {
       b = bs[i]; k = (b.getAttribute("data-aze-t") || b.getAttribute("data-bnd-t") || "").trim().toLowerCase();
       if (k === t) { pan.classList.remove("on"); try { b.scrollIntoView({ block: "center" }); } catch (e) {} b.click(); return; }
@@ -80,14 +81,22 @@
     if (c > 0) out.push({ kind: "old", go: "azn", title: "Older chats", peer: "", last: "", n: c });
     return out;
   }
-  function get(fn) {
+  function since() {
+    var v = null; try { v = localStorage.getItem("azn2-gseen"); if (!v) { v = new Date().toISOString(); localStorage.setItem("azn2-gseen", v); } } catch (e) {}
+    return v || new Date(Date.now() - 86400000).toISOString();
+  }
+  function grp(r) {
+    var a = r && !r.error && Array.isArray(r.data) ? r.data : [];
+    return a.map(function (x) { return { kind: x.kind, group: true, title: String(x.title || ""), peer: "", last: "group chat", n: parseInt(x.n, 10) || 0 }; });
+  }
+  function get(fn, args) {
     var sb = window.azSupabase; if (!sb) return Promise.resolve(null);
-    try { return Promise.resolve(sb.rpc(fn, {})).then(function (r) { return r; }, function () { return null; }); } catch (e) { return Promise.resolve(null); }
+    try { return Promise.resolve(sb.rpc(fn, args || {})).then(function (r) { return r; }, function () { return null; }); } catch (e) { return Promise.resolve(null); }
   }
   function poll() {
-    Promise.all([get("evx_inbox"), get("bnd_inbox"), get("azb_inbox_list"), get("azn_owner_count")]).then(function (r) {
+    Promise.all([get("evx_inbox"), get("bnd_inbox"), get("azb_inbox_list"), get("azn_owner_count"), get("az_group_unread", { p_since: since() })]).then(function (r) {
       if (!r[0] && !r[1]) return;
-      rows = sum(r[0], "evx").concat(sum(r[1], "bnd"), old(r[2], r[3]));
+      rows = sum(r[0], "evx").concat(sum(r[1], "bnd"), old(r[2], r[3]), grp(r[4]));
       var t = 0, i; for (i = 0; i < rows.length; i++) t += rows[i].n;
       show(t);
     }).then(null, function () {});
