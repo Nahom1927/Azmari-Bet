@@ -235,3 +235,7 @@ html body .top:not(#azx)>.lgs{flex:none;margin-inline-end:4px}
 }
 html body .aze-row .aze-b,html body .aze-row .aze-b *,
 html body .aze-row .aze-b::before,html body .aze-row .aze-b::after{animation:none!important}
+
+/* v26: top bar - almost no space between the English and Amharic name */
+html body .top h1:not(#azx){line-height:1!important}
+html body .top h1 small:not(#azx){line-height:1!important;margin:1px 0 0!important;padding:0!important}
