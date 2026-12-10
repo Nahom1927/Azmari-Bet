@@ -256,3 +256,11 @@ html body .top h1:not(#azx){font-size:17px!important;line-height:1.05!important;
 html body .top h1 small:not(#azx){margin:0!important;line-height:1.05!important}
 html body .top .ib:not(#azx){margin-top:0!important;margin-bottom:0!important;padding-top:4px!important;padding-bottom:4px!important;min-height:34px!important}
 @media (max-width:380px){html body .top h1:not(#azx){font-size:15px!important}}
+
+/* v30: header and footer same height (52px + safe areas) */
+:root{--azbar:52px}
+html body .top:not(#azx){box-sizing:border-box!important;height:calc(var(--azbar) + env(safe-area-inset-top,0px))!important;padding-top:env(safe-area-inset-top,0px)!important;padding-bottom:0!important;align-items:center!important}
+html body .top select:not(#azx){max-height:38px!important;padding-top:0!important;padding-bottom:0!important}
+html body .top .ib:not(#azx){min-height:0!important;height:38px!important}
+html body .bot:not(#azx){box-sizing:border-box!important;height:calc(var(--azbar) + env(safe-area-inset-bottom,0px))!important;padding-top:0!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;align-items:stretch!important}
+html body .bot button:not(#azx){height:100%!important;min-height:0!important;padding-top:2px!important;padding-bottom:2px!important;justify-content:center!important}
