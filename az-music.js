@@ -257,6 +257,16 @@
   }
   var stepI = -1;
   function stepStation(d) {
+    if (!S.st.length) {
+      if (!S.stLoading) loadStations(true);
+      var n = 0, t = setInterval(function () {
+        if ((S.st.length && !S.stLoading) || ++n > 40) { clearInterval(t); doStep(d); }
+      }, 150);
+      return;
+    }
+    doStep(d);
+  }
+  function doStep(d) {
     var L = S.st.length ? S.st : PRESETS;
     if (!L.length) return;
     var nu = function (u) { return String(u || "").replace(/^http:/i, "https:"); };
