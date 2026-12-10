@@ -263,7 +263,7 @@
   }
   function toggleRadio() {
     if (!rd.src) {
-      if (S.radio) playRadio(S.radio, S.rname); else if (S.st.length) playRadio(S.st[0].u, S.st[0].n); else status("Choose a station");
+      if (S.radio) playRadio(S.radio, S.rname); else if (S.st.length || PRESETS.length) { var L0 = S.st.length ? S.st : PRESETS; playRadio(L0[0].u, L0[0].n); } else status("Choose a station");
       return;
     }
     if (S.mode !== "radio") { only("radio"); rd.play().catch(function () { }); } else if (rd.paused) rd.play().catch(function () { }); else rd.pause();
