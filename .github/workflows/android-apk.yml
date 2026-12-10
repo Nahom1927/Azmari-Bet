@@ -2,7 +2,7 @@ name: Android APK
 
 on:
   push:
-    branches: [version-2.2.0]
+    branches: [version-2.2.0, capacitor8]
   workflow_dispatch:
 
 jobs:
