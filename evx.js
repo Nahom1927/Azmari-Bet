@@ -122,11 +122,14 @@
   }
   var audio = null;
   function ding() {
+    try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
     try {
       audio = audio || new (W.AudioContext || W.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume();
       var o = audio.createOscillator(), g = audio.createGain(), n = audio.currentTime;
-      o.frequency.value = 740; g.gain.setValueAtTime(0.12, n); g.gain.exponentialRampToValueAtTime(0.001, n + 0.35);
-      o.connect(g); g.connect(audio.destination); o.start(n); o.stop(n + 0.35);
+      o.type = 'sine'; o.frequency.value = 880;
+      g.gain.setValueAtTime(0.0001, n); g.gain.exponentialRampToValueAtTime(0.25, n + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, n + 0.4);
+      o.connect(g); g.connect(audio.destination); o.start(n); o.stop(n + 0.42);
     } catch (e) {}
   }
 
