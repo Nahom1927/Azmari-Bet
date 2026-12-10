@@ -1,7 +1,7 @@
 /* Welcome card: flowing belt, bright where there is no text, dimmed softly under the text */
 (function () {
   if (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  var SRC = ["img/welcome1.jpg?v=2", "img/welcome2.jpg?v=2", "img/welcome3.jpg?v=2", "img/welcome4.jpg?v=2", "img/welcome5.jpg?v=2"];
+  var SRC = ["img/welcome1.jpg?v=3", "img/welcome2.jpg?v=3"];
   var SEC_PER_PIC = 12;   /* bigger = slower belt */
   var CONTRAST = 0.72;  /* 1 = original, lower = flatter */
   var SAT = 0.9;        /* 1 = original colors */
