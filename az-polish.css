@@ -203,3 +203,7 @@ html body .azn-bar .azn-b:not(#azn):not(#azn2):active{
 }
 html body .azn-bar .azn-b:not(#azn):not(#azn2)::before,
 html body .azn-bar .azn-b:not(#azn):not(#azn2)::after{display:none!important;content:none!important}
+
+/* v22: no logo on the welcome card (title, tagline, bars and date stay) */
+html body .card.hero .wbadge:not(#azx),
+html body .card.hero .wlg:not(#azx){display:none!important}
