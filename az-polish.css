@@ -168,3 +168,6 @@ html body #azu .x, html body #azacc .x{
   background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
 }
 html body #azu .x{color:#fff!important}
+
+/* v19: old "Music off" sound button removed (radio play/pause button replaces it) */
+html body #snd{display:none!important}
