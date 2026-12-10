@@ -90,3 +90,32 @@ button[disabled]{opacity:.5;cursor:not-allowed}
   white-space:nowrap;text-shadow:none;
   box-shadow:0 1px 6px rgba(0,0,0,.35);
 }
+
+/* ---- v4: stop double reaction, smooth + fast ---- */
+/* touch phones: no sticky hover, no movement or glow loops on event/band/neon controls */
+@media (hover:none){
+  [class*="neon"],[class*="neon"] *,
+  [class*="aze"],[class*="aze"] *,
+  [class*="bnd"],[class*="bnd"] *,
+  [class*="azc"],[class*="azc"] *,
+  [class*="azn"],[class*="azn"] *,
+  [class*="evx"],[class*="evx"] *{
+    animation:none !important;
+    transition:background-color .12s ease,border-color .12s ease,opacity .12s ease !important;
+  }
+  [class*="neon"]:hover,[class*="aze"]:hover,[class*="bnd"]:hover,
+  [class*="azc"]:hover,[class*="azn"]:hover,[class*="evx"]:hover{
+    transform:none !important;
+  }
+}
+/* a parent must not react when you press a button inside it */
+[class*="neon"]:has(button:active):not(button),
+[class*="aze"]:has(button:active):not(button),
+[class*="bnd"]:has(button:active):not(button),
+[class*="azc"]:has(button:active):not(button),
+[class*="evx"]:has(button:active):not(button){
+  transform:none !important;
+  opacity:1 !important;
+}
+/* only the pressed button gives feedback */
+button:active{transform:none !important;opacity:.85}
