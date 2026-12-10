@@ -23,6 +23,12 @@
     setTimeout(function () { if (t.parentNode) t.remove(); }, 4500);
   }
   function openRow(r) {
+    if (r.kind === "old") {
+      var ob = r.go === "azn" ? D.querySelector(".azn-fab") : D.getElementById("azi-btn");
+      pan.classList.remove("on");
+      if (ob) ob.click(); else toast("Open the Inbox button to read these.");
+      return;
+    }
     var q = r.kind === "evx" ? 'button[data-aze="chat"]' : 'button[data-bnd="chat"]', bs = D.querySelectorAll(q), i, b, k, t = r.title.toLowerCase();
     for (i = 0; i < bs.length; i++) {
       b = bs[i]; k = (b.getAttribute("data-aze-t") || b.getAttribute("data-bnd-t") || "").trim().toLowerCase();
@@ -65,14 +71,23 @@
     }
     return out;
   }
+  function old(a, c) {
+    var out = [], n = 0, i, x;
+    a = a && !a.error && Array.isArray(a.data) ? a.data : [];
+    for (i = 0; i < a.length; i++) { x = a[i] || {}; if (!x.read_at) n++; }
+    c = c && !c.error ? (parseInt(c.data, 10) || 0) : 0;
+    if (n > 0) out.push({ kind: "old", go: "azb", title: "Booking requests (Inbox)", peer: "", last: "", n: n });
+    if (c > 0) out.push({ kind: "old", go: "azn", title: "Older chats", peer: "", last: "", n: c });
+    return out;
+  }
   function get(fn) {
     var sb = window.azSupabase; if (!sb) return Promise.resolve(null);
     try { return Promise.resolve(sb.rpc(fn, {})).then(function (r) { return r; }, function () { return null; }); } catch (e) { return Promise.resolve(null); }
   }
   function poll() {
-    Promise.all([get("evx_inbox"), get("bnd_inbox")]).then(function (r) {
+    Promise.all([get("evx_inbox"), get("bnd_inbox"), get("azb_inbox_list"), get("azn_owner_count")]).then(function (r) {
       if (!r[0] && !r[1]) return;
-      rows = sum(r[0], "evx").concat(sum(r[1], "bnd"));
+      rows = sum(r[0], "evx").concat(sum(r[1], "bnd"), old(r[2], r[3]));
       var t = 0, i; for (i = 0; i < rows.length; i++) t += rows[i].n;
       show(t);
     }).then(null, function () {});
