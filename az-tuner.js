@@ -20,7 +20,7 @@
     var rms = 0, i, n = buf.length;
     for (i = 0; i < n; i++) rms += buf[i] * buf[i];
     rms = Math.sqrt(rms / n);
-    if (rms < 0.006) return 0;
+    if (rms < 0.0012) return 0;
     var D = 2, m = Math.floor(n / D), x = new Float32Array(m);
     for (i = 0; i < m; i++) x[i] = (buf[i * D] + buf[i * D + 1]) / 2;
     var fs = sr / D, tauMax = Math.floor(fs / 24), tauMin = Math.floor(fs / 900);
