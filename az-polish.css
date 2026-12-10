@@ -119,3 +119,6 @@ button[disabled]{opacity:.5;cursor:not-allowed}
 }
 /* only the pressed button gives feedback */
 button:active{transform:none !important;opacity:.85}
+
+/* v12: off-screen elements stop animating */
+.az-off,.az-off *{animation-play-state:paused!important}
