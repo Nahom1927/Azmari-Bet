@@ -161,3 +161,10 @@ html body .lb button:active, html body .bk-x:active, html body .azn-bk:active, h
 
 /* v16b: top bar icons without box */
 html body button.ib{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* v18: old login card hidden by CSS before first paint; X without circle on login/account cards */
+html body #azacc:has(#azid):has(input[type=password]):not(:has([data-a="logout"])){display:none!important}
+html body #azu .x, html body #azacc .x{
+  background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+html body #azu .x{color:#fff!important}
