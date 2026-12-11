@@ -37,6 +37,7 @@
     '#azal .x{padding:7px 13px}#azal button.ok{padding:9px 14px}' +
     '#azal button.plus:active{transform:scale(.75)}';
   st.textContent += '/*azal-newtag*/#azal .nw{position:absolute;top:6px;left:6px;z-index:2;padding:2px 7px;border-radius:999px;background:linear-gradient(90deg,#00c6ff,#0a66ff);color:#fff;font:800 10px/1.2 system-ui;letter-spacing:.8px;box-shadow:0 0 8px rgba(0,198,255,.7);pointer-events:none}';
+  st.textContent += '/*azal-glass*/#azal{border:1px solid rgba(160,205,255,.15)!important;background:rgba(12,28,66,.45)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}#azal .sq{border-color:rgba(160,205,255,.15)!important}';
   D.head.appendChild(st);
 
   function el(tag, cls, text) {
