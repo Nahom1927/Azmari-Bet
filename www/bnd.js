@@ -9,7 +9,7 @@ var P = { back: 'M15 18l-6-6 6-6', close: 'M18 6L6 18M6 6l12 12', phone: 'M22 16
 var DARK = '--bg:#000;--bg2:#121212;--tx:#f5f5f5;--mu:#a8a8a8;--ln:#262626;--bub:#262626;--ac:#4cb5f9;--ok:#3ecf7a;--wa:#f5b942';
 var st = D.createElement('style'); st.id = 'bnd-css'; st.textContent = [
 '.azn-fab{display:none!important}',
-'.azb-acts:has(.bnd-row){display:flex!important;flex-wrap:wrap!important;gap:8px!important}','.bnd-row{display:flex;gap:8px;flex:1 0 100%;margin:0}','.bnd-row .aze-b{flex:1 1 0;min-height:44px;border-radius:10px;font:600 13px system-ui,sans-serif}','.azb-acts:has(.bnd-row)>a[data-bnd="call"]{flex:1 0 100%!important;display:flex!important;align-items:center;justify-content:center;min-height:38px;border-radius:12px!important;background:#0b1a24!important;color:#7fe9ff!important;border:1.5px solid #00d5ff!important;box-shadow:0 0 10px rgba(0,213,255,.35)!important;font:700 14px system-ui,sans-serif!important;text-decoration:none!important}',
+'.azb-acts:has(.bnd-row){display:flex!important;flex-wrap:wrap!important;gap:8px!important}','.bnd-row{display:flex;gap:8px;flex:1 0 100%;margin:0}','.bnd-row .aze-b{flex:1 1 0;min-height:44px;border-radius:10px;font:600 13px system-ui,sans-serif}','.azb-acts:has(.bnd-row)>a[data-bnd="call"]{flex:1 0 100%!important;display:flex!important;align-items:center;justify-content:center;min-height:38px;border-radius:12px!important;background:#0b1a24!important;color:#7fe9ff!important;border:1px solid rgba(160,205,255,.15)!important;box-shadow:0 0 10px rgba(0,213,255,.35)!important;font:700 14px system-ui,sans-serif!important;text-decoration:none!important}',
 '.bnd-b[data-bnd="chat"]{border:0;color:#fff;background:linear-gradient(135deg,#6a5cff,#c13fb3)}',
 '.bnd-ov{--bg:#fff;--bg2:#fafafa;--tx:#262626;--mu:#737373;--ln:#dbdbdb;--bub:#efefef;--ac:#0095f6;--rd:#ed4956;--ok:#1a9d57;--wa:#c27a00;position:fixed;inset:0;z-index:99999;display:flex;justify-content:center;background:var(--bg);color:var(--tx);font:15px/1.35 -apple-system,system-ui,"Segoe UI",sans-serif}',
 '@media (min-width:860px){.bnd-ov{background:rgba(0,0,0,.55);align-items:center}.bnd-pane{height:min(92vh,780px)!important;border-radius:16px;overflow:hidden}}',
@@ -66,7 +66,7 @@ var st2 = D.createElement('style'); st2.id = 'bnd-css2'; st2.textContent = [
 var st3 = D.createElement('style'); st3.id = 'bnd-css3'; st3.textContent = [
 'html body .azb-acts:has(.bnd-row){display:flex!important;flex-wrap:wrap!important;gap:8px!important;position:static!important;height:auto!important;overflow:visible!important;margin-top:12px!important}',
 'html body .azb-acts:has(.bnd-row)>*:not(.bnd-row):not([data-bnd="call"]){display:none!important}',
-'html body .azb-acts:has(.bnd-row)>a[data-bnd="call"]{display:flex!important;align-items:center!important;justify-content:center!important;flex:1 0 100%!important;width:100%!important;height:38px!important;min-height:38px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;border-radius:12px!important;background:#0b1a24!important;color:#7fe9ff!important;border:1.5px solid #00d5ff!important;box-shadow:0 0 10px rgba(0,213,255,.35)!important;font:700 14px/1 system-ui,sans-serif!important;text-decoration:none!important;cursor:pointer}'
+'html body .azb-acts:has(.bnd-row)>a[data-bnd="call"]{display:flex!important;align-items:center!important;justify-content:center!important;flex:1 0 100%!important;width:100%!important;height:38px!important;min-height:38px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;border-radius:12px!important;background:#0b1a24!important;color:#7fe9ff!important;border:1px solid rgba(160,205,255,.15)!important;box-shadow:0 0 10px rgba(0,213,255,.35)!important;font:700 14px/1 system-ui,sans-serif!important;text-decoration:none!important;cursor:pointer}'
 ].join(''); D.head.appendChild(st3);
 var st4 = D.createElement('style'); st4.id = 'bnd-css4'; st4.textContent = 'html body #azb-ibx-btn{display:none!important}'; D.head.appendChild(st4);
 
@@ -76,12 +76,12 @@ var st5 = D.createElement('style'); st5.id = 'bnd-css5'; st5.textContent = [
 '.bnd-ov .bnd-m.me .bnd-b,.bnd-ov .bnd-tabs button.on,.bnd-ov .bnd-cta,.azb-acts .bnd-row .aze-b.bnd-b[data-bnd="chat"]{background:linear-gradient(135deg,#00c8ff,#1f5cff)!important;color:#fff!important}',
 '.bnd-ring{background:linear-gradient(45deg,#19e3ff,#1f5cff 55%,#0a2a6b)!important}',
 '.bnd-ov .bnd-av{background:linear-gradient(135deg,#0a3d91,#1e90ff)!important}',
-'.bnd-fab{background:#071a2e!important;border:2px solid #00d5ff!important;color:#7fe9ff!important;box-shadow:0 0 16px rgba(0,213,255,.55)!important}',
+'.bnd-fab{background:#071a2e!important;border:1px solid rgba(160,205,255,.15)!important;color:#7fe9ff!important;box-shadow:0 0 16px rgba(0,213,255,.55)!important}',
 '.bnd-badge{background:#00d5ff!important;color:#00121a!important;border-color:#071a2e!important}',
 '.bnd-ov .bnd-dot{background:#00d5ff;color:#00121a}',
 '.bnd-ov .bnd-code{color:#19e3ff;border-color:#19e3ff}',
-'.bnd-toast{background:#071a2e!important;border:1px solid #00d5ff;color:#e8f6ff!important}',
-'.bnd-pop{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(92vw,420px);z-index:100002;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#071a2e;color:#e8f6ff;border:1.5px solid #00d5ff;border-radius:16px;box-shadow:0 0 18px rgba(0,213,255,.5);text-align:left;cursor:pointer;font:14px system-ui,sans-serif;animation:bndpop .25s ease-out}',
+'.bnd-toast{background:#071a2e!important;border:1px solid rgba(160,205,255,.15);color:#e8f6ff!important}',
+'.bnd-pop{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(92vw,420px);z-index:100002;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#071a2e;color:#e8f6ff;border:1px solid rgba(160,205,255,.15);border-radius:16px;box-shadow:0 0 18px rgba(0,213,255,.5);text-align:left;cursor:pointer;font:14px system-ui,sans-serif;animation:bndpop .25s ease-out}',
 '.bnd-ptx{flex:1;min-width:0}.bnd-ptx b,.bnd-ptx span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bnd-ptx span{color:#7fe9ff;font-size:13px}',
 '@keyframes bndpop{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}'
 ].join(''); D.head.appendChild(st5);

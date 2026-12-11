@@ -15,7 +15,7 @@
 "#azu .tabs button+button{margin-left:4px}" +
 "#azu .tabs button.on{background:linear-gradient(90deg,#2ad0ff,#1a8cff);color:#04121f}" +
 "#azu label{display:block;margin:12px 0 6px;font-size:12.5px;font-weight:600;color:#9db6df}" +
-"#azu input{width:100%;box-sizing:border-box;height:48px;padding:0 14px;border-radius:14px;border:1px solid #2a4378;background:#0c1b3b;color:#fff;font-size:16px}" +
+"#azu input{width:100%;box-sizing:border-box;height:48px;padding:0 14px;border-radius:14px;border:1px solid rgba(160,205,255,.15);background:#0c1b3b;color:#fff;font-size:16px}" +
 "#azu input::placeholder{color:#5f7aa8}" +
 "#azu input:focus{outline:0;border-color:#2ad0ff}" +
 "#azu .row{display:flex;align-items:center}#azu .row input{flex:1;min-width:0}" +
@@ -24,9 +24,9 @@
 "#azu .hint{margin:6px 0 0;font-size:12px;color:#7f98c4}" +
 "#azu .msg{min-height:18px;margin-top:8px;font-size:13px;color:#ffc46b}#azu .msg.ok{color:#3ddc97}" +
 "#azu .btn{display:block;width:100%;height:52px;margin-top:12px;border:0;border-radius:26px;background:linear-gradient(90deg,#2ad0ff,#1a8cff);color:#04121f;font-size:16px;font-weight:800;cursor:pointer}" +
-"#azu .btn.alt{background:#0c1b3b;border:1px solid #2a4378;color:#fff;font-weight:700}" +
+"#azu .btn.alt{background:#0c1b3b;border:1px solid rgba(160,205,255,.15);color:#fff;font-weight:700}" +
 "#azu .btn:disabled{opacity:.45;cursor:not-allowed}" +
-"#azu .gb{display:block;width:100%;height:50px;margin-top:8px;border:1px solid #2a4378;border-radius:25px;background:#fff;color:#1f1f1f;font-size:15px;font-weight:700;cursor:pointer}" +
+"#azu .gb{display:block;width:100%;height:50px;margin-top:8px;border:1px solid rgba(160,205,255,.15);border-radius:25px;background:#fff;color:#1f1f1f;font-size:15px;font-weight:700;cursor:pointer}" +
 "#azu .or{margin:12px 0 0;text-align:center;font-size:12px;color:#7f98c4}" +
 "#azu .ln{display:block;margin:4px auto 0;background:none;border:0;padding:8px;color:#7fd8ff;font-size:14px;font-weight:600;cursor:pointer}" +
 "#azu .x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:18px;background:#16305f;color:#fff;font-size:16px;cursor:pointer}" +
