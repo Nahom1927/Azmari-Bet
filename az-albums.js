@@ -1,27 +1,29 @@
-/* az-albums v2. New Albums: square covers under the welcome card. Everyone sees them; only admins add or delete. */
+/* az-albums v3. New Albums under the welcome card. Anyone logged in can submit; only the admin approves. */
 (function () {
   "use strict";
-  var D = document, client = null, albums = [], admin = false, sec = null, moves = 0;
+  var D = document, client = null, albums = [], admin = false, sec = null, moves = 0, uid = null;
   var BUCKET = "az-albums";
   var st = D.createElement("style");
   st.textContent =
     "#azal{margin:14px 0;padding:12px;border:1px solid #1d7dff;border-radius:14px;background:rgba(5,14,48,.85);color:#fff}" +
     "#azal .h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-weight:700;font-size:16px}" +
     "#azal button,#azal-f button{cursor:pointer;border:1px solid #27c4ff;border-radius:10px;background:#0b2a6b;color:#fff;padding:7px 12px;font:600 13px system-ui}" +
+    "#azal button.plus{width:38px;height:38px;padding:0;border-radius:50%;font-size:24px;line-height:34px}" +
+    "#azal button.ok{background:#0a66ff;margin-top:5px;padding:5px 10px}" +
     "#azal .row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}" +
     "#azal .al{flex:0 0 132px;position:relative;min-width:0}" +
     "#azal .sq{display:block;width:132px;height:132px;border-radius:12px;object-fit:cover;border:1px solid rgba(39,196,255,.7);cursor:pointer}" +
-    "#azal .t,#azal .a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;margin-top:5px}" +
+    "#azal .t,#azal .a,#azal .bd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;margin-top:5px}" +
     "#azal .a{opacity:.7;margin-top:1px;font-size:12px}" +
-    "#azal button.plus{width:38px;height:38px;padding:0;border-radius:50%;font-size:24px;line-height:34px}#azal .x{position:absolute;top:5px;right:5px;padding:2px 8px;background:rgba(0,0,0,.75)}" +
+    "#azal .bd{color:#ffd666;font-size:12px;margin-top:2px}" +
+    "#azal .x{position:absolute;top:5px;right:5px;padding:2px 8px;background:rgba(0,0,0,.75)}" +
     "#azal-f,#azal-v{position:fixed;left:0;right:0;top:0;bottom:0;z-index:100000;background:rgba(0,5,20,.9);display:flex;align-items:center;justify-content:center;padding:18px;color:#fff}" +
     "#azal-f form{width:100%;max-width:340px;max-height:100%;overflow:auto;background:#081640;border:1px solid #27c4ff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;font:14px system-ui}" +
-    "#azal-f input{width:100%;box-sizing:border-box;padding:9px;border-radius:8px;border:1px solid #1d7dff;background:#02081f;color:#fff;font-size:16px}" +
+    "#azal-f input,#azal-f select,#azal-f textarea{width:100%;box-sizing:border-box;padding:9px;border-radius:8px;border:1px solid #1d7dff;background:#02081f;color:#fff;font-size:16px}" +
     "#azal-v .c{width:100%;max-width:340px;max-height:100%;overflow:auto;text-align:center;font:14px system-ui}" +
     "#azal-v img{max-width:100%;max-height:55vh;border-radius:14px}" +
     "#azal-v p{white-space:pre-wrap;text-align:left;margin:10px 0}" +
-    "#azal-v a{display:inline-block;margin:6px;padding:9px 18px;border:1px solid #27c4ff;border-radius:10px;background:#0b2a6b;color:#fff;text-decoration:none}" +
-    "#azal-f select,#azal-f textarea{width:100%;box-sizing:border-box;padding:9px;border-radius:8px;border:1px solid #1d7dff;background:#02081f;color:#fff;font-size:16px}";
+    "#azal-v a{display:inline-block;margin:6px;padding:9px 18px;border:1px solid #27c4ff;border-radius:10px;background:#0b2a6b;color:#fff;text-decoration:none}";
   D.head.appendChild(st);
 
   function el(tag, cls, text) {
@@ -50,21 +52,28 @@
     if (!sec) { sec = el("section"); sec.id = "azal"; }
     sec.textContent = "";
     var head = el("div", "h"); head.appendChild(el("span", "", "New Albums"));
-    if (admin) {
-      var add = el("button", "plus", "+"); add.type = "button"; add.onclick = form;
-      head.appendChild(add);
-    }
+    var add = el("button", "plus", "+"); add.type = "button"; add.title = "Post an album or single"; add.onclick = form;
+    head.appendChild(add);
     sec.appendChild(head);
     var row = el("div", "row");
     albums.forEach(function (a) {
+      var pending = a.status === "pending", mine = !!uid && a.user_id === uid;
       var box = el("div", "al");
       var img = el("img", "sq"); img.src = a.cover_url; img.alt = a.title; img.loading = "lazy";
       img.onclick = function () { view(a); };
       box.appendChild(img);
       box.appendChild(el("div", "t", a.title));
       box.appendChild(el("div", "a", [kindName(a), a.artist].filter(Boolean).join(" \u00b7 ")));
-      if (admin) {
-        var x = el("button", "x", "\u00d7"); x.type = "button"; x.title = "Delete album";
+      if (pending) {
+        box.appendChild(el("div", "bd", admin ? "Waiting for you" : "Waiting for approval"));
+        if (admin) {
+          var ok = el("button", "ok", "Approve"); ok.type = "button";
+          ok.onclick = function () { approve(a); };
+          box.appendChild(ok);
+        }
+      }
+      if (admin || (mine && pending)) {
+        var x = el("button", "x", "\u00d7"); x.type = "button"; x.title = pending && !admin ? "Cancel" : "Delete";
         x.onclick = function () { remove(a); };
         box.appendChild(x);
       }
@@ -80,27 +89,35 @@
     while (card && card.parentElement && card.parentElement !== D.body && card.parentElement.children.length === 1) card = card.parentElement;
     if (!card || !card.parentElement) return;
     if (card.nextElementSibling !== sec && moves < 20) { moves++; card.parentElement.insertBefore(sec, card.nextElementSibling); }
-    var show = card.offsetHeight > 0 && (admin || albums.length > 0);
-    var want = show ? "" : "none";
+    var want = card.offsetHeight > 0 ? "" : "none";
     if (sec.style.display !== want) sec.style.display = want;
   }
   function load() {
-    client.from("az_albums").select("*").order("created_at", { ascending: false }).limit(30).then(function (r) {
+    client.from("az_albums").select("*").order("created_at", { ascending: false }).limit(40).then(function (r) {
       if (r && !r.error) { albums = r.data || []; render(); }
     });
   }
-  function checkAdmin() {
-    client.rpc("az_is_admin").then(function (r) {
-      var now = !!(r && r.data === true);
-      if (now !== admin) { admin = now; render(); }
+  function refresh() {
+    client.auth.getUser().then(function (u) {
+      uid = u && u.data && u.data.user ? u.data.user.id : null;
+      client.rpc("az_is_admin").then(function (a) {
+        admin = !!(a && a.data === true);
+        load();
+      });
+    });
+  }
+  function approve(a) {
+    client.from("az_albums").update({ status: "approved" }).eq("id", a.id).then(function (r) {
+      if (r.error) return window.alert("Could not approve: " + r.error.message);
+      load();
     });
   }
   function remove(a) {
-    if (!window.confirm("Delete the album \"" + a.title + "\"?")) return;
+    if (!window.confirm("Delete \"" + a.title + "\"?")) return;
     client.from("az_albums").delete().eq("id", a.id).then(function (r) {
       if (r.error) return window.alert("Could not delete: " + r.error.message);
       var name = String(a.cover_url).split("/" + BUCKET + "/")[1];
-      if (name) client.storage.from(BUCKET).remove([name]);
+      if (name && admin) client.storage.from(BUCKET).remove([name]);
       load();
     });
   }
@@ -124,6 +141,14 @@
     return i;
   }
   function form() {
+    client.auth.getUser().then(function (r) {
+      var u = r && r.data && r.data.user;
+      if (!u || u.is_anonymous) return window.alert("Please log in first, then tap + again.");
+      uid = u.id;
+      openForm();
+    });
+  }
+  function openForm() {
     var wrap = el("div"); wrap.id = "azal-f";
     var f = el("form"); f.appendChild(el("b", "", "New album or single"));
     var kl = el("label", "", "Type"), kind = el("select");
@@ -135,6 +160,7 @@
     var il = el("label", "", "Info (optional)"), info = el("textarea"); info.rows = 3; info.maxLength = 500;
     il.appendChild(info); f.appendChild(il);
     var link = field(f, "Link (optional, starts with https://)", "url", false);
+    if (!admin) f.appendChild(el("div", "", "It will show to everyone after the admin approves it."));
     var msg = el("div"), save = el("button", "", "Post"), cancel = el("button", "", "Cancel");
     save.type = "submit"; cancel.type = "button"; cancel.onclick = function () { wrap.remove(); };
     f.appendChild(msg); f.appendChild(save); f.appendChild(cancel);
@@ -150,9 +176,14 @@
         client.storage.from(BUCKET).upload(name, blob, { contentType: "image/jpeg" }).then(function (up) {
           if (up.error) return fail("Upload failed: " + up.error.message);
           var cover = client.storage.from(BUCKET).getPublicUrl(name).data.publicUrl;
-          client.from("az_albums").insert({ kind: kind.value, info: info.value.trim() || null, title: title.value.trim(), artist: artist.value.trim() || null, cover_url: cover, link: href || null }).then(function (r) {
+          client.from("az_albums").insert({
+            kind: kind.value, info: info.value.trim() || null, title: title.value.trim(),
+            artist: artist.value.trim() || null, cover_url: cover, link: href || null,
+            status: admin ? "approved" : "pending"
+          }).then(function (r) {
             if (r.error) return fail("Could not post: " + r.error.message);
             wrap.remove(); load();
+            if (!admin) window.alert("Sent. It will show to everyone after the admin approves it.");
           });
         }, function () { fail("Upload failed. Check your internet and try again."); });
       }, fail);
@@ -163,9 +194,9 @@
     if (!window.azSupabase) { if (++tries > 100) clearInterval(wait); return; }
     clearInterval(wait);
     client = window.azSupabase;
-    render(); load(); checkAdmin();
-    if (client.auth && client.auth.onAuthStateChange) client.auth.onAuthStateChange(function () { setTimeout(checkAdmin, 0); });
+    render(); refresh();
+    if (client.auth && client.auth.onAuthStateChange) client.auth.onAuthStateChange(function () { setTimeout(refresh, 0); });
     setInterval(place, 1000);
-    D.addEventListener("visibilitychange", function () { if (!D.hidden) { load(); checkAdmin(); } });
+    D.addEventListener("visibilitychange", function () { if (!D.hidden) refresh(); });
   }, 300);
 })();
