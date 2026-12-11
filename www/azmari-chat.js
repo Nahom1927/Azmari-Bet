@@ -18,21 +18,21 @@
   st.textContent =
     '#azc-fab{display:none!important;position:fixed;right:10px;bottom:10px;z-index:60;border:0;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#0b2a8a,#1d4ed8);color:#ffffff;box-shadow:0 2px 10px #00e5ff66}' +
     '.azc-ov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;overflow:auto;padding:14px}' +
-    '.azc-md{max-width:420px;margin:20px auto;background:linear-gradient(160deg,#07122b,#030712);color:#e8f6ff;border:2px solid #1d4ed8;border-radius:18px;overflow:hidden;box-shadow:0 0 0 4px #030712,0 0 0 5px #00e5ff,0 0 24px #00e5ff55}' +
+    '.azc-md{max-width:420px;margin:20px auto;background:linear-gradient(160deg,#07122b,#030712);color:#e8f6ff;border:1px solid rgba(160,205,255,.15);border-radius:18px;overflow:hidden;box-shadow:0 0 0 4px #030712,0 0 0 5px #00e5ff,0 0 24px #00e5ff55}' +
     '.azc-strip{height:8px;background:linear-gradient(90deg,#1d4ed8,#00e5ff)}.azc-in{padding:16px}' +
     '.azc-md h3{font-family:Georgia,serif;color:#cfe3ff;margin:0 0 6px;font-size:22px;text-shadow:0 0 10px #00e5ff99}' +
     '.azc-sub{font-size:13px;opacity:.85;margin:4px 0}' +
     '.azc-md label{display:block;margin:8px 0 3px;font-size:13px;font-weight:700}' +
-    '.azc-md input,.azc-md textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #00e5ff;background:#030712;color:#e8f6ff;font-size:16px;margin-top:4px}' +
+    '.azc-md input,.azc-md textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(160,205,255,.15);background:#030712;color:#e8f6ff;font-size:16px;margin-top:4px}' +
     '.azc-md textarea{min-height:70px}' +
     '.azc-b{border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#0b2a8a,#1d4ed8);color:#ffffff;margin:8px 8px 0 0}' +
-    '.azc-b.g{background:transparent;color:inherit;border:1px solid #00e5ff}.azc-b[disabled]{opacity:.5}' +
+    '.azc-b.g{background:transparent;color:inherit;border:1px solid rgba(160,205,255,.15)}.azc-b[disabled]{opacity:.5}' +
     '.azc-row{margin:10px 0 2px}' +
-    '.azc-list{max-height:260px;overflow:auto;margin:8px 0;padding:6px;border:1px solid #00e5ff55;border-radius:10px}' +
+    '.azc-list{max-height:260px;overflow:auto;margin:8px 0;padding:6px;border:1px solid rgba(160,205,255,.15)55;border-radius:10px}' +
     '.azc-m{margin:6px 0;padding:8px 10px;border-radius:12px;max-width:85%;font-size:14px;white-space:pre-wrap;word-break:break-word}' +
     '.azc-m b{display:block;font-size:11px;opacity:.8}.azc-m i{display:block;font-size:10px;opacity:.6;margin-top:2px}' +
     '.azc-m.v{background:#00e5ff22;margin-left:auto}.azc-m.a{background:#1d4ed822;margin-right:auto}' +
-    '.azc-th{padding:10px;margin:6px 0;border:1px solid #00e5ff;border-radius:12px;cursor:pointer}' +
+    '.azc-th{padding:10px;margin:6px 0;border:1px solid rgba(160,205,255,.15);border-radius:12px;cursor:pointer}' +
     '#azc-er{color:#ffb4a8;font-size:14px;min-height:18px;margin-top:6px}';
   document.head.appendChild(st);
 
@@ -115,7 +115,7 @@
     if (!r) { var hs = document.querySelectorAll('h2'); for (var i = 0; i < hs.length; i++) { if (hs[i].textContent.trim() === 'Bands') { h = hs[i]; break; } } }
     if (!r && !h) return;
     var s = document.createElement('div'); s.id = 'azc-slot'; s.style.margin = '10px 0';
-    s.innerHTML = '<div style="padding:12px 14px;border-radius:16px;background:linear-gradient(160deg,#07122b,#030712);color:#e8f6ff;border:2px solid #1d4ed8;box-shadow:0 0 0 4px #030712,0 0 0 5px #00e5ff"><b>\uD83C\uDFAB Artist inbox</b><div style="font-size:13px;opacity:.85;margin:4px 0">Band, painter or creator? Open your booking requests and reply to visitors.</div><button class="azc-b" style="margin:6px 0 0">Open inbox</button></div>';
+    s.innerHTML = '<div style="padding:12px 14px;border-radius:16px;background:linear-gradient(160deg,#07122b,#030712);color:#e8f6ff;border:1px solid rgba(160,205,255,.15);box-shadow:0 0 0 4px #030712,0 0 0 5px #00e5ff"><b>\uD83C\uDFAB Artist inbox</b><div style="font-size:13px;opacity:.85;margin:4px 0">Band, painter or creator? Open your booking requests and reply to visitors.</div><button class="azc-b" style="margin:6px 0 0">Open inbox</button></div>';
     s.querySelector('button').onclick = function () { fab.onclick(); };
     if (r) r.before(s); else h.after(s);
   }

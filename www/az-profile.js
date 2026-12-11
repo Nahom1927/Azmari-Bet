@@ -15,15 +15,15 @@
 #azp .ph.shot{animation:azps .6s ease-out}
 @keyframes azps{0%{box-shadow:0 0 0 0 rgba(255,255,255,.95)}100%{box-shadow:0 0 0 30px rgba(255,255,255,0)}}
 #azp .menu{display:flex;gap:8px;margin:14px 0 0}
-#azp .menu button{flex:1;height:44px;border:1px solid #2a4378;border-radius:14px;background:#0c1b3b;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+#azp .menu button{flex:1;height:44px;border:1px solid rgba(160,205,255,.15);border-radius:14px;background:#0c1b3b;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
 #azp label{display:block;margin:12px 0 6px;font-size:12.5px;font-weight:600;color:#9db6df}
-#azp input[type=text],#azp input[type=tel],#azp input[type=password]{width:100%;box-sizing:border-box;height:48px;padding:0 14px;border-radius:14px;border:1px solid #2a4378;background:#0c1b3b;color:#fff;font-size:16px}
+#azp input[type=text],#azp input[type=tel],#azp input[type=password]{width:100%;box-sizing:border-box;height:48px;padding:0 14px;border-radius:14px;border:1px solid rgba(160,205,255,.15);background:#0c1b3b;color:#fff;font-size:16px}
 #azp input:focus{outline:0;border-color:#2ad0ff;box-shadow:0 0 0 3px rgba(42,208,255,.22)}
 #azp .row{display:flex;gap:8px;align-items:center}
 #azp .pre{flex:none;height:48px;display:flex;align-items:center;padding:0 12px;border-radius:14px;background:#16305f;font-size:14px;white-space:nowrap}
 #azp .eye{flex:none;width:48px;height:48px;border:0;border-radius:14px;background:#16305f;font-size:16px;cursor:pointer;color:#fff}
 #azp .btn{width:100%;height:50px;margin-top:12px;border:0;border-radius:25px;background:linear-gradient(90deg,#2ad0ff,#1a8cff);color:#04121f;font-size:16px;font-weight:800;cursor:pointer}
-#azp .btn.alt{background:#0c1b3b;border:1px solid #2a4378;color:#fff;font-weight:700}
+#azp .btn.alt{background:#0c1b3b;border:1px solid rgba(160,205,255,.15);color:#fff;font-weight:700}
 #azp .btn:disabled{opacity:.4;cursor:not-allowed}
 #azp .err{min-height:16px;margin-top:6px;font-size:13px;color:#ff7b86}
 #azp details{margin-top:14px;padding:4px 0;border-top:1px solid #23407a}
