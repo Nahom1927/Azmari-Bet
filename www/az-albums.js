@@ -1,4 +1,4 @@
-/* az-albums v3. New Albums under the welcome card. Anyone logged in can submit; only the admin approves. */
+/* az-albums v4. New Albums under the welcome card. Anyone logged in can submit; only the admin approves. */
 (function () {
   "use strict";
   var D = document, client = null, albums = [], admin = false, sec = null, moves = 0, uid = null;
@@ -8,7 +8,7 @@
     "#azal{margin:14px 0;padding:12px;border:1px solid #1d7dff;border-radius:14px;background:rgba(5,14,48,.85);color:#fff}" +
     "#azal .h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-weight:700;font-size:16px}" +
     "#azal button,#azal-f button{cursor:pointer;border:1px solid #27c4ff;border-radius:10px;background:#0b2a6b;color:#fff;padding:7px 12px;font:600 13px system-ui}" +
-    "#azal button.plus{width:38px;height:38px;padding:0;border-radius:50%;font-size:24px;line-height:34px}" +
+    "#azal button.plus{position:relative;width:44px;height:44px;padding:0;border:0;background:none;box-shadow:none;font-size:0}#azal button.plus::before,#azal button.plus::after{content:'';position:absolute;left:50%;top:50%;background:#27c4ff;border-radius:2px;box-shadow:0 0 8px rgba(39,196,255,.8)}#azal button.plus::before{width:26px;height:6px;margin:-3px 0 0 -13px}#azal button.plus::after{width:6px;height:26px;margin:-13px 0 0 -3px}" +
     "#azal button.ok{background:#0a66ff;margin-top:5px;padding:5px 10px}" +
     "#azal .row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}" +
     "#azal .al{flex:0 0 132px;position:relative;min-width:0}" +
@@ -51,7 +51,7 @@
   function render() {
     if (!sec) { sec = el("section"); sec.id = "azal"; }
     sec.textContent = "";
-    var head = el("div", "h"); head.appendChild(el("span", "", "New Albums"));
+    var head = el("div", "h"); head.appendChild(el("span", "", "New Album / Single"));
     var add = el("button", "plus", "+"); add.type = "button"; add.title = "Post an album or single"; add.onclick = form;
     head.appendChild(add);
     sec.appendChild(head);
@@ -125,11 +125,20 @@
   function square(file, done, fail) {
     var url = URL.createObjectURL(file), img = new Image();
     img.onload = function () {
-      var s = Math.min(img.width, img.height), out = Math.min(s, 800), c = D.createElement("canvas");
+      var s = Math.min(img.width, img.height), out = Math.min(s, 1000), c = D.createElement("canvas"), x = c.getContext("2d");
       c.width = c.height = out;
-      c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, out, out);
+      x.fillStyle = "#fff"; x.fillRect(0, 0, out, out);
+      x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+      x.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, out, out);
       URL.revokeObjectURL(url);
-      c.toBlob(function (b) { if (b) done(b); else fail("Could not read the picture."); }, "image/jpeg", 0.85);
+      var q = 0.9;
+      (function pack() {
+        c.toBlob(function (blob) {
+          if (!blob) return fail("Could not read the picture.");
+          if (blob.size > 350000 && q > 0.72) { q -= 0.06; return pack(); }
+          done(blob);
+        }, "image/jpeg", q);
+      })();
     };
     img.onerror = function () { URL.revokeObjectURL(url); fail("This picture format is not supported."); };
     img.src = url;
