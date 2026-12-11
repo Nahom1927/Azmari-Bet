@@ -59,7 +59,8 @@
     pin = el("input"); pin.type = "password"; pin.inputMode = "numeric"; pin.maxLength = 8; pin.placeholder = "PIN"; pin.autocomplete = "off";
     msgEl = el("div", "m"); go = el("button", "go", "Enter"); go.type = "button";
     rq = el("button", "lk", "No PIN? Request access"); rq.type = "button";
-    [pin, msgEl, go, rq].forEach(function (x) { p1.appendChild(x); });
+    var ad = el("button", "lk", "Admin login"); ad.type = "button";
+    [pin, msgEl, go, rq, ad].forEach(function (x) { p1.appendChild(x); });
 
     p2.appendChild(el("div", "t", "Request access"));
     p2.appendChild(el("div", "", "Admin will review your request."));
@@ -68,7 +69,39 @@
     var rm = el("div", "m"), snd = el("button", "go", "Send request"), bk = el("button", "lk", "Back");
     snd.type = "button"; bk.type = "button";
     [nm, em, rm, snd, bk].forEach(function (x) { p2.appendChild(x); });
-    b.appendChild(p1); b.appendChild(p2); ov.appendChild(b); D.documentElement.appendChild(ov);
+    var p3 = el("div", "p"); p3.style.display = "none";
+    p3.appendChild(el("div", "t", "Admin login"));
+    p3.appendChild(el("div", "", "Sign in with your admin email and password."));
+    var ae = el("input", "fi"); ae.type = "email"; ae.placeholder = "Admin email"; ae.maxLength = 120; ae.autocomplete = "username";
+    var apw = el("input", "fi"); apw.type = "password"; apw.placeholder = "Password"; apw.maxLength = 200; apw.autocomplete = "current-password";
+    var am = el("div", "m"), asn = el("button", "go", "Sign in"), ab = el("button", "lk", "Back");
+    asn.type = "button"; ab.type = "button";
+    [ae, apw, am, asn, ab].forEach(function (x) { p3.appendChild(x); });
+    ad.onclick = function () { p1.style.display = "none"; p3.style.display = "flex"; am.textContent = ""; };
+    ab.onclick = function () { p3.style.display = "none"; p1.style.display = "flex"; apw.value = ""; };
+    function adminSignIn() {
+      var e = ae.value.trim().toLowerCase(), w = apw.value;
+      if (!okMail(e)) { am.textContent = "The email is not valid."; return; }
+      if (!w) { am.textContent = "Write your password."; return; }
+      if (!client) { am.textContent = "Not ready yet. Try again in a moment."; return; }
+      asn.disabled = true; am.textContent = "Signing in...";
+      client.auth.signInWithPassword({ email: e, password: w }).then(function (r) {
+        if (!r || r.error) { asn.disabled = false; am.textContent = "Wrong email or password."; return; }
+        client.rpc("az_is_admin").then(function (a) {
+          asn.disabled = false;
+          if (a && a.data === true) {
+            isAdmin = true; lastOk = true; apw.value = ""; am.textContent = "";
+            p3.style.display = "none"; p1.style.display = "flex"; hide(); placeAdmin(); pollReq();
+            return;
+          }
+          client.auth.signOut(); apw.value = ""; am.textContent = "This account is not an admin.";
+        }, function () { asn.disabled = false; am.textContent = "Could not check. Try again."; });
+      }, function () { asn.disabled = false; am.textContent = "Could not sign in. Check your internet."; });
+    }
+    asn.onclick = adminSignIn;
+    apw.onkeydown = function (e) { if (e.key === "Enter") adminSignIn(); };
+    ae.onkeydown = function (e) { if (e.key === "Enter") adminSignIn(); };
+    b.appendChild(p1); b.appendChild(p2); b.appendChild(p3); ov.appendChild(b); D.documentElement.appendChild(ov);
 
     go.onclick = submit;
     pin.onkeydown = function (e) { if (e.key === "Enter") submit(); };
@@ -113,6 +146,7 @@
     }
   }
   function apply(ok, msg, loud, sticky) {
+    if (!ok && isAdmin) ok = true;
     lastOk = ok;
     if (!ok) lastMsg = msg;
     if (go) go.disabled = false;
@@ -329,7 +363,7 @@
     client.auth.getUser().then(function (r) {
       var u = r && r.data && r.data.user;
       if (!u || u.is_anonymous) { isAdmin = false; pendingN = 0; placeAdmin(); return; }
-      client.rpc("az_is_admin").then(function (a) { isAdmin = !!(a && a.data === true); placeAdmin(); pollReq(); }, function () { isAdmin = false; placeAdmin(); });
+      client.rpc("az_is_admin").then(function (a) { isAdmin = !!(a && a.data === true); if (isAdmin) { lastOk = true; hide(); } placeAdmin(); pollReq(); }, function () { isAdmin = false; placeAdmin(); });
     });
   }
 
