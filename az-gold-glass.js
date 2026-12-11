@@ -16,5 +16,7 @@
   st.textContent += '/*azg-glow*/' +
     'html .azb-card.azb-gold{box-shadow:0 0 14px rgba(212,160,23,.7),0 0 34px rgba(212,160,23,.4),0 0 60px rgba(212,160,23,.2),inset 0 1px 0 rgba(255,235,170,.25)!important}' +
     'html #azb-gold{box-shadow:0 0 14px rgba(212,160,23,.6),0 0 34px rgba(212,160,23,.3),inset 0 1px 0 rgba(255,235,170,.2)!important}';
+  st.textContent += '/*azg-blue*/' +
+    'html .azb-card:not(.azb-gold){box-shadow:0 0 12px rgba(39,196,255,.55),0 0 30px rgba(10,102,255,.35),0 0 56px rgba(10,102,255,.18),inset 0 1px 0 rgba(255,255,255,.14)!important}';
   document.head.appendChild(st);
 })();
