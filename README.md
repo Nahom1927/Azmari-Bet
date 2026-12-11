@@ -10,3 +10,6 @@ Mobile-friendly web app that installs on Android, iOS and desktop (PWA).
 - **Desktop (Chrome/Edge):** install icon in the address bar
 
 Data is stored in your browser (localStorage) on each device.
+
+
+© 2026 Nahom Zewge Tesfaye. All rights reserved. See LICENSE.
