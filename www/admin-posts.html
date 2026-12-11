@@ -10,7 +10,7 @@ button{cursor:pointer}.b{background:#0a66ff;border-color:#0a66ff}.rm{background:
 </style></head><body>
 <h1>Admin · Posts</h1>
 <div id="lg"><div class="bar"><input id="em" type="email" placeholder="Admin email"><input id="pw" type="password" placeholder="Password"><button class="b" id="in">Log in</button></div></div>
-<div id="ap" hidden><div class="bar"><select id="st"><option value="">All</option><option>pending</option><option>approved</option><option>rejected</option><option>removed</option></select><button id="rl">Reload</button><button id="out">Log out</button></div><div id="ls"></div></div>
+<div id="ap" hidden><div class="bar"><select id="st"><option value="">All</option><option>pending</option><option>approved</option><option>rejected</option><option>removed</option></select><button id="rl">Reload</button><button id="out">Log out</button></div><div id="ls"></div><h1 style="margin-top:28px">Albums &amp; singles</h1><div id="al"></div></div>
 <div class="err" id="er"></div>
 <script>
 var sb=supabase.createClient("https://rnqizccrzbolsynfsxbu.supabase.co","sb_publishable_1pbzO1FOGTjIjjE-yF7d1A__OFPESB2");
@@ -35,7 +35,47 @@ async function load(){
    if(x.error){err(x.error.message);return}load()};
   d.appendChild(i);var ac=document.createElement("div");ac.style.cssText="display:flex;gap:6px;flex-wrap:wrap";
 if(p.status==="pending"){[["Approve",true,"rs"],["Reject",false,"rm"]].forEach(function(z){var k=document.createElement("button");k.textContent=z[0];k.className=z[2];k.onclick=async function(){if(!confirm(z[0]+" this post?"))return;var y=await sb.rpc("app_admin_decide_post",{p_id:p.id,p_approve:z[1]});if(y.error){err(y.error.message);return}load()};ac.appendChild(k)})}
-ac.appendChild(bt);d.appendChild(ac);box.appendChild(d)})}
+ac.appendChild(bt);d.appendChild(ac);box.appendChild(d)});loadAlbums()}
+async function loadAlbums(){
+ var box=$("al");
+ var r=await sb.from("az_albums").select("*").order("created_at",{ascending:false}).limit(100);
+ box.textContent="";
+ if(r.error){var e=document.createElement("div");e.className="mu";e.textContent="Albums: "+r.error.message;box.appendChild(e);return}
+ var list=(r.data||[]).sort(function(a,b){return (a.status==="pending"?0:1)-(b.status==="pending"?0:1)});
+ if(!list.length){var n0=document.createElement("div");n0.className="mu";n0.textContent="No albums or singles yet.";box.appendChild(n0);return}
+ list.forEach(function(a){
+  var d=document.createElement("div");d.className="row";
+  var left=document.createElement("div");left.style.cssText="display:flex;gap:10px;align-items:center;min-width:0";
+  var im=document.createElement("img");im.style.cssText="width:56px;height:56px;border-radius:8px;object-fit:cover;flex:none";
+  if(/^https:\/\//.test(String(a.cover_url)))im.src=a.cover_url;
+  var t=document.createElement("div");t.style.minWidth="0";
+  var b=document.createElement("b");b.textContent=a.title;
+  var m=document.createElement("div");m.className="mu";
+  m.textContent=[a.kind,a.artist,a.status,String(a.created_at).slice(0,10)].filter(Boolean).join(" \u00b7 ");
+  t.appendChild(b);t.appendChild(m);
+  if(a.info){var n=document.createElement("div");n.className="mu";n.textContent=String(a.info).slice(0,200);t.appendChild(n)}
+  if(a.link){var l=document.createElement("div");l.className="mu";l.textContent=String(a.link).slice(0,80);t.appendChild(l)}
+  left.appendChild(im);left.appendChild(t);
+  var ac=document.createElement("div");ac.style.cssText="display:flex;gap:6px;flex-wrap:wrap";
+  if(a.status==="pending"){
+   var ok=document.createElement("button");ok.textContent="Approve";ok.className="rs";
+   ok.onclick=async function(){
+    if(!confirm("Approve this "+(a.kind||"album")+"?"))return;
+    var x=await sb.from("az_albums").update({status:"approved"}).eq("id",a.id);
+    if(x.error){err(x.error.message);return}loadAlbums()};
+   ac.appendChild(ok);
+  }
+  var del=document.createElement("button");del.textContent=a.status==="pending"?"Reject":"Delete";del.className="rm";
+  del.onclick=async function(){
+   if(!confirm(del.textContent+" \""+a.title+"\"?"))return;
+   var x=await sb.from("az_albums").delete().eq("id",a.id);
+   if(x.error){err(x.error.message);return}
+   var nm=String(a.cover_url).split("/az-albums/")[1];
+   if(nm)await sb.storage.from("az-albums").remove([nm]);
+   loadAlbums()};
+  ac.appendChild(del);
+  d.appendChild(left);d.appendChild(ac);box.appendChild(d)});
+}
 $("in").onclick=async function(){
  err("");var a=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
  if(a.error){err(a.error.message);return}load()};
