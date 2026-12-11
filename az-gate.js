@@ -29,7 +29,7 @@
   var st = D.createElement("style");
   st.textContent =
     "#azg{position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;background:linear-gradient(165deg,#0b2a6b,#02081f);display:flex;align-items:center;justify-content:center;padding:18px;color:#fff;font:14px system-ui}" +
-    "#azg .b{width:100%;max-width:340px;text-align:center}#azg .p{display:flex;flex-direction:column;gap:12px}" +
+    "#azg .b{position:relative;width:100%;max-width:340px;text-align:center}#azg .p{display:flex;flex-direction:column;gap:12px}" +
     "#azg .t{font-weight:700;font-size:20px}#azg .m{min-height:18px;color:#ffd1e3}" +
     "#azg input,#azga input,#azga select{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid rgba(160,205,255,.3);background:rgba(2,8,31,.6);color:#fff;font-size:16px}" +
     "#azg input{text-align:center;letter-spacing:6px}#azg input.fi{text-align:left;letter-spacing:0}" +
@@ -59,11 +59,10 @@
     pin = el("input"); pin.type = "password"; pin.inputMode = "numeric"; pin.maxLength = 8; pin.placeholder = "PIN"; pin.autocomplete = "off";
     msgEl = el("div", "m"); go = el("button", "go", "Enter"); go.type = "button";
     rq = el("button", "lk", "No PIN? Request access"); rq.type = "button";
-    var sf = el("button", "lk", "Staff login"); sf.type = "button";
-    [pin, msgEl, go, rq, sf].forEach(function (x) { p1.appendChild(x); });
+    [pin, msgEl, go, rq].forEach(function (x) { p1.appendChild(x); });
 
     p2.appendChild(el("div", "t", "Request access"));
-    p2.appendChild(el("div", "", "The school admin will review your request."));
+    p2.appendChild(el("div", "", "Admin will review your request."));
     var nm = el("input", "fi"); nm.placeholder = "Your name"; nm.maxLength = 80;
     var em = el("input", "fi"); em.type = "email"; em.placeholder = "Your email"; em.maxLength = 120;
     var rm = el("div", "m"), snd = el("button", "go", "Send request"), bk = el("button", "lk", "Back");
@@ -73,7 +72,6 @@
 
     go.onclick = submit;
     pin.onkeydown = function (e) { if (e.key === "Enter") submit(); };
-    sf.onclick = function () { staffUntil = Date.now() + 180000; ov.style.display = "none"; };
     rq.onclick = function () { p1.style.display = "none"; p2.style.display = "flex"; };
     bk.onclick = function () { p2.style.display = "none"; p1.style.display = "flex"; };
     snd.onclick = function () {
