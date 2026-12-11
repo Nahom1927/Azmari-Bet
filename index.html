@@ -999,7 +999,7 @@ function setTheme(m){document.documentElement.setAttribute("data-theme",m);$("#t
 $("#lang").innerHTML=Object.keys(LN).map(k=>`<option value="${k}">${LN[k]}</option>`).join("");
 $("#lang").onchange=e=>{lang=e.target.value;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";store("lang",lang);render()};
 $("#th").onclick=()=>setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");$("#ac").onclick=()=>openAcct();acBtn();
-setTheme(load("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+setTheme(load("theme")||"dark");
 const sl=load("lang");if(sl&&LN[sl]){lang=sl;$("#lang").value=sl}document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
 function sky(id,n,c){const a=[];for(let i=0;i<n;i++)a.push((Math.random()*100).toFixed(1)+"vw "+(Math.random()*100).toFixed(1)+"vh 0 "+(Math.random()<.2?"#3cc8ff":c));$(id).style.boxShadow=a.join(",")}
 sky("#s1",70,"#fff");sky("#s2",25,"#9fe4ff");
