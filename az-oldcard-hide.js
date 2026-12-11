@@ -10,7 +10,7 @@
     for (i = 0; i < c.length; i++) {
       if (c[i].classList.contains("azb-cn")) continue;
       t = c[i].querySelector(".azb-tag");
-      if (t && /^\s*job\b/i.test(t.textContent)) { c[i].classList.add("azj-old"); hidden++; }
+      if (t && /job/i.test(t.textContent)/* azj-v2 */) { c[i].classList.add("azj-old"); hidden++; }
     }
   }
   function start() {
