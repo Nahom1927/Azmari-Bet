@@ -64,10 +64,10 @@
     '.azb-ss{position:relative;height:240px;overflow:hidden;background:#000;border-bottom:1px solid #27c4ff}' +
     '.azb-sl{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;overflow:hidden}.azb-sl.on{opacity:1}' +
     '.azb-sl img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center}' +
-    '.fx-kb img{animation:azbKb 6s linear forwards}.fx-zin img{animation:azbZin 6s ease-out forwards}.fx-zout img{animation:azbZout 6s ease-out forwards}' +
-    '.fx-pl img{animation:azbPl 6s linear forwards}.fx-pr img{animation:azbPr 6s linear forwards}.fx-pu img{animation:azbPu 6s linear forwards}.fx-rot img{animation:azbRot 6s ease-out forwards}' +
-    '.azb-sl.on.fx-sll{transition:none;animation:azbSL .9s ease-out}.azb-sl.on.fx-slr{transition:none;animation:azbSR .9s ease-out}' +
-    '.azb-sl.fx-sll img,.azb-sl.fx-slr img{animation:azbZin 6s linear forwards}.azb-sl.on.fx-fade{transition:opacity 1.6s}' +
+    '.fx-kb img{animation:azbKb 4.3s linear forwards}.fx-zin img{animation:azbZin 4.3s ease-out forwards}.fx-zout img{animation:azbZout 4.3s ease-out forwards}' +
+    '.fx-pl img{animation:azbPl 4.3s linear forwards}.fx-pr img{animation:azbPr 4.3s linear forwards}.fx-pu img{animation:azbPu 4.3s linear forwards}.fx-rot img{animation:azbRot 4.3s ease-out forwards}' +
+    '.azb-sl.on.fx-sll{transition:none;animation:azbSL .64s ease-out}.azb-sl.on.fx-slr{transition:none;animation:azbSR .64s ease-out}' +
+    '.azb-sl.fx-sll img,.azb-sl.fx-slr img{animation:azbZin 4.3s linear forwards}.azb-sl.on.fx-fade{transition:opacity 1.14s}' +
     '@keyframes azbKb{from{transform:scale(1.05) translate(-2%,-1%)}to{transform:scale(1.2) translate(2%,1%)}}' +
     '@keyframes azbZin{from{transform:scale(1)}to{transform:scale(1.2)}}@keyframes azbZout{from{transform:scale(1.22)}to{transform:scale(1)}}' +
     '@keyframes azbPl{from{transform:scale(1.15) translateX(4%)}to{transform:scale(1.15) translateX(-4%)}}@keyframes azbPr{from{transform:scale(1.15) translateX(-4%)}to{transform:scale(1.15) translateX(4%)}}' +
@@ -101,7 +101,7 @@
   }
   if (!window.__azbSS) {
     window.__azbSS = 1;
-    setInterval(azbTick, 4500);
+    setInterval(azbTick, 3200);
     document.addEventListener('pointerdown', function (e) { var s = e.target && e.target.closest && e.target.closest('.azb-ss'); if (s) s._p = Date.now() + 9000; }, true);
   }
   var AZB_TICK = '<svg class="azb-tick" viewBox="0 0 24 24" width="22" height="22" role="img" aria-label="Verified by admin"><circle cx="12" cy="12" r="11" fill="#27c4ff"/><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="#04101f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
