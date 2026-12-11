@@ -22,7 +22,7 @@
     '.azu-hero{position:relative;height:210px;border-radius:18px;overflow:hidden;border:2px solid #1d4ed8;box-shadow:0 0 0 3px #030712,0 0 0 4px #00e5ff,0 0 22px #00e5ff44;margin:12px 0;background:#030712}' +
     '.azu-sl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}.azu-sl.on{opacity:1}' +
     '.azu-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04)}' +
-    '.azu-sl.on .azu-bg{animation:azuk 9s ease-out forwards}' +
+    '.azu-sl.on .azu-bg{animation:azuk 6.4s ease-out forwards}' +
     '@keyframes azuk{to{transform:scale(1.18)}}' +
     '.azu-sh{position:absolute;inset:0;background:linear-gradient(0deg,#030712f2 0,#03071200 62%)}' +
     '.azu-cap{position:absolute;left:14px;right:14px;bottom:26px;color:#e8f6ff}' +
@@ -112,5 +112,5 @@
   }
   setTimeout(load, 700); setInterval(load, 120000);
   setInterval(function () { if (Math.floor(Date.now() / ROT) !== bucket) sched(); }, 30000);
-  setInterval(next, 6000);
+  setInterval(next, 4300);
 })();
