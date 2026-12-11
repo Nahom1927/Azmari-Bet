@@ -24,6 +24,13 @@
     "#azal-v img{max-width:100%;max-height:55vh;border-radius:14px}" +
     "#azal-v p{white-space:pre-wrap;text-align:left;margin:10px 0}" +
     "#azal-v a{display:inline-block;margin:6px;padding:9px 18px;border:1px solid #27c4ff;border-radius:10px;background:#0b2a6b;color:#fff;text-decoration:none}";
+  st.textContent += '/*azal-motion*/' +
+    '#azal .sq{transition:transform .18s ease,box-shadow .18s ease;-webkit-tap-highlight-color:transparent;will-change:transform}' +
+    '@media (hover:hover){#azal .sq:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 6px 16px rgba(39,196,255,.45)}}' +
+    '#azal .sq:active{transform:scale(.93);box-shadow:0 0 14px rgba(39,196,255,.8)}' +
+    '#azal button.plus{transition:transform .15s ease;-webkit-tap-highlight-color:transparent}' +
+    '#azal button.plus:active{transform:scale(.8)}' +
+    '@media (prefers-reduced-motion:reduce){#azal .sq,#azal button.plus{transition:none}}';
   D.head.appendChild(st);
 
   function el(tag, cls, text) {
