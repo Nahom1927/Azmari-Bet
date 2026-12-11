@@ -36,6 +36,7 @@
     '#azal .sq.pr{transform:scale(.9);box-shadow:0 0 18px rgba(39,196,255,.95);transition-duration:.05s}' +
     '#azal .x{padding:7px 13px}#azal button.ok{padding:9px 14px}' +
     '#azal button.plus:active{transform:scale(.75)}';
+  st.textContent += '/*azal-newtag*/#azal .nw{position:absolute;top:6px;left:6px;z-index:2;padding:2px 7px;border-radius:999px;background:linear-gradient(90deg,#00c6ff,#0a66ff);color:#fff;font:800 10px/1.2 system-ui;letter-spacing:.8px;box-shadow:0 0 8px rgba(0,198,255,.7);pointer-events:none}';
   D.head.appendChild(st);
 
   function el(tag, cls, text) {
@@ -77,6 +78,7 @@
       img.addEventListener("pointerdown", on);
       ["pointerup", "pointerleave", "pointercancel"].forEach(function (n) { img.addEventListener(n, off); });
       box.appendChild(img);
+      if (!pending && Date.now() - Date.parse(a.created_at) < 432e6) box.appendChild(el("div", "nw", "NEW"));
       box.appendChild(el("div", "t", a.title));
       box.appendChild(el("div", "a", [kindName(a), a.artist].filter(Boolean).join(" \u00b7 ")));
       if (pending) {
