@@ -8,7 +8,7 @@
     "#azal{margin:14px 0;padding:12px;border:1px solid #1d7dff;border-radius:14px;background:rgba(5,14,48,.85);color:#fff}" +
     "#azal .h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-weight:700;font-size:16px}" +
     "#azal button,#azal-f button{cursor:pointer;border:1px solid #27c4ff;border-radius:10px;background:#0b2a6b;color:#fff;padding:7px 12px;font:600 13px system-ui}" +
-    "#azal button.plus{position:relative;width:32px;height:32px;padding:0;border:0;background:none;box-shadow:none;font-size:0}#azal button.plus::before,#azal button.plus::after{content:'';position:absolute;left:50%;top:50%;background:#27c4ff;border-radius:2px;box-shadow:0 0 4px rgba(39,196,255,.6)}#azal button.plus::before{width:18px;height:3px;margin:-1.5px 0 0 -9px}#azal button.plus::after{width:3px;height:18px;margin:-9px 0 0 -1.5px}" +
+    "#azal button.plus{position:relative;width:26px;height:26px;padding:0;border:0;background:none;box-shadow:none;font-size:0}#azal button.plus::before,#azal button.plus::after{content:'';position:absolute;left:50%;top:50%;background:#27c4ff;border-radius:2px;box-shadow:0 0 3px rgba(39,196,255,.5)}#azal button.plus::before{width:12px;height:2px;margin:-1px 0 0 -6px}#azal button.plus::after{width:2px;height:12px;margin:-6px 0 0 -1px}" +
     "#azal button.ok{background:#0a66ff;margin-top:5px;padding:5px 10px}" +
     "#azal .row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}" +
     "#azal .al{flex:0 0 132px;position:relative;min-width:0}" +
