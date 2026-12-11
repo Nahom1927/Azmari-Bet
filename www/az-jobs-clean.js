@@ -50,23 +50,3 @@
   tick();
 })();
 
-/* azj-slide: freeze the photo slideshow on its first photo, only while the Jobs page is open */
-(function () {
-  "use strict";
-  var st = document.createElement("style");
-  st.textContent =
-    "html.azj-calm .azu-sl{opacity:0!important;transition:none!important}" +
-    "html.azj-calm .azu-sl.azj-first{opacity:1!important}" +
-    "html.azj-calm .azu-sl .azu-bg{animation:none!important}";
-  document.head.appendChild(st);
-  function pin() {
-    if (!document.documentElement.classList.contains("azj-calm")) return;
-    var all = document.querySelectorAll(".azu-sl"), i, p, seen = [];
-    for (i = 0; i < all.length; i++) {
-      p = all[i].parentElement;
-      if (seen.indexOf(p) < 0) { seen.push(p); all[i].classList.add("azj-first"); }
-      else all[i].classList.remove("azj-first");
-    }
-  }
-  setInterval(pin, 400);
-})();
