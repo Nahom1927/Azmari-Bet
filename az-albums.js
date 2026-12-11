@@ -31,6 +31,11 @@
     '#azal button.plus{transition:transform .15s ease;-webkit-tap-highlight-color:transparent}' +
     '#azal button.plus:active{transform:scale(.8)}' +
     '@media (prefers-reduced-motion:reduce){#azal .sq,#azal button.plus{transition:none}}';
+  st.textContent += '/*azal-sense*/' +
+    '#azal .al,#azal button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}' +
+    '#azal .sq.pr{transform:scale(.9);box-shadow:0 0 18px rgba(39,196,255,.95);transition-duration:.05s}' +
+    '#azal .x{padding:7px 13px}#azal button.ok{padding:9px 14px}' +
+    '#azal button.plus:active{transform:scale(.75)}';
   D.head.appendChild(st);
 
   function el(tag, cls, text) {
@@ -67,7 +72,10 @@
       var pending = a.status === "pending", mine = !!uid && a.user_id === uid;
       var box = el("div", "al");
       var img = el("img", "sq"); img.src = a.cover_url; img.alt = a.title; img.loading = "lazy";
-      img.onclick = function () { view(a); };
+      img.onclick = function () { if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} } view(a); };
+      var on = function () { img.classList.add("pr"); }, off = function () { img.classList.remove("pr"); };
+      img.addEventListener("pointerdown", on);
+      ["pointerup", "pointerleave", "pointercancel"].forEach(function (n) { img.addEventListener(n, off); });
       box.appendChild(img);
       box.appendChild(el("div", "t", a.title));
       box.appendChild(el("div", "a", [kindName(a), a.artist].filter(Boolean).join(" \u00b7 ")));
