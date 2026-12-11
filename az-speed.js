@@ -51,7 +51,7 @@
     var big = function (f) { return IMG.test(f.type) && f.size > 200 * 1024; };
     if (!list.some(big)) return;
     e.stopImmediatePropagation();
-    Promise.all(list.map(function (f) { return big(f) ? compress(f, 1280, 0.72) : f; }))
+    Promise.all(list.map(function (f) { return big(f) ? compress(f, 1920, 0.88) : f; }))
       .then(function (out) {
         try {
           var dt = new DataTransfer();

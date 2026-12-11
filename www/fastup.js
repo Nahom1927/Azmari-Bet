@@ -1,6 +1,6 @@
 /* FASTUP: shrink photos before upload + lazy-load images */
 (function () { try {
-var MAX = 1600, Q = 0.82, MIN = 250 * 1024;
+var MAX = 1920, Q = 0.88, MIN = 250 * 1024;
 function comp(file) {
   return new Promise(function (res) {
     if (!/^image\//i.test(file.type) || file.size < MIN) return res(file);
