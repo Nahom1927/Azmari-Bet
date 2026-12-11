@@ -57,7 +57,7 @@
     var rec = load()[id]; if (!rec) { say('This post can only be edited from the phone that posted it'); return; }
     var d = rows[id] || {};
     var m = document.createElement('div'); m.className = 'sheet';
-    var S = 'width:100%;box-sizing:border-box;margin:4px 0 10px;padding:10px;border-radius:10px;border:1px solid #1b3f86;background:#0b1426;color:#e8f0ff;font:15px system-ui';
+    var S = 'width:100%;box-sizing:border-box;margin:4px 0 10px;padding:10px;border-radius:10px;border:1px solid rgba(160,205,255,.15);background:#0b1426;color:#e8f0ff;font:15px system-ui';
     m.innerHTML = '<div role="dialog" aria-label="Edit job"><h3>Edit job offer</h3>'
       + '<label>Job title</label><input id="pe1" maxlength="80" style="' + S + '" value="' + esc2(d.title) + '">'
       + '<label>Place</label><input id="pe2" maxlength="80" style="' + S + '" value="' + esc2(d.loc) + '">'

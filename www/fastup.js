@@ -23,7 +23,7 @@ function comp(file) {
 }
 function note(msg) {
   var t = document.createElement('div'); t.textContent = msg;
-  t.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0d2230;color:#e8f6fb;border:1px solid #00d5ff;padding:8px 14px;border-radius:14px;z-index:100001;font:13px system-ui,sans-serif';
+  t.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0d2230;color:#e8f6fb;border:1px solid rgba(160,205,255,.15);padding:8px 14px;border-radius:14px;z-index:100001;font:13px system-ui,sans-serif';
   document.body.appendChild(t); return t;
 }
 document.addEventListener('change', function (e) {

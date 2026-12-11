@@ -46,7 +46,7 @@
     '.azb-orn{color:#00e5ff}.azb-tag{color:#00e5ff;border-color:#00e5ff}.azb-price{color:#ffd21f}' +
     '.azb-chip{border-color:#00e5ff}' +
     '.azb-chip.on,.azb-btn,.azb-mem i{background:linear-gradient(135deg,#ffd21f,#00e5ff);color:#04101f}' +
-    '.azb-btn.azb-ghost{background:transparent;color:inherit;border:1px solid #00e5ff}' +
+    '.azb-btn.azb-ghost{background:transparent;color:inherit;border:1px solid rgba(160,205,255,.15)}' +
     '.azb-mem{background:#00e5ff18}.azb-row{border-top-color:#00e5ff55}' +
     '.azb-md{background:linear-gradient(160deg,#07122b,#030712);color:#e8f6ff;border-color:#ffd21f;box-shadow:0 0 18px #00e5ff55}' +
     '.azb-md input,.azb-md select,.azb-md textarea{border-color:#00e5ff;background:#030712;color:#e8f6ff}';
@@ -56,7 +56,7 @@
   var AZB_FXS = ['zin', 'pl', 'sll', 'zout', 'fade', 'pr', 'rot', 'slr', 'pu', 'kb'], AZB_FXI = 0;
   var st3 = document.createElement('style');
   st3.textContent =
-    '.azb-neon{border:2px solid #27c4ff;box-shadow:0 0 0 3px #030712,0 0 0 4px #27c4ff,0 0 24px #27c4ff,inset 0 0 18px #27c4ff33;animation:azbGlow 3.2s ease-in-out infinite}' +
+    '.azb-neon{border:1px solid rgba(160,205,255,.15);box-shadow:0 0 0 3px #030712,0 0 0 4px #27c4ff,0 0 24px #27c4ff,inset 0 0 18px #27c4ff33;animation:azbGlow 3.2s ease-in-out infinite}' +
     '@keyframes azbGlow{0%,100%{box-shadow:0 0 0 3px #030712,0 0 0 4px #27c4ff,0 0 14px #27c4ff99,inset 0 0 12px #27c4ff22}50%{box-shadow:0 0 0 3px #030712,0 0 0 4px #5fd8ff,0 0 30px #27c4ff,inset 0 0 22px #27c4ff44}}' +
     '.azb-neon .azb-name{color:#fff;text-shadow:0 0 10px #27c4ff,0 0 22px #27c4ff88;display:flex;align-items:center;gap:8px}' +
     '.azb-tick{flex:none;filter:drop-shadow(0 0 6px #27c4ff)}' +
@@ -77,10 +77,10 @@
     '.azb-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:3}' +
     '.azb-dots i{width:7px;height:7px;border-radius:50%;background:#ffffff66}.azb-dots i.on{background:#27c4ff;box-shadow:0 0 8px #27c4ff}' +
     '.azb-info{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:10px 0}' +
-    '.azb-it{background:#27c4ff14;border:1px solid #27c4ff44;border-radius:10px;padding:6px 10px;font-size:13px;word-break:break-word}' +
+    '.azb-it{background:#27c4ff14;border:1px solid rgba(160,205,255,.15)44;border-radius:10px;padding:6px 10px;font-size:13px;word-break:break-word}' +
     '.azb-it b{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#27c4ff;margin-bottom:2px}' +
     '.azb-h{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#27c4ff;margin:12px 0 4px}' +
-    '.azb-vid{width:100%;border-radius:12px;border:1px solid #27c4ff;margin:10px 0;max-height:320px;background:#000}' +
+    '.azb-vid{width:100%;border-radius:12px;border:1px solid rgba(160,205,255,.15);margin:10px 0;max-height:320px;background:#000}' +
     '.azb-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.azb-acts a.azb-btn{text-decoration:none;display:inline-block;color:inherit}';
   document.head.appendChild(st3);
   function azbTick() {
@@ -123,24 +123,24 @@
   }
   var st4 = document.createElement('style');
   st4.textContent = `
-.azb-card.azb-neon{border:1px solid #27c4ff;box-shadow:0 0 14px #27c4ff88;animation:azbGlow2 3.2s ease-in-out infinite}
+.azb-card.azb-neon{border:1px solid rgba(160,205,255,.15);box-shadow:0 0 14px #27c4ff88;animation:azbGlow2 3.2s ease-in-out infinite}
 @keyframes azbGlow2{0%,100%{box-shadow:0 0 10px #27c4ff66}50%{box-shadow:0 0 26px #27c4ff}}
 .azb-card .azb-strip{display:none}
 .azb-ss{border-bottom:0}
 .azb-it{border:0;background:#27c4ff12}
-.azb-md{border:1px solid #27c4ff;box-shadow:0 0 18px #27c4ff66}
-.azb-md input,.azb-md textarea{border:1px solid #27c4ff44;border-radius:8px}
-.azb-md input:focus,.azb-md textarea:focus,.azb-md select:focus{outline:0;border-color:#27c4ff;box-shadow:0 0 8px #27c4ff88}
+.azb-md{border:1px solid rgba(160,205,255,.15);box-shadow:0 0 18px #27c4ff66}
+.azb-md input,.azb-md textarea{border:1px solid rgba(160,205,255,.15)44;border-radius:8px}
+.azb-md input:focus,.azb-md textarea:focus,.azb-md select:focus{outline:0;border-color:rgba(160,205,255,.15);box-shadow:0 0 8px #27c4ff88}
 .azb-md input[type=checkbox]{width:auto}
-.azb-md select{-webkit-appearance:none;appearance:none;width:auto;min-width:150px;max-width:100%;height:34px;padding:0 30px 0 10px;font-size:13px;font-weight:600;border:1px solid #27c4ff66;border-radius:8px;cursor:pointer;background:#030712 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2327c4ff' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center}
+.azb-md select{-webkit-appearance:none;appearance:none;width:auto;min-width:150px;max-width:100%;height:34px;padding:0 30px 0 10px;font-size:13px;font-weight:600;border:1px solid rgba(160,205,255,.15)66;border-radius:8px;cursor:pointer;background:#030712 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2327c4ff' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center}
 .azb-md option{background:#030712;color:#e8f6ff}
-.azb-chip{border-color:#27c4ff66;padding:5px 12px;font-size:13px}
+.azb-chip{border-color:rgba(160,205,255,.15)66;padding:5px 12px;font-size:13px}
 `;
   document.head.appendChild(st4);
   var st5 = document.createElement('style');
   st5.textContent = `
-select.azu-sel{-webkit-appearance:none!important;appearance:none!important;height:32px!important;min-height:0!important;width:auto!important;min-width:130px;max-width:100%;padding:0 28px 0 12px!important;font-size:13px!important;font-weight:600!important;line-height:32px;color:#e8f6ff!important;border:1px solid #27c4ff66!important;border-radius:999px!important;cursor:pointer;background:#030712 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2327c4ff' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center!important;box-shadow:0 0 8px #27c4ff33!important}
-select.azu-sel:focus{outline:0;border-color:#27c4ff!important;box-shadow:0 0 10px #27c4ff99!important}
+select.azu-sel{-webkit-appearance:none!important;appearance:none!important;height:32px!important;min-height:0!important;width:auto!important;min-width:130px;max-width:100%;padding:0 28px 0 12px!important;font-size:13px!important;font-weight:600!important;line-height:32px;color:#e8f6ff!important;border:1px solid rgba(160,205,255,.15)66!important;border-radius:999px!important;cursor:pointer;background:#030712 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2327c4ff' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center!important;box-shadow:0 0 8px #27c4ff33!important}
+select.azu-sel:focus{outline:0;border-color:rgba(160,205,255,.15)!important;box-shadow:0 0 10px #27c4ff99!important}
 select.azu-sel option{background:#030712;color:#e8f6ff}
 `;
   document.head.appendChild(st5);
@@ -331,7 +331,7 @@ select.azu-sel option{background:#030712;color:#e8f6ff}
       var st = o._ph[n], src = srcs[n], chips = '', key;
       for (key in AZB_FX) chips += '<button type="button" data-fx="' + key + '" class="azb-btn azb-ghost" style="padding:4px 10px;font-size:12px;white-space:nowrap">' + AZB_FX[key].n + '</button>';
       box.innerHTML = '<div class="azb-sub">Photo ' + (n + 1) + ' of ' + srcs.length + ' · drag to move, slider to zoom</div>' +
-        '<canvas id="azb-cv" style="width:100%;border-radius:10px;border:1px solid #27c4ff;box-shadow:0 0 12px #27c4ff88;touch-action:none;cursor:grab"></canvas>' +
+        '<canvas id="azb-cv" style="width:100%;border-radius:10px;border:1px solid rgba(160,205,255,.15);box-shadow:0 0 12px #27c4ff88;touch-action:none;cursor:grab"></canvas>' +
         '<input id="azb-z" type="range" min="1" max="3" step="0.01" value="' + st.z + '" style="width:100%">' +
         '<div style="display:flex;gap:6px;overflow-x:auto;padding:4px 0">' + chips + '</div>' +
         '<div style="display:flex;gap:8px"><button type="button" class="azb-btn azb-ghost" id="azb-pv">‹ Prev</button><button type="button" class="azb-btn azb-ghost" id="azb-nx">Next ›</button></div>';

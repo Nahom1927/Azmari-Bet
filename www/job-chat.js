@@ -2,8 +2,8 @@
   if (window.__jobchat) return; window.__jobchat = 1;
   var C = null, box = null, timer = null, fab = null, S = {}, kinds = {};
   try { kinds = JSON.parse(localStorage.getItem('jc_kinds') || '{}') || {}; } catch (x) { kinds = {}; }
-  var BTN = 'padding:9px 12px;border-radius:10px;border:1px solid #1c2b57;background:#0d1530;color:#e6efff;font:inherit;cursor:pointer';
-  var INP = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid #1c2b57;background:#0d1530;color:#e6efff;font:inherit;margin:4px 0 10px';
+  var BTN = 'padding:9px 12px;border-radius:10px;border:1px solid rgba(160,205,255,.15);background:#0d1530;color:#e6efff;font:inherit;cursor:pointer';
+  var INP = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(160,205,255,.15);background:#0d1530;color:#e6efff;font:inherit;margin:4px 0 10px';
   function el(t, s, x) { var n = document.createElement(t); if (s) n.style.cssText = s; if (x != null) n.textContent = x; return n; }
   function toast(m) { try { if (typeof window.toast === 'function') return window.toast(m); } catch (x) {} alert(m); }
   function client() {
@@ -40,7 +40,7 @@
 
   function applyForm(p, onSend) {
     var ov = el('div', 'position:absolute;inset:0;z-index:3;background:rgba(3,8,20,.92);display:flex;align-items:center;justify-content:center;padding:16px');
-    var c = el('div', 'width:100%;max-width:420px;background:#0d1530;border:1px solid #1c2b57;border-radius:14px;padding:14px');
+    var c = el('div', 'width:100%;max-width:420px;background:#0d1530;border:1px solid rgba(160,205,255,.15);border-radius:14px;padding:14px');
     c.appendChild(el('div', 'font-weight:600;margin-bottom:8px', 'Job application'));
     var f = {};
     [['skill', 'Your main skill', 'Singer, drummer, keyboard', 40], ['exp', 'Years of experience', '5', 3], ['pay', 'Expected pay (birr)', '1500', 8]].forEach(function (z) {
@@ -70,7 +70,7 @@
     S = { tid: o.tid || null, post: o.post || null, title: o.title || 'Job chat', kind: o.kind || '', role: o.role || 'client', blocked: false, mine: false, applied: false, phone: '' };
     close();
     var myBox = box = el('div', 'position:fixed;inset:0;z-index:99999;background:rgba(3,8,20,.86);display:flex;align-items:flex-end;justify-content:center');
-    var p = el('div', 'position:relative;width:100%;max-width:520px;height:92%;background:#060b1a;color:#e6efff;border:1px solid #1c2b57;border-radius:18px 18px 0 0;display:flex;flex-direction:column;font:15px system-ui,sans-serif');
+    var p = el('div', 'position:relative;width:100%;max-width:520px;height:92%;background:#060b1a;color:#e6efff;border:1px solid rgba(160,205,255,.15);border-radius:18px 18px 0 0;display:flex;flex-direction:column;font:15px system-ui,sans-serif');
     var hd = el('div', 'display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #1c2b57');
     var back = el('button', BTN, '←'); back.onclick = close;
     var tt = el('div', 'flex:1;min-width:0');
@@ -85,7 +85,7 @@
 
     var draft = '', lastSig = '', lastMsig = null;
     function bubble(m) {
-      var b = el('div', 'max-width:84%;padding:8px 11px;border-radius:14px;' + (m.mine ? 'align-self:flex-end;background:#0a66ff' : 'align-self:flex-start;background:#0d1530;border:1px solid #1c2b57'));
+      var b = el('div', 'max-width:84%;padding:8px 11px;border-radius:14px;' + (m.mine ? 'align-self:flex-end;background:#0a66ff' : 'align-self:flex-start;background:#0d1530;border:1px solid rgba(160,205,255,.15)'));
       if (m.kind === 'apply') b.appendChild(el('div', 'font-size:12px;opacity:.85;margin-bottom:4px', '📝 Job application'));
       b.appendChild(el('div', 'white-space:pre-wrap;word-break:break-word', m.body));
       b.appendChild(el('div', 'font-size:11px;opacity:.7;text-align:right;margin-top:3px', clock(m.at) + (m.mine ? (m.seen ? ' ✓✓' : ' ✓') : '')));
@@ -147,7 +147,7 @@
     }
     menu.onclick = function () {
       var old = p.querySelector('[data-jc-menu]'); if (old) { old.remove(); return; }
-      var m = el('div', 'position:absolute;right:12px;top:56px;z-index:2;background:#0d1530;border:1px solid #1c2b57;border-radius:12px;padding:6px;min-width:170px');
+      var m = el('div', 'position:absolute;right:12px;top:56px;z-index:2;background:#0d1530;border:1px solid rgba(160,205,255,.15);border-radius:12px;padding:6px;min-width:170px');
       m.setAttribute('data-jc-menu', '1');
       function item(txt, fn) { var b = el('button', BTN + ';display:block;width:100%;text-align:left;border:0;margin:0', txt); b.onclick = function () { m.remove(); fn(); }; m.appendChild(b); }
       if (S.blocked && S.mine) item('Unblock', function () { doBlock(false); });
@@ -162,7 +162,7 @@
     close();
     var r = await rpc('job_inbox');
     box = el('div', 'position:fixed;inset:0;z-index:99999;background:rgba(3,8,20,.86);display:flex;align-items:flex-end;justify-content:center');
-    var p = el('div', 'width:100%;max-width:520px;height:80%;background:#060b1a;color:#e6efff;border:1px solid #1c2b57;border-radius:18px 18px 0 0;display:flex;flex-direction:column;font:15px system-ui,sans-serif');
+    var p = el('div', 'width:100%;max-width:520px;height:80%;background:#060b1a;color:#e6efff;border:1px solid rgba(160,205,255,.15);border-radius:18px 18px 0 0;display:flex;flex-direction:column;font:15px system-ui,sans-serif');
     var hd = el('div', 'display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #1c2b57');
     var x = el('button', BTN, '←'); x.onclick = close; hd.appendChild(x); hd.appendChild(el('div', 'font-weight:600', 'Job chats'));
     var list = el('div', 'flex:1;overflow-y:auto;padding:10px 14px');
@@ -171,7 +171,7 @@
     if (r.error) { list.appendChild(el('div', 'color:#ff6b6b;padding:12px', r.error.message)); return; }
     if (!r.data || !r.data.length) { list.appendChild(el('div', 'color:#8fa3d1;padding:20px;text-align:center', 'No chats yet.')); return; }
     r.data.forEach(function (t) {
-      var row = el('div', 'border:1px solid #1c2b57;background:#0d1530;border-radius:12px;padding:10px 12px;margin:8px 0;cursor:pointer');
+      var row = el('div', 'border:1px solid rgba(160,205,255,.15);background:#0d1530;border-radius:12px;padding:10px 12px;margin:8px 0;cursor:pointer');
       var top = el('div', 'display:flex;justify-content:space-between;gap:8px');
       top.appendChild(el('b', 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap', t.title || 'Job'));
       if (t.unread > 0) top.appendChild(el('span', 'background:#0a66ff;border-radius:999px;padding:0 8px;font-size:12px', String(t.unread)));
@@ -206,7 +206,7 @@
       var c = cards[i], id = c.getAttribute('data-jc-post'), k = c.getAttribute('data-jc-kind');
       if (id && kinds[id] !== k) { kinds[id] = k; changed = true; }
       if (c.querySelector('[data-jc-chat]')) continue;
-      var b = el('button', 'display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1;padding:10px;border-radius:12px;border:1px solid #1b3f86;background:#10284d;color:#8fd3ff;font:inherit;cursor:pointer');
+      var b = el('button', 'display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1;padding:10px;border-radius:12px;border:1px solid rgba(160,205,255,.15);background:#10284d;color:#8fd3ff;font:inherit;cursor:pointer');
       b.type = 'button'; b.setAttribute('data-jc-chat', '1'); b.innerHTML = '<i class="ti ti-messages"></i>Chat';
       (c.querySelector('.azb-acts') || c).appendChild(b);
     }
