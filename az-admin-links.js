@@ -42,9 +42,12 @@
   function place() {
     if (!ok || !isMore()) { if (box && box.parentNode) box.parentNode.removeChild(box); return; }
     if (!box) box = build();
-    var bar = D.querySelector('.azn-bar[data-mode="more"]'), h = bar && bar.parentElement, main = D.querySelector("main");
-    if (h && h.parentNode) { if (box.previousElementSibling !== h) h.parentNode.insertBefore(box, h.nextSibling); }
-    else if (main) { if (main.firstChild !== box) main.insertBefore(box, main.firstChild); }
+    /* azadm-top */
+    var main = D.querySelector("main"), top = D.querySelector('.azn-bar[data-mode="more"]');
+    if (!main) return;
+    while (top && top.parentElement && top.parentElement !== main) top = top.parentElement;
+    if (top && top.parentElement === main) { if (box.parentNode !== main || box.previousElementSibling !== top) main.insertBefore(box, top.nextSibling); }
+    else if (main.firstChild !== box) main.insertBefore(box, main.firstChild);
   }
   function check() {
     client.auth.getUser().then(function (r) {
