@@ -13,5 +13,8 @@
     "html .azb-md input,html .azb-md select,html .azb-md textarea{border:1px solid " + L + "!important}" +
     "html .azb-row{border-top-color:rgba(255,230,160,.12)!important}" +
     "html .azb-chip,html .azb-btn.azb-ghost{border-color:" + L + "!important}";
+  st.textContent += '/*azg-glow*/' +
+    'html .azb-card.azb-gold{box-shadow:0 0 14px rgba(212,160,23,.7),0 0 34px rgba(212,160,23,.4),0 0 60px rgba(212,160,23,.2),inset 0 1px 0 rgba(255,235,170,.25)!important}' +
+    'html #azb-gold{box-shadow:0 0 14px rgba(212,160,23,.6),0 0 34px rgba(212,160,23,.3),inset 0 1px 0 rgba(255,235,170,.2)!important}';
   document.head.appendChild(st);
 })();
