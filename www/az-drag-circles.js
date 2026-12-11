@@ -69,3 +69,12 @@
     for (i = 0; i < a.length; i++) { var m = /translate/.test(a[i].style.cssText) ? a[i].style.translate.split(" ") : [0, 0]; clamp(a[i], parseFloat(m[0]) || 0, parseFloat(m[1]) || 0); }
   });
 })();
+
+/* azdrag-soft: slightly transparent floating circles */
+(function () {
+  var st = document.createElement("style");
+  st.textContent =
+    "html [data-azdrag]{opacity:.7!important;transition:opacity .15s ease}" +
+    "html [data-azdrag]:active{opacity:1!important}";
+  document.head.appendChild(st);
+})();
