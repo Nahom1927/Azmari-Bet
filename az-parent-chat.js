@@ -68,7 +68,7 @@
     };
     draw();
   }
-  function parentView() {
+  function parentList(uid) {
     var b = modal();
     b.appendChild(el("b", "", "School messages"));
     msgs.forEach(function (m) {
@@ -76,8 +76,82 @@
       s.appendChild(el("span", "", (m.student ? m.student + " \u00b7 " : "") + when(m.created_at)));
       box.appendChild(s); box.appendChild(el("div", "", m.body)); b.appendChild(box);
     });
+    if (uid) { var pb = el("button", "", getLS(pinKey(uid)) ? "Change or remove PIN" : "Lock with a PIN"); pb.type = "button"; pb.onclick = function () { b.parentNode.remove(); pinSetup(uid); }; b.appendChild(pb); }
     b.appendChild(closeBtn(b));
     if (unread()) client.rpc("az_parent_mark_read").then(function () { load(); });
+  }
+
+  /* azpc-pin: PIN lock for the parent's School messages (stored on this device only) */
+  function pinKey(u) { return "az_pc_pin_" + u; }
+  function failKey(u) { return "az_pc_fail_" + u; }
+  function getLS(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function setLS(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function fails(u) { try { return JSON.parse(getLS(failKey(u)) || "{}") || {}; } catch (e) { return {}; } }
+  function sha(u, pin) {
+    var d = new TextEncoder().encode("azpc:" + u + ":" + pin);
+    return crypto.subtle.digest("SHA-256", d).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+    });
+  }
+  function numInput(ph) {
+    var i = el("input"); i.type = "password"; i.inputMode = "numeric"; i.pattern = "[0-9]*";
+    i.maxLength = 6; i.placeholder = ph; i.autocomplete = "off"; return i;
+  }
+  function parentView() {
+    if (!window.crypto || !crypto.subtle) { parentList(null); return; }
+    client.auth.getUser().then(function (r) {
+      var u = r && r.data && r.data.user;
+      if (!u) return;
+      if (getLS(pinKey(u.id))) askPin(u.id); else parentList(u.id);
+    });
+  }
+  function askPin(uid) {
+    var b = modal();
+    b.appendChild(el("b", "", "Enter your PIN"));
+    var pin = numInput("PIN"), msg = el("div"), go = el("button", "", "Unlock"), fg = el("button", "", "Forgot PIN");
+    go.type = "button"; fg.type = "button";
+    b.appendChild(pin); b.appendChild(msg); b.appendChild(go); b.appendChild(fg); b.appendChild(closeBtn(b));
+    go.onclick = function () {
+      var f = fails(uid);
+      if (f.t && Date.now() < f.t) { msg.textContent = "Too many tries. Wait " + Math.ceil((f.t - Date.now()) / 60000) + " min."; return; }
+      sha(uid, pin.value).then(function (h) {
+        if (h === getLS(pinKey(uid))) { setLS(failKey(uid), null); b.parentNode.remove(); parentList(uid); return; }
+        var n = (f.n || 0) + 1, o = { n: n };
+        if (n >= 5) { o = { n: 0, t: Date.now() + 300000 }; msg.textContent = "Too many tries. Wait 5 minutes."; }
+        else msg.textContent = "Wrong PIN. " + (5 - n) + " tries left.";
+        setLS(failKey(uid), JSON.stringify(o)); pin.value = "";
+      });
+    };
+    fg.onclick = function () {
+      if (!window.confirm("To reset the PIN you must log out and log in again. Log out now?")) return;
+      setLS(pinKey(uid), null); setLS(failKey(uid), null);
+      b.parentNode.remove(); client.auth.signOut();
+    };
+  }
+  function pinSetup(uid) {
+    var b = modal(), has = !!getLS(pinKey(uid));
+    b.appendChild(el("b", "", has ? "Change or remove PIN" : "Lock with a PIN"));
+    var cur = has ? numInput("Current PIN") : null;
+    var nw = numInput(has ? "New PIN (empty = remove)" : "New PIN, 4 to 6 digits");
+    var msg = el("div"), save = el("button", "", "Save"), back = el("button", "", "Back");
+    save.type = "button"; back.type = "button";
+    if (cur) b.appendChild(cur);
+    b.appendChild(nw); b.appendChild(msg); b.appendChild(save); b.appendChild(back);
+    back.onclick = function () { b.parentNode.remove(); parentList(uid); };
+    save.onclick = function () {
+      var v = nw.value.trim();
+      if (v && !/^\d{4,6}$/.test(v)) { msg.textContent = "Use 4 to 6 digits."; return; }
+      if (!has && !v) { msg.textContent = "Write a PIN."; return; }
+      function apply() {
+        if (!v) { setLS(pinKey(uid), null); b.parentNode.remove(); parentList(uid); return; }
+        sha(uid, v).then(function (h) { setLS(pinKey(uid), h); setLS(failKey(uid), null); b.parentNode.remove(); parentList(uid); });
+      }
+      if (!has) { apply(); return; }
+      sha(uid, cur.value).then(function (h) {
+        if (h !== getLS(pinKey(uid))) { msg.textContent = "Current PIN is wrong."; return; }
+        apply();
+      });
+    };
   }
 
   function findCard() {
