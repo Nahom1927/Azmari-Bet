@@ -4,12 +4,12 @@
   var D = document, client = null, btn = null, panel = null, tab = "pending";
   var st = D.createElement("style");
   st.textContent =
-    "#azmo-b{position:fixed;right:12px;bottom:90px;z-index:99990;padding:11px 15px;border-radius:24px;border:1px solid #27c4ff;background:#0a3fb0;color:#fff;font:700 13px system-ui;box-shadow:0 0 16px rgba(39,196,255,.7);cursor:pointer}" +
+    "#azmo-b{position:fixed;right:12px;bottom:90px;z-index:99990;padding:11px 15px;border-radius:24px;border:1px solid rgba(160,205,255,.15);background:#0a3fb0;color:#fff;font:700 13px system-ui;box-shadow:0 0 16px rgba(39,196,255,.7);cursor:pointer}" +
     "#azmo{position:fixed;left:0;right:0;top:0;bottom:0;z-index:99999;overflow:auto;-webkit-overflow-scrolling:touch;background:#060b1a;color:#e6efff;padding:14px;font:14px system-ui}" +
     "#azmo .in{max-width:560px;margin:0 auto}" +
-    "#azmo button{font:600 13px system-ui;padding:9px 14px;margin:6px 6px 0 0;border-radius:10px;border:1px solid #27c4ff;background:#0d1530;color:#fff;cursor:pointer}" +
+    "#azmo button{font:600 13px system-ui;padding:9px 14px;margin:6px 6px 0 0;border-radius:10px;border:1px solid rgba(160,205,255,.15);background:#0d1530;color:#fff;cursor:pointer}" +
     "#azmo button.on,#azmo button.ok{background:#0a66ff}#azmo button.no{background:#a8322a;border-color:#a8322a}" +
-    "#azmo .c{border:1px solid #1c2b57;background:#0d1530;border-radius:12px;padding:12px;margin:10px 0;word-break:break-word}" +
+    "#azmo .c{border:1px solid rgba(160,205,255,.15);background:#0d1530;border-radius:12px;padding:12px;margin:10px 0;word-break:break-word}" +
     "#azmo .c img{max-width:100%;max-height:220px;border-radius:10px;margin:6px 6px 0 0}" +
     "#azmo .m{color:#9fb3e0;font-size:13px;margin-top:4px;white-space:pre-wrap}";
   D.head.appendChild(st);
