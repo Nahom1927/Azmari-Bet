@@ -667,7 +667,7 @@ async function azBandAdmin(box) {
   w.append(h('h3', {}, 'Band pages to approve (' + r.data.length + ')'));
   if (!r.data.length) { w.append(h('p', {}, 'None waiting')); return; }
   r.data.forEach(a => {
-    const row = h('div'); row.style.cssText = 'border:1px solid #00e5ff;border-radius:12px;padding:10px;margin:8px 0';
+    const row = h('div'); row.style.cssText = 'border:1px solid rgba(160,205,255,.15);border-radius:12px;padding:10px;margin:8px 0';
     row.append(h('p', {}, a.name + ' (' + a.kind + ')' + (a.city ? ' \u00B7 ' + a.city : '')));
     row.append(h('p', {}, 'Leader: ' + (a.leader_name || '') + ' \u00B7 ' + (a.leader_phone || '')));
     const pr = h('p', {}, 'Payment ID: ' + (a.payment_ref || 'NONE - do not approve')); pr.style.fontWeight = '800'; row.append(pr);

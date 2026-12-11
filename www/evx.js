@@ -838,9 +838,9 @@
 
   var POPN = -1, st9 = D.createElement('style'); st9.id = 'evx-neon'; st9.textContent = [
 '.evx-ov.evx-ov.evx-ov.evx-ov{--bg:#06101d;--bg2:#0a1c33;--tx:#e8f6ff;--mu:#7fa8c4;--ln:#123a63;--bub:#0e2742;--ac:#19e3ff;--rd:#ff4d6d;--ok:#19e3a0;--wa:#f5b942}',
-'.evx-fab{background:#071a2e!important;border:2px solid #00d5ff!important;color:#7fe9ff!important;box-shadow:0 0 16px rgba(0,213,255,.55)!important}',
+'.evx-fab{background:#071a2e!important;border:1px solid rgba(160,205,255,.15)!important;color:#7fe9ff!important;box-shadow:0 0 16px rgba(0,213,255,.55)!important}',
 '.evx-badge{background:#00d5ff!important;color:#00121a!important;border-color:#071a2e!important}',
-'.evx-pop{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(92vw,420px);z-index:100002;display:block;padding:12px 16px;background:#071a2e;color:#e8f6ff;border:1.5px solid #00d5ff;border-radius:16px;box-shadow:0 0 18px rgba(0,213,255,.5);text-align:left;cursor:pointer;font:600 14px system-ui,sans-serif}'
+'.evx-pop{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(92vw,420px);z-index:100002;display:block;padding:12px 16px;background:#071a2e;color:#e8f6ff;border:1px solid rgba(160,205,255,.15);border-radius:16px;box-shadow:0 0 18px rgba(0,213,255,.5);text-align:left;cursor:pointer;font:600 14px system-ui,sans-serif}'
 ].join(''); D.head.appendChild(st9);
 function evxPop(n) {
   if (POPN >= 0 && n > POPN && !isOpen()) {

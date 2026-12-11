@@ -16,10 +16,10 @@
   var st = document.createElement('style');
   st.textContent =
     'html.azu-on .azb-chip{display:none!important}' +
-    '.azu-sel{width:100%;max-width:340px;box-sizing:border-box;margin:8px 0;padding:9px 34px 9px 12px;border-radius:12px;border:1px solid #00e5ff;background:#030712;color:#e8f6ff;font-size:14px;font-weight:700;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#1d4ed8 50%),linear-gradient(135deg,#1d4ed8 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;box-shadow:0 0 12px #00e5ff33}' +
+    '.azu-sel{width:100%;max-width:340px;box-sizing:border-box;margin:8px 0;padding:9px 34px 9px 12px;border-radius:12px;border:1px solid rgba(160,205,255,.15);background:#030712;color:#e8f6ff;font-size:14px;font-weight:700;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#1d4ed8 50%),linear-gradient(135deg,#1d4ed8 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;box-shadow:0 0 12px #00e5ff33}' +
     '.azu-bar{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center}' +
     '.azu-sm{padding:5px 12px!important;font-size:12px!important;line-height:1.3!important;border-radius:10px!important;letter-spacing:.3px;font-weight:700!important;margin:0!important;box-shadow:0 1px 6px #00e5ff33}' +
-    '.azu-hero{position:relative;height:210px;border-radius:18px;overflow:hidden;border:2px solid #1d4ed8;box-shadow:0 0 0 3px #030712,0 0 0 4px #00e5ff,0 0 22px #00e5ff44;margin:12px 0;background:#030712}' +
+    '.azu-hero{position:relative;height:210px;border-radius:18px;overflow:hidden;border:1px solid rgba(160,205,255,.15);box-shadow:0 0 0 3px #030712,0 0 0 4px #00e5ff,0 0 22px #00e5ff44;margin:12px 0;background:#030712}' +
     '.azu-sl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}.azu-sl.on{opacity:1}' +
     '.azu-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04)}' +
     '.azu-sl.on .azu-bg{animation:azuk 6.4s ease-out forwards}' +
