@@ -55,7 +55,7 @@
     var b = el("div", "b");
     p1 = el("div", "p"); p2 = el("div", "p"); p2.style.display = "none";
     p1.appendChild(el("div", "t", "\uD83D\uDD10 Tester access"));
-    p1.appendChild(el("div", "", "Enter the PIN you received from the school."));
+    p1.appendChild(el("div", "", "Enter the PIN you received from the Admin."));
     pin = el("input"); pin.type = "password"; pin.inputMode = "numeric"; pin.maxLength = 8; pin.placeholder = "PIN"; pin.autocomplete = "off";
     msgEl = el("div", "m"); go = el("button", "go", "Enter"); go.type = "button";
     rq = el("button", "lk", "No PIN? Request access"); rq.type = "button";
@@ -104,10 +104,10 @@
       case "wrong": return "Wrong PIN.";
       case "locked": return "Too many wrong tries. Wait 5 minutes.";
       case "busy": return "Server busy. Try again in a minute.";
-      case "pending": return "Request sent. Waiting for the admin. This screen opens by itself when approved.";
-      case "rejected": return "Your request was rejected. Contact the school.";
-      case "banned": return "This access has been blocked. Contact the school.";
-      case "expired": return "This tester access expired on " + day(d.expires_at) + ". Ask the admin for a new one.";
+      case "pending": return "Request sent. Wait for the Admin to send you a PIN, then enter it here.";
+      case "rejected": return "Your request was rejected. Contact the Admin.";
+      case "banned": return "This access has been blocked. Contact the Admin.";
+      case "expired": return "This tester access expired on " + day(d.expires_at) + ". Ask the Admin for a new one.";
       case "devices": return "This PIN is already used on the maximum number of devices.";
       default: return "Access denied.";
     }
