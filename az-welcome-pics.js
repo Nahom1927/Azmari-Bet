@@ -9,18 +9,19 @@
   var PAD_X = 12, PAD_Y = 8;
   var st = document.createElement("style");
   st.textContent =
-    ".azw-pics{position:absolute;left:8px;right:8px;top:10%;bottom:40%;z-index:0;pointer-events:none;overflow:hidden;opacity:1;" +
-    "border-radius:16px;border:1px solid rgba(255,255,255,.45);box-shadow:0 4px 18px rgba(0,0,0,.35);transform:translateZ(0)}" +
+    ".azw-pics{position:absolute;left:0;right:0;top:10%;bottom:40%;z-index:0;pointer-events:none;overflow:hidden;opacity:1;" +
+    "border-top:1px solid rgba(180,230,255,.75);border-bottom:1px solid rgba(180,230,255,.75);box-shadow:0 4px 18px rgba(0,0,0,.35);transform:translateZ(0)}" +
     ".azw-pics::after{content:'';position:absolute;left:0;right:0;top:0;bottom:0;z-index:1;border-radius:inherit;" +
-    "box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 18px rgba(170,230,255,.25);" +
-    "background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.07) 38%,transparent 39%,transparent 80%,rgba(255,255,255,.1))}" +
+    "box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 22px rgba(120,210,255,.5);" +
+    "background:linear-gradient(160deg,rgba(215,244,255,.38),rgba(130,210,255,.2) 38%,rgba(110,195,255,.1) 39%,rgba(110,195,255,.1) 80%,rgba(180,232,255,.24))}" +
     ".azw-belt{display:flex;height:100%;width:max-content;will-change:transform;animation:azwflow 60s linear infinite}" +
     ".azw-belt img{display:block;height:100%;width:auto;flex:none;filter:contrast(" + CONTRAST + ") saturate(" + SAT + ")}" +
     "@keyframes azwflow{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}" +
     ".azw-dim{position:absolute;z-index:2;border-radius:14px;background:rgba(5,14,48," + DIM + ");filter:blur(10px);pointer-events:none}" +
     ".hero .notes{z-index:1!important}" +
     ".hero>.wrow,.hero>p,.hero>.eq{position:relative;z-index:2}" +
-    ".hero .lg{z-index:2}";
+    ".hero .lg{z-index:2}" +
+    ".hero h2,.hero p{filter:drop-shadow(0 2px 1px rgba(0,12,45,.95)) drop-shadow(0 4px 8px rgba(0,12,45,.7)) drop-shadow(0 0 10px rgba(70,180,255,.45))!important}";
   document.head.appendChild(st);
   var good = null, loading = false, q = 0;
   function load(cb) {
