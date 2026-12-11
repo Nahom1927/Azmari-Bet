@@ -828,7 +828,7 @@ function azNeonPost(row, d, kind, title, desc, loc, con, dt) {
   var TAGS = { band: '\uD83E\uDD41 Band', event: '\uD83C\uDF89 Event', store: '\uD83D\uDECD Store', seek: '\uD83D\uDC64 Job seeker', job: '\uD83D\uDCBC Job', job_offer: '\uD83D\uDCBC Job offer', offer: '\uD83D\uDCBC Job offer' };
   var ph = (Array.isArray(d.photos) ? d.photos : []).filter(Boolean), ss = '';
   var vurl = d.video || d.video_url || '';
-  if (ph.length) ss = '<div class="azb-ss" data-i="0">' + ph.map(function (u, i) { return '<div class="azb-sl' + (i === 0 ? ' on fx-kb' : '') + '"><img src="' + esc(u) + '" alt="Photo ' + (i + 1) + '"' + (i ? ' loading="lazy"' : '') + '></div>'; }).join('') + (ph.length > 1 ? '<div class="azb-dots">' + ph.map(function (u, i) { return '<i' + (i === 0 ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' : '') + '</div>';
+  if (ph.length && kind !== 'seek' && kind !== 'job' && kind !== 'job_offer' && kind !== 'offer') ss = '<div class="azb-ss" data-i="0">' + ph.map(function (u, i) { return '<div class="azb-sl' + (i === 0 ? ' on fx-kb' : '') + '"><img src="' + esc(u) + '" alt="Photo ' + (i + 1) + '"' + (i ? ' loading="lazy"' : '') + '></div>'; }).join('') + (ph.length > 1 ? '<div class="azb-dots">' + ph.map(function (u, i) { return '<i' + (i === 0 ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' : '') + '</div>';
   function it(l, v) { return v ? '<div class="azb-it"><b>' + l + '</b>' + esc(v) + '</div>' : ''; }
   var name = String((kind === 'band' && d.band_name) || title || '').slice(0, 80);
   var when = dt ? new Date(dt).toLocaleDateString() : '';
