@@ -18,7 +18,7 @@
   function el(tag, cls, text) { var e = D.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function nine(v) { var d = String(v || "").replace(/\D/g, ""); return d.length >= 9 ? d.slice(-9) : ""; }
   function when(t) { try { return new Date(t).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return ""; } }
-  function unread() { return msgs.filter(function (m) { return !m.read_at; }).length; }
+  function unread() { return msgs.filter(function (m) { return !m.read_at && (admin ? !!m.from_parent : !m.from_parent); }).length; }
 
   function modal() {
     var w = el("div"); w.id = "azpc";
@@ -32,6 +32,7 @@
   function adminView() {
     var b = modal();
     b.appendChild(el("b", "", "Message a parent"));
+    client.rpc("az_admin_mark_read").then(function () { setTimeout(function () { load(); }, 800); });
     var em = el("input"); em.type = "email"; em.placeholder = "Parent email (the one they log in with)"; em.maxLength = 120;
     var ph = el("input"); ph.type = "tel"; ph.placeholder = "Parent phone (optional)"; ph.maxLength = 20;
     var sn = el("input"); sn.placeholder = "Student name (optional)"; sn.maxLength = 80;
@@ -45,7 +46,7 @@
       list.textContent = "";
       msgs.slice(0, 20).forEach(function (m) {
         var box = el("div", "m"), s = el("div", "s");
-        s.appendChild(el("span", "", (m.to_email || (m.to_phone ? "0" + m.to_phone : "")) + (m.student ? " \u00b7 " + m.student : "") + " \u00b7 " + when(m.created_at) + (m.read_at ? " \u00b7 read" : "")));
+        s.appendChild(el("span", "", (m.from_parent ? "Reply from " : "To ") + (m.to_email || (m.to_phone ? "0" + m.to_phone : "")) + (m.student ? " \u00b7 " + m.student : "") + " \u00b7 " + when(m.created_at) + (m.read_at ? " \u00b7 read" : "")));
         var x = el("button", "", "\u00d7"); x.type = "button"; x.title = "Delete";
         x.onclick = function () {
           if (!window.confirm("Delete this message?")) return;
@@ -73,9 +74,10 @@
     b.appendChild(el("b", "", "School messages"));
     msgs.forEach(function (m) {
       var box = el("div", "m"), s = el("div", "s");
-      s.appendChild(el("span", "", (m.student ? m.student + " \u00b7 " : "") + when(m.created_at)));
+      s.appendChild(el("span", "", (m.from_parent ? "You \u00b7 " : "") + (m.student ? m.student + " \u00b7 " : "") + when(m.created_at)));
       box.appendChild(s); box.appendChild(el("div", "", m.body)); b.appendChild(box);
     });
+    replyBox(b, uid);
     if (uid) { var pb = el("button", "", getLS(pinKey(uid)) ? "Change or remove PIN" : "Lock with a PIN"); pb.type = "button"; pb.onclick = function () { b.parentNode.remove(); pinSetup(uid); }; b.appendChild(pb); }
     b.appendChild(closeBtn(b));
     if (unread()) client.rpc("az_parent_mark_read").then(function () { load(); });
@@ -154,6 +156,37 @@
     };
   }
 
+  /* azpc-reply: parent replies + colored unread */
+  var AZPC_COLOR = "#ff5aa5";
+  function replyBox(b, uid) {
+    var last = null, i;
+    for (i = 0; i < msgs.length; i++) if (!msgs[i].from_parent) { last = msgs[i]; break; }
+    if (!last) return;
+    var tx = el("textarea"); tx.rows = 3; tx.maxLength = 500; tx.placeholder = "Write a reply (max 500 characters)";
+    var info = el("div"), go = el("button", "", "Send reply"); go.type = "button";
+    b.appendChild(tx); b.appendChild(info); b.appendChild(go);
+    function done() { load(function () { var m = D.getElementById("azpc"); if (m) m.remove(); parentList(uid); }); }
+    go.onclick = function () {
+      var body = tx.value.trim();
+      if (!body) { info.textContent = "Write your reply."; return; }
+      go.disabled = true; info.textContent = "Sending...";
+      function row(useEmail) {
+        return { to_email: useEmail ? last.to_email : null, to_phone: useEmail ? null : last.to_phone,
+                 student: last.student || null, body: body, from_parent: true };
+      }
+      function fail(r) { go.disabled = false; info.textContent = "Could not send: " + r.error.message; }
+      if (last.to_email) {
+        client.from("az_parent_msgs").insert(row(true)).then(function (r) {
+          if (!r.error) { done(); return; }
+          if (!last.to_phone) { fail(r); return; }
+          client.from("az_parent_msgs").insert(row(false)).then(function (r2) { if (r2.error) fail(r2); else done(); });
+        });
+      } else {
+        client.from("az_parent_msgs").insert(row(false)).then(function (r) { if (r.error) fail(r); else done(); });
+      }
+    };
+  }
+
   function findCard() {
     var all = D.querySelectorAll("div,span,b,h3,h4,p,strong"), i, e, c;
     for (i = 0; i < all.length; i++) {
@@ -170,8 +203,12 @@
     var card = findCard();
     if (!card || (!admin && !msgs.length)) { if (btn && btn.parentNode) btn.parentNode.removeChild(btn); return; }
     if (!btn) { btn = el("button"); btn.id = "azpc-btn"; btn.type = "button"; btn.onclick = function () { if (admin) adminView(); else parentView(); }; }
-    var label = admin ? "\uD83D\uDCAC Chat with parents" : "\uD83D\uDCAC School messages" + (unread() ? " (" + unread() + " new)" : "");
+    var label = admin ? "\uD83D\uDCAC Chat with parents" + (unread() ? " (" + unread() + " new)" : "") : "\uD83D\uDCAC School messages" + (unread() ? " (" + unread() + " new)" : "");
     if (btn.textContent !== label) btn.textContent = label;
+    var nn = unread();
+    btn.style.borderColor = nn ? AZPC_COLOR : "";
+    btn.style.background = nn ? AZPC_COLOR : "";
+    btn.style.boxShadow = nn ? "0 0 14px " + AZPC_COLOR : "";
     if (card.nextElementSibling !== btn) card.parentNode.insertBefore(btn, card.nextSibling);
   }
   function load(cb) {
