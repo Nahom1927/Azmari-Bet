@@ -1,7 +1,7 @@
-/* New Albums: square covers under the academy slideshow. Everyone sees them; only admins add or delete. */
+/* az-albums v2. New Albums: square covers under the welcome card. Everyone sees them; only admins add or delete. */
 (function () {
   "use strict";
-  var D = document, client = null, albums = [], admin = false, sec = null;
+  var D = document, client = null, albums = [], admin = false, sec = null, moves = 0;
   var BUCKET = "az-albums";
   var st = D.createElement("style");
   st.textContent =
@@ -17,7 +17,11 @@
     "#azal-f,#azal-v{position:fixed;left:0;right:0;top:0;bottom:0;z-index:100000;background:rgba(0,5,20,.9);display:flex;align-items:center;justify-content:center;padding:18px;color:#fff}" +
     "#azal-f form{width:100%;max-width:340px;max-height:100%;overflow:auto;background:#081640;border:1px solid #27c4ff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;font:14px system-ui}" +
     "#azal-f input{width:100%;box-sizing:border-box;padding:9px;border-radius:8px;border:1px solid #1d7dff;background:#02081f;color:#fff;font-size:16px}" +
-    "#azal-v img{max-width:100%;max-height:100%;border-radius:14px}";
+    "#azal-v .c{width:100%;max-width:340px;max-height:100%;overflow:auto;text-align:center;font:14px system-ui}" +
+    "#azal-v img{max-width:100%;max-height:55vh;border-radius:14px}" +
+    "#azal-v p{white-space:pre-wrap;text-align:left;margin:10px 0}" +
+    "#azal-v a{display:inline-block;margin:6px;padding:9px 18px;border:1px solid #27c4ff;border-radius:10px;background:#0b2a6b;color:#fff;text-decoration:none}" +
+    "#azal-f select,#azal-f textarea{width:100%;box-sizing:border-box;padding:9px;border-radius:8px;border:1px solid #1d7dff;background:#02081f;color:#fff;font-size:16px}";
   D.head.appendChild(st);
 
   function el(tag, cls, text) {
@@ -26,10 +30,20 @@
     if (text) e.textContent = text;
     return e;
   }
-  function view(url) {
+  function kindName(a) { return a.kind === "single" ? "Single" : "Album"; }
+  function view(a) {
     var v = el("div"); v.id = "azal-v";
-    var i = el("img"); i.src = url; v.appendChild(i);
-    v.onclick = function () { v.remove(); };
+    var c = el("div", "c"), i = el("img"); i.src = a.cover_url; c.appendChild(i);
+    c.appendChild(el("h3", "", a.title));
+    c.appendChild(el("div", "", [kindName(a), a.artist].filter(Boolean).join(" \u00b7 ")));
+    if (a.info) c.appendChild(el("p", "", a.info));
+    if (a.link && /^https:\/\//i.test(a.link)) {
+      var l = el("a", "", "Open link"); l.href = a.link; l.target = "_blank"; l.rel = "noopener"; c.appendChild(l);
+    }
+    var close = el("a", "", "Close"); close.href = "#";
+    close.onclick = function (e) { e.preventDefault(); v.remove(); };
+    c.appendChild(close); v.appendChild(c);
+    v.onclick = function (e) { if (e.target === v) v.remove(); };
     D.body.appendChild(v);
   }
   function render() {
@@ -37,7 +51,7 @@
     sec.textContent = "";
     var head = el("div", "h"); head.appendChild(el("span", "", "New Albums"));
     if (admin) {
-      var add = el("button", "", "+ Add album"); add.type = "button"; add.onclick = form;
+      var add = el("button", "", "+ Add"); add.type = "button"; add.onclick = form;
       head.appendChild(add);
     }
     sec.appendChild(head);
@@ -45,13 +59,10 @@
     albums.forEach(function (a) {
       var box = el("div", "al");
       var img = el("img", "sq"); img.src = a.cover_url; img.alt = a.title; img.loading = "lazy";
-      img.onclick = function () {
-        if (a.link && /^https:\/\//i.test(a.link)) window.open(a.link, "_blank", "noopener");
-        else view(a.cover_url);
-      };
+      img.onclick = function () { view(a); };
       box.appendChild(img);
       box.appendChild(el("div", "t", a.title));
-      if (a.artist) box.appendChild(el("div", "a", a.artist));
+      box.appendChild(el("div", "a", [kindName(a), a.artist].filter(Boolean).join(" \u00b7 ")));
       if (admin) {
         var x = el("button", "x", "\u00d7"); x.type = "button"; x.title = "Delete album";
         x.onclick = function () { remove(a); };
@@ -65,11 +76,10 @@
   }
   function place() {
     if (!sec) return;
-    var dots = D.querySelector(".azu-dots");
-    var card = dots && dots.parentElement;
+    var card = D.querySelector(".hero");
     while (card && card.parentElement && card.parentElement !== D.body && card.parentElement.children.length === 1) card = card.parentElement;
     if (!card || !card.parentElement) return;
-    if (card.nextElementSibling !== sec) card.parentElement.insertBefore(sec, card.nextElementSibling);
+    if (card.nextElementSibling !== sec && moves < 20) { moves++; card.parentElement.insertBefore(sec, card.nextElementSibling); }
     var show = card.offsetHeight > 0 && (admin || albums.length > 0);
     var want = show ? "" : "none";
     if (sec.style.display !== want) sec.style.display = want;
@@ -115,12 +125,17 @@
   }
   function form() {
     var wrap = el("div"); wrap.id = "azal-f";
-    var f = el("form"); f.appendChild(el("b", "", "New album"));
+    var f = el("form"); f.appendChild(el("b", "", "New album or single"));
+    var kl = el("label", "", "Type"), kind = el("select");
+    [["album", "Album"], ["single", "Single"]].forEach(function (k) { var o = el("option", "", k[1]); o.value = k[0]; kind.appendChild(o); });
+    kl.appendChild(kind); f.appendChild(kl);
     var file = field(f, "Cover picture", "file", true); file.accept = "image/*";
-    var title = field(f, "Album name", "text", true); title.maxLength = 80;
+    var title = field(f, "Name", "text", true); title.maxLength = 80;
     var artist = field(f, "Artist", "text", false); artist.maxLength = 80;
+    var il = el("label", "", "Info (optional)"), info = el("textarea"); info.rows = 3; info.maxLength = 500;
+    il.appendChild(info); f.appendChild(il);
     var link = field(f, "Link (optional, starts with https://)", "url", false);
-    var msg = el("div"), save = el("button", "", "Post album"), cancel = el("button", "", "Cancel");
+    var msg = el("div"), save = el("button", "", "Post"), cancel = el("button", "", "Cancel");
     save.type = "submit"; cancel.type = "button"; cancel.onclick = function () { wrap.remove(); };
     f.appendChild(msg); f.appendChild(save); f.appendChild(cancel);
     function fail(t) { msg.textContent = t; save.disabled = false; }
@@ -128,14 +143,14 @@
       ev.preventDefault();
       var href = link.value.trim();
       if (href && !/^https:\/\//i.test(href)) return fail("The link must start with https://");
-      if (!title.value.trim()) return fail("Write the album name.");
+      if (!title.value.trim()) return fail("Write the name.");
       save.disabled = true; msg.textContent = "Uploading...";
       square(file.files[0], function (blob) {
         var name = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + ".jpg";
         client.storage.from(BUCKET).upload(name, blob, { contentType: "image/jpeg" }).then(function (up) {
           if (up.error) return fail("Upload failed: " + up.error.message);
           var cover = client.storage.from(BUCKET).getPublicUrl(name).data.publicUrl;
-          client.from("az_albums").insert({ title: title.value.trim(), artist: artist.value.trim() || null, cover_url: cover, link: href || null }).then(function (r) {
+          client.from("az_albums").insert({ kind: kind.value, info: info.value.trim() || null, title: title.value.trim(), artist: artist.value.trim() || null, cover_url: cover, link: href || null }).then(function (r) {
             if (r.error) return fail("Could not post: " + r.error.message);
             wrap.remove(); load();
           });
