@@ -1,5 +1,4 @@
-# Azmari Bet · አዝማሪ ቤት
-
+# Azmari· አዝማሪ
 Mobile-friendly web app that installs on Android, iOS and desktop (PWA).
 
 **Live:** https://nahom1927.github.io/Azmari-Bet/
