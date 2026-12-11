@@ -32,19 +32,20 @@
   function adminView() {
     var b = modal();
     b.appendChild(el("b", "", "Message a parent"));
-    var ph = el("input"); ph.type = "tel"; ph.placeholder = "Parent phone, e.g. 0911 234 567"; ph.maxLength = 20;
+    var em = el("input"); em.type = "email"; em.placeholder = "Parent email (the one they log in with)"; em.maxLength = 120;
+    var ph = el("input"); ph.type = "tel"; ph.placeholder = "Parent phone (optional)"; ph.maxLength = 20;
     var sn = el("input"); sn.placeholder = "Student name (optional)"; sn.maxLength = 80;
     var tx = el("textarea"); tx.rows = 4; tx.maxLength = 500; tx.placeholder = "Message (max 500 characters)";
     var info = el("div"), send = el("button", "", "Send");
     send.type = "button";
-    b.appendChild(ph); b.appendChild(sn); b.appendChild(tx); b.appendChild(info); b.appendChild(send);
+    b.appendChild(em); b.appendChild(ph); b.appendChild(sn); b.appendChild(tx); b.appendChild(info); b.appendChild(send);
     var list = el("div"); list.style.cssText = "display:flex;flex-direction:column;gap:8px";
     b.appendChild(list); b.appendChild(closeBtn(b));
     function draw() {
       list.textContent = "";
       msgs.slice(0, 20).forEach(function (m) {
         var box = el("div", "m"), s = el("div", "s");
-        s.appendChild(el("span", "", "0" + m.to_phone + (m.student ? " \u00b7 " + m.student : "") + " \u00b7 " + when(m.created_at) + (m.read_at ? " \u00b7 read" : "")));
+        s.appendChild(el("span", "", (m.to_email || (m.to_phone ? "0" + m.to_phone : "")) + (m.student ? " \u00b7 " + m.student : "") + " \u00b7 " + when(m.created_at) + (m.read_at ? " \u00b7 read" : "")));
         var x = el("button", "", "\u00d7"); x.type = "button"; x.title = "Delete";
         x.onclick = function () {
           if (!window.confirm("Delete this message?")) return;
@@ -54,11 +55,12 @@
       });
     }
     send.onclick = function () {
-      var p = nine(ph.value), body = tx.value.trim();
-      if (!p) { info.textContent = "Write the parent's full phone number."; return; }
+      var p = nine(ph.value), mail = em.value.trim().toLowerCase(), body = tx.value.trim();
+      if (!mail && !p) { info.textContent = "Write the parent's email or phone number."; return; }
+      if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { info.textContent = "The email is not valid."; return; }
       if (!body) { info.textContent = "Write the message."; return; }
       send.disabled = true; info.textContent = "Sending...";
-      client.from("az_parent_msgs").insert({ to_phone: p, student: sn.value.trim() || null, body: body }).then(function (r) {
+      client.from("az_parent_msgs").insert({ to_phone: p || null, to_email: mail || null, student: sn.value.trim() || null, body: body }).then(function (r) {
         send.disabled = false;
         if (r.error) { info.textContent = "Could not send: " + r.error.message; return; }
         tx.value = ""; info.textContent = "Sent."; load(draw);
