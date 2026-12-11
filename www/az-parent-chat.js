@@ -68,6 +68,7 @@
       tb.onclick = function () { b.parentNode.remove(); teachersView(); };
       b.appendChild(tb);
     }
+    if (me) { var pb = el("button", "", getLS(pinKey(me)) ? "Change or remove PIN" : "Lock with a PIN"); pb.type = "button"; pb.onclick = function () { b.parentNode.remove(); pinSetup(me, staffView); }; b.appendChild(pb); }
     b.appendChild(closeBtn(b));
     function draw() {
       th.textContent = "";
@@ -160,7 +161,7 @@
       if (getLS(pinKey(u.id))) askPin(u.id); else parentList(u.id);
     });
   }
-  function askPin(uid) {
+  function askPin(uid, next) {
     var b = modal();
     b.appendChild(el("div", "t", "Enter your PIN"));
     var pin = numInput("PIN"), msg = el("div"), go = el("button", "go", "Unlock"), fg = el("button", "", "Forgot PIN");
@@ -170,7 +171,7 @@
       var f = fails(uid);
       if (f.t && Date.now() < f.t) { msg.textContent = "Too many tries. Wait " + Math.ceil((f.t - Date.now()) / 60000) + " min."; return; }
       sha(uid, pin.value).then(function (h) {
-        if (h === getLS(pinKey(uid))) { setLS(failKey(uid), null); b.parentNode.remove(); parentList(uid); return; }
+        if (h === getLS(pinKey(uid))) { setLS(failKey(uid), null); b.parentNode.remove(); (next || parentList)(uid); return; }
         var n = (f.n || 0) + 1, o = { n: n };
         if (n >= 5) { o = { n: 0, t: Date.now() + 300000 }; msg.textContent = "Too many tries. Wait 5 minutes."; }
         else msg.textContent = "Wrong PIN. " + (5 - n) + " tries left.";
@@ -183,7 +184,7 @@
       b.parentNode.remove(); client.auth.signOut();
     };
   }
-  function pinSetup(uid) {
+  function pinSetup(uid, next) {
     var b = modal(), has = !!getLS(pinKey(uid));
     b.appendChild(el("div", "t", has ? "Change or remove PIN" : "Lock with a PIN"));
     var cur = has ? numInput("Current PIN") : null;
@@ -192,14 +193,14 @@
     save.type = "button"; back.type = "button";
     if (cur) b.appendChild(cur);
     b.appendChild(nw); b.appendChild(msg); b.appendChild(save); b.appendChild(back);
-    back.onclick = function () { b.parentNode.remove(); parentList(uid); };
+    back.onclick = function () { b.parentNode.remove(); (next || parentList)(uid); };
     save.onclick = function () {
       var v = nw.value.trim();
       if (v && !/^\d{4,6}$/.test(v)) { msg.textContent = "Use 4 to 6 digits."; return; }
       if (!has && !v) { msg.textContent = "Write a PIN."; return; }
       function apply() {
-        if (!v) { setLS(pinKey(uid), null); b.parentNode.remove(); parentList(uid); return; }
-        sha(uid, v).then(function (h) { setLS(pinKey(uid), h); setLS(failKey(uid), null); b.parentNode.remove(); parentList(uid); });
+        if (!v) { setLS(pinKey(uid), null); b.parentNode.remove(); (next || parentList)(uid); return; }
+        sha(uid, v).then(function (h) { setLS(pinKey(uid), h); setLS(failKey(uid), null); b.parentNode.remove(); (next || parentList)(uid); });
       }
       if (!has) { apply(); return; }
       sha(uid, cur.value).then(function (h) {
@@ -254,6 +255,12 @@
   }
 
   /* ---------- button, loading ---------- */
+  /* staffGate: PIN check before the admin / teacher chat opens */
+  function staffGate() {
+    if (!me || !window.crypto || !crypto.subtle) { staffView(); return; }
+    if (getLS(pinKey(me))) askPin(me, staffView); else staffView();
+  }
+
   function findCard() {
     var all = D.querySelectorAll("div,span,b,h3,h4,p,strong"), i, e, c;
     for (i = 0; i < all.length; i++) {
@@ -269,7 +276,7 @@
   function place() {
     var card = findCard();
     if (!card || (!role && !msgs.length)) { if (btn && btn.parentNode) btn.parentNode.removeChild(btn); return; }
-    if (!btn) { btn = el("button"); btn.id = "azpc-btn"; btn.type = "button"; btn.onclick = function () { if (role) staffView(); else parentView(); }; }
+    if (!btn) { btn = el("button"); btn.id = "azpc-btn"; btn.type = "button"; btn.onclick = function () { if (role) staffGate(); else parentView(); }; }
     var n = unread();
     var label = "\uD83D\uDCAC " + (role ? "Chat with parents" : "School messages") + (n ? " (" + n + " new)" : "");
     if (btn.textContent !== label) btn.textContent = label;
