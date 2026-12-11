@@ -13,7 +13,7 @@
     "#azal .sq{display:block;width:132px;height:132px;border-radius:12px;object-fit:cover;border:1px solid rgba(39,196,255,.7);cursor:pointer}" +
     "#azal .t,#azal .a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;margin-top:5px}" +
     "#azal .a{opacity:.7;margin-top:1px;font-size:12px}" +
-    "#azal .x{position:absolute;top:5px;right:5px;padding:2px 8px;background:rgba(0,0,0,.75)}" +
+    "#azal button.plus{width:38px;height:38px;padding:0;border-radius:50%;font-size:24px;line-height:34px}#azal .x{position:absolute;top:5px;right:5px;padding:2px 8px;background:rgba(0,0,0,.75)}" +
     "#azal-f,#azal-v{position:fixed;left:0;right:0;top:0;bottom:0;z-index:100000;background:rgba(0,5,20,.9);display:flex;align-items:center;justify-content:center;padding:18px;color:#fff}" +
     "#azal-f form{width:100%;max-width:340px;max-height:100%;overflow:auto;background:#081640;border:1px solid #27c4ff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;font:14px system-ui}" +
     "#azal-f input{width:100%;box-sizing:border-box;padding:9px;border-radius:8px;border:1px solid #1d7dff;background:#02081f;color:#fff;font-size:16px}" +
@@ -51,7 +51,7 @@
     sec.textContent = "";
     var head = el("div", "h"); head.appendChild(el("span", "", "New Albums"));
     if (admin) {
-      var add = el("button", "", "+ Add"); add.type = "button"; add.onclick = form;
+      var add = el("button", "plus", "+"); add.type = "button"; add.onclick = form;
       head.appendChild(add);
     }
     sec.appendChild(head);
