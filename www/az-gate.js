@@ -367,6 +367,30 @@
     });
   }
 
+  /* Tester access button inside the More screen */
+  var hideCss = D.createElement("style"); hideCss.textContent = "#azga-btn{display:none!important}"; D.head.appendChild(hideCss);
+  function moreBtn() {
+    var last = D.querySelector('button.sec[data-go="tuner"]'), ex = D.getElementById("azga-more");
+    if (!isAdmin || !last) { if (ex && ex.parentNode) ex.parentNode.removeChild(ex); return; }
+    var label = "Tester access" + (pendingN ? " (" + pendingN + ")" : "");
+    var all = last.parentNode.querySelectorAll("button.sec"), tail = all[all.length - 1];
+    if (ex && ex !== tail && ex.parentNode === last.parentNode && ex.previousElementSibling === tail) tail = ex;
+    if (!ex) {
+      ex = D.createElement("button"); ex.id = "azga-more"; ex.type = "button"; ex.className = "sec";
+      var ic = D.createElement("span"); ic.className = "ic"; ic.textContent = "\uD83D\uDD10";
+      var bb = D.createElement("b"); bb.textContent = label;
+      ex.appendChild(ic); ex.appendChild(bb);
+      ex.onclick = function () { adminView(); };
+      tail.parentNode.insertBefore(ex, tail.nextSibling);
+      return;
+    }
+    var b2 = ex.querySelector("b"); if (b2 && b2.textContent !== label) b2.textContent = label;
+    if (ex.parentNode !== last.parentNode) tail.parentNode.insertBefore(ex, tail.nextSibling);
+  }
+  var mt = 0;
+  try { new MutationObserver(function () { clearTimeout(mt); mt = setTimeout(moreBtn, 120); }).observe(D.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  setInterval(moreBtn, 1500);
+
   /* ---------- start ---------- */
   if (readCache().en !== false) { build(); msgEl.textContent = "Checking access..."; }
   var tries = 0, tick = 0, wait = setInterval(function () {
