@@ -95,7 +95,36 @@
       im.src = u;
     });
   }
+  function azrSet(s) { var w = q("#p-ph-wrap"); if (!w) return; w.classList.remove("azr-up", "azr-ok", "azr-bad"); if (s) w.classList.add("azr-" + s); if (s === "ok" || s === "bad") setTimeout(function () { w.classList.remove("azr-" + s); }, 2200); }
+  (function () { var st = document.createElement("style"); st.textContent = "#azp .ph{position:relative}#azp .ph.azr-up,#azp .ph.azr-ok{box-shadow:0 0 0 3px #27c4ff,0 0 20px #27c4ff}#azp .ph.azr-bad{box-shadow:0 0 0 3px #ff5a6e,0 0 20px #ff5a6e}#azp .ph.azr-up::after{content:\"\";position:absolute;inset:-8px;border-radius:50%;border:4px solid transparent;border-top-color:#27c4ff;border-right-color:#27c4ff;animation:azrs .9s linear infinite}@keyframes azrs{to{transform:rotate(360deg)}}"; document.head.appendChild(st); })();
+  function azpCrop(file) { return new Promise(function (res) {
+   var url = URL.createObjectURL(file), im = new Image();
+   im.onerror = function () { URL.revokeObjectURL(url); res(file); };
+   im.onload = function () {
+    var S = 280, z = 1, base = Math.max(S / im.width, S / im.height), w = im.width * base, h = im.height * base, ox = (S - w) / 2, oy = (S - h) / 2;
+    var o = document.createElement("div"); o.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(2,8,24,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;color:#e6f4ff;font:600 14px system-ui,sans-serif";
+    var cv = document.createElement("canvas"); cv.width = cv.height = S; cv.style.cssText = "width:280px;height:280px;border-radius:50%;touch-action:none;background:#000;box-shadow:0 0 0 3px #27c4ff,0 0 22px #27c4ff";
+    var tx = document.createElement("div"); tx.textContent = "Drag to move, slide to zoom";
+    var sl = document.createElement("input"); sl.type = "range"; sl.min = "1"; sl.max = "3"; sl.step = "0.01"; sl.value = "1"; sl.style.width = "240px";
+    var row = document.createElement("div"); row.style.cssText = "display:flex;gap:12px";
+    function mk(t, main) { var b = document.createElement("button"); b.type = "button"; b.textContent = t; b.style.cssText = "height:44px;padding:0 22px;border-radius:22px;font:700 15px system-ui;cursor:pointer;color:#fff;border:1px solid #27c4ff;background:" + (main ? "linear-gradient(180deg,#00e5ff,#0a5fd0)" : "#0c1b3b"); return b; }
+    var ok = mk("Use photo", 1), no = mk("Cancel", 0);
+    row.appendChild(no); row.appendChild(ok); o.appendChild(cv); o.appendChild(tx); o.appendChild(sl); o.appendChild(row); document.body.appendChild(o);
+    var cx = cv.getContext("2d");
+    function clamp() { ox = Math.min(0, Math.max(S - w, ox)); oy = Math.min(0, Math.max(S - h, oy)); }
+    function draw() { cx.clearRect(0, 0, S, S); cx.drawImage(im, ox, oy, w, h); }
+    draw();
+    var lx = 0, ly = 0, dn = false;
+    cv.onpointerdown = function (e) { dn = true; lx = e.clientX; ly = e.clientY; try { cv.setPointerCapture(e.pointerId); } catch (x) {} };
+    cv.onpointermove = function (e) { if (!dn) return; ox += e.clientX - lx; oy += e.clientY - ly; lx = e.clientX; ly = e.clientY; clamp(); draw(); };
+    cv.onpointerup = cv.onpointercancel = function () { dn = false; };
+    sl.oninput = function () { var fx = (S / 2 - ox) / w, fy = (S / 2 - oy) / h; z = +sl.value; w = im.width * base * z; h = im.height * base * z; ox = S / 2 - fx * w; oy = S / 2 - fy * h; clamp(); draw(); };
+    function end(v) { URL.revokeObjectURL(url); o.remove(); res(v); }
+    no.onclick = function () { end(null); };
+    ok.onclick = function () { var c2 = document.createElement("canvas"); c2.width = c2.height = 400; var k = 400 / S, c2x = c2.getContext("2d"); c2x.imageSmoothingQuality = "high"; c2x.drawImage(im, ox * k, oy * k, w * k, h * k); c2.toBlob(function (b) { end(b ? new File([b], "avatar.jpg", { type: "image/jpeg" }) : file); }, "image/jpeg", 0.88); };
+   }; im.src = url; }); }
   async function upload(file) {
+    if (file) { var cf = await azpCrop(file); if (!cf) return; file = cf; }
     if (busy || !file) return;
     var c = sb(), prev = meta("az_avatar"), preview = null;
     if (!c || !user) return;
@@ -103,7 +132,7 @@
     try {
       var blob = await toJpeg(file);
       preview = URL.createObjectURL(blob);
-      paint(preview); flash(); toast("📸 Photo captured. Uploading…");
+      paint(preview); flash(); azrSet("up"); toast("📸 Photo captured. Uploading…");
       var path = user.id + "/avatar.jpg", st = c.storage.from("avatars");
       var r = await st.upload(path, blob, { upsert: true, contentType: "image/jpeg", cacheControl: "3600" });
       if (r.error) throw r.error;
@@ -111,10 +140,10 @@
       var u = await c.auth.updateUser({ data: { az_avatar: url } });
       if (u.error) throw u.error;
       user = u.data.user || user; paint(url);
-      toast("✅ Profile photo saved", "ok");
+      azrSet("ok"); toast("✅ Profile photo saved", "ok");
     } catch (e) {
       try { console.warn("azp upload", e); } catch (x) { }
-      paint(prev); toast("⚠️ " + msg(e), "bad");
+      azrSet("bad"); paint(prev); toast("⚠️ " + msg(e), "bad");
     }
     busy = false; refresh();
   }
