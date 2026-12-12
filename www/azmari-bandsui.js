@@ -112,5 +112,5 @@
   }
   setTimeout(load, 700); setInterval(load, 120000);
   setInterval(function () { if (Math.floor(Date.now() / ROT) !== bucket) sched(); }, 30000);
-  setInterval(next, 4300);
+  setInterval(next, 2870);
 })();
