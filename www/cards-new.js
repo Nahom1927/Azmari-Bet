@@ -51,6 +51,7 @@
       + '<div><div style="font-size:17px;font-weight:500">' + e(name) + '</div><div style="margin-top:3px">' + pill('ti-map-pin', loc) + '</div></div></div>'
       + (th ? '<div style="display:flex;gap:8px;margin-bottom:10px">' + th + '</div>' : '')
       + (function () { var p = pill('ti-music', d.skill) + pill('ti-clock', d.exp ? d.exp + ' years' : '') + pill('ti-cash', d.price ? 'From ETB ' + d.price : '') + (d.avail ? pill('ti-circle-check', 'Available now', '#5fd49a') : ''); return p ? '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px">' + p + '</div>' : ''; })()
+      + (/^https:\/\//i.test(d.vlink || '') ? '<div style="margin-bottom:10px"><a href="' + e(d.vlink) + '" target="_blank" rel="noopener" style="' + BTN2 + '"><i class="ti ti-player-play"></i>Watch video</a></div>' : '')
       + (desc ? '<p style="font-size:14px;line-height:1.5;margin:0 0 12px;color:#cfe0ff">' + e(desc) + '</p>' : '')
       + '<div style="margin-bottom:10px">' + pill('ti-calendar', ago(dt || row.created_at)) + '</div>'
       + edit
