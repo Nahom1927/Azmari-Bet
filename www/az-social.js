@@ -114,9 +114,22 @@
     sh.innerHTML = '<div class="azsoc-pn"><div class="azsoc-hd"><span>Comments</span><button type="button" aria-label="Close">×</button></div><div class="azsoc-ls"><div class="azsoc-e">Loading…</div></div><div class="azsoc-f"><input maxlength="500" placeholder="Write a comment…"><button type="button">Send</button></div></div>';
     D.body.appendChild(sh);
     var ls = sh.querySelector(".azsoc-ls"), inp = sh.querySelector("input");
-    var mod = false;
+    var mod = false, off = false;
+    function paintOff() {
+      var fm = sh.querySelector(".azsoc-f"), hd = sh.querySelector(".azsoc-hd"), nb = sh.querySelector(".azsoc-offmsg"), tb = sh.querySelector("[data-off]");
+      if (fm) fm.style.display = off ? "none" : "";
+      if (off && !nb && fm) { nb = D.createElement("div"); nb.className = "azsoc-e azsoc-offmsg"; nb.textContent = "Comments are turned off"; fm.parentNode.insertBefore(nb, fm); }
+      if (!off && nb) nb.remove();
+      if (mod && hd && !tb) { tb = D.createElement("span"); tb.setAttribute("data-off", "1"); tb.style.cssText = "font-size:12px;margin-left:auto;margin-right:10px;cursor:pointer;text-decoration:underline"; hd.insertBefore(tb, hd.lastElementChild); }
+      if (tb) tb.textContent = off ? "Turn on" : "Turn off";
+    }
+    function loadOff() {
+      if (!c) return;
+      c.from("az_comment_settings").select("off").eq("item_key", k).then(function (r) { off = !!(r && r.data && r.data[0] && r.data[0].off); paintOff(); });
+    }
+    setTimeout(loadOff, 0);
     function draw(a) {
-      ls.innerHTML = a.length ? a.map(function (x) { return '<div class="azsoc-c">' + (mod || (uid && x.user_id === uid.id) ? '<i data-d="' + x.id + '">delete</i>' : "") + "<small>" + esc(x.name || "User") + "</small>" + esc(x.body) + "</div>"; }).join("") : '<div class="azsoc-e">No comments yet. Be the first.</div>';
+      ls.innerHTML = a.length ? a.map(function (x) { return '<div class="azsoc-c">' + (mod ? '<i data-h="' + x.id + '" data-v="' + (x.hidden ? 0 : 1) + '" style="float:right;margin-right:10px;cursor:pointer">' + (x.hidden ? "show" : "hide") + "</i>" : "") + (mod || (uid && x.user_id === uid.id) ? '<i data-d="' + x.id + '">delete</i>' : "") + (x.hidden ? '<small style="opacity:.6">(hidden) </small>' : "") + "<small>" + esc(x.name || "User") + "</small>" + esc(x.body) + "</div>"; }).join("") : '<div class="azsoc-e">No comments yet. Be the first.</div>';
       ls.scrollTop = ls.scrollHeight;
     }
     function load() {
@@ -134,14 +147,18 @@
       });
     }
     sh.addEventListener("click", function (e) {
+      var ob = e.target.closest("[data-off]");
+      if (ob && c) { c.rpc("az_comments_set_off", { p_key: k, p_off: !off }).then(function (r) { if (r && r.error) return toast("Could not change"); off = !off; paintOff(); }); return; }
       if (e.target === sh || e.target.closest(".azsoc-hd button")) return sh.remove();
       if (e.target.closest(".azsoc-f button")) return send();
+      var hb = e.target.closest("[data-h]");
+      if (hb && c) { c.rpc("az_comment_hide", { p_id: hb.getAttribute("data-h"), p_hide: hb.getAttribute("data-v") === "1" }).then(function (r) { if (r && r.error) toast("Could not change"); load(); }); return; }
       var d = e.target.closest("[data-d]");
       if (d && c) c.from("az_comments").delete().eq("id", d.getAttribute("data-d")).then(function () { bump(-1); load(); });
     });
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") send(); });
     load();
-    if (c) who().then(function () { c.rpc("az_can_moderate", { p_key: k }).then(function (r) { if (r && r.data === true) { mod = true; load(); } }); });
+    if (c) who().then(function () { c.rpc("az_can_moderate", { p_key: k }).then(function (r) { if (r && r.data === true) { mod = true; load(); paintOff(); } }); });
   }
 
   function addBar(card, type, anchor, key) {
