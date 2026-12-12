@@ -41,6 +41,7 @@
 <style id="az-black-cards">html body .azb-card:not(.azb-gold){background:#000!important;border:1px solid #1c2b57!important;color:#e6efff;--bg:#060b1a;--sf:#0d1530;--ink:#e6efff;--mu:#8fa3d1;--ln:#1c2b57;--gr:#3cc8ff;--nb:#3cc8ff;--rb:#00f0ff;--gd:#5aa9ff;--gb:#0f2a5c;--rd:#ea7d73;--on:#021226;color-scheme:dark}html body .azb-card:not(.azb-gold) .azb-name{color:#fff}</style>
 <style id="az-top-size">html body .top{box-sizing:border-box;height:calc(56px + env(safe-area-inset-top,0px));min-height:0;overflow:visible}html body #lang{flex:0 0 70px!important;width:70px!important;min-width:70px!important;max-width:70px!important;padding-left:3px;padding-right:3px;font-size:12px!important;margin-left:auto}html body #ac{zoom:1.25}</style>
 <style id="az-light-cosmic">:root[data-theme="light"]{--bg:#dfe4f7;--neb:radial-gradient(55% 40% at 12% 4%,rgba(70,190,255,.5),transparent),radial-gradient(55% 45% at 92% 22%,rgba(150,80,255,.42),transparent),radial-gradient(60% 40% at 8% 72%,rgba(120,90,255,.34),transparent),radial-gradient(60% 40% at 90% 98%,rgba(80,170,255,.4),transparent),linear-gradient(180deg,rgba(110,200,255,.3),rgba(150,100,255,.26))}@media(prefers-color-scheme:light){:root:not([data-theme]){--bg:#dfe4f7;--neb:radial-gradient(55% 40% at 12% 4%,rgba(70,190,255,.5),transparent),radial-gradient(55% 45% at 92% 22%,rgba(150,80,255,.42),transparent),radial-gradient(60% 40% at 8% 72%,rgba(120,90,255,.34),transparent),radial-gradient(60% 40% at 90% 98%,rgba(80,170,255,.4),transparent),linear-gradient(180deg,rgba(110,200,255,.3),rgba(150,100,255,.26))}}</style>
+<script>function azMaxP(k){return k==="band"?2:(k==="seek"||k==="job"||k==="job_offer"||k==="offer")?1:3}</script>
 </head>
 <body>
 <script src="az-gate.js?v=6"></script>
@@ -335,7 +336,7 @@ function azCrop(file,cb){
 document.addEventListener("change",function(e){
   var inp=e.target;if(!inp||inp.id!=="pg")return;
   if(inp.__azok){inp.__azok=false;return}/* AZ-SCOPE */if(typeof GK==="undefined"||(GK!=="event"&&GK!=="band"))return;
-  var fl=inp.files&&inp.files[0];if(!fl)return;window.__azq=Array.prototype.slice.call(inp.files,1,Math.max(1,3-((M[GK]||{p:[]}).p.length)));
+  var fl=inp.files&&inp.files[0];if(!fl)return;window.__azq=Array.prototype.slice.call(inp.files,1,Math.max(1,azMaxP(GK)-((M[GK]||{p:[]}).p.length)));
   e.stopImmediatePropagation();
   azCrop(fl,function(blob){
     if(!blob){inp.value="";return}
@@ -393,7 +394,7 @@ function azMediaEvent(k){
   if(m.p.length){
     h+=azSlider(m.p)+'<div class="chips" style="margin:8px 0">';
     m.p.forEach(function(u,i){h+='<button type="button" class="chip" data-act="mdel" data-v="'+k+'|p|'+i+'">\u2715 '+esc(t("ev_rm"))+' '+(i+1)+'</button>'});
-    if(m.p.length<3)h+='<button type="button" class="chip" data-act="mp" data-v="'+k+'">\uFF0B '+esc(t("ev_add"))+'</button>';
+    if(m.p.length<azMaxP(k))h+='<button type="button" class="chip" data-act="mp" data-v="'+k+'">\uFF0B '+esc(t("ev_add"))+'</button>';
     h+='</div>';
   }else{
     h+='<button type="button" class="azsl" data-act="mp" data-v="'+k+'" data-n="1" style="align-items:center;justify-content:center;width:100%;background:var(--sf);color:var(--ink);font-size:15px;cursor:pointer">\uFF0B '+esc(t("ev_add"))+'</button>';
@@ -729,7 +730,7 @@ function sky(id,n,c){const a=[];for(let i=0;i<n;i++)a.push((Math.random()*100).t
 sky("#s1",70,"#fff");sky("#s2",25,"#9fe4ff");
 document.body.insertAdjacentHTML("beforeend",'<input type="file" accept="image/*" id="pf" hidden>');$("#pf").onchange=e=>{const fl=e.target.files[0];if(!fl||!PK)return;const k=PK,im=new Image(),u=URL.createObjectURL(fl);im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(im.width,im.height);c.width=c.height=200;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,200,200);PH[k]=c.toDataURL("image/jpeg",.8);try{localStorage.setItem("ph:"+k,PH[k])}catch(x){}URL.revokeObjectURL(u);render();toast("Photo added ✓")};im.onerror=()=>{URL.revokeObjectURL(u);toast("Could not read that photo. Try another one.")};im.src=u;e.target.value=""};
 document.body.insertAdjacentHTML("beforeend",'<input type="file" accept="image/*" id="pg" hidden><input type="file" accept="video/*" id="pv" hidden>');
-$("#pg").onchange=e=>{const fl=e.target.files[0];e.target.value="";if(!fl||!GK)return;const gk=GK,m=M[gk]||(M[gk]={p:[],v:null});if(m.p.length>=3){toast("Maximum 3 photos");return}const im=new Image(),u=URL.createObjectURL(fl);im.onload=async()=>{const dataUrl=azCompress(im);URL.revokeObjectURL(u);if(window.azUploadPostMedia){try{toast("Uploading photo...");const blob=await(await fetch(dataUrl)).blob();const upFile=new File([blob],(fl.name||"photo").replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"});const pubUrl=await window.azUploadPostMedia(upFile);m.p.push(pubUrl||dataUrl);toast("Photo uploaded ✓");render();return}catch(err){toast("Upload failed: "+(err&&err.message?err.message:err));return}}m.p.push(dataUrl);render()};im.src=u};
+$("#pg").onchange=e=>{const fl=e.target.files[0];e.target.value="";if(!fl||!GK)return;const gk=GK,m=M[gk]||(M[gk]={p:[],v:null});if(m.p.length>=azMaxP(gk)){toast("Maximum "+azMaxP(gk)+" photo"+(azMaxP(gk)>1?"s":""));return}const im=new Image(),u=URL.createObjectURL(fl);im.onload=async()=>{const dataUrl=azCompress(im);URL.revokeObjectURL(u);if(window.azUploadPostMedia){try{toast("Uploading photo...");const blob=await(await fetch(dataUrl)).blob();const upFile=new File([blob],(fl.name||"photo").replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"});const pubUrl=await window.azUploadPostMedia(upFile);m.p.push(pubUrl||dataUrl);toast("Photo uploaded ✓");render();return}catch(err){toast("Upload failed: "+(err&&err.message?err.message:err));return}}m.p.push(dataUrl);render()};im.src=u};
 $("#pv").onchange=e=>{const fl=e.target.files[0];e.target.value="";if(!fl||!GK)return;if(fl.size>30*1048576){toast("Video is bigger than 30 MB");return}const gk=GK,m=M[gk]||(M[gk]={p:[],v:null}),u=URL.createObjectURL(fl),vd=document.createElement("video");vd.preload="metadata";vd.onloadedmetadata=async()=>{if(vd.duration>61){URL.revokeObjectURL(u);toast("Video is longer than 60 seconds");return}if(window.azUploadPostMedia){try{toast("Uploading video...");const pubUrl=await window.azUploadPostMedia(fl);URL.revokeObjectURL(u);m.v=pubUrl||u;toast("Video uploaded ✓");render();return}catch(err){URL.revokeObjectURL(u);toast("Upload failed: "+(err&&err.message?err.message:err));return}}m.v=u;render()};vd.onerror=()=>{URL.revokeObjectURL(u);toast("Could not read this video")};vd.src=u};
 const gl=(d,w)=>[[36,.07],[24,.12],[12,.22]].map(a=>`<path d="${d}" fill="none" stroke="#3cc8ff" stroke-opacity="${a[1]}" stroke-width="${w+a[0]}" stroke-linecap="round" stroke-linejoin="round"/>`).join("")+`<path d="${d}" fill="none" stroke="url(#neon)" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const B="256,232 314,318 256,398 198,318";
@@ -1465,7 +1466,7 @@ var w=Math.ceil(Math.max(b.offsetWidth,r.offsetWidth)),h=Math.ceil(Math.max(b.of
 try{new MutationObserver(function(){clearTimeout(sync.t);sync.t=setTimeout(sync,60)}).observe(D.body,{childList:true,subtree:true})}catch(e){}
 setInterval(sync,800);setTimeout(sync,300);
 }catch(e){}})();</script><script id="azb-legpro">(function(){try{
-var D=document,C=null,data=null,sel=null,gi=0,ex=false,CM={},busy=false,F={name:"",info:"",bio:"",photos:[],ok:false},ci="",T=0,lastShow=Date.now(),fo=true,x0=null,MAXP=5;
+var D=document,C=null,data=null,sel=null,gi=0,ex=false,CM={},busy=false,F={name:"",info:"",bio:"",photos:[],ok:false},ci="",T=0,lastShow=Date.now(),fo=true,x0=null,MAXP=2;
 try{fo=!localStorage.getItem("azb_leg_used")}catch(e){}
 var css=[
 ".lp-pg{display:none!important}.lp-top{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;margin:0 0 8px;border-radius:12px;border:1px solid var(--gd,#d4a017);background:linear-gradient(var(--gb,#1a1405),var(--sf,#0b1a45));font-weight:800;font-size:13px;letter-spacing:.6px;color:var(--gd,#ffd54a)}.lp-top small{font-weight:600;opacity:.8;letter-spacing:0}",
