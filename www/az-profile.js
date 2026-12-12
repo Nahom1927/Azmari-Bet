@@ -12,7 +12,7 @@
 #azp .ph #p-av{display:flex;width:100%;height:100%;align-items:center;justify-content:center;border-radius:50%;overflow:hidden}
 #azp .ph img{width:100%;height:100%;object-fit:cover;display:block}
 #azp .cam{position:absolute;right:-4px;bottom:-4px;width:38px;height:38px;padding:0;border:3px solid #0a1631;border-radius:50%;background:#2ad0ff;font-size:16px;cursor:pointer}
-#azp .ph.shot{animation:azps .6s ease-out}
+#azp .ph.shot{animation:none}
 @keyframes azps{0%{box-shadow:0 0 0 0 rgba(255,255,255,.95)}100%{box-shadow:0 0 0 30px rgba(255,255,255,0)}}
 #azp .menu{display:flex;gap:8px;margin:14px 0 0}
 #azp .menu button{flex:1;height:44px;border:1px solid rgba(160,205,255,.15);border-radius:14px;background:#0c1b3b;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
