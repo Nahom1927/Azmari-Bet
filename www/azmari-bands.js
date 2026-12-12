@@ -395,7 +395,7 @@ select.azu-sel option{background:#030712;color:#e8f6ff}
       if (f.size > 31457280) { vn.textContent = 'Video is over 30 MB'; vi.value = ''; return; }
       var v = document.createElement('video'), vu = URL.createObjectURL(f);
       v.preload = 'metadata';
-      v.onloadedmetadata = function () { URL.revokeObjectURL(vu); if (v.duration > 31) { vn.textContent = 'Video must be 30 seconds or less'; vi.value = ''; } else { o._vid = f; vn.textContent = '✓ ' + f.name; } };
+      v.onloadedmetadata = function () { URL.revokeObjectURL(vu); if (v.duration > 31) { vn.textContent = 'Video must be 30 seconds or less'; vi.value = ''; } else if (f.size > 50000000) { vn.textContent = 'Video is too big (max 50 MB). Record it in lower quality.'; vi.value = ''; } else { o._vid = f; vn.textContent = '✓ ' + f.name; } };
       v.onerror = function () { URL.revokeObjectURL(vu); vn.textContent = 'Could not read this video'; vi.value = ''; };
       v.src = vu;
     };
@@ -420,7 +420,7 @@ select.azu-sel option{background:#030712;color:#e8f6ff}
           msg.textContent = 'Uploading video...';
           var vp = u.id + '/band-' + Date.now() + (vf.type === 'video/webm' ? '.webm' : '.mp4');
           var vr = await db().storage.from('azmari-post-media').upload(vp, vf, { contentType: vf.type, cacheControl: '31536000' });
-          if (vr.error) { vurl = null; } else
+          if (vr.error) { msg.textContent = 'Video upload failed: ' + ((vr.error && vr.error.message) || 'try a smaller video'); btn.disabled = false; return; } else
           vurl = db().storage.from('azmari-post-media').getPublicUrl(vp).data.publicUrl;
         }
         var mem = g('azb-m').split('\n').map(function (l) { var p = l.split(/\s[-\u2013]\s/); return { name: (p[0] || '').trim().slice(0, 60), role: (p[1] || '').trim().slice(0, 60) }; }).filter(function (m) { return m.name; }).slice(0, 12);
