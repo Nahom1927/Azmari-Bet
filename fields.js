@@ -2,7 +2,7 @@
   if (window.__fields) return; window.__fields = 1;
   function e(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
   var DEF = {
-    seek: [['skill', 'Main skill', 'Singer, drummer, keyboard', 40], ['exp', 'Years of experience', '5', 3], ['price', 'Starting price (birr)', '1200', 7]],
+    seek: [['skill', 'Main skill', 'Singer, drummer, keyboard', 40], ['exp', 'Years of experience', '5', 3], ['price', 'Starting price (birr)', '1200', 7], ['vlink', 'Video link (optional, https://...)', 'https://youtube.com/...', 200]],
     job: [['pay', 'Pay (birr)', '1500', 40], ['when', 'When', 'Every Tuesday', 40]]
   };
   function cur(k, f) { try { return (D[k] && D[k][f]) || ''; } catch (x) { return ''; } }
@@ -24,7 +24,7 @@
 
   function clean(k) {
     var o = {};
-    DEF[k].forEach(function (f) { var v = String(cur(k, f[0])).trim().slice(0, f[3]); if (v) o[f[0]] = v; });
+    DEF[k].forEach(function (f) { var v = String(cur(k, f[0])).trim().slice(0, f[3]); if (f[0] === 'vlink' && !/^https:\/\//i.test(v)) v = ''; if (v) o[f[0]] = v; });
     return o;
   }
   try {
