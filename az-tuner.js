@@ -20,7 +20,7 @@
     var rms = 0, i, n = buf.length;
     for (i = 0; i < n; i++) rms += buf[i] * buf[i];
     rms = Math.sqrt(rms / n);
-    if (rms < 0.0012) return 0;
+    if (rms < 0.0008) return 0;
     var D = 2, m = Math.floor(n / D), x = new Float32Array(m);
     for (i = 0; i < m; i++) x[i] = (buf[i * D] + buf[i * D + 1]) / 2;
     var fs = sr / D, tauMax = Math.floor(fs / 24), tauMin = Math.floor(fs / 900);
@@ -222,7 +222,7 @@
         stream = s; ac.resume();
         src = ac.createMediaStreamSource(s);
         an = ac.createAnalyser(); an.fftSize = 8192; an.smoothingTimeConstant = 0;
-        src.connect(an); buf = new Float32Array(an.fftSize);
+        var AZ_GAIN = 4; try { var gn = ac.createGain(); gn.gain.value = AZ_GAIN; src.connect(gn); gn.connect(an); } catch (eg) { src.connect(an); } buf = new Float32Array(an.fftSize);
         listening = true; lastGood = 0;
         var b = $('[data-azt-r="go"]'); b.className = "azt-go stop"; b.textContent = "\u25A0 Stop";
         idle(); raf = requestAnimationFrame(frame);
