@@ -41,6 +41,7 @@
         try { window.azAuth.open("login"); } finally { window.__azRedir = 0; }
         return;
       }
+      if ((window.__azTry = (window.__azTry || 0) + 1) < 40) { setTimeout(showLogin, 250); return; }
       sheet('<h3>Student login</h3>' +
         '<label for="aze">Email</label><input id="aze" type="email" autocomplete="email">' +
         '<label for="azp">Password</label><input id="azp" type="password" autocomplete="current-password">' +
