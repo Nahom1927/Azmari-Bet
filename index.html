@@ -230,20 +230,6 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden&&el&
 <style id="az-albsb">#azal .row{padding-bottom:14px!important;scrollbar-width:thin}#azal .row::-webkit-scrollbar{height:5px}#azal .al{padding-bottom:2px!important}</style>
 <style id="az-goldtight">#azb-gold{margin:4px 0!important;padding:0!important}#azb-gold .gp-bar{padding:3px 10px!important;font-size:11px!important;line-height:1.2!important;min-height:0!important;height:auto!important;letter-spacing:0!important;box-shadow:none!important}#azb-gold .gp-d{transform:scale(.5);transform-origin:top center;opacity:.8}#azb-gold .gp-row{gap:6px!important;padding:6px 6px 6px!important;margin:0!important}#azb-gold .gp-c{padding:4px 6px!important;gap:6px!important;min-width:0!important;border-radius:10px!important;box-shadow:none!important}#azb-gold .gp-c img,#azb-gold .gp-c svg{width:28px!important;height:28px!important}#azb-gold .gp-c *{font-size:11px!important;line-height:1.2!important}#azb-gold .gp-c b{font-size:12px!important}#azb-gold .gp-e{font-size:11px!important;padding:4px!important}</style>
 <style id="az-plain-price">[class*="price" i],[class*="prc" i],[id*="price" i],[data-price],[class*="cost" i]{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;border-radius:0!important;padding:0!important;outline:0!important;animation:none!important}</style>
-<style id="az-logindrag2">html body #azl .azl-w{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}html body #azl input,html body #azl button{cursor:auto;user-select:auto;-webkit-user-select:auto}</style>
-<script id="az-logindrag2-js">(function(){var d=null;
-function ok(t){return !(t.closest&&t.closest("input,button,a,select,textarea,label,.azl-x"))}
-function down(e){var t=e.target;if(!t||!t.closest)return;var w=t.closest("#azl .azl-w");if(!w||!ok(t))return;if(e.pointerType==="mouse"&&e.button!==0)return;
-var r=w.getBoundingClientRect(),k=w.offsetWidth?r.width/w.offsetWidth:1;
-d={w:w,x:e.clientX,y:e.clientY,l:parseFloat(w.style.left)||0,t:parseFloat(w.style.top)||0,k:k||1}}
-function move(e){if(!d)return;d.w.style.left=(d.l+(e.clientX-d.x)/d.k)+"px";d.w.style.top=(d.t+(e.clientY-d.y)/d.k)+"px";e.preventDefault()}
-function up(){d=null}
-document.addEventListener("pointerdown",down,true);
-window.addEventListener("pointermove",move,{capture:true,passive:false});
-window.addEventListener("pointerup",up,true);
-window.addEventListener("pointercancel",up,true);
-})();
-</script>
 </head>
 <body>
 <script src="az-gate.js?v=mn1"></script>
@@ -2131,6 +2117,23 @@ function init(c){
  c.auth.getSession().then(function(r){var s=r&&r.data&&r.data.session;if(s)go(c,s.user)});
  c.auth.onAuthStateChange(function(e,s){if(s&&s.user)setTimeout(function(){go(c,s.user)},800)})}
 var n=0;(function w(){var c=window.azSupabase;if(c&&c.auth&&c.storage)return init(c);if(++n<80)setTimeout(w,500)})();
+})();
+</script>
+<style id="az-logindrag3">html body #azl .azl-w{will-change:transform;transition:none!important;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;backface-visibility:hidden}html body #azl input,html body #azl button{cursor:auto;user-select:auto;-webkit-user-select:auto}html body #azl.azl-drag .azl-w{cursor:grabbing}html body #azl.azl-drag .azl-card,html body #azl.azl-drag .azl-tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
+<script id="az-logindrag3-js">(function(){var d=null,raf=0;
+function ok(t){return !(t.closest&&t.closest("input,button,a,select,textarea,label,.azl-x"))}
+function down(e){var t=e.target;if(!t||!t.closest)return;var w=t.closest("#azl .azl-w");if(!w||!ok(t))return;if(e.pointerType==="mouse"&&e.button!==0)return;
+var r=w.getBoundingClientRect(),k=w.offsetWidth?r.width/w.offsetWidth:1;
+d={w:w,x:e.clientX,y:e.clientY,ox:w.__tx||0,oy:w.__ty||0,k:k||1};d.nx=d.ox;d.ny=d.oy;
+try{w.setPointerCapture(e.pointerId)}catch(x){}
+var a=document.getElementById("azl");if(a)a.classList.add("azl-drag")}
+function paint(){raf=0;if(d)d.w.style.transform="translate3d("+d.nx+"px,"+d.ny+"px,0)"}
+function move(e){if(!d)return;d.nx=d.ox+(e.clientX-d.x)/d.k;d.ny=d.oy+(e.clientY-d.y)/d.k;if(!raf)raf=requestAnimationFrame(paint);e.preventDefault()}
+function up(){if(!d)return;d.w.__tx=d.nx;d.w.__ty=d.ny;var a=document.getElementById("azl");if(a)a.classList.remove("azl-drag");d=null}
+document.addEventListener("pointerdown",down,true);
+window.addEventListener("pointermove",move,{capture:true,passive:false});
+window.addEventListener("pointerup",up,true);
+window.addEventListener("pointercancel",up,true);
 })();
 </script>
 </body>
