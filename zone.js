@@ -1,5 +1,5 @@
 (function () {
-  var PORTAL = "portal/";
+  var PORTAL = "portal/index.html";
   function openPortal() {
     if (document.getElementById("az-portal")) return;
     var w = document.createElement("div");
