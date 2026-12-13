@@ -2116,5 +2116,22 @@ new MutationObserver(add).observe(document.documentElement,{childList:true,subtr
 <style id="az-perf">html.az-app *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:none!important}html.az-app .gp-d,html.az-app .hero h2 .w{animation:none!important}html.az-app #adt,html.az-app #azal .row,html.az-app #azb-gold .gp-row{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;}html.az-app .card{box-shadow:none!important}html.az-app img{image-rendering:auto}</style>
 <script id="az-perf-js">(function(){try{var c=window.Capacitor,app=c&&(c.isNativePlatform?c.isNativePlatform():true);if(app)document.documentElement.classList.add("az-app")}catch(e){}})();</script>
 <style id="az-goldcircle">html body #azb-gold .gp-c img,html body #azb-gold .gp-c svg{width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;min-height:36px!important;max-height:36px!important;flex:0 0 36px!important;aspect-ratio:1/1!important;border-radius:50%!important;object-fit:cover!important;display:block}html body #azb-gold .gp-c{align-items:center!important}</style>
+<script id="az-avkeep">(function(){var done={};
+function go(c,u){if(!u||u.is_anonymous||done[u.id])return;done[u.id]=1;
+var K="az_av_"+u.id,m=u.user_metadata||{},cur=m.az_avatar;
+if(cur){try{localStorage.setItem(K,cur)}catch(e){}return}
+var cached="";try{cached=localStorage.getItem(K)||""}catch(e){}
+var url=c.storage.from("avatars").getPublicUrl(u.id+"/avatar.jpg").data.publicUrl;
+fetch(url,{method:"HEAD",cache:"no-store"}).then(function(r){
+ var use=r.ok?url+"?v="+Date.now():cached;
+ if(!use)return;
+ return c.auth.updateUser({data:{az_avatar:use}}).then(function(){try{localStorage.setItem(K,use)}catch(e){}})
+}).catch(function(){})}
+function init(c){
+ c.auth.getSession().then(function(r){var s=r&&r.data&&r.data.session;if(s)go(c,s.user)});
+ c.auth.onAuthStateChange(function(e,s){if(s&&s.user)setTimeout(function(){go(c,s.user)},800)})}
+var n=0;(function w(){var c=window.azSupabase;if(c&&c.auth&&c.storage)return init(c);if(++n<80)setTimeout(w,500)})();
+})();
+</script>
 </body>
 </html>
