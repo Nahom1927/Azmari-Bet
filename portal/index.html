@@ -697,9 +697,13 @@ try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",apply)}
 
   async function assignTab(body) {
     var c = card(), m = msg(), tS = el("select"), cS = el("select"), sS = el("select"), cur = el("div");
-    var t = await sb.rpc("admin_list_teachers");
+    var t = await sb.rpc("admin_list_accounts"); /* az-accounts */
     if (t.error) { say(m, t.error.message, true); add(body, add(c, m)); return; }
-    (t.data || []).forEach(function (x) { var o = el("option", x.email); o.value = x.user_id; tS.appendChild(o); });
+    var pS = el("select"), acc = {};
+    function label(x) { return (x.name ? (x.prefix ? x.prefix + " " : "") + x.name : "no name yet") + " \u00B7 " + x.email + (x.is_teacher ? "" : " (not instructor yet)"); }
+    function opt(list, value, text) { var o = el("option", text); o.value = value; list.appendChild(o); return o; }
+    opt(tS, "", "Choose a teacher");
+    (t.data || []).forEach(function (x) { acc[x.user_id] = x; x.o = opt(tS, x.user_id, label(x)); if (x.is_teacher) opt(pS, x.user_id, label(x)); });
     var tr = await sb.from("academy_major_tracks").select("name").eq("active", true);
     (tr.data || []).forEach(function (x) { var o = el("option", x.name); o.value = x.name; cS.appendChild(o); });
     var ov = await overview();
@@ -716,11 +720,20 @@ try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",apply)}
     }
     var go = btn("Assign", async function () {
       if (!tS.value || !sS.value) { say(m, "Choose a teacher and a student.", true); return; }
-      var r = await sb.rpc("admin_assign_instructor", { p_teacher: tS.value, p_student_no: sS.value, p_course: cS.value });
+      var a = acc[tS.value], id = tS.value, sno = sS.value, course = cS.value;
+      var had = await sb.rpc("admin_list_assignments");
+      if ((had.data || []).some(function (x) { return x.teacher_email === a.email && x.student_no === sno && x.course === course; })) { say(m, "Already assigned. Nothing changed.", true); return; }
+      if (!window.confirm("Assign " + (a.name || a.email) + " to " + sS.options[sS.selectedIndex].text + " for " + course + "?" + (a.is_teacher ? "" : "\n\nThis makes " + a.email + " an instructor with staff rights."))) return;
+      if (!a.is_teacher) {
+        var made = await sb.rpc("admin_make_teacher", { p_user: id });
+        if (made.error) { say(m, made.error.message, true); return; }
+        a.is_teacher = true; a.o.textContent = label(a); opt(pS, id, label(a));
+      }
+      var r = await sb.rpc("admin_assign_instructor", { p_teacher: id, p_student_no: sno, p_course: course });
       if (r.error) { say(m, r.error.message, true); return; }
       say(m, "Assigned ✓"); load();
     }, "full");
-    add(c, el("h3", "Assign instructor"), lab("Teacher", tS), lab("Course", cS), lab("Student", sS), m, go, el("h3", "Current assignments"), cur); add(c, profileBox(tS));
+    add(c, el("h3", "Assign instructor"), lab("Teacher", tS), lab("Course", cS), lab("Student", sS), m, go, el("h3", "Current assignments"), cur); var pb = profileBox(pS); pb.insertBefore(lab("Teacher to edit", pS), pb.firstChild ? pb.firstChild.nextSibling : null); add(c, pb);
     add(body, c); load();
   }
 
