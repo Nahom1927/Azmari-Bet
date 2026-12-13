@@ -2168,5 +2168,13 @@ var x=document.createElement("button");x.type="button";x.textContent="Close";x.o
 d.appendChild(p);d.appendChild(go);d.appendChild(x);document.body.appendChild(d)}}catch(e){}busy=false}
 setTimeout(check,4000);setInterval(check,60000);
 })();</script>
+<script id="az-store-clean">(function clean(){
+var st=document.createElement("style");
+st.textContent="body:has(#shop-root) .azwr-g,body:has(#shop-root) [class*=radio i],body:has(#shop-root) [id*=radio i]{display:none!important}";
+document.head.appendChild(st);
+function run(){var r=document.getElementById("shop-root");if(!r)return;
+var b=r.querySelectorAll("button");for(var i=0;i<b.length;i++){if(b[i].textContent.trim()==="Log in")b[i].style.display="none"}}
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});run();
+})();</script>
 </body>
 </html>
