@@ -1,1 +1,90 @@
-!function(){var e=window.azSb;if(e){var t=e.rpc.bind(e),n={};e.rpc=function(e,r,i){return"admin_list_registrations"!==e&&"admin_approve_registration"!==e?t(e,r,i):async function(){var o=await t(e,r,i);try{if(o.error||"admin_list_registrations"!==e)!o.error&&r&&await a(n[r.p_id],o.data);else for(var s=0;s<(o.data||[]).length;s++){var d=o.data[s];n[d.id]=d,"approved"===d.status&&await a(d,d.student_no)}}catch(e){console.warn(e)}return o}()},new MutationObserver(o).observe(document.getElementById("app"),{childList:!0,subtree:!0}),o()}else console.warn("az-student: window.azSb is missing");function r(e,t,n){var r=document.createElement(e);return null!=t&&(r.textContent=t),n&&(r.className=n),r}async function a(e,n){if(e&&n&&e.payment_ref){var r=await t("az_publish_student_id",{p_phone:e.phone,p_ref:e.payment_ref,p_student_no:String(n)});r.error&&console.warn("az-student: "+r.error.message)}}async function i(e){var n=r("div",null,"card");n.appendChild(r("h3","Your instructor"));var a=r("p","Loading…","mu");n.appendChild(a),e.parentNode.insertBefore(n,e.nextSibling);var i=await t("my_instructors");if(i.error)a.textContent=i.error.message;else{var o=i.data||[];o.length?(a.remove(),o.forEach(function(e){var t=r("div");t.style.cssText="display:flex;gap:14px;align-items:center;margin:8px 0";var a,i=((e.prefix||"")+" "+(e.name||"")).trim()||"Instructor";function o(){var t=r("div",(e.name||"?").charAt(0).toUpperCase());return t.style.cssText="display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;background:#233;color:#fff",s(t)}function s(e){return e.style.width=e.style.height="72px",e.style.borderRadius="50%",e.style.objectFit="cover",e.style.flex="none",e.style.border="2px solid #04d9ff",e}e.photo_url&&/^https:\/\//i.test(e.photo_url)?((a=s(r("img"))).alt=i,a.onerror=function(){this.replaceWith(o())},a.src=e.photo_url):a=o();var d=r("div");d.appendChild(r("h3",i)),d.appendChild(r("p",e.course||"","mu")),t.appendChild(a),t.appendChild(d),n.appendChild(t)})):a.textContent="No instructor assigned yet."}}function o(){for(var e=document.querySelectorAll("#app p.mu"),n=0;n<e.length;n++){var a=e[n],o=a.parentNode,s=a.previousElementSibling;/^Student ID: /.test(a.textContent)&&s&&"H2"===s.tagName&&!o.dataset.azins&&(o.dataset.azins="1",i(o))}var d=document.querySelector('#app input[placeholder="AZ-26-0001"]');d&&function(e){var n=e.closest(".card")||e.parentNode.parentNode;if(!n.querySelector(".azfind")){var a=r("details",null,"azfind");a.style.marginTop="14px",a.appendChild(r("summary","Approved? Show my Student ID")),a.appendChild(r("p","Enter the phone number and the payment reference (transaction ID) you used when you registered.","mu"));var i=l("Registered phone","tel"),o=l("Payment reference","text"),s=r("button","Show my Student ID"),d=r("p");s.type="button",d.setAttribute("role","status"),s.onclick=async function(){if(!i.value.trim()||o.value.trim().length<6)d.textContent="Write your phone number and the full payment reference.";else{s.disabled=!0,d.textContent="Checking…";var n=await t("az_find_student_id",{p_phone:i.value,p_ref:o.value});s.disabled=!1,n.error?d.textContent="This is not available yet. Ask the school.":n.data.wait?d.textContent="Too many tries. Try again in one hour or ask the school.":n.data.ids.length?(d.textContent="✅ Approved. Your Student ID: "+n.data.ids.join(", "),d.style.cssText="font-size:18px;font-weight:700",e.isConnected&&(e.value=n.data.ids[0])):d.textContent="No approved Student ID found for these details yet."}},a.appendChild(s),a.appendChild(d),n.appendChild(a)}function l(e,t){var n=r("label",e),i=r("input");return i.type=t,i.style.width="100%",i.style.boxSizing="border-box",i.setAttribute("aria-label",e),a.appendChild(n),a.appendChild(i),i}}(d)}}();
+/* Azmari: instructor card on the student's first screen + Student ID after approval */
+(function () {
+  var sb = window.azSb;
+  if (!sb) { console.warn("az-student: window.azSb is missing"); return; }
+  var raw = sb.rpc.bind(sb), seen = {};
+
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+
+  /* admin side: publish the ID when an application is approved (and when the Approved list is opened) */
+  async function publish(row, no) {
+    if (!row || !no || !row.payment_ref) return;
+    var r = await raw("az_publish_student_id", { p_phone: row.phone, p_ref: row.payment_ref, p_student_no: String(no) });
+    if (r.error) console.warn("az-student: " + r.error.message);
+  }
+  sb.rpc = function (name, args, opts) {
+    if (name !== "admin_list_registrations" && name !== "admin_approve_registration") return raw(name, args, opts);
+    return (async function () {
+      var r = await raw(name, args, opts);
+      try {
+        if (!r.error && name === "admin_list_registrations") {
+          for (var i = 0; i < (r.data || []).length; i++) {
+            var x = r.data[i]; seen[x.id] = x;
+            if (x.status === "approved") await publish(x, x.student_no);
+          }
+        } else if (!r.error && args) await publish(seen[args.p_id], r.data);
+      } catch (e) { console.warn(e); }
+      return r;
+    })();
+  };
+
+  /* student side: instructors with photo on the first screen */
+  async function instructors(after) {
+    var box = el("div", null, "card"); box.appendChild(el("h3", "Your instructor"));
+    var status = el("p", "Loading…", "mu"); box.appendChild(status);
+    after.parentNode.insertBefore(box, after.nextSibling);
+    var r = await raw("my_instructors");
+    if (r.error) { status.textContent = r.error.message; return; }
+    var list = r.data || [];
+    if (!list.length) { status.textContent = "No instructor assigned yet."; return; }
+    status.remove();
+    list.forEach(function (x) {
+      var row = el("div"); row.style.cssText = "display:flex;gap:14px;align-items:center;margin:8px 0";
+      var name = ((x.prefix || "") + " " + (x.name || "")).trim() || "Instructor";
+      function initial() { var d = el("div", (x.name || "?").charAt(0).toUpperCase()); d.style.cssText = "display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;background:#233;color:#fff"; return size(d); }
+      function size(p) { p.style.width = p.style.height = "72px"; p.style.borderRadius = "50%"; p.style.objectFit = "cover"; p.style.flex = "none"; p.style.border = "2px solid #04d9ff"; return p; }
+      var pic;
+      if (x.photo_url && /^https:\/\//i.test(x.photo_url)) { pic = size(el("img")); pic.alt = name; pic.onerror = function () { this.replaceWith(initial()); }; pic.src = x.photo_url; }
+      else pic = initial();
+      var t = el("div"); t.appendChild(el("h3", name)); t.appendChild(el("p", x.course || "", "mu"));
+      row.appendChild(pic); row.appendChild(t); box.appendChild(row);
+    });
+  }
+
+  /* applicant side: find my Student ID */
+  function finder(idInput) {
+    var pane = idInput.closest(".card") || idInput.parentNode.parentNode;
+    if (pane.querySelector(".azfind")) return;
+    var d = el("details", null, "azfind"); d.style.marginTop = "14px";
+    d.appendChild(el("summary", "Approved? Show my Student ID"));
+    d.appendChild(el("p", "Enter the phone number and the payment reference (transaction ID) you used when you registered.", "mu"));
+    function field(label, type) { var l = el("label", label), i = el("input"); i.type = type; i.style.width = "100%"; i.style.boxSizing = "border-box"; i.setAttribute("aria-label", label); d.appendChild(l); d.appendChild(i); return i; }
+    var ph = field("Registered phone", "tel"), ref = field("Payment reference", "text");
+    var go = el("button", "Show my Student ID"), out = el("p"); go.type = "button"; out.setAttribute("role", "status");
+    go.onclick = async function () {
+      if (!ph.value.trim() || ref.value.trim().length < 6) { out.textContent = "Write your phone number and the full payment reference."; return; }
+      go.disabled = true; out.textContent = "Checking…";
+      var r = await raw("az_find_student_id", { p_phone: ph.value, p_ref: ref.value });
+      go.disabled = false;
+      if (r.error) { out.textContent = "This is not available yet. Ask the school."; return; }
+      if (r.data.wait) { out.textContent = "Too many tries. Try again in one hour or ask the school."; return; }
+      if (!r.data.ids.length) { out.textContent = "No approved Student ID found for these details yet."; return; }
+      out.textContent = "✅ Approved. Your Student ID: " + r.data.ids.join(", ");
+      out.style.cssText = "font-size:18px;font-weight:700";
+      if (idInput.isConnected) idInput.value = r.data.ids[0];
+    };
+    d.appendChild(go); d.appendChild(out); pane.appendChild(d);
+  }
+
+  function scan() {
+    var ps = document.querySelectorAll("#app p.mu");
+    for (var i = 0; i < ps.length; i++) {
+      var p = ps[i], card = p.parentNode, h = p.previousElementSibling;
+      if (/^Student ID: /.test(p.textContent) && h && h.tagName === "H2" && !card.dataset.azins) { card.dataset.azins = "1"; instructors(card); }
+    }
+    var id = document.querySelector('#app input[placeholder="AZ-26-0001"]');
+    if (id) finder(id);
+  }
+  new MutationObserver(scan).observe(document.getElementById("app"), { childList: true, subtree: true });
+  scan();
+})();

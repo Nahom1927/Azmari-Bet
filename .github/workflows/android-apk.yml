@@ -31,6 +31,7 @@ jobs:
           cp -f *.html *.js *.css www/
           cp -f manifest.json www/ 2>/dev/null || true
           cp -rf images icons www/ 2>/dev/null || true
+          cp -rf portal student teacher www/
 
       - name: Sync web files into Android project
         run: npx cap sync android
