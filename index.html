@@ -2240,5 +2240,25 @@ else ST.msg[k]=r.error?r.error.message:"Wrong or expired code, or your account i
 rr()},function(){ST.msg[k]="No connection.";rr()})});
 setInterval(function(){try{var a=document.activeElement;if(view==="live"&&!(a&&a.tagName==="INPUT")&&!ST.busy.lv){ST.t.lv=0;need("lv")}}catch(e){}},30000);
 })();</script>
+<script id="az-lvhome">(function lvhome(){
+var st=document.createElement("style");
+st.textContent="#view .sec.live{display:none!important}#az-lvhome{display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px;margin:0 0 8px;border-radius:12px;font-size:12px;line-height:1.3;text-align:left;border:1px solid rgba(239,68,68,.6);background:rgba(239,68,68,.14);color:inherit;cursor:pointer}#az-lvhome b{font-size:12px}#az-lvhome .d{width:8px;height:8px;border-radius:50%;background:#ef4444;flex:none;animation:azlvp 1.2s infinite}@keyframes azlvp{50%{opacity:.3}}#az-lvhome .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}";
+document.head.appendChild(st);
+var S=null,busy=false;
+function poll(){var c=window.azSupabase;if(!c||busy)return;busy=true;
+c.rpc("my_live").then(function(r){S=(!r.error&&r.data&&r.data.on)?r.data:null;busy=false},function(){busy=false})}
+function paint(){
+var v=document.getElementById("view"),old=document.getElementById("az-lvhome"),home=false;
+try{home=(view==="home")}catch(e){}
+if(!S||!home||!v){if(old)old.remove();return}
+var txt=S.locked?"LIVE now \u00B7 enter code":"LIVE now: "+(S.title||"Live class");
+if(old){if(old.parentNode===v&&v.firstChild===old){old.querySelector(".t").textContent=txt;return}old.remove()}
+var b=document.createElement("button");b.type="button";b.id="az-lvhome";b.className="sec";b.setAttribute("data-go","live");
+var d=document.createElement("span");d.className="d";
+var t=document.createElement("span");t.className="t";t.textContent=txt;
+var g=document.createElement("b");g.textContent="Watch \u203A";
+b.appendChild(d);b.appendChild(t);b.appendChild(g);v.insertBefore(b,v.firstChild)}
+setTimeout(poll,3000);setInterval(poll,30000);setInterval(paint,1000);
+})();</script>
 </body>
 </html>
