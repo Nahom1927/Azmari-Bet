@@ -2137,5 +2137,36 @@ window.addEventListener("pointercancel",up,true);
 })();
 </script>
 <style id="az-navfix">@media(max-width:899px){html body #nav{left:0!important;right:0!important;margin:0 auto!important;transform:none!important}}</style>
+<script id="az-google-app">(function google(){
+var C=window.Capacitor,P=(C&&C.Plugins)||{};
+if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
+var APP="com.nahom1927.azmaribet",BACK=APP+"://login";
+function wrap(c){var a=c.auth;["signInWithOAuth","linkIdentity"].forEach(function(n){var o=a[n];if(typeof o!=="function")return;o=o.bind(a);
+a[n]=async function(p){var op=Object.assign({},p.options,{redirectTo:BACK,skipBrowserRedirect:true});op.queryParams=Object.assign({prompt:"select_account"},op.queryParams);
+var r=await o(Object.assign({},p,{options:op}));if(r&&r.data&&r.data.url){if(P.Browser)P.Browser.open({url:r.data.url});else window.open(r.data.url,"_system")}return r}})}
+var last="";
+function handle(url){var c=window.azSupabase;if(!url||url.indexOf(APP+":")!==0||url===last)return;if(!c){setTimeout(function(){handle(url)},500);return}last=url;
+if(P.Browser&&P.Browser.close)P.Browser.close().catch(function(){});
+var h=new URLSearchParams(url.split("#")[1]||""),q=new URLSearchParams((url.split("#")[0].split("?")[1])||"");
+if(h.get("access_token"))c.auth.setSession({access_token:h.get("access_token"),refresh_token:h.get("refresh_token")});
+else if(q.get("code"))c.auth.exchangeCodeForSession(q.get("code"));
+else{var e=h.get("error_description")||q.get("error_description");if(e)alert(e)}}
+if(P.App){P.App.addListener("appUrlOpen",function(e){handle(e&&e.url)});P.App.getLaunchUrl().then(function(r){if(r&&r.url)handle(r.url)}).catch(function(){})}
+var n=0;(function w(){var c=window.azSupabase;if(c&&c.auth)return wrap(c);if(++n<80)setTimeout(w,500)})();
+})();</script>
+<script id="az-sno-js">(function number(){
+var busy=false,shown=false;
+async function check(){var c=window.azSupabase,t=[];if(busy||shown||!c)return;
+try{t=JSON.parse(localStorage.getItem("az_order_tokens")||"[]").filter(function(x){return x&&x.code==="course_3mo"}).map(function(x){return x.token})}catch(e){}
+if(!t.length)return;busy=true;
+try{var r=await c.rpc("az_student_no_by_tokens",{p_tokens:t});
+if(r.data){shown=true;var d=document.createElement("div");d.id="az-sno";
+d.style.cssText="position:fixed;left:12px;right:12px;bottom:90px;z-index:99999;background:#fff;color:#0b1f4d;border-radius:14px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.4);text-align:center";
+var p=document.createElement("p");p.style.cssText="margin:0 0 10px;font-weight:700;user-select:text";p.textContent="Payment approved. Your student number: "+r.data;
+var go=document.createElement("a");go.href="portal/index.html";go.textContent="Open student portal";go.style.cssText="display:inline-block;margin-right:16px;font-weight:700;color:#1557d6";
+var x=document.createElement("button");x.type="button";x.textContent="Close";x.onclick=function(){d.remove()};
+d.appendChild(p);d.appendChild(go);d.appendChild(x);document.body.appendChild(d)}}catch(e){}busy=false}
+setTimeout(check,4000);setInterval(check,60000);
+})();</script>
 </body>
 </html>
