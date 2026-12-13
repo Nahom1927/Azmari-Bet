@@ -95,6 +95,7 @@ out.onfinish=go;setTimeout(go,220)}catch(x){go()}
 <script>(function(){try{var d=function(){document.querySelectorAll("img:not([decoding])").forEach(function(i){i.decoding="async"})},q=0;new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;d()})}).observe(document.documentElement,{childList:true,subtree:true});d()}catch(e){}})();</script>
 <style id="az-cardfx">.azb-card .azb-sl{will-change:opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}</style>
 <script>(function(){try{if(!window.IntersectionObserver)return;var seen=new WeakSet(),q=0;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);e.target.querySelectorAll("img").forEach(function(i){i.loading="eager";i.decoding="async"})})},{rootMargin:"300px 0px"});function scan(){document.querySelectorAll(".azb-card,.evx-card").forEach(function(c){if(seen.has(c))return;seen.add(c);io.observe(c)})}function sch(){if(q)return;q=1;requestAnimationFrame(function(){q=0;scan()})}new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true});sch()}catch(e){}})();</script>
+<style id="az-noattend">#view .tile[data-go="attend"],#view .tile[data-go="tattend"]{display:none!important}</style>
 </head>
 <body>
 <script src="az-gate.js?v=mn1"></script>
