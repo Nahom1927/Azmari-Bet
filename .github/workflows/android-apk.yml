@@ -40,7 +40,7 @@ jobs:
         env:
           ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
         run: |
-          test -n "$ANDROID_KEYSTORE" || { echo "ANDROID_KEYSTORE secret is missing"; exit 1; }
+          if [ -z "$ANDROID_KEYSTORE" ]; then echo "no key secret, using default debug key"; exit 0; fi
           echo "$ANDROID_KEYSTORE" | base64 -d > android/app/az.keystore
 
       - name: Build debug APK
