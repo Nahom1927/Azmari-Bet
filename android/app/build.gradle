@@ -52,3 +52,17 @@ try {
 } catch(Exception e) {
     logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
 }
+
+android {
+    signingConfigs {
+        debug {
+            def k = file("az.keystore")
+            if (k.exists()) {
+                storeFile k
+                storePassword "android"
+                keyAlias "androiddebugkey"
+                keyPassword "android"
+            }
+        }
+    }
+}
