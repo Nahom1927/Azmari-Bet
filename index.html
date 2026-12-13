@@ -2204,61 +2204,78 @@ var c=window.azSupabase;if(!c){put(null,HINT);return}
 c.rpc("my_instructors").then(function(r){if(r.error||!r.data){put(null,HINT);return}cache=r.data;t=Date.now();put(r.data,"No instructor assigned yet. It appears here after the school assigns one.")}).catch(function(){put(null,"Could not load your instructor.")})}
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});run();
 })();</script>
-<script id="az-gate">(function gate(){
-if(typeof V==="undefined")return;
-var ST={ls:null,lv:null,t:{},busy:{},msg:{}},MAP={videos:"ls",live:"lv"};
+<script id="az-live2">(function live2(){
+if(typeof V==="undefined"||typeof render!=="function")return;
+var S=null,Serr=false,off=0,L=null,Lerr=false,LL=0,lsAt=0,msg={},val={},busy={};
+function $id(i){return document.getElementById(i)}
 function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function emb(u){u=String(u||"");var m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);if(m)return"https://www.youtube-nocookie.com/embed/"+m[1];m=u.match(/vimeo\.com\/(\d+)/);return m?"https://player.vimeo.com/video/"+m[1]:null}
-function rr(){try{if(typeof render==="function")render()}catch(e){}}
-function load(k){var c=window.azSupabase;if(!c||ST.busy[k])return;ST.busy[k]=1;ST.t[k]=Date.now();
-var p=k==="ls"?c.rpc("my_lessons",{p_section:"videos"}):c.rpc("my_live");
-function done(v){ST[k]=v;ST.busy[k]=0;rr()}
-p.then(function(r){done(r.error?{err:1}:{d:r.data})},function(){done({err:1})})}
-function need(k){if(!ST[k]||(!ST.busy[k]&&Date.now()-(ST.t[k]||0)>60000))load(k)}
-function box(k){return '<div class="card"><b>Enter your short code</b><p class="mu">Ask the school for a code. It unlocks this section for 8 hours.</p><input class="fi" id="azc-'+k+'" inputmode="numeric" maxlength="8" placeholder="Code" autocomplete="off"><button type="button" class="btn" data-azc="redeem" data-k="'+k+'">Unlock</button>'+(ST.msg[k]?'<p class="mu">'+esc(ST.msg[k])+'</p>':"")+'</div>'}
-var LOAD='<div class="card"><p class="mu">Loading...</p></div>',FAIL='<div class="card"><p class="mu">Could not load. Sign in once on the Student portal, then try again.</p></div>';
-function player(url,label){var e=emb(url);return e?'<iframe class="vd" src="'+e+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>':'<a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">'+label+'</a>'}
-V.lessons=function(){need("ls");var s=ST.ls,h="<h2>\uD83C\uDFAC Video lessons</h2>"+box("videos");
-if(!s)return h+LOAD;if(s.err)return h+FAIL;
-var L=Array.isArray(s.d)?s.d:[];
-if(!L.length)return h+'<div class="card"><p class="mu">No lessons to show. Enter your code to unlock them.</p></div>';
-return h+L.map(function(l){return '<div class="card"><b>'+esc(l.title)+'</b>'+(l.description?'<p class="mu">'+esc(l.description)+'</p>':"")+player(l.url,"\u25B6 Watch \u2197")+'</div>'}).join("")};
-V.live=function(){need("lv");var s=ST.lv,h="<h2>\uD83D\uDCE1 Live station</h2>";
-if(!s)return h+LOAD;if(s.err)return h+FAIL;
-var d=s.d||{};
-if(!d.on)return h+'<div class="card"><p class="mu">No class is live right now.</p></div>';
-if(d.locked)return h+'<div class="card"><b>\uD83D\uDD34 A class is live</b><p class="mu">Enter your live code to watch.</p></div>'+box("live");
-return h+'<div class="card legend"><b>'+esc(d.title)+'</b><div class="mu">'+esc(d.by)+'</div>'+(d.link?player(d.link,"\u25B6 Watch live \u2197"):'<p class="mu">The stream link has not been added yet.</p>')+'</div>'};
-document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-azc]");if(!b)return;
-var k=b.getAttribute("data-k"),i=document.getElementById("azc-"+k),v=i?i.value.trim():"",c=window.azSupabase;
-if(!v){ST.msg[k]="Write your code first.";rr();return}
-if(!c){ST.msg[k]="The app is not ready. Try again.";rr();return}
-b.disabled=true;
-c.rpc("my_redeem",{p_section:k,p_code:v}).then(function(r){
-if(!r.error&&r.data===true){ST.msg[k]="";ST[MAP[k]]=null;ST.t[MAP[k]]=0}
-else ST.msg[k]=r.error?r.error.message:"Wrong or expired code, or your account is not linked yet. Sign in once on the Student portal.";
-rr()},function(){ST.msg[k]="No connection.";rr()})});
-setInterval(function(){try{var a=document.activeElement;if(view==="live"&&!(a&&a.tagName==="INPUT")&&!ST.busy.lv){ST.t.lv=0;need("lv")}}catch(e){}},30000);
-})();</script>
-<script id="az-lvhome">(function lvhome(){
-var st=document.createElement("style");
-st.textContent="#view .sec.live{display:none!important}#az-lvhome{display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px;margin:0 0 8px;border-radius:12px;font-size:12px;line-height:1.3;text-align:left;border:1px solid rgba(239,68,68,.6);background:rgba(239,68,68,.14);color:inherit;cursor:pointer}#az-lvhome b{font-size:12px}#az-lvhome .d{width:8px;height:8px;border-radius:50%;background:#ef4444;flex:none;animation:azlvp 1.2s infinite}@keyframes azlvp{50%{opacity:.3}}#az-lvhome .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}";
-document.head.appendChild(st);
-var S=null,busy=false;
-function poll(){var c=window.azSupabase;if(!c||busy)return;busy=true;
-c.rpc("my_live").then(function(r){S=(!r.error&&r.data&&r.data.on)?r.data:null;busy=false},function(){busy=false})}
+function player(u,label){var e=emb(u);return e?'<iframe class="vd" src="'+e+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>':'<a class="btn" href="'+esc(u)+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">'+label+'</a>'}
+function card(h){return '<div class="card">'+h+'</div>'}
+function mu(t){return '<p class="mu">'+t+'</p>'}
+var FAIL=card(mu("Could not load. Sign in once on the Student portal, then try again.")),LOAD=card(mu("Loading..."));
+function left(){return S&&S.soon?Math.max(0,Math.ceil((S.t-Date.now()-off)/1000)):0}
+function clock(n){var h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return(h?h+":":"")+(m<10?"0":"")+m+":"+(s<10?"0":"")+s}
+function liveHTML(){
+if(!S)return Serr?FAIL:LOAD;
+if(!S.on)return card(mu("No class is live right now.")+(S.unlocked?mu("Your live code is active."):""));
+var name=S.title?"<b>"+esc(S.title)+"</b>":"";
+if(left()>0)return card(name+"<h3>Live starts in "+clock(left())+"</h3>"+mu(S.unlocked?"Your live code is active. Stay on this page.":"Enter your live code now to be ready."));
+if(!S.unlocked)return card("<b>\uD83D\uDD34 A class is live</b>"+mu("Enter your live code to watch."));
+if(S.soon)return card(name+mu("Starting..."));
+return card(name+mu(esc(S.by))+(S.link?player(S.link,"\u25B6 Watch live \u2197"):mu("The stream link has not been added yet.")))}
+function lessonsHTML(){
+if(!L)return Lerr?FAIL:LOAD;
+if(!L.length)return card(mu("No lessons to show. Enter your code to unlock them."));
+return L.map(function(l){return card("<b>"+esc(l.title)+"</b>"+(l.description?mu(esc(l.description)):"")+player(l.url,"\u25B6 Watch \u2197"))}).join("")}
+function box(k){return card('<b>Enter your short code</b>'+mu("Ask the school for a code. It unlocks this section for 8 hours.")+'<input class="fi" id="azc-'+k+'" inputmode="numeric" maxlength="8" placeholder="Code" autocomplete="off" value="'+esc(val[k]||"")+'"><button type="button" class="btn" data-azc="redeem" data-k="'+k+'">Unlock</button><p class="mu" id="azm-'+k+'">'+esc(msg[k]||"")+'</p>')}
+function put(id,h){var e=$id(id);if(e&&e.__h!==h){e.innerHTML=h;e.__h=h}}
+function say(k,t){msg[k]=t;var e=$id("azm-"+k);if(e)e.textContent=t}
+function call(key,fn,args,done){var c=window.azSupabase;if(!c||busy[key])return;busy[key]=1;
+c.rpc(fn,args).then(function(r){busy[key]=0;done(r);paint()},function(){busy[key]=0;done({error:1});paint()})}
+function pollLive(){call("lv","my_live",undefined,function(r){if(r.error||!r.data){Serr=true;return}S=r.data;Serr=false;if(S.now)off=S.now-Date.now()})}
+function loadLessons(){lsAt=Date.now();call("ls","my_lessons",{p_section:"videos"},function(r){if(r.error){Lerr=true;return}L=Array.isArray(r.data)?r.data:[];Lerr=false})}
+function pollLatest(){call("ll","latest_lesson_at",undefined,function(r){if(r.error)return;var n=Number(r.data)||0;if(n!==LL){LL=n;if(view==="lessons")loadLessons()}})}
+function poll(){pollLive();pollLatest()}
+function get(k){try{return localStorage.getItem(k)||""}catch(e){return""}}
+function keep(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function dot(sel,on){[].forEach.call(document.querySelectorAll(sel),function(b){var d=b.querySelector(".az-dot");
+if(on&&!d){d=document.createElement("i");d.className="az-dot";b.style.position="relative";b.appendChild(d)}else if(!on&&d)d.remove()})}
+function banner(){var v=$id("view"),old=$id("az-lvhome");
+if(!v||view!=="home"||!S||!S.on){if(old)old.remove();return}
+var n=left(),txt=n>0?"Live starts in "+clock(n):"LIVE now"+(S.unlocked?(S.title?": "+S.title:""):" \u00B7 enter code");
+if(!old||old.parentNode!==v){old=document.createElement("button");old.type="button";old.id="az-lvhome";old.className="sec";old.setAttribute("data-go","live");
+old.innerHTML='<span class="d"></span><span class="t"></span><b>Open \u203A</b>';v.insertBefore(old,v.firstChild)}
+var t=old.querySelector(".t");if(t.textContent!==txt)t.textContent=txt}
+var lastLeft=0;
 function paint(){
-var v=document.getElementById("view"),old=document.getElementById("az-lvhome"),home=false;
-try{home=(view==="home")}catch(e){}
-if(!S||!home||!v){if(old)old.remove();return}
-var txt=S.locked?"LIVE now \u00B7 enter code":"LIVE now: "+(S.title||"Live class");
-if(old){if(old.parentNode===v&&v.firstChild===old){old.querySelector(".t").textContent=txt;return}old.remove()}
-var b=document.createElement("button");b.type="button";b.id="az-lvhome";b.className="sec";b.setAttribute("data-go","live");
-var d=document.createElement("span");d.className="d";
-var t=document.createElement("span");t.className="t";t.textContent=txt;
-var g=document.createElement("b");g.textContent="Watch \u203A";
-b.appendChild(d);b.appendChild(t);b.appendChild(g);v.insertBefore(b,v.firstChild)}
-setTimeout(poll,3000);setInterval(poll,30000);setInterval(paint,1000);
+put("az-lvs",liveHTML());put("az-lss",lessonsHTML());banner();
+var n=left();if(S&&S.on&&S.soon&&n===0&&Date.now()-lastLeft>3000){lastLeft=Date.now();pollLive()}
+var key=S&&S.on?S.t+(n>0?"s":"l"):"";
+if(view==="live"&&key)keep("azSeenLive",key);
+if(view==="lessons"&&LL)keep("azSeenLs",LL);
+var a=!!key&&get("azSeenLive")!==key,b=LL>Number(get("azSeenLs")||0);
+dot('#nav [data-go="more"]',a||b);dot('#view [data-go="live"]:not(#az-lvhome)',a);dot('#view [data-go="lessons"]',b)}
+V.live=function(){pollLive();setTimeout(paint,0);return "<h2>\uD83D\uDCE1 Live station</h2>"+box("live")+'<div id="az-lvs"></div>'};
+V.lessons=function(){if(Date.now()-lsAt>30000)loadLessons();setTimeout(paint,0);return "<h2>\uD83C\uDFAC Video lessons</h2>"+box("videos")+'<div id="az-lss"></div>'};
+var draw=render;
+render=function(){var a=document.activeElement,k=view==="live"?"azc-live":view==="lessons"?"azc-videos":"";
+if(k&&a&&a.id===k)return;var r=draw.apply(this,arguments);paint();return r};
+document.addEventListener("input",function(ev){var i=ev.target;if(i&&/^azc-/.test(i.id))val[i.id.slice(4)]=i.value});
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-azc]");if(!b)return;
+var k=b.getAttribute("data-k"),i=$id("azc-"+k),v=i?i.value.trim():"",c=window.azSupabase;
+if(!v)return say(k,"Write your code first.");
+if(!c)return say(k,"The app is not ready. Try again.");
+b.disabled=true;say(k,"Checking...");
+c.rpc("my_redeem",{p_section:k,p_code:v}).then(function(r){b.disabled=false;
+if(!r.error&&r.data===true){val[k]="";if(i)i.value="";say(k,"Unlocked \u2713");if(k==="live")pollLive();else loadLessons()}
+else say(k,r.error?r.error.message:"Wrong or expired code, or your account is not linked yet. Sign in once on the Student portal.")},
+function(){b.disabled=false;say(k,"No connection.")})});
+var st=document.createElement("style");
+st.textContent="#view .sec.live{display:none!important}.az-dot{position:absolute;top:3px;right:22%;width:9px;height:9px;border-radius:50%;background:#e5231b;pointer-events:none}#az-lvhome{display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px;margin:0 0 8px;border-radius:12px;font-size:12px;text-align:left;border:1px solid rgba(239,68,68,.6);background:rgba(239,68,68,.14);color:inherit;cursor:pointer}#az-lvhome .d{width:8px;height:8px;border-radius:50%;background:#ef4444;flex:none}#az-lvhome .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}";
+document.head.appendChild(st);
+setTimeout(poll,2000);setInterval(poll,20000);setInterval(paint,1000);
+if(view==="live"||view==="lessons")render();
 })();</script>
 </body>
 </html>

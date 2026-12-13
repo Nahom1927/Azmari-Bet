@@ -62,9 +62,9 @@ async function panel(){
   r.data.forEach(function(s){var tr=el("tr");[s.student_no,s.name,s.phone,s.graded+"/5",s.graded?s.avg_score:"Not graded",s.attended+"/"+s.classes].forEach(function(x){tr.appendChild(el("td",x))});t.appendChild(tr)});
   box.appendChild(t)}
 
-var c5=card(),lt=inp("Live title"),ll=inp("YouTube live link (https)"),lm=inp("Minutes (10-720)","number","120");
-c5.append(el("h3","Live class (students need a live code)"),lt,ll,lm,
- el("button","Go live",{onclick:async function(){var r=await sb.rpc("admin_go_live",{p_title:lt.value,p_link:ll.value,p_minutes:+lm.value||120});out.textContent=r.error?r.error.message:"Live is ON. Students with a live code can watch."}}),
+var c5=card(),lt=inp("Live title"),ll=inp("YouTube live link (https)"),lm=inp("Minutes (10-720)","number","120"),ld=sel([["0","Start now"],["5","Starts in 5 minutes"],["10","Starts in 10 minutes"],["15","Starts in 15 minutes"],["30","Starts in 30 minutes"],["60","Starts in 60 minutes"]]);ld.value="10";
+c5.append(el("h3","Live class (students need a live code)"),lt,ll,lm,ld,
+ el("button","Go live",{onclick:async function(){var r=await sb.rpc("admin_go_live",{p_title:lt.value,p_link:ll.value,p_minutes:+lm.value||120,p_delay:+ld.value});out.textContent=r.error?r.error.message:"Live saved. Students with a live code can watch when it starts."}}),
  el("button","End live",{onclick:async function(){var r=await sb.rpc("admin_end_live");out.textContent=r.error?r.error.message:"Live ended"}}));
 var c6=card(),kt=sel([["videos","Uploaded videos"]].concat(SUBJ)),tt=inp("Lesson title"),tu=inp("YouTube or Vimeo link (https)"),td2=inp("Description (optional)");
 c6.append(el("h3","Add video lesson"),kt,tt,tu,td2,el("button","Add lesson",{onclick:async function(){var r=await sb.rpc("staff_add_lesson",{p_section:kt.value,p_title:tt.value,p_url:tu.value,p_description:td2.value||null});out.textContent=r.error?r.error.message:"Lesson added";if(!r.error){tt.value="";tu.value="";td2.value=""}}}));
