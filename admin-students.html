@@ -61,6 +61,20 @@ async function panel(){
   var t=el("table"),h=el("tr");["ID","Name","Phone","Grades","Avg","Attendance"].forEach(function(x){h.appendChild(el("th",x))});t.appendChild(h);
   r.data.forEach(function(s){var tr=el("tr");[s.student_no,s.name,s.phone,s.graded+"/5",s.graded?s.avg_score:"Not graded",s.attended+"/"+s.classes].forEach(function(x){tr.appendChild(el("td",x))});t.appendChild(tr)});
   box.appendChild(t)}
- app.append(el("h2","Azmari admin"),el("button","Log out",{onclick:async function(){await sb.auth.signOut();login()}}),out,c1,c2,c3,c4,box);load()}
+
+var c5=card(),lt=inp("Live title"),ll=inp("YouTube live link (https)"),lm=inp("Minutes (10-720)","number","120");
+c5.append(el("h3","Live class (students need a live code)"),lt,ll,lm,
+ el("button","Go live",{onclick:async function(){var r=await sb.rpc("admin_go_live",{p_title:lt.value,p_link:ll.value,p_minutes:+lm.value||120});out.textContent=r.error?r.error.message:"Live is ON. Students with a live code can watch."}}),
+ el("button","End live",{onclick:async function(){var r=await sb.rpc("admin_end_live");out.textContent=r.error?r.error.message:"Live ended"}}));
+var c6=card(),kt=sel([["videos","Uploaded videos"]].concat(SUBJ)),tt=inp("Lesson title"),tu=inp("YouTube or Vimeo link (https)"),td2=inp("Description (optional)");
+c6.append(el("h3","Add video lesson"),kt,tt,tu,td2,el("button","Add lesson",{onclick:async function(){var r=await sb.rpc("staff_add_lesson",{p_section:kt.value,p_title:tt.value,p_url:tu.value,p_description:td2.value||null});out.textContent=r.error?r.error.message:"Lesson added";if(!r.error){tt.value="";tu.value="";td2.value=""}}}));
+var c7=card(),ge=inp("Instructor email"),gs=sel([["videos","Uploaded videos"],["live","Live section"]].concat(SUBJ)),gd=inp("Days","number","30"),lst=el("div");
+c7.append(el("h3","Give an instructor limited publish access"),ge,gs,gd,
+ el("button","Give access",{onclick:async function(){var r=await sb.rpc("admin_grant_publisher",{p_email:ge.value,p_section:gs.value,p_days:+gd.value||30});out.textContent=r.error?r.error.message:"Access given"}}),
+ el("button","Show / cancel access",{onclick:async function(){var r=await sb.rpc("admin_list_publishers");lst.textContent="";if(r.error){lst.textContent=r.error.message;return}
+  r.data.forEach(function(g){var row=el("p",g.email+" - "+g.section+" - until "+String(g.expires_at).slice(0,10)+" ");row.appendChild(el("button","Cancel",{onclick:async function(){var x=await sb.rpc("admin_revoke_publisher",{p_id:g.id});out.textContent=x.error?x.error.message:"Cancelled";row.remove()}}));lst.appendChild(row)});
+  if(!r.data.length)lst.textContent="No instructor access given."}}),lst);
+
+ app.append(el("h2","Azmari admin"),el("button","Log out",{onclick:async function(){await sb.auth.signOut();login()}}),out,c1,c2,c3,c4,c5,c6,c7,box);load()}
 sb.auth.getSession().then(function(s){if(s.data.session)panel();else login()});
 </script></body></html>
