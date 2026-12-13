@@ -2102,5 +2102,16 @@ setInterval(paint,1500);setInterval(pollOwner,8000);setInterval(pollVis,8000);se
 <script src="az-golden-board.js?v=mn1" defer></script>
 <style id="az-plainchip">html body .card .chip:not(.on):not(.dev *),html body .azpt .chip:not(.on):not(.dev *),html body .sheet .chip:not(.on):not(.dev *),html body .sheet a.chip:not(.on):not(.dev *),html body .sheet button.chip:not(.on):not(.dev *),html body .azpt>*:not(.on):not(.dev *){background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;transform:none!important;animation:none!important;transition:none!important;outline:0!important}html body .card .chip:not(.on):not(.dev *):hover,html body .card .chip:not(.on):not(.dev *):active,html body .card .chip:not(.on):not(.dev *):focus,html body .azpt .chip:not(.on):not(.dev *):hover,html body .azpt .chip:not(.on):not(.dev *):active,html body .azpt .chip:not(.on):not(.dev *):focus,html body .sheet .chip:not(.on):not(.dev *):hover,html body .sheet .chip:not(.on):not(.dev *):active,html body .sheet .chip:not(.on):not(.dev *):focus,html body .sheet a.chip:not(.on):not(.dev *):hover,html body .sheet a.chip:not(.on):not(.dev *):active,html body .sheet a.chip:not(.on):not(.dev *):focus,html body .sheet button.chip:not(.on):not(.dev *):hover,html body .sheet button.chip:not(.on):not(.dev *):active,html body .sheet button.chip:not(.on):not(.dev *):focus,html body .azpt>*:not(.on):not(.dev *):hover,html body .azpt>*:not(.on):not(.dev *):active,html body .azpt>*:not(.on):not(.dev *):focus{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;transform:none!important;animation:none!important;transition:none!important;outline:0!important}</style>
 <style id="az-loginsmall">html body #azl{background:transparent!important;background-image:none!important}html body #azl .azl-w{zoom:.69!important;max-width:440px!important;margin:0 auto!important}html body #azl .azl-card{background:rgba(4,18,46,.72)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}html body #azl .azl-tabs{background:rgba(8,22,52,.7)!important}</style>
+<style id="az-guest2">html body #azl .azl-guest{display:none!important}html body #azl .az-guest2{display:block!important;width:100%;margin:12px 0 4px;padding:8px;background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;font:600 14px/1.2 inherit;text-align:center;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:1!important;visibility:visible!important}</style>
+<script id="az-guest2-js">(function(){
+function add(){["azl-go1","azl-go2"].forEach(function(id){
+var b=document.getElementById(id);if(!b||!b.parentNode)return;
+var n=b.nextElementSibling;if(n&&n.classList.contains("az-guest2"))return;
+var g=document.createElement("button");g.type="button";g.className="az-guest2";g.textContent="Continue as guest";
+g.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var x=document.querySelector("#azl .azl-x");if(x)x.click()});
+b.parentNode.insertBefore(g,b.nextSibling)})}
+new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add();
+})();
+</script>
 </body>
 </html>
