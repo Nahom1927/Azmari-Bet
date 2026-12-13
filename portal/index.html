@@ -375,9 +375,9 @@ try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",apply)}
       el("p", "Instructor-managed progress · students can view only", { className: "mu" }));
     ACADEMY_LEVELS.forEach(function (lv) {
       var p = academyPct(weeks, lv.from, lv.to), row = el("div");
-      row.className = "ac-level"; row.textContent = lv.name + " · " + p.pct + "%";
+      row.className = "ac-level"; row.textContent = lv.name + " · " + p.pct + "%"; row.style.color = "hsl(" + Math.round(215 - 73 * p.pct / 100) + ",80%,65%)";
       var bar = el("div"); bar.className = "ac-progress";
-      var fill = el("i"); fill.style.width = p.pct + "%"; bar.appendChild(fill);
+      var hue = Math.round(215 - 73 * p.pct / 100), fill = el("i"); fill.style.width = "0%"; fill.style.transition = "width 1s ease, background 1s ease"; fill.style.background = "linear-gradient(90deg, hsl(215,85%,55%), hsl(" + hue + ",80%,45%))"; setTimeout(function () { fill.style.width = p.pct + "%"; }, 60); bar.appendChild(fill);
       add(c, row, bar, el("p", p.done + " of " + p.total + " weeks completed", { className: "mu" }));
       var completed = ACADEMY_WEEKS.filter(function (w) { return w.week >= lv.from && w.week <= lv.to && (weeks || []).map(Number).indexOf(w.week) >= 0; });
       if (completed.length) add(c, el("p", "Completed: " + completed.map(function (w) { return "W" + w.week; }).join(", "), { className: "ac-done" }));
@@ -724,6 +724,7 @@ try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",apply)}
     add(body, c); load();
   }
 
+  /* az-portalfix */ if (typeof azCompress !== "function") { window.azCompress = function (f, max) { return new Promise(function (res) { try { var u = URL.createObjectURL(f), im = new Image(); im.onload = function () { try { var k = Math.min(1, 1024 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(function (b) { res(b && b.size <= max ? b : null); }, "image/jpeg", 0.85); } catch (e) { res(null); } }; im.onerror = function () { res(null); }; im.src = u; } catch (e) { res(null); } }); }; }
   function profileBox(tS) {
     var b = el("div"), m = msg();
     var pre = el("select");
@@ -731,7 +732,7 @@ try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",apply)}
     var nm = inp("Teacher name"), ph = inp("Photo link (https://...)"), fi = el("input"); fi.type = "file"; fi.accept = "image/jpeg,image/png,image/webp";
     var save = btn("Save teacher profile", async function () {
       if (!tS.value) { say(m, "Choose a teacher above.", true); return; }
-      if (fi.files[0]) { var f = fi.files[0]; say(m, "Preparing photo..."); f = await azCompress(f, 1900000); if (!f) { say(m, "Could not shrink this photo. Try a JPG or PNG.", true); return; } var path = tS.value + "-" + Date.now() + "." + (f.type.split("/")[1] || "jpg"); var up = await sb.storage.from("teacher-photos").upload(path, f, { contentType: f.type, upsert: true }); if (up.error) { say(m, up.error.message, true); return; } ph.value = sb.storage.from("teacher-photos").getPublicUrl(path).data.publicUrl; }
+      if (fi.files[0]) { var f = fi.files[0]; say(m, "Preparing photo..."); f = await azCompress(f, 1900000).catch(function(){return null}); if (!f) { say(m, "Could not shrink this photo. Try a JPG or PNG.", true); return; } var path = tS.value + "-" + Date.now() + "." + (f.type.split("/")[1] || "jpg"); var up = await sb.storage.from("teacher-photos").upload(path, f, { contentType: f.type, upsert: true }); if (up.error) { say(m, up.error.message, true); return; } ph.value = sb.storage.from("teacher-photos").getPublicUrl(path).data.publicUrl; }
       var r = await sb.rpc("admin_set_teacher_profile", { p_teacher: tS.value, p_prefix: pre.value, p_name: nm.value.trim(), p_photo: ph.value.trim() });
       if (r.error) { say(m, r.error.message, true); return; }
       say(m, "Saved ✓");
