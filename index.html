@@ -2204,5 +2204,41 @@ var c=window.azSupabase;if(!c){put(null,HINT);return}
 c.rpc("my_instructors").then(function(r){if(r.error||!r.data){put(null,HINT);return}cache=r.data;t=Date.now();put(r.data,"No instructor assigned yet. It appears here after the school assigns one.")}).catch(function(){put(null,"Could not load your instructor.")})}
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});run();
 })();</script>
+<script id="az-gate">(function gate(){
+if(typeof V==="undefined")return;
+var ST={ls:null,lv:null,t:{},busy:{},msg:{}},MAP={videos:"ls",live:"lv"};
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function emb(u){u=String(u||"");var m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);if(m)return"https://www.youtube-nocookie.com/embed/"+m[1];m=u.match(/vimeo\.com\/(\d+)/);return m?"https://player.vimeo.com/video/"+m[1]:null}
+function rr(){try{if(typeof render==="function")render()}catch(e){}}
+function load(k){var c=window.azSupabase;if(!c||ST.busy[k])return;ST.busy[k]=1;ST.t[k]=Date.now();
+var p=k==="ls"?c.rpc("my_lessons",{p_section:"videos"}):c.rpc("my_live");
+function done(v){ST[k]=v;ST.busy[k]=0;rr()}
+p.then(function(r){done(r.error?{err:1}:{d:r.data})},function(){done({err:1})})}
+function need(k){if(!ST[k]||(!ST.busy[k]&&Date.now()-(ST.t[k]||0)>60000))load(k)}
+function box(k){return '<div class="card"><b>Enter your short code</b><p class="mu">Ask the school for a code. It unlocks this section for 8 hours.</p><input class="fi" id="azc-'+k+'" inputmode="numeric" maxlength="8" placeholder="Code" autocomplete="off"><button type="button" class="btn" data-azc="redeem" data-k="'+k+'">Unlock</button>'+(ST.msg[k]?'<p class="mu">'+esc(ST.msg[k])+'</p>':"")+'</div>'}
+var LOAD='<div class="card"><p class="mu">Loading...</p></div>',FAIL='<div class="card"><p class="mu">Could not load. Sign in once on the Student portal, then try again.</p></div>';
+function player(url,label){var e=emb(url);return e?'<iframe class="vd" src="'+e+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>':'<a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">'+label+'</a>'}
+V.lessons=function(){need("ls");var s=ST.ls,h="<h2>\uD83C\uDFAC Video lessons</h2>"+box("videos");
+if(!s)return h+LOAD;if(s.err)return h+FAIL;
+var L=Array.isArray(s.d)?s.d:[];
+if(!L.length)return h+'<div class="card"><p class="mu">No lessons to show. Enter your code to unlock them.</p></div>';
+return h+L.map(function(l){return '<div class="card"><b>'+esc(l.title)+'</b>'+(l.description?'<p class="mu">'+esc(l.description)+'</p>':"")+player(l.url,"\u25B6 Watch \u2197")+'</div>'}).join("")};
+V.live=function(){need("lv");var s=ST.lv,h="<h2>\uD83D\uDCE1 Live station</h2>";
+if(!s)return h+LOAD;if(s.err)return h+FAIL;
+var d=s.d||{};
+if(!d.on)return h+'<div class="card"><p class="mu">No class is live right now.</p></div>';
+if(d.locked)return h+'<div class="card"><b>\uD83D\uDD34 A class is live</b><p class="mu">Enter your live code to watch.</p></div>'+box("live");
+return h+'<div class="card legend"><b>'+esc(d.title)+'</b><div class="mu">'+esc(d.by)+'</div>'+(d.link?player(d.link,"\u25B6 Watch live \u2197"):'<p class="mu">The stream link has not been added yet.</p>')+'</div>'};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-azc]");if(!b)return;
+var k=b.getAttribute("data-k"),i=document.getElementById("azc-"+k),v=i?i.value.trim():"",c=window.azSupabase;
+if(!v){ST.msg[k]="Write your code first.";rr();return}
+if(!c){ST.msg[k]="The app is not ready. Try again.";rr();return}
+b.disabled=true;
+c.rpc("my_redeem",{p_section:k,p_code:v}).then(function(r){
+if(!r.error&&r.data===true){ST.msg[k]="";ST[MAP[k]]=null;ST.t[MAP[k]]=0}
+else ST.msg[k]=r.error?r.error.message:"Wrong or expired code, or your account is not linked yet. Sign in once on the Student portal.";
+rr()},function(){ST.msg[k]="No connection.";rr()})});
+setInterval(function(){try{var a=document.activeElement;if(view==="live"&&!(a&&a.tagName==="INPUT")&&!ST.busy.lv){ST.t.lv=0;need("lv")}}catch(e){}},30000);
+})();</script>
 </body>
 </html>
