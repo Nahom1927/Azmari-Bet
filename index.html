@@ -414,7 +414,7 @@ return `<h2>${t("register")}</h2>${subjectsCard()}<div class="card"><div class="
 zone(){const items=[["🗓️","Timetable","Sat: Krar 4:00 · Mon: Vocal 5:30 · Wed: Theory 5:30"],["🎼","Traditional modes (qenet)","Tizita · Bati · Ambassel · Anchihoye"],["📅","Holidays and exams","Pause weeks for Enkutatash, Meskel, Timkat, national exams"],["💬","Parent SMS","Attendance and payment alerts by SMS"],["🌍","Regional music","Oromo, Tigrayan, Amhara, Somali, Afar, Gurage, Sidama and more"]];
 const o=S.open;return `<h2>${t("zone")} <span class="badge ok">${t("paid")}</span></h2>
 <div class="card"><div class="row"><button class="av" data-act="ph" data-v="My photo" style="width:64px;height:64px;font-size:26px" aria-label="Change your photo">${PH["My photo"]?`<img src="${PH["My photo"]}" alt="" style="width:100%;height:100%;object-fit:cover">`:"📷"}</button><div class="mu">Tap your photo to change it any time.</div></div><h3>${esc(S.reg.name||"Student")}</h3><p class="mu">Major course: ${esc(S.reg.inst)} · ${esc(S.reg.grade)} · ${esc(S.reg.region)}</p><div class="chips"><span class="chip">Music Theory</span><span class="chip">Solfeggio</span><span class="chip">${esc(S.reg.inst||"Major")}</span></div>Attendance <span class="mu">No attendance records yet</span><div class="meter"><i style="width:0%"></i></div>Tasks <span class="mu">No tasks assigned yet</span><div class="meter"><i style="width:0%"></i></div></div>
-<div class="card"><h3>Your instructor</h3><div class="row"><div class="av" aria-hidden="true">👨‍🏫</div><div><b>Meron Bekele</b><div class="mu">Krar and masinko · next class Sat 4:00</div></div></div></div>${items.map((x,i)=>`<button class="sec" data-act="open" data-v="${i}"><span class="ic">${x[0]}</span><div><b>${x[1]}</b>${o==i?`<div class="mu">${x[2]}</div>`:""}</div></button>`).join("")}
+<div class="card" id="az-myinst"><h3>Your instructor</h3><div class="mu">Loading...</div></div>${items.map((x,i)=>`<button class="sec" data-act="open" data-v="${i}"><span class="ic">${x[0]}</span><div><b>${x[1]}</b>${o==i?`<div class="mu">${x[2]}</div>`:""}</div></button>`).join("")}
 <div class="card legend"><h3>🏆 Golden board</h3><p class="mu">Top students by attendance and tasks this month.</p><p class="mu">No ranking yet. The school will publish it.</p></div>${academyCoursesHTML()}`},
 store(){return `<div id="shop-root"></div>`},
 jobs(){const seek=S.jobs==="seek";return `<h2>${t("jobs")}</h2>${chips(["Job seekers","Job offers"],seek?"Job seekers":"Job offers","jt")}
@@ -2189,5 +2189,20 @@ if(n){var r=n.getBoundingClientRect();p.style.top="auto";p.style.bottom=(window.
 setInterval(fix,400);
 })();</script>
 <style id="az-pillcss">#azs-pill{top:auto!important;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;left:12px!important;right:auto!important}body:not(:has(#shop-root)) #azs-pill{display:none!important}body:has(#shop-root) #am-root,body:has(#shop-root) .azwr-g{display:none!important}</style>
+<script id="az-inst-js">(function inst(){
+var cache=null,t=0,EM="\uD83D\uDC68\u200D\uD83C\uDFEB";
+function run(){var b=document.getElementById("az-myinst");if(!b||b.getAttribute("data-d"))return;b.setAttribute("data-d","1");
+function put(list,msg){b.textContent="";var h=document.createElement("h3");h.textContent="Your instructor";b.appendChild(h);
+if(!list||!list.length){var m=document.createElement("div");m.className="mu";m.textContent=msg||"No instructor assigned yet.";b.appendChild(m);return}
+list.forEach(function(x){var row=document.createElement("div");row.className="row";var av=document.createElement("div");av.className="av";
+if(x.photo_url){var im=document.createElement("img");im.src=x.photo_url;im.alt="";im.style.cssText="width:100%;height:100%;border-radius:50%;object-fit:cover";im.onerror=function(){im.remove();av.textContent=EM};av.appendChild(im)}else av.textContent=EM;
+var d=document.createElement("div"),n=document.createElement("b"),c=document.createElement("div");n.textContent=(x.prefix?x.prefix+" ":"")+(x.name||"Instructor");c.className="mu";c.textContent=x.course||"";
+d.appendChild(n);d.appendChild(c);row.appendChild(av);row.appendChild(d);b.appendChild(row)})}
+var HINT="Sign in once on the Student portal to see your instructor.";
+if(cache&&Date.now()-t<30000){put(cache);return}
+var c=window.azSupabase;if(!c){put(null,HINT);return}
+c.rpc("my_instructors").then(function(r){if(r.error||!r.data){put(null,HINT);return}cache=r.data;t=Date.now();put(r.data,"No instructor assigned yet. It appears here after the school assigns one.")}).catch(function(){put(null,"Could not load your instructor.")})}
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});run();
+})();</script>
 </body>
 </html>
