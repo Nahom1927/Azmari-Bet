@@ -2176,5 +2176,17 @@ function run(){var r=document.getElementById("shop-root");if(!r)return;
 var b=r.querySelectorAll("button");for(var i=0;i<b.length;i++){if(b[i].textContent.trim()==="Log in")b[i].style.display="none"}}
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});run();
 })();</script>
+<script id="az-store2">(function pill(){
+var css=document.createElement("style");
+css.textContent="body:has(#shop-root) #am-root,body:has(#shop-root) .azwr-g{display:none!important}";
+document.head.appendChild(css);
+function fix(){var p=document.getElementById("azs-pill");if(!p)return;
+var store=!!document.getElementById("shop-root");
+if(!store){p.style.setProperty("display","none","important");p.setAttribute("data-azh","1");return}
+if(p.getAttribute("data-azh")){p.style.removeProperty("display");p.removeAttribute("data-azh")}
+var n=document.getElementById("nav");
+if(n){var r=n.getBoundingClientRect();p.style.top="auto";p.style.bottom=(window.innerHeight-r.top+10)+"px"}}
+setInterval(fix,400);
+})();</script>
 </body>
 </html>
