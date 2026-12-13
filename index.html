@@ -2240,7 +2240,7 @@ function poll(){pollLive();pollLatest()}
 function get(k){try{return localStorage.getItem(k)||""}catch(e){return""}}
 function keep(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function dot(sel,on){[].forEach.call(document.querySelectorAll(sel),function(b){var d=b.querySelector(".az-dot");
-if(on&&!d){d=document.createElement("i");d.className="az-dot";b.style.position="relative";b.appendChild(d)}else if(!on&&d)d.remove()})}
+if(on&&!d){d=document.createElement("i");d.className="az-dot";var h=b.closest("#nav")&&b.querySelector("span")||b;h.style.position="relative";h.appendChild(d)}else if(!on&&d)d.remove()})}
 function banner(){var v=$id("view"),old=$id("az-lvhome");
 if(!v||view!=="home"||!S||!S.on){if(old)old.remove();return}
 var n=left(),txt=n>0?"Live starts in "+clock(n):"LIVE now"+(S.unlocked?(S.title?": "+S.title:""):" \u00B7 enter code");
@@ -2277,5 +2277,6 @@ document.head.appendChild(st);
 setTimeout(poll,2000);setInterval(poll,20000);setInterval(paint,1000);
 if(view==="live"||view==="lessons")render();
 })();</script>
+<style id="az-dotfix">#nav span>.az-dot{position:absolute!important;top:-2px!important;left:calc(50% + 8px)!important;right:auto!important;width:9px!important;height:9px!important;margin:0!important;padding:0!important;border-radius:50%!important}</style>
 </body>
 </html>
