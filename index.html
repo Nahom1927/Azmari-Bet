@@ -2083,7 +2083,7 @@ setInterval(paint,1500);setInterval(pollOwner,8000);setInterval(pollVis,8000);se
 <script src="az-admin-links.js?v=mn1" defer></script>
 <script src="az-pop-glass.js?v=mn1" defer></script>
 <script src="az-drag-circles.js?v=mn1" defer></script>
-<script src="az-parent-chat.js?v=mn4" defer></script>
+<script src="az-parent-chat.js?v=mn5" defer></script>
 <script src="az-parent-guest.js?v=mn1" defer></script>
 <script src="az-golden-board.js?v=mn1" defer></script>
 <style id="az-plainchip">html body .card .chip:not(.on):not(.dev *),html body .azpt .chip:not(.on):not(.dev *),html body .sheet .chip:not(.on):not(.dev *),html body .sheet a.chip:not(.on):not(.dev *),html body .sheet button.chip:not(.on):not(.dev *),html body .azpt>*:not(.on):not(.dev *){background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;transform:none!important;animation:none!important;transition:none!important;outline:0!important}html body .card .chip:not(.on):not(.dev *):hover,html body .card .chip:not(.on):not(.dev *):active,html body .card .chip:not(.on):not(.dev *):focus,html body .azpt .chip:not(.on):not(.dev *):hover,html body .azpt .chip:not(.on):not(.dev *):active,html body .azpt .chip:not(.on):not(.dev *):focus,html body .sheet .chip:not(.on):not(.dev *):hover,html body .sheet .chip:not(.on):not(.dev *):active,html body .sheet .chip:not(.on):not(.dev *):focus,html body .sheet a.chip:not(.on):not(.dev *):hover,html body .sheet a.chip:not(.on):not(.dev *):active,html body .sheet a.chip:not(.on):not(.dev *):focus,html body .sheet button.chip:not(.on):not(.dev *):hover,html body .sheet button.chip:not(.on):not(.dev *):active,html body .sheet button.chip:not(.on):not(.dev *):focus,html body .azpt>*:not(.on):not(.dev *):hover,html body .azpt>*:not(.on):not(.dev *):active,html body .azpt>*:not(.on):not(.dev *):focus{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;transform:none!important;animation:none!important;transition:none!important;outline:0!important}</style>
@@ -2289,6 +2289,17 @@ var list=[tile("live","Live station"),tile("lessons","Video lessons"),document.g
 var prev=top;list.forEach(function(e){if(!e||e.contains(top))return;if(prev.nextElementSibling!==e)prev.parentNode.insertBefore(e,prev.nextSibling);prev=e});
 }
 setInterval(run,300);
+})();</script>
+<script id="az-parentbar">(function parentbar(){
+var st=document.createElement("style");
+st.textContent="#azpc-btn{display:none!important}.az-pn{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#e5231b;color:#fff;font:700 12px/20px system-ui;font-style:normal;text-align:center}";
+document.head.appendChild(st);
+function bar(){return [].filter.call(document.querySelectorAll("#view .sec"),function(e){var b=e.querySelector("b");return b&&b.textContent.trim()==="Parent SMS"})[0]}
+window.addEventListener("click",function(ev){var e=bar(),btn=document.getElementById("azpc-btn");
+if(!e||!btn||!e.contains(ev.target))return;ev.preventDefault();ev.stopImmediatePropagation();btn.click()},true);
+setInterval(function(){var e=bar();if(!e)return;var btn=document.getElementById("azpc-btn"),m=btn&&btn.textContent.match(/\((\d+) new\)/),p=e.querySelector(".az-pn");
+if(!m){if(p)p.remove();return}
+if(!p){p=document.createElement("i");p.className="az-pn";e.appendChild(p)}if(p.textContent!==m[1])p.textContent=m[1]},1000);
 })();</script>
 </body>
 </html>
