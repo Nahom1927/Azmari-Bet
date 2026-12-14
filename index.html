@@ -2336,15 +2336,20 @@ finally{busy=0;g.disabled=false}
 setInterval(tick,700);
 })();</script>
 <script id="az-instgap">(function instgap(){
-var st=document.createElement("style");
-st.textContent="#az-myinst .az-gap{margin-top:14px!important}";
-document.head.appendChild(st);
+function skip(e){return e.tagName==="H3"||e.id==="az-lk"||(e.tagName==="P"&&e.classList.contains("mu"))}
+function rows(b){
+var all=[b].concat([].slice.call(b.querySelectorAll("*")));
+for(var i=0;i<all.length;i++){
+var k=[].filter.call(all[i].children,function(c){return !skip(c)});
+if(k.length>=2&&k.every(function(c){return c.tagName===k[0].tagName&&c.className===k[0].className&&c.textContent.trim()}))return k}
+return null}
 setInterval(function(){
 var b=document.getElementById("az-myinst");if(!b)return;
-[].forEach.call(b.querySelectorAll("*"),function(e){
-if(e.closest("#az-lk")||/^(H3|P|INPUT|BUTTON|IMG|SPAN|B|I)$/.test(e.tagName))return;
-var p=e.previousElementSibling;
-if(p&&p.tagName===e.tagName&&p.className===e.className&&e.textContent.trim()&&p.textContent.trim()&&!e.classList.contains("az-gap"))e.classList.add("az-gap")})
-},700)})();</script>
+var r=rows(b);if(!r)return;
+r.forEach(function(e,i){
+e.classList.remove("az-gap");
+e.style.setProperty("margin","0","important");
+e.style.setProperty("margin-top",i?"14px":"10px","important")})
+},500)})();</script>
 </body>
 </html>
