@@ -2351,5 +2351,13 @@ e.classList.remove("az-gap");
 e.style.setProperty("margin","0","important");
 e.style.setProperty("margin-top",i?"14px":"10px","important")})
 },500)})();</script>
+<script id="az-hdrlogo">(function hdrlogo(){
+function go(){[].forEach.call(document.querySelectorAll("img"),function(i){
+var src=i.getAttribute("src")||"";
+if(src.indexOf("az-header.jpg")>=0||!/az-logo/.test(src))return;
+if(i.closest('[id*="splash"],[class*="splash"],[class*="modal"],[class*="pop"],[role="dialog"]'))return;
+var r=i.getBoundingClientRect();
+if(r.width&&r.top<90){i.setAttribute("src","images/az-header.jpg?v=1");i.style.objectFit="cover"}})}
+setInterval(go,400)})();</script>
 </body>
 </html>
