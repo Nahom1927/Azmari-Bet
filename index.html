@@ -2359,5 +2359,27 @@ if(i.closest('[id*="splash"],[class*="splash"],[class*="modal"],[class*="pop"],[
 var r=i.getBoundingClientRect();
 if(r.width&&r.top<90){i.setAttribute("src","images/az-header.jpg?v=1");i.style.objectFit="cover"}})}
 setInterval(go,400)})();</script>
+<script id="az-payonce">(function payonce(){
+var shownAt={};
+function seen(k){try{return localStorage.getItem(k)==="1"}catch(e){return false}}
+function mark(k){try{localStorage.setItem(k,"1")}catch(e){}}
+function popup(el){
+var p=el;
+while(p&&p!==document.body){
+var btns=[].slice.call(p.querySelectorAll("button,a"));
+if(btns.some(function(b){return /^\s*close\s*$/i.test(b.textContent)}))return p;
+p=p.parentElement}
+return null}
+function tick(){
+var hits=[].filter.call(document.querySelectorAll("div,p,span,section,b,strong"),function(e){
+var t=e.textContent||"";
+return t.indexOf("Payment approved")>=0&&t.indexOf("Your student number")>=0&&![].some.call(e.children,function(c){var u=c.textContent||"";return u.indexOf("Payment approved")>=0&&u.indexOf("Your student number")>=0})});
+hits.forEach(function(e){
+var m=(e.textContent||"").match(/AZ-\d+-\d+/),k="azSeenPay:"+(m?m[0]:"x");
+var box=popup(e)||e;
+if(box.getAttribute("data-az-pay"))return;
+if(seen(k)&&!(shownAt[k]&&Date.now()-shownAt[k]<60000)){box.remove();return}
+box.setAttribute("data-az-pay","1");shownAt[k]=shownAt[k]||Date.now();mark(k)})}
+setInterval(tick,300)})();</script>
 </body>
 </html>
