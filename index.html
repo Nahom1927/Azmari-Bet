@@ -2278,18 +2278,6 @@ setTimeout(poll,2000);setInterval(poll,20000);setInterval(paint,1000);
 if(view==="live"||view==="lessons")render();
 })();</script>
 <style id="az-dotfix">#nav span>.az-dot{position:absolute!important;top:-2px!important;left:calc(50% + 8px)!important;right:auto!important;width:9px!important;height:9px!important;margin:0!important;padding:0!important;border-radius:50%!important}</style>
-<script id="az-zoneorder">(function zoneorder(){
-function run(){
-var v=document.getElementById("view");if(!v)return;
-var ph=v.querySelector('[data-act="ph"]'),top=ph&&ph.closest(".card");if(!top)return;
-var all=[].slice.call(v.querySelectorAll(".sec,.card"));
-function has(sel,text){return all.filter(function(e){var t=e.querySelector(sel);return e!==top&&t&&t.textContent.indexOf(text)>=0})[0]}
-function tile(go,text){return v.querySelector('[data-go="'+go+'"]:not(#az-lvhome)')||has("b",text)}
-var list=[tile("live","Live station"),tile("lessons","Video lessons"),document.getElementById("az-myinst"),has("b","Timetable"),has("b","Holidays and exams"),has("b","Traditional modes"),has("b","Regional music"),has("b","Parent SMS"),document.getElementById("azpc-btn"),has("h3","Golden board")];
-var prev=top;list.forEach(function(e){if(!e||e.contains(top))return;if(prev.nextElementSibling!==e)prev.parentNode.insertBefore(e,prev.nextSibling);prev=e});
-}
-setInterval(run,300);
-})();</script>
 <script id="az-parentbar">(function parentbar(){
 var st=document.createElement("style");
 st.textContent="#azpc-btn{display:none!important}.az-pn{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#e5231b;color:#fff;font:700 12px/20px system-ui;font-style:normal;text-align:center}";
@@ -2351,35 +2339,43 @@ e.classList.remove("az-gap");
 e.style.setProperty("margin","0","important");
 e.style.setProperty("margin-top",i?"14px":"10px","important")})
 },500)})();</script>
-<script id="az-hdrlogo">(function hdrlogo(){
-function go(){[].forEach.call(document.querySelectorAll("img"),function(i){
+<script id="az-calm">(function calm(){
+var busy=0,t=0,shownAt={},obs;
+function order(){
+var v=document.getElementById("view");if(!v)return;
+var ph=v.querySelector('[data-act="ph"]'),top=ph&&ph.closest(".card");if(!top)return;
+var all=[].slice.call(v.querySelectorAll(".sec,.card"));
+function has(sel,text){return all.filter(function(e){var x=e.querySelector(sel);return e!==top&&x&&x.textContent.indexOf(text)>=0})[0]}
+function tile(go,text){return v.querySelector('[data-go="'+go+'"]:not(#az-lvhome)')||has("b",text)}
+var list=[tile("live","Live station"),tile("lessons","Video lessons"),document.getElementById("az-myinst"),has("b","Timetable"),has("b","Holidays and exams"),has("b","Traditional modes"),has("b","Regional music"),has("b","Parent SMS"),document.getElementById("azpc-btn"),has("h3","Golden board")];
+var prev=top;list.forEach(function(e){if(!e||e.contains(top))return;if(prev.nextElementSibling!==e)prev.parentNode.insertBefore(e,prev.nextSibling);prev=e})}
+function hdr(){[].forEach.call(document.querySelectorAll("img"),function(i){
 var src=i.getAttribute("src")||"";
 if(src.indexOf("az-header.jpg")>=0||!/az-logo/.test(src))return;
 if(i.closest('[id*="splash"],[class*="splash"],[class*="modal"],[class*="pop"],[role="dialog"]'))return;
 var r=i.getBoundingClientRect();
 if(r.width&&r.top<90){i.setAttribute("src","images/az-header.jpg?v=1");i.style.objectFit="cover"}})}
-setInterval(go,400)})();</script>
-<script id="az-payonce">(function payonce(){
-var shownAt={};
 function seen(k){try{return localStorage.getItem(k)==="1"}catch(e){return false}}
 function mark(k){try{localStorage.setItem(k,"1")}catch(e){}}
-function popup(el){
-var p=el;
-while(p&&p!==document.body){
-var btns=[].slice.call(p.querySelectorAll("button,a"));
-if(btns.some(function(b){return /^\s*close\s*$/i.test(b.textContent)}))return p;
-p=p.parentElement}
-return null}
-function tick(){
-var hits=[].filter.call(document.querySelectorAll("div,p,span,section,b,strong"),function(e){
-var t=e.textContent||"";
-return t.indexOf("Payment approved")>=0&&t.indexOf("Your student number")>=0&&![].some.call(e.children,function(c){var u=c.textContent||"";return u.indexOf("Payment approved")>=0&&u.indexOf("Your student number")>=0})});
+function popup(el){var p=el;while(p&&p!==document.body){if([].some.call(p.querySelectorAll("button,a"),function(b){return /^\s*close\s*$/i.test(b.textContent)}))return p;p=p.parentElement}return null}
+function pay(){
+var hits=[].filter.call(document.querySelectorAll("div,p,span,section"),function(e){
+var x=e.textContent||"";
+return x.indexOf("Payment approved")>=0&&x.indexOf("Your student number")>=0&&![].some.call(e.children,function(c){var u=c.textContent||"";return u.indexOf("Payment approved")>=0&&u.indexOf("Your student number")>=0})});
 hits.forEach(function(e){
-var m=(e.textContent||"").match(/AZ-\d+-\d+/),k="azSeenPay:"+(m?m[0]:"x");
-var box=popup(e)||e;
+var m=(e.textContent||"").match(/AZ-\d+-\d+/),k="azSeenPay:"+(m?m[0]:"x"),box=popup(e)||e;
 if(box.getAttribute("data-az-pay"))return;
 if(seen(k)&&!(shownAt[k]&&Date.now()-shownAt[k]<60000)){box.remove();return}
 box.setAttribute("data-az-pay","1");shownAt[k]=shownAt[k]||Date.now();mark(k)})}
-setInterval(tick,300)})();</script>
+function run(){
+if(busy)return;busy=1;
+try{obs.disconnect();order();hdr();pay()}catch(e){}
+try{obs.observe(document.body,{childList:true,subtree:true})}catch(e){}
+busy=0}
+var st=document.createElement("style");
+st.textContent="#view{overflow-anchor:none}.card,.sec{transition:none!important}";
+document.head.appendChild(st);
+obs=new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,200)});
+run()})();</script>
 </body>
 </html>
