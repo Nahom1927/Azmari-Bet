@@ -2396,5 +2396,16 @@ var b=document.querySelector('#nav [data-go="home"]');
 if(b){b.click()}else{try{view="home";render()}catch(e){}}
 try{window.scrollTo(0,0);var v=document.getElementById("view");if(v)v.scrollTop=0}catch(e){}
 },true)})();</script>
+<script id="az-adspill">(function adspill(){
+function go(){
+[].filter.call(document.querySelectorAll("body *"),function(e){return e.children.length===0&&/Free ads left/i.test(e.textContent||"")}).forEach(function(e){
+var box=null,p=e;
+while(p&&p!==document.body){var c=getComputedStyle(p).position;if(c==="fixed"||c==="absolute"){box=p;break}p=p.parentElement}
+if(!box)return;
+var n=document.getElementById("nav"),h=n?n.getBoundingClientRect().height:70;
+box.style.setProperty("top","auto","important");
+box.style.setProperty("bottom","calc("+Math.round(h+14)+"px + env(safe-area-inset-bottom,0px))","important");
+box.style.setProperty("z-index","50","important")})}
+setInterval(go,1000)})();</script>
 </body>
 </html>
