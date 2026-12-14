@@ -2335,5 +2335,16 @@ finally{busy=0;g.disabled=false}
 });
 setInterval(tick,700);
 })();</script>
+<script id="az-instgap">(function instgap(){
+var st=document.createElement("style");
+st.textContent="#az-myinst .az-gap{margin-top:14px!important}";
+document.head.appendChild(st);
+setInterval(function(){
+var b=document.getElementById("az-myinst");if(!b)return;
+[].forEach.call(b.querySelectorAll("*"),function(e){
+if(e.closest("#az-lk")||/^(H3|P|INPUT|BUTTON|IMG|SPAN|B|I)$/.test(e.tagName))return;
+var p=e.previousElementSibling;
+if(p&&p.tagName===e.tagName&&p.className===e.className&&e.textContent.trim()&&p.textContent.trim()&&!e.classList.contains("az-gap"))e.classList.add("az-gap")})
+},700)})();</script>
 </body>
 </html>
