@@ -2377,5 +2377,24 @@ st.textContent="#view{overflow-anchor:none}.card,.sec{transition:none!important}
 document.head.appendChild(st);
 obs=new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,200)});
 run()})();</script>
+<script id="az-logohome">(function logohome(){
+function isLogo(i){
+if(!i||i.tagName!=="IMG")return false;
+var src=i.getAttribute("src")||"";
+if(!/az-header|az-logo/.test(src))return false;
+if(i.closest('[id*="splash"],[class*="splash"],[class*="modal"],[class*="pop"],[role="dialog"],#az-zone'))return false;
+var r=i.getBoundingClientRect();return r.width>0&&r.top<90}
+var st=document.createElement("style");
+st.textContent=".az-homelogo{cursor:pointer;-webkit-tap-highlight-color:transparent}";
+document.head.appendChild(st);
+setInterval(function(){[].forEach.call(document.querySelectorAll("img"),function(i){
+if(isLogo(i)){i.classList.add("az-homelogo");i.setAttribute("role","button");i.setAttribute("aria-label","Home")}})},1000);
+document.addEventListener("click",function(ev){
+var i=ev.target;if(!i||!i.classList||!i.classList.contains("az-homelogo")||!isLogo(i))return;
+ev.preventDefault();ev.stopPropagation();
+var b=document.querySelector('#nav [data-go="home"]');
+if(b){b.click()}else{try{view="home";render()}catch(e){}}
+try{window.scrollTo(0,0);var v=document.getElementById("view");if(v)v.scrollTop=0}catch(e){}
+},true)})();</script>
 </body>
 </html>
