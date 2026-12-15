@@ -1,0 +1,54 @@
+name: iOS build check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          npm install --no-audit --no-fund
+          npm install @capacitor/ios@^8.0.0 --no-audit --no-fund
+
+      - name: Copy web files into www
+        run: |
+          cp -f *.html *.js *.css www/
+          cp -f manifest.json www/ 2>/dev/null || true
+          cp -rf images icons www/ 2>/dev/null || true
+          cp -rf portal student teacher www/
+
+      - name: Add iOS project
+        run: |
+          if [ ! -d ios ]; then npx cap add ios; fi
+          npx cap sync ios
+
+      - name: Permission texts (microphone, camera, photos)
+        run: |
+          P=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string Azmari uses the microphone for the tuner." $P || true
+          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string Azmari uses the camera to take photos for posts." $P || true
+          /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string Azmari uses your photos for posts and profiles." $P || true
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build for simulator (no signing)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+
+      - name: Zip the app
+        run: cd build/Build/Products/Debug-iphonesimulator && zip -r ../../../../azmari-ios-simulator.zip App.app
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azmari-ios-simulator
+          path: azmari-ios-simulator.zip
