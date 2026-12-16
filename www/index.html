@@ -15,8 +15,8 @@ new MutationObserver(function(){sch()}).observe(document.documentElement,{childL
 document.addEventListener("click",function(){setTimeout(run,60);setTimeout(run,400)},true);
 run()}catch(e){}})();</script>
 
-<script id="az-radio-fast">(function(){try{if(window.__azrb)return;window.__azrb=1;var of=window.fetch;
-if(of){var RB=/^https:\/\/[a-z0-9]+\.api\.radio-browser\.info(\/json\/stations\/search\?[^#]*)/i,H=["de1","nl1","at1"];
+<script id="az-radio-fast">(function(){try{if(window.__azrb)return;window.__azrb=1;try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("azrb:")===0)localStorage.removeItem(k)})}catch(e){}var of=window.fetch;
+if(0&&of){var RB=/^https:\/\/[a-z0-9]+\.api\.radio-browser\.info(\/json\/stations\/search\?[^#]*)/i,H=["de1","nl1","at1"];
 function mk(b){return new Response(b,{status:200,headers:{"Content-Type":"application/json"}})}
 window.fetch=function(input,init){var self=this,args=arguments;try{
 var u=typeof input==="string"?input:(input&&input.url)||"",m=RB.exec(u);
