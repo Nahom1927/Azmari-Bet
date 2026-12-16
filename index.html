@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<style id="az-radio-green">html body #am-ls>.az-on:not(#z):not(#z){border:1.5px solid #22c55e!important;box-shadow:none!important;outline:none!important}</style>
+<script id="az-radio-green-js">(function(){try{if(window.__azrg)return;window.__azrg=1;
+function cur(){try{var v=JSON.parse(localStorage.getItem("azm_v2")||"{}");return{u:v.r||"",n:v.rn||""}}catch(e){return{u:"",n:""}}}
+function run(){try{var l=document.getElementById("am-ls");if(!l)return;var c=cur();
+Array.prototype.forEach.call(l.children,function(r){
+if(r.classList.contains("azm-empty")||r.classList.contains("azm-more"))return;
+var on=!!((c.u&&r.outerHTML.indexOf(c.u)>-1)||(c.n&&(r.textContent||"").indexOf(c.n)>-1));
+if(on!==r.classList.contains("az-on"))r.classList.toggle("az-on",on)})}catch(x){}}
+var t=0;function sch(){clearTimeout(t);t=setTimeout(run,30)}
+new MutationObserver(function(){sch()}).observe(document.documentElement,{childList:true,subtree:true});
+["loadstart","play","playing"].forEach(function(ev){document.addEventListener(ev,sch,true)});
+document.addEventListener("click",function(){setTimeout(run,60);setTimeout(run,400)},true);
+run()}catch(e){}})();</script>
+
 <script id="az-radio-fast">(function(){try{if(window.__azrb)return;window.__azrb=1;var of=window.fetch;
 if(of){var RB=/^https:\/\/[a-z0-9]+\.api\.radio-browser\.info(\/json\/stations\/search\?[^#]*)/i,H=["de1","nl1","at1"];
 function mk(b){return new Response(b,{status:200,headers:{"Content-Type":"application/json"}})}
