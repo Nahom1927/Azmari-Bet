@@ -1,6 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link id="az-preconnect" rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script id="az-lite-js">(function(){try{var h=document.documentElement,m=location.search.match(/[?&]lite=([01])/),v=null;try{if(m)localStorage.setItem("azlite",m[1]);v=localStorage.getItem("azlite")}catch(e){if(m)v=m[1]}var slow=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);if(v==="1"||(v!=="0"&&slow))h.classList.add("az-lite")}catch(e){}})();</script><script id="az-dark-first">(function(){try{var d=document.documentElement,t=localStorage.getItem("theme");if(!localStorage.getItem("azDarkReset1")){localStorage.setItem("azDarkReset1","1");t="dark";localStorage.setItem("theme","dark")}d.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<head>
+<script id="az-netfix">(function(){try{if(window.__azf)return;window.__azf=1;var of=window.fetch;if(!of)return;var C={},H=/\.supabase\.co\//,
+POLL=/\/rpc\/(evx_pulse|evx_inbox|bnd_inbox|azb_inbox_list|azn_owner_count|azn_visitor_unread|az_group_unread|az_guest_unread|az_group_recent|job_inbox|my_live|latest_lesson_at|my_expiring_by_tokens)|\/azb_chat\?|\/az_gate_requests\?/,
+SHOP=/\/(rpc\/azs_live_ids|rpc\/azs_sold_info|rpc\/azs_my_quota|azs_like_counts|azs_messages)/;
+function ttl(u,m){if(/\/auth\/v1\/user/.test(u))return m==="GET"?20000:-1;if(/\/rpc\/az_is_admin/.test(u))return 30000;if(POLL.test(u))return document.getElementById("shop-root")?15000:0;if(SHOP.test(u))return 0;return -1}
+window.fetch=function(input,init){try{
+var u=typeof input==="string"?input:(input instanceof URL?input.href:"");
+if(!u||!H.test(u)||(init&&init.signal))return of.apply(this,arguments);
+var m=((init&&init.method)||"GET").toUpperCase();if(m!=="GET"&&m!=="POST")return of.apply(this,arguments);
+var t=ttl(u,m);if(t<0)return of.apply(this,arguments);
+var b=init&&init.body;if(b&&typeof b!=="string")return of.apply(this,arguments);
+var a="";try{a=new Headers((init&&init.headers)||{}).get("authorization")||""}catch(x){}
+var k=m+" "+u+" "+(b||"")+" "+a,e=C[k],n=Date.now();
+if(e&&(!e.d||n-e.t<t))return e.r.then(function(r){return r.clone()});
+var p=of.apply(this,arguments);e=C[k]={r:p,t:n,d:0};
+p.then(function(r){e.d=1;e.t=Date.now();if(!r.ok||t===0)delete C[k]},function(){delete C[k]});
+var ks=Object.keys(C);if(ks.length>100)ks.forEach(function(z){if(C[z].d&&n-C[z].t>60000)delete C[z]});
+return p.then(function(r){return r.clone()})
+}catch(x){return of.apply(this,arguments)}};
+}catch(e){}})();</script>
+<link id="az-preconnect" rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script id="az-lite-js">(function(){try{var h=document.documentElement,m=location.search.match(/[?&]lite=([01])/),v=null;try{if(m)localStorage.setItem("azlite",m[1]);v=localStorage.getItem("azlite")}catch(e){if(m)v=m[1]}var slow=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);if(v==="1"||(v!=="0"&&slow))h.classList.add("az-lite")}catch(e){}})();</script><script id="az-dark-first">(function(){try{var d=document.documentElement,t=localStorage.getItem("theme");if(!localStorage.getItem("azDarkReset1")){localStorage.setItem("azDarkReset1","1");t="dark";localStorage.setItem("theme","dark")}d.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#061426">
 <style id="az-nowhite">html{background:#061426;color-scheme:dark}</style>
