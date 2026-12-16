@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script id="az-hide-footmail">(function(){try{if(window.__azfm)return;window.__azfm=1;
+var F="footer,[class*=foot],[id*=foot],[class*=Foot],[id*=Foot]";
+function hide(r){try{r.querySelectorAll("a,span,p,div,li,small,b").forEach(function(e){
+if(e.getAttribute("data-az-hidden"))return;
+var h=(e.getAttribute("href")||"").toLowerCase(),t=(e.textContent||"").toLowerCase();
+var hit=h.indexOf("sasisasinahi")>-1||(e.children.length===0&&t.indexOf("sasisasinahi")>-1);
+if(hit&&e.closest&&e.closest(F)){e.setAttribute("data-az-hidden","1");e.style.setProperty("display","none","important")}})}catch(x){}}
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)hide(n.parentNode||n)});if(m.type==="characterData"&&m.target.parentNode)hide(m.target.parentNode.parentNode||document)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+hide(document)}catch(e){}})();</script>
+
 <script id="az-netfix">(function(){try{if(window.__azf)return;window.__azf=1;var of=window.fetch;if(!of)return;var C={},H=/\.supabase\.co\//,
 POLL=/\/rpc\/(evx_pulse|evx_inbox|bnd_inbox|azb_inbox_list|azn_owner_count|azn_visitor_unread|az_group_unread|az_guest_unread|az_group_recent|job_inbox|my_live|latest_lesson_at|my_expiring_by_tokens)|\/azb_chat\?|\/az_gate_requests\?/,
 SHOP=/\/(rpc\/azs_live_ids|rpc\/azs_sold_info|rpc\/azs_my_quota|azs_like_counts|azs_messages)/;
