@@ -2394,12 +2394,12 @@ i.__azp=1;i.dispatchEvent(new Event("change",{bubbles:true}));i.__azp=0})
 <style id="az-tick">html body .azb-tick:not(#z):not(#z),html body .azb-gold .azb-tick:not(#z):not(#z),html body .azb-tick:not(#z):not(#z) *,html body .azb-gold .azb-tick:not(#z):not(#z) *{animation:none!important;transform:none!important;transform-style:flat!important;perspective:none!important;filter:none!important;text-shadow:none!important;box-shadow:none!important;-webkit-text-fill-color:currentColor!important;background:none!important}html body .azb-tick:not(#z):not(#z),html body .azb-gold .azb-tick:not(#z):not(#z){display:inline-flex!important;align-items:center;justify-content:center;width:1.35em;height:1.35em;padding:0!important;border:1.5px solid #ffd54a!important;border-radius:50%!important;color:#ffd54a!important;font-size:.8em;line-height:1}</style>
 <style id="az-phone-flat">html body .azphone:not(#z):not(#z){animation:none!important;transform:none!important;transform-style:flat!important;perspective:none!important;filter:none!important;backdrop-filter:none!important;text-shadow:none!important;box-shadow:none!important;background:none!important;border:1px solid currentColor!important;border-radius:10px!important;padding:6px 10px!important;text-decoration:none!important;box-sizing:border-box;max-width:100%}html body .azphone:not(#z):not(#z)::before,html body .azphone:not(#z):not(#z)::after{content:none!important;animation:none!important;transform:none!important;transform-style:flat!important;perspective:none!important;filter:none!important;backdrop-filter:none!important;text-shadow:none!important;box-shadow:none!important;}html body .azs-badge:not(#z):not(#z){animation:none!important;transform:none!important;transform-style:flat!important;perspective:none!important;filter:none!important;backdrop-filter:none!important;text-shadow:none!important;box-shadow:none!important;background:rgba(0,0,0,.45)!important;border:1px solid currentColor!important}</style>
 <style id="az-badge-green">html body .azs-badge:not(#z):not(#z),html body .azs-badge:not(#z):not(#z) *{color:#22c55e!important;-webkit-text-fill-color:#22c55e!important;text-shadow:none!important}html body .azs-badge:not(#z):not(#z){border:1px solid #22c55e!important;background:rgba(0,0,0,.55)!important;box-shadow:none!important;animation:none!important;transform:none!important;filter:none!important}</style>
-<script id="az-hide-mybook">(function(){try{if(window.__azmb)return;window.__azmb=1;var tm=0;
-function run(){tm=0;try{document.querySelectorAll("button,a,[role=button],div,span").forEach(function(e){
-if(e.children.length>1)return;var t=(e.textContent||"").trim().toLowerCase();
-if(t==="my booking requests"||t==="my booking request"){e.style.setProperty("display","none","important");e.setAttribute("data-az-hidden","1")}})}catch(x){}}
-function sch(){if(!tm)tm=setTimeout(run,120)}
-new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
-run()}catch(e){}})();</script>
+<script id="az-hide-mybook">(function(){try{
+function hide(r){try{(r.querySelectorAll?r.querySelectorAll("button,a,[role=button]"):[]).forEach(function(e){
+if(e.getAttribute("data-az-hidden"))return;var t=(e.textContent||"").trim().toLowerCase();
+if(t==="my booking requests"||t==="my booking request"){e.setAttribute("data-az-hidden","1");e.style.setProperty("display","none","important")}})}catch(x){}}
+if(window.__azmb2)return;window.__azmb2=1;
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){hide(n);if(n.matches&&n.matches("button,a,[role=button]"))hide({querySelectorAll:function(){return[n]}})}});if(m.type==="characterData"&&m.target.parentNode)hide({querySelectorAll:function(){return[m.target.parentNode]}})})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+hide(document)}catch(e){}})();</script>
 </body>
 </html>
