@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script id="az-one-freeads">(function(){try{if(window.__azfa)return;window.__azfa=1;var RX=/^free ads left/i,busy=0;
+function pills(){var out=[];document.querySelectorAll("div,span,p,b,small,button").forEach(function(e){
+if(e.getAttribute("data-az-fa")==="x")return;var t=(e.textContent||"").trim();if(!RX.test(t)||t.length>40)return;
+var kid=false;for(var i=0;i<e.children.length;i++){if(RX.test((e.children[i].textContent||"").trim())){kid=true;break}}
+if(kid)return;var p=e;while(p.parentElement&&(p.parentElement.textContent||"").trim()===t&&p.parentElement.id!=="shop-root")p=p.parentElement;
+if(out.indexOf(p)<0)out.push(p)});return out}
+function run(){if(busy)return;busy=1;try{var l=pills();if(l.length>1){
+l.sort(function(a,b){return a.getBoundingClientRect().top-b.getBoundingClientRect().top});
+for(var i=0;i<l.length-1;i++){l[i].setAttribute("data-az-fa","x");l[i].style.setProperty("display","none","important")}}}catch(x){}busy=0}
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+run()}catch(e){}})();</script>
+
 <script id="az-hide-footmail2">(function(){try{if(window.__azfm2)return;window.__azfm2=1;
 var RX=/sasisasinahi(@|\s*\[?at\]?\s*)gmail(\.|\s*dot\s*)com/gi,SK=/^(SCRIPT|STYLE|TEXTAREA|INPUT|NOSCRIPT)$/;
 function clean(r){try{
