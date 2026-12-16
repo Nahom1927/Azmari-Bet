@@ -2118,22 +2118,26 @@ var n=0;(function w(){var c=window.azSupabase;if(c&&c.auth&&c.storage)return ini
 })();
 </script>
 <style id="az-logindrag3">html body #azl .azl-w{will-change:transform;transition:none!important;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;backface-visibility:hidden}html body #azl input,html body #azl button{cursor:auto;user-select:auto;-webkit-user-select:auto}html body #azl.azl-drag .azl-w{cursor:grabbing}html body #azl.azl-drag .azl-card,html body #azl.azl-drag .azl-tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
-<script id="az-logindrag3-js">(function(){var d=null,raf=0;
-function ok(t){return !(t.closest&&t.closest("input,button,a,select,textarea,label,.azl-x"))}
-function down(e){var t=e.target;if(!t||!t.closest)return;var w=t.closest("#azl .azl-w");if(!w||!ok(t))return;if(e.pointerType==="mouse"&&e.button!==0)return;
+<script id="az-logindrag3-js">(function(){var d=null,raf=0,S=1.6,T=10,sup=0;
+function hard(t){return t.closest("input,select,textarea,.azl-x")}
+function soft(t){return t.closest("button,a,label")}
+function start(){d.on=1;try{d.w.setPointerCapture(d.id)}catch(x){}var a=document.getElementById("azl");if(a)a.classList.add("azl-drag")}
+function down(e){var t=e.target;if(!t||!t.closest)return;var w=t.closest("#azl .azl-w");if(!w||hard(t))return;if(e.pointerType==="mouse"&&e.button!==0)return;
 var r=w.getBoundingClientRect(),k=w.offsetWidth?r.width/w.offsetWidth:1;
-d={w:w,x:e.clientX,y:e.clientY,ox:w.__tx||0,oy:w.__ty||0,k:k||1};d.nx=d.ox;d.ny=d.oy;
-try{w.setPointerCapture(e.pointerId)}catch(x){}
-var a=document.getElementById("azl");if(a)a.classList.add("azl-drag")}
+d={w:w,x:e.clientX,y:e.clientY,ox:w.__tx||0,oy:w.__ty||0,k:k||1,id:e.pointerId,on:0,moved:0};d.nx=d.ox;d.ny=d.oy;
+if(!soft(t))start()}
 function paint(){raf=0;if(d)d.w.style.transform="translate3d("+d.nx+"px,"+d.ny+"px,0)"}
-function move(e){if(!d)return;d.nx=d.ox+(e.clientX-d.x)/d.k;d.ny=d.oy+(e.clientY-d.y)/d.k;if(!raf)raf=requestAnimationFrame(paint);e.preventDefault()}
-function up(){if(!d)return;d.w.__tx=d.nx;d.w.__ty=d.ny;var a=document.getElementById("azl");if(a)a.classList.remove("azl-drag");d=null}
+function move(e){if(!d)return;var dx=e.clientX-d.x,dy=e.clientY-d.y;
+if(!d.on){if(Math.abs(dx)+Math.abs(dy)<T)return;start();d.moved=1}
+d.nx=d.ox+dx*S/d.k;d.ny=d.oy+dy*S/d.k;if(!raf)raf=requestAnimationFrame(paint);e.preventDefault()}
+function up(){if(!d)return;if(d.moved){sup=1;setTimeout(function(){sup=0},350)}d.w.__tx=d.nx;d.w.__ty=d.ny;var a=document.getElementById("azl");if(a)a.classList.remove("azl-drag");d=null}
+function click(e){if(sup){e.stopPropagation();e.preventDefault();sup=0}}
 document.addEventListener("pointerdown",down,true);
 window.addEventListener("pointermove",move,{capture:true,passive:false});
 window.addEventListener("pointerup",up,true);
 window.addEventListener("pointercancel",up,true);
-})();
-</script>
+document.addEventListener("click",click,true);
+})();</script>
 <style id="az-navfix">@media(max-width:899px){html body #nav{left:0!important;right:0!important;margin:0 auto!important;transform:none!important}}</style>
 <script id="az-google-app">(function google(){
 var C=window.Capacitor,P=(C&&C.Plugins)||{};
