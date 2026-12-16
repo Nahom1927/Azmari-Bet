@@ -15,18 +15,18 @@ new MutationObserver(function(){sch()}).observe(document.documentElement,{childL
 document.addEventListener("click",function(){setTimeout(run,60);setTimeout(run,400)},true);
 run()}catch(e){}})();</script>
 
-<script id="az-radio-fast">(function(){try{if(window.__azrb)return;window.__azrb=1;try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("azrb:")===0)localStorage.removeItem(k)})}catch(e){}var of=window.fetch;
-if(0&&of){var RB=/^https:\/\/[a-z0-9]+\.api\.radio-browser\.info(\/json\/stations\/search\?[^#]*)/i,H=["de1","nl1","at1"];
-function mk(b){return new Response(b,{status:200,headers:{"Content-Type":"application/json"}})}
-window.fetch=function(input,init){var self=this,args=arguments;try{
-var u=typeof input==="string"?input:(input&&input.url)||"",m=RB.exec(u);
+<script id="az-radio-fast">(function(){try{if(window.__azrb2)return;window.__azrb2=1;
+try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("azrb:")===0)localStorage.removeItem(k)})}catch(e){}
+var of=window.fetch;
+if(of){var RB=/^https:\/\/[a-z0-9]+\.api\.radio-browser\.info(\/json\/[^#]*)/i,H=["de1","nl1","at1","de2","fi1"];
+window.fetch=function(input,init){var self=this,args=arguments;
+try{var u=typeof input==="string"?input:(input&&input.url)||"",m=RB.exec(u);
 if(!m||(init&&init.method&&String(init.method).toUpperCase()!=="GET"))return of.apply(self,args);
-var path=m[1],k="azrb:"+path,c=null;try{c=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}
-var ps=H.map(function(h){return of.call(self,"https://"+h+".api.radio-browser.info"+path).then(function(r){if(!r.ok)throw 0;return r.text()})});
-var any=Promise.any?Promise.any(ps):new Promise(function(res,rej){var n=0;ps.forEach(function(p){p.then(res,function(){if(++n===ps.length)rej()})})});
-var p=any.then(function(t){try{localStorage.setItem(k,JSON.stringify({t:Date.now(),b:t}))}catch(e){}return t});
-if(c&&c.b){p.catch(function(){});return Promise.resolve(mk(c.b))}
-return p.then(mk,function(){return of.apply(self,args)})
+var path=m[1],cur=u.replace(/^https:\/\/([a-z0-9]+)\..*/i,"$1");
+function bad(r){return !r||!r.ok}
+function nxt(i){if(i>=H.length)return of.apply(self,args);if(H[i]===cur)return nxt(i+1);
+return of.call(self,"https://"+H[i]+".api.radio-browser.info"+path).then(function(r){return bad(r)?nxt(i+1):r},function(){return nxt(i+1)})}
+return of.apply(self,args).then(function(r){return bad(r)?nxt(0):r},function(){return nxt(0)})
 }catch(x){return of.apply(self,args)}}}
 var d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,"src");
 if(d&&d.set){Object.defineProperty(HTMLMediaElement.prototype,"src",{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){
