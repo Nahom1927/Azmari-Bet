@@ -1,6 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script id="az-radio-fast">(function(){try{if(window.__azrb)return;window.__azrb=1;var of=window.fetch;
+if(of){var RB=/^https:\/\/[a-z0-9]+\.api\.radio-browser\.info(\/json\/stations\/search\?[^#]*)/i,H=["de1","nl1","at1"];
+function mk(b){return new Response(b,{status:200,headers:{"Content-Type":"application/json"}})}
+window.fetch=function(input,init){var self=this,args=arguments;try{
+var u=typeof input==="string"?input:(input&&input.url)||"",m=RB.exec(u);
+if(!m||(init&&init.method&&String(init.method).toUpperCase()!=="GET"))return of.apply(self,args);
+var path=m[1],k="azrb:"+path,c=null;try{c=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}
+var ps=H.map(function(h){return of.call(self,"https://"+h+".api.radio-browser.info"+path).then(function(r){if(!r.ok)throw 0;return r.text()})});
+var any=Promise.any?Promise.any(ps):new Promise(function(res,rej){var n=0;ps.forEach(function(p){p.then(res,function(){if(++n===ps.length)rej()})})});
+var p=any.then(function(t){try{localStorage.setItem(k,JSON.stringify({t:Date.now(),b:t}))}catch(e){}return t});
+if(c&&c.b){p.catch(function(){});return Promise.resolve(mk(c.b))}
+return p.then(mk,function(){return of.apply(self,args)})
+}catch(x){return of.apply(self,args)}}}
+var d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,"src");
+if(d&&d.set){Object.defineProperty(HTMLMediaElement.prototype,"src",{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){
+var a=this;d.set.call(a,v);try{
+if(typeof v==="string"&&/^https?:/i.test(v)){a.preload="auto";
+try{var o=new URL(v).origin,l=document.createElement("link");l.rel="preconnect";l.href=o;document.head.appendChild(l)}catch(e){}
+clearTimeout(a.__azt);a.__azn=0;
+if(!a.__azl){a.__azl=1;["playing","pause","emptied"].forEach(function(ev){a.addEventListener(ev,function(){clearTimeout(a.__azt)})})}
+(function wd(){a.__azt=setTimeout(function(){try{if(a.src&&a.readyState<3&&a.__azn<2){a.__azn++;a.load();var r=a.play();if(r&&r.catch)r.catch(function(){});wd()}}catch(e){}},8000)})()
+}}catch(e){}}})}
+}catch(e){}})();</script>
+
 <script id="az-one-freeads">(function(){try{if(window.__azfa)return;window.__azfa=1;var RX=/^free ads left/i,busy=0;
 function pills(){var out=[];document.querySelectorAll("div,span,p,b,small,button").forEach(function(e){
 if(e.getAttribute("data-az-fa")==="x")return;var t=(e.textContent||"").trim();if(!RX.test(t)||t.length>40)return;
