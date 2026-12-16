@@ -8,6 +8,7 @@
 
   if (W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) return;
   if ((W.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone) return;
+  if (!/(^|\.)azmari\.online$/i.test(location.hostname)) return;
   var android = /Android/i.test(UA), ios = /iPhone|iPad|iPod/i.test(UA);
   if (!android && !ios) return;
   try { var t = +localStorage.getItem(KEY); if (t && Date.now() - t < HIDE_DAYS * 864e5) return; } catch (e) {}
