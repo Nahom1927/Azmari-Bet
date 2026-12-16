@@ -2053,7 +2053,7 @@ setInterval(paint,1500);setInterval(pollOwner,8000);setInterval(pollVis,8000);se
 <script src="az-notify.js?v=mn1" defer></script>
 <script src="az-owner.js?v=mn1" defer></script>
 <script src="az-gcount.js?v=mn1" defer></script>
-<script src="az-albums.js?v=mn1" defer></script>
+<script src="az-albums.js?v=mn3" defer></script>
 <script src="az-glass-lines.js?v=mn1" defer></script>
 <script src="az-newtag.js?v=mn1" defer></script>
 <script src="az-gold-glass.js?v=mn1" defer></script>
@@ -2138,7 +2138,7 @@ async function check(){var c=window.azSupabase,t=[];if(busy||shown||!c)return;
 try{t=JSON.parse(localStorage.getItem("az_order_tokens")||"[]").filter(function(x){return x&&x.code==="course_3mo"}).map(function(x){return x.token})}catch(e){}
 if(!t.length)return;busy=true;
 try{var r=await c.rpc("az_student_no_by_tokens",{p_tokens:t});
-if(r.data){shown=true;var d=document.createElement("div");d.id="az-sno";
+if(r.data){shown=true;var seen="az_sno_seen_"+r.data;if(localStorage.getItem(seen))return;localStorage.setItem(seen,"1");var d=document.createElement("div");d.id="az-sno";
 d.style.cssText="position:fixed;left:12px;right:12px;bottom:90px;z-index:99999;background:#fff;color:#0b1f4d;border-radius:14px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.4);text-align:center";
 var p=document.createElement("p");p.style.cssText="margin:0 0 10px;font-weight:700;user-select:text";p.textContent="Payment approved. Your student number: "+r.data;
 var go=document.createElement("a");go.href="portal/index.html";go.textContent="Open student portal";go.style.cssText="display:inline-block;margin-right:16px;font-weight:700;color:#1557d6";
