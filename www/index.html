@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script id="az-hide-footmail2">(function(){try{if(window.__azfm2)return;window.__azfm2=1;
+var RX=/sasisasinahi(@|\s*\[?at\]?\s*)gmail(\.|\s*dot\s*)com/gi,SK=/^(SCRIPT|STYLE|TEXTAREA|INPUT|NOSCRIPT)$/;
+function clean(r){try{
+if(r.nodeType===3){if(r.parentNode&&!SK.test(r.parentNode.nodeName)&&RX.test(r.nodeValue)){RX.lastIndex=0;r.nodeValue=r.nodeValue.replace(RX,"")}RX.lastIndex=0;return}
+if(r.nodeType!==1||SK.test(r.nodeName))return;
+if(r.matches&&r.matches("a[href*=sasisasinahi i]")){r.style.setProperty("display","none","important")}
+r.querySelectorAll&&r.querySelectorAll("a[href*=sasisasinahi i]").forEach(function(a){a.style.setProperty("display","none","important")});
+var w=document.createTreeWalker(r,4,null),n,list=[];while(n=w.nextNode())list.push(n);
+list.forEach(function(t){if(t.parentNode&&!SK.test(t.parentNode.nodeName)){RX.lastIndex=0;if(RX.test(t.nodeValue)){RX.lastIndex=0;t.nodeValue=t.nodeValue.replace(RX,"")}RX.lastIndex=0}})
+}catch(x){}}
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(clean);if(m.type==="characterData")clean(m.target)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+clean(document.documentElement)}catch(e){}})();</script>
+
 <script id="az-hide-footmail">(function(){try{if(window.__azfm)return;window.__azfm=1;
 var F="footer,[class*=foot],[id*=foot],[class*=Foot],[id*=Foot]";
 function hide(r){try{r.querySelectorAll("a,span,p,div,li,small,b").forEach(function(e){
