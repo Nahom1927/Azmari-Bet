@@ -2500,5 +2500,24 @@ function poll(){sb().from("az_admin_alerts").select("id,kind,title,body,created_
 function tick(){try{if(!sb())return;sb().rpc("az_is_admin").then(function(r){if(r&&r.data===true)poll();else if(btn){items=[];render()}})}catch(e){}}
 setInterval(tick,20000);window.addEventListener("focus",tick);setTimeout(tick,3000)
 }catch(e){}})();</script>
+<script id="az-share-btn">(function(){try{if(window.__azshare)return;window.__azshare=1;
+var L="https://nahom1927.github.io/Azmari-Bet/",T="Azmari music academy app";
+var btn=document.createElement("button"),pan=document.createElement("div");
+btn.type="button";btn.setAttribute("aria-label","Share app");btn.textContent="\uD83D\uDD17";
+btn.style.cssText="position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:9999;width:46px;height:46px;border-radius:50%;border:1.5px solid #22c55e;background:#06142e;color:#fff;font-size:20px";
+pan.style.cssText="position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 138px);z-index:9999;display:none;flex-direction:column;gap:6px;background:#06142e;border:1px solid #22c55e;border-radius:14px;padding:8px";
+function item(n,fn){var b=document.createElement("button");b.type="button";b.textContent=n;b.style.cssText="padding:10px 16px;border-radius:10px;border:0;background:#12305c;color:#fff;font:700 13px system-ui,sans-serif";b.onclick=function(){fn(b)};pan.appendChild(b)}
+var u=encodeURIComponent(L),t=encodeURIComponent(T);
+item("Telegram",function(){window.open("https://t.me/share/url?url="+u+"&text="+t,"_blank")});
+item("WhatsApp",function(){window.open("https://wa.me/?text="+t+"%20"+u,"_blank")});
+item("Copy link",function(b){navigator.clipboard.writeText(L).then(function(){b.textContent="Copied"},function(){b.textContent=L})});
+function menu(){pan.style.display=pan.style.display==="none"?"flex":"none"}
+function fail(e){if(!/abort|cancel/i.test(String(e&&(e.name+" "+e.message))))menu()}
+btn.onclick=function(){var C=window.Capacitor,P=C&&C.Plugins&&C.Plugins.Share,d={title:"Azmari",text:T,url:L};
+if(C&&C.isNativePlatform&&C.isNativePlatform()){if(P&&C.isPluginAvailable("Share"))P.share(d).catch(fail);else menu()}
+else if(navigator.share)navigator.share(d).catch(fail);else menu()};
+function add(){document.body.appendChild(btn);document.body.appendChild(pan)}
+document.body?add():document.addEventListener("DOMContentLoaded",add)
+}catch(e){}})();</script>
 </body>
 </html>
