@@ -80,7 +80,7 @@ hide(document)}catch(e){}})();</script>
 <script id="az-netfix">(function(){try{if(window.__azf)return;window.__azf=1;var of=window.fetch;if(!of)return;var C={},H=/\.supabase\.co\//,
 POLL=/\/rpc\/(evx_pulse|evx_inbox|bnd_inbox|azb_inbox_list|azn_owner_count|azn_visitor_unread|az_group_unread|az_guest_unread|az_group_recent|job_inbox|my_live|latest_lesson_at|my_expiring_by_tokens)|\/azb_chat\?|\/az_gate_requests\?/,
 SHOP=/\/(rpc\/azs_live_ids|rpc\/azs_sold_info|rpc\/azs_my_quota|azs_like_counts|azs_messages)/;
-function ttl(u,m){if(/\/auth\/v1\/user/.test(u))return m==="GET"?20000:-1;if(/\/rpc\/az_is_admin/.test(u))return 30000;if(POLL.test(u))return document.getElementById("shop-root")?15000:0;if(SHOP.test(u))return 0;return -1}
+function ttl(u,m){if(/\/auth\/v1\/user/.test(u))return m==="GET"?0:-1;if(/\/rpc\/az_is_admin/.test(u))return 30000;if(POLL.test(u))return document.getElementById("shop-root")?15000:0;if(SHOP.test(u))return 0;return -1}
 window.fetch=function(input,init){try{
 var u=typeof input==="string"?input:(input instanceof URL?input.href:"");
 if(!u||!H.test(u)||(init&&init.signal))return of.apply(this,arguments);
