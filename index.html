@@ -2521,13 +2521,18 @@ document.body?add():document.addEventListener("DOMContentLoaded",add)
 }catch(e){}})();</script>
 <script id="az-media-upload">
 window.azUploadPostMedia=async function(file){
+  var c=window.sb||window.sbClient||window.supabaseClient||(typeof S!=="undefined"&&S&&S.sb)||null;
+  if(!c||!c.storage)throw new Error("No database client found");
+  var uid="anon";
+  try{var r=await c.auth.getSession();uid=(r&&r.data&&r.data.session&&r.data.session.user&&r.data.session.user.id)||"anon"}catch(e){}
   var t=file.type,ext=t==="video/webm"?"webm":t.indexOf("video/")===0?"mp4":"jpg";
-  var s=await sb.auth.getSession(),uid=s&&s.data&&s.data.session&&s.data.session.user&&s.data.session.user.id;if(!uid)throw new Error("Please log in again to upload photos");var path=uid+"/post-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
-  var box=sb.storage.from("azmari-post-media");
+  var path=uid+"/post-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
+  var box=c.storage.from("azmari-post-media");
   var up=await box.upload(path,file,{contentType:t,cacheControl:"31536000"});
   if(up.error)throw up.error;
   return box.getPublicUrl(path).data.publicUrl;
 };
 </script>
+
 </body>
 </html>
