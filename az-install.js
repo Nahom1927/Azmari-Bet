@@ -11,7 +11,7 @@
   if ((W.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone) return;
   var android = /Android/i.test(UA), ios = /iPhone|iPad|iPod/i.test(UA);
   if (!android && !ios) return;
-  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  try { var t = +localStorage.getItem(KEY); if (t && Date.now() - t < 7 * 864e5) return; } catch (e) {}
 
   var shows = 0;
   try { shows = +sessionStorage.getItem(CNT) || 0; } catch (e) {}
@@ -47,7 +47,7 @@
     setTimeout(function () { b.remove(); if (cb) cb(); }, 550);
   }
   function finish() {
-    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
     clearTimeout(timer); close();
   }
   function later() {
