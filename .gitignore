@@ -13,3 +13,6 @@ index.backup.html
 android/local.properties
 **/build/
 node_modules
+*.bak*
+az-report*.txt
+/cd
