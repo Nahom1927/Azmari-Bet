@@ -1,0 +1,92 @@
+--- files:
+portal
+reg-sync.js
+student
+student-embed.js
+supabase
+teacher
+www/portal-instructor-student.js
+portal:
+az-buttons.js
+az-keep.js
+az-student.js
+index.html
+
+student:
+index.html
+
+supabase:
+academy-exam-attempts.sql
+academy-progress.sql
+azn_find_post.sql
+evx-uninstall.sql
+evx.sql
+marketplace-shop-chat-location.sql
+two-samples.sql
+
+teacher:
+index.html
+--- scripts loaded:
+<script src="sync.js"
+<script src="reg-sync.js"
+<script src="payments.js"
+<script src="auth.js?v=mn1"
+<script defer src="az-auth.js?v=mn1"
+--- saving and loading:
+grep: student/*.js: No such file or directory
+index.html:190:.from("phone_verified"
+index.html:191:.rpc("phone_verify_start"
+index.html:194:.from("phone_verified"
+index.html:313:.from({length:22},(_,i
+index.html:350:.from(String(x
+index.html:377:.from(out
+index.html:818:.rpc("app_list_posts"
+index.html:898:.rpc("app_submit_free_job_offer",{p_name:acct.name,p_phone:acct.phone,p_dat
+index.html:1228:.rpc("azb_list"
+index.html:1284:.rpc("azb_list"
+index.html:1333:.from("app_posts"
+index.html:1458:.from("app_posts"
+index.html:1473:.from("azb_chat"
+index.html:1477:.from("azb_band_bookings"
+index.html:1522:.rpc("azb_inbox_list"
+index.html:1550:.rpc("azb_claim"
+index.html:1551:.rpc("azb_inbox_mark",{p_id:id,p_status:status||""}
+index.html:1689:.rpc(n,a||{}
+index.html:1862:.rpc(n,a||{}
+index.html:1928:.rpc(n,a||{}
+index.html:1999:.rpc(fn,args||{}
+index.html:2110:.from("avatars"
+reg-sync.js:1:localStorage.getItem(QK
+student-embed.js:20:localStorage.getItem(LOCAL_KEY
+student-embed.js:21:localStorage.getItem(LAST_PHONE_KEY
+student-embed.js:33:localStorage.getItem(LOCAL_KEY
+student-embed.js:36:localStorage.setItem(LAST_PHONE_KEY, norm
+student-embed.js:39:localStorage.setItem(LOCAL_KEY, JSON.stringify(map
+student-embed.js:215:localStorage.getItem(LAST_PHONE_KEY
+payments.js:1:localStorage.getItem(TOKEN_KEY
+.from(bytes
+.from(new Uint8Array(digest
+.rpc("submit_order",{p_code:code,p_ref:ref,p_name:acct.name,p_phone:acct.ph
+.rpc("app_submit_paid_post",{p_kind:kind,p_name:acct.name,p_phone:acct.phon
+.rpc("save_customer",rec
+.rpc("order_status_by_token",{p_token:tokens[i].token,p_code:code}
+.rpc("my_expiring_by_tokens",{p_tokens:tokens}
+www/portal-instructor-student.js:33:localStorage.getItem(STORAGE_KEY
+www/portal-instructor-student.js:42:localStorage.setItem(STORAGE_KEY, JSON.stringify(next
+--- database files:
+grep: *.sql: No such file or directory
+create table if not exists public.academy_exam_attempts (
+create table if not exists public.academy_course_progress (
+create table if not exists public.evx_profiles (
+create table if not exists public.evx_events (
+create table if not exists public.evx_threads (
+create table if not exists public.evx_messages (
+create table if not exists public.evx_bookings (
+create table if not exists public.evx_group (
+create table if not exists public.shop_listings (
+create table if not exists public.shop_messages (
+create policy "shop_listings_select_all" on public.shop_listings for select using (true);
+create policy "shop_listings_insert_all" on public.shop_listings for insert with check (true);
+create policy "shop_listings_update_all" on public.shop_listings for update using (true) with check (true);
+create policy "shop_messages_select_all" on public.shop_messages for select using (true);
+create policy "shop_messages_insert_all" on public.shop_messages for insert with check (true);
