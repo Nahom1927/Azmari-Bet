@@ -3,7 +3,7 @@
   "use strict";
   /* PUT THE APK DOWNLOAD LINK HERE (a GitHub Release file). Empty = only the browser's own install prompt. */
   var APK_URL = "";
-  var FIRST_MS = 5000, REPEAT_MS = 45000, MAX_SHOWS = 5, KEY = "az-install-done", CNT = "az-install-n";
+  var FIRST_MS = 5000, REPEAT_MS = 60000, MAX_SHOWS = 20, KEY = "az-install-done", CNT = "az-install-n";
   var D = document, W = window, UA = navigator.userAgent || "";
 
   if (!/(^|\.)azmari\.online$/i.test(location.hostname)) return;
