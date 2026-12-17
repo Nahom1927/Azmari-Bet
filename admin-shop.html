@@ -58,12 +58,35 @@ button.alt{background:#2a3350;color:#e8ecf4}button.bad{background:#e5484d;color:
     ['pending', 'approved', 'rejected'].forEach(function (t) {
       tabs.append(h('button', { class: t === tab ? 'on' : '', onclick: function () { tab = t; listView(); } }, t[0].toUpperCase() + t.slice(1)));
     });
-    var out = h('div', {}, 'Loading...');
-    show(h('h1', {}, 'Shop admin'), h('button', { class: 'alt', onclick: async function () { await sb.auth.signOut(); loginView(); } }, 'Log out'), tabs, out);
+    var out = h('div', {}, 'Loading...'), pay = h('div', {});
+    show(h('h1', {}, 'Shop admin'), h('button', { class: 'alt', onclick: async function () { await sb.auth.signOut(); loginView(); } }, 'Log out'), pay, tabs, out);
+    payView(pay);
     var r = await sb.from('azs_listings').select('*').eq('status', tab).order('created_at', { ascending: false }).limit(100);
     if (r.error) { out.replaceChildren(h('div', { class: 'err' }, r.error.message)); return; }
     if (!r.data.length) { out.replaceChildren(h('p', { class: 'meta' }, 'No ' + tab + ' ads.')); return; }
     out.replaceChildren.apply(out, r.data.map(card));
+  }
+
+  async function payView(box) {
+    var r = await sb.from('azs_ad_packs').select('*').eq('status', 'pending').order('created_at', { ascending: false }).limit(50);
+    if (r.error) { box.replaceChildren(h('div', { class: 'err' }, 'Store payments: ' + r.error.message)); return; }
+    if (!r.data.length) { box.replaceChildren(h('p', { class: 'meta' }, 'No pending Store payments.')); return; }
+    box.replaceChildren.apply(box, [h('h2', {}, 'Store payments (' + r.data.length + ')')].concat(r.data.map(function (p) {
+      var err = h('div', { class: 'err' });
+      function decide(v) {
+        return async function () {
+          err.textContent = '';
+          var d = await sb.rpc('azs_pack_decide', { p_id: p.id, p_status: v });
+          if (d.error) { err.textContent = d.error.message; return; }
+          payView(box);
+        };
+      }
+      return h('div', { class: 'card' },
+        h('h3', {}, 'Transaction: ' + (p.pay_ref || '-')),
+        h('div', { class: 'meta' }, 'User: ' + String(p.user_id).slice(0, 8) + ' | ' + String(p.created_at).slice(0, 16).replace('T', ' ') + ' | 100 birr for 10 more ads'),
+        h('div', { class: 'row' }, h('button', { onclick: decide('approved') }, 'Approve +10 ads'), h('button', { class: 'bad', onclick: decide('rejected') }, 'Reject')),
+        err);
+    })));
   }
 
   function card(l) {
