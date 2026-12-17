@@ -2519,5 +2519,15 @@ else if(navigator.share)navigator.share(d).catch(fail);else menu()};
 function add(){document.body.appendChild(btn);document.body.appendChild(pan)}
 document.body?add():document.addEventListener("DOMContentLoaded",add)
 }catch(e){}})();</script>
+<script id="az-media-upload">
+window.azUploadPostMedia=async function(file){
+  var t=file.type,ext=t==="video/webm"?"webm":t.indexOf("video/")===0?"mp4":"jpg";
+  var path="post-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
+  var box=sb.storage.from("azmari-post-media");
+  var up=await box.upload(path,file,{contentType:t,cacheControl:"31536000"});
+  if(up.error)throw up.error;
+  return box.getPublicUrl(path).data.publicUrl;
+};
+</script>
 </body>
 </html>
