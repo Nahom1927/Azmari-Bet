@@ -29,23 +29,6 @@ window.azNote = window.azNote || (function () {
   };
 })();
 
-/* AZ5: Store only, 5 photos at most */
-document.addEventListener('change', function (e) {
-  var el = e.target, msg = 'You can add 5 photos at most. Extra photos were not added.';
-  if (!el || el.type !== 'file') return;
-  if (el.classList.contains('azp-file')) {
-    var have = el.parentNode.querySelector('.azp-prev').children.length;
-    if (have + el.files.length > 5) setTimeout(function () { window.azNote(msg); }, 100);
-  } else if (el.form && el.form.querySelector('.azp-panel') && el.files.length > 5) {
-    try {
-      var keep = new DataTransfer();
-      for (var i = 0; i < 5; i++) keep.items.add(el.files[i]);
-      el.files = keep.files;
-      window.azNote(msg);
-    } catch (err) {}
-  }
-}, true);
-
 /* AZGUEST: Store only, guests must log in before posting */
 (function () {
   var next = window.fetch.bind(window);
