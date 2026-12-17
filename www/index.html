@@ -2483,5 +2483,22 @@ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(fu
 hide(document)}catch(e){}})();</script>
 <script src="az-lightfix.js?v=2" defer></script>
 <script src="az-install.js?v=6" defer></script>
+<script id="az-admin-alerts">(function(){try{if(window.__azadm)return;window.__azadm=1;
+var seen={},first=1,items=[],btn=null,pan=null,badge=null;
+function sb(){return window.azSupabase}
+function beep(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var c=new AC,t=c.currentTime;[880,1175].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain(),st=t+.14*i;o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(1e-4,st);g.gain.exponentialRampToValueAtTime(.25,st+.02);g.gain.exponentialRampToValueAtTime(1e-4,st+.22);o.connect(g);g.connect(c.destination);o.start(st);o.stop(st+.25)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}}
+function toast(m){try{var o=document.getElementById("az-adm-t");if(o)o.remove();var t=document.createElement("div");t.id="az-adm-t";t.textContent=m;t.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 12px);z-index:99999;background:#16a34a;color:#fff;font:700 13px system-ui,sans-serif;padding:10px 16px;border-radius:12px;max-width:90%;box-shadow:0 4px 16px rgba(0,0,0,.4)";document.body.appendChild(t);setTimeout(function(){t.remove()},5000)}catch(e){}}
+function ensure(){if(btn)return;btn=document.createElement("button");btn.type="button";btn.style.cssText="position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:9999;width:46px;height:46px;border-radius:50%;border:1.5px solid #22c55e;background:#06142e;color:#fff;font-size:20px;display:none;align-items:center;justify-content:center";btn.textContent="\uD83D\uDD14";
+badge=document.createElement("span");badge.style.cssText="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#ef4444;color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center;padding:0 4px";btn.appendChild(badge);
+pan=document.createElement("div");pan.style.cssText="position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 138px);z-index:9999;width:270px;max-height:50vh;overflow:auto;background:#06142e;color:#fff;border:1px solid #22c55e;border-radius:14px;padding:8px;font:13px system-ui,sans-serif;display:none";
+btn.onclick=function(){pan.style.display=pan.style.display==="none"?"block":"none"};
+document.body.appendChild(btn);document.body.appendChild(pan)}
+function render(){ensure();badge.textContent=items.length;btn.style.display=items.length?"flex":"none";if(!items.length)pan.style.display="none";pan.textContent="";
+items.forEach(function(x){var d=document.createElement("div");d.style.cssText="padding:8px;border-bottom:1px solid rgba(255,255,255,.12)";var a=document.createElement("b");a.textContent=(x.kind==="payment"?"\uD83D\uDCB0 ":"\uD83D\uDCE4 ")+x.title;var b=document.createElement("div");b.textContent=x.body||"";b.style.opacity=".85";var t=document.createElement("div");t.textContent=new Date(x.created_at).toLocaleString();t.style.cssText="opacity:.55;font-size:11px";d.appendChild(a);d.appendChild(b);d.appendChild(t);pan.appendChild(d)});
+if(items.length){var m=document.createElement("button");m.type="button";m.textContent="Mark all seen";m.style.cssText="margin-top:8px;width:100%;padding:8px;border-radius:10px;border:1px solid #22c55e;background:none;color:#22c55e;font-weight:700";m.onclick=function(){var ids=items.map(function(x){return x.id});sb().from("az_admin_alerts").update({seen:true}).in("id",ids).then(function(){items=[];render()})};pan.appendChild(m)}}
+function poll(){sb().from("az_admin_alerts").select("id,kind,title,body,created_at").eq("seen",false).order("id",{ascending:false}).limit(30).then(function(r){if(!r||r.error||!r.data)return;items=r.data;var fresh=items.filter(function(x){return !seen[x.id]});items.forEach(function(x){seen[x.id]=1});if(fresh.length&&!first){toast(fresh[0].title+": "+(fresh[0].body||""));beep()}first=0;render()})}
+function tick(){try{if(!sb())return;sb().rpc("az_is_admin").then(function(r){if(r&&r.data===true)poll();else if(btn){items=[];render()}})}catch(e){}}
+setInterval(tick,20000);window.addEventListener("focus",tick);setTimeout(tick,3000)
+}catch(e){}})();</script>
 </body>
 </html>
