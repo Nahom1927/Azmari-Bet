@@ -2521,7 +2521,7 @@ document.body?add():document.addEventListener("DOMContentLoaded",add)
 }catch(e){}})();</script>
 <script id="az-media-upload">
 window.azUploadPostMedia=async function(file){
-  var c=window.sb||window.sbClient||window.supabaseClient||(typeof S!=="undefined"&&S&&S.sb)||null;
+  var c=window.azSupabase||window.__azbSb||window.sb||window.sbClient||window.supabaseClient||(typeof S!=="undefined"&&S&&S.sb)||null;
   if(!c||!c.storage)throw new Error("No database client found");
   var uid="anon";
   try{var r=await c.auth.getSession();uid=(r&&r.data&&r.data.session&&r.data.session.user&&r.data.session.user.id)||"anon"}catch(e){}
