@@ -72,10 +72,10 @@
       '.azev-card div{padding:10px}.azev-msg{padding:8px;border-radius:8px;margin:8px 0}';
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-    var btn = document.createElement('button'); btn.id = 'azev-btn'; btn.textContent = '+ Event';
+    var btn = document.createElement('button'); var AZEV_HIDE_BTN = true; btn.id = 'azev-btn'; btn.textContent = '+ Event';
     var ov = document.createElement('div'); ov.id = 'azev-ov';
     ov.innerHTML = '<div id="azev-box"></div>';
-    document.body.appendChild(btn); document.body.appendChild(ov);
+    if (!AZEV_HIDE_BTN) { document.body.appendChild(btn); } document.body.appendChild(ov);
     var box = ov.firstChild;
 
     function msg(t, ok) {
