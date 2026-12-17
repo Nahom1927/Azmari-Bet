@@ -2521,18 +2521,15 @@ document.body?add():document.addEventListener("DOMContentLoaded",add)
 }catch(e){}})();</script>
 <script id="az-media-upload">
 window.azUploadPostMedia=async function(file){
-  var c=window.azSupabase||window.__azbSb||window.sb||window.sbClient||window.supabaseClient||(typeof S!=="undefined"&&S&&S.sb)||null;
-  if(!c||!c.storage)throw new Error("No database client found");
-  var uid="anon";
-  try{var r=await c.auth.getSession();uid=(r&&r.data&&r.data.session&&r.data.session.user&&r.data.session.user.id)||"anon"}catch(e){}
-  var t=file.type,ext=t==="video/webm"?"webm":t.indexOf("video/")===0?"mp4":"jpg";
-  var path=uid+"/post-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
-  var box=c.storage.from("azmari-post-media");
-  var up=await box.upload(path,file,{contentType:t,cacheControl:"31536000"});
-  if(up.error)throw up.error;
-  return box.getPublicUrl(path).data.publicUrl;
+  var t=file.type||"image/jpeg",ext=t==="video/webm"?"webm":t.indexOf("video/")===0?"mp4":t==="image/png"?"png":t==="image/webp"?"webp":"jpg";
+  var base="https://rnqizccrzbolsynfsxbu.supabase.co",key="sb_publishable_1pbzO1FOGTjIjjE-yF7d1A__OFPESB2";
+  var path="post-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
+  var r=await fetch(base+"/storage/v1/object/azmari-post-media/"+path,{method:"POST",headers:{apikey:key,"Content-Type":t,"Cache-Control":"max-age=31536000"},body:file});
+  if(!r.ok){var m="";try{m=(await r.json()).message||""}catch(e){}throw new Error("Upload refused ("+r.status+") "+m)}
+  return base+"/storage/v1/object/public/azmari-post-media/"+path;
 };
 </script>
+
 
 </body>
 </html>
