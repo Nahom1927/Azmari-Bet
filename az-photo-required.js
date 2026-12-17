@@ -48,8 +48,8 @@ document.addEventListener('change', function (e) {
         guest = JSON.parse(atob(t.replace(/-/g, '+').replace(/_/g, '/'))).is_anonymous === true;
       } catch (e) {}
       if (guest) {
-        var m = 'Please log in with your account before posting an ad.';
-        setTimeout(function () { alert(m); }, 0);
+        var m = 'You are not logged in on this screen. Please log in, then tap Submit ad again. [G]';
+        setTimeout(function () { alert(m); try { window.azAccount.open(); } catch (e) {} }, 0);
         return Promise.resolve(new Response(JSON.stringify({ message: m }),
           { status: 400, headers: { 'Content-Type': 'application/json' } }));
       }
