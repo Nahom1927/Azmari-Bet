@@ -35,3 +35,25 @@ document.addEventListener('change', function (e) {
     } catch (err) {}
   }
 }, true);
+
+/* AZGUEST: Store only, guests must log in before posting */
+(function () {
+  var next = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (init && String(init.method).toUpperCase() === 'POST' && /\/rest\/v1\/azs_listings(\?|$)/.test(url)) {
+      var guest = false;
+      try {
+        var t = new Headers(init.headers).get('Authorization').split('.')[1];
+        guest = JSON.parse(atob(t.replace(/-/g, '+').replace(/_/g, '/'))).is_anonymous === true;
+      } catch (e) {}
+      if (guest) {
+        var m = 'Please log in with your account before posting an ad.';
+        setTimeout(function () { alert(m); }, 0);
+        return Promise.resolve(new Response(JSON.stringify({ message: m }),
+          { status: 400, headers: { 'Content-Type': 'application/json' } }));
+      }
+    }
+    return next(input, init);
+  };
+})();
