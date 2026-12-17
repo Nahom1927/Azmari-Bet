@@ -3,7 +3,7 @@
   var next = window.fetch.bind(window);
   function d9(x) { return String(x || '').replace(/\D/g, '').slice(-9); }
   function stop(m, open) {
-    setTimeout(function () { alert(m); if (open) try { window.azAccount.open(); } catch (e) {} }, 0);
+    setTimeout(function () { window.azNote(m); if (open) try { window.azAccount.open(); } catch (e) {} }, 0);
     return new Response(JSON.stringify({ message: m }), { status: 400, headers: { 'Content-Type': 'application/json' } });
   }
   window.fetch = function (input, init) {
