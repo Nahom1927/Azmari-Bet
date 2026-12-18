@@ -1,6 +1,7 @@
-/* AZPROFSHEET: "Profile & location" opens a direct profile sheet (name, city, picture) saved on the account. */
+/* AZPROFSHEET v2: Profile & location sheet. Location turns on automatically: red dot -> green dot. */
 (function () {
   var URL_BASE = 'https://rnqizccrzbolsynfsxbu.supabase.co/storage/v1/object/public/avatars/';
+  var RED = '#e5484d', GREEN = '#22c55e';
   function sb() { return window.azSupabase; }
   function el(t, css, txt) { var e = document.createElement(t); if (css) e.style.cssText = css; if (txt) e.textContent = txt; return e; }
   function shrink(file, cb) {
@@ -24,7 +25,7 @@
     c.auth.getSession().then(function (r) {
       var u = r && r.data && r.data.session && r.data.session.user;
       if (!u || u.is_anonymous) return;
-      var m = u.user_metadata || {}, blob = null, pic = m.az_avatar || '';
+      var m = u.user_metadata || {}, blob = null, pic = m.az_avatar || '', pos = null;
       var ov = el('div', 'position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px');
       var box = el('div', 'width:min(420px,100%);background:#06142e;color:#fff;border:1px solid rgba(42,208,255,.35);border-radius:20px;padding:22px;font:15px system-ui,sans-serif;max-height:90vh;overflow:auto');
       var h = el('h2', 'margin:0 0 14px;font-size:20px', 'Profile & location');
@@ -41,6 +42,39 @@
       var IS = 'width:100%;box-sizing:border-box;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;padding:0 12px;margin:4px 0 12px;font-size:15px';
       var l1 = el('label', 'font-size:13px;opacity:.8', 'Full name'), n = el('input', IS); n.maxLength = 80; n.value = m.full_name || m.name || '';
       var l2 = el('label', 'font-size:13px;opacity:.8', 'City / location'), loc = el('input', IS); loc.maxLength = 80; loc.value = m.az_city || '';
+
+      var row = el('div', 'display:flex;align-items:center;gap:10px;margin:-4px 0 14px');
+      var dot = el('span', 'width:14px;height:14px;border-radius:50%;flex:0 0 auto;background:' + RED + ';box-shadow:0 0 8px ' + RED);
+      var st = el('span', 'font-size:13px;flex:1', 'Location off');
+      var retry = el('button', 'padding:6px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:12px;font-weight:700;cursor:pointer;display:none', 'Turn on'); retry.type = 'button';
+      row.appendChild(dot); row.appendChild(st); row.appendChild(retry);
+      function setState(color, text) {
+        dot.style.background = color; dot.style.boxShadow = '0 0 8px ' + color; st.textContent = text;
+        retry.style.display = color === GREEN ? 'none' : 'inline-block';
+      }
+      function geo() {
+        setState(RED, 'Finding your location...');
+        if (!navigator.geolocation) { setState(RED, 'This device cannot share location'); return; }
+        navigator.geolocation.getCurrentPosition(function (p) {
+          pos = { lat: Math.round(p.coords.latitude * 100) / 100, lng: Math.round(p.coords.longitude * 100) / 100 };
+          setState(GREEN, 'Location on');
+          if (!loc.value.trim()) {
+            loc.value = pos.lat + ', ' + pos.lng;
+            try {
+              fetch('https://nominatim.openstreetmap.org/reverse?format=json&zoom=10&lat=' + pos.lat + '&lon=' + pos.lng)
+                .then(function (x) { return x.json(); })
+                .then(function (j) {
+                  var a = (j && j.address) || {}, name = a.city || a.town || a.village || a.state || '';
+                  if (name && /^-?[\d.]+, -?[\d.]+$/.test(loc.value)) loc.value = name;
+                }).catch(function () {});
+            } catch (e) {}
+          }
+        }, function (er) {
+          setState(RED, er && er.code === 1 ? 'Blocked. Allow location in browser settings, then tap Turn on' : 'Could not find location. Tap Turn on');
+        }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+      }
+      retry.onclick = geo;
+
       var msg = el('div', 'min-height:20px;font-size:13px;color:#ff8a8f;margin-bottom:8px');
       var save = el('button', 'width:100%;height:48px;border:0;border-radius:14px;background:linear-gradient(135deg,#2ad0ff,#1597e8);color:#04152b;font:700 15px system-ui;cursor:pointer', 'Save'); save.type = 'button';
       var x = el('button', 'width:100%;height:44px;margin-top:8px;border:1px solid rgba(255,255,255,.25);border-radius:14px;background:none;color:#fff;font:600 14px system-ui;cursor:pointer', 'Close'); x.type = 'button';
@@ -51,6 +85,7 @@
         function finish(url) {
           var d = { full_name: n.value.trim(), az_city: loc.value.trim() };
           if (url) d.az_avatar = url;
+          if (pos) { d.az_lat = pos.lat; d.az_lng = pos.lng; }
           c.auth.updateUser({ data: d }).then(function (r) {
             save.disabled = false;
             if (r && r.error) { msg.style.color = '#ff8a8f'; msg.textContent = r.error.message; return; }
@@ -64,8 +99,9 @@
           finish(URL_BASE + path + '?v=' + Date.now());
         }, function () { save.disabled = false; msg.style.color = '#ff8a8f'; msg.textContent = 'Picture not uploaded.'; });
       };
-      [h, img, pb, l1, n, l2, loc, msg, save, x].forEach(function (e) { box.appendChild(e); });
+      [h, img, pb, l1, n, l2, loc, row, msg, save, x].forEach(function (e) { box.appendChild(e); });
       ov.appendChild(box); document.body.appendChild(ov);
+      geo();
     });
   }
   document.addEventListener('click', function (e) {
