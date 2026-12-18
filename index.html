@@ -1733,7 +1733,7 @@ var COPY=["background-image","background-color","color","border-top-width","bord
 function sync(){try{
 var b=D.getElementById("azb-mybtn"),r=D.querySelector('[data-azb="reg"]');
 if(!b||!r||!b.parentNode||r.offsetWidth===0)return;
-var c=getComputedStyle(r);
+var c=getComputedStyle(r);var sg=[innerWidth,b.textContent,r.textContent,c.getPropertyValue("background-image"),c.getPropertyValue("font-size"),c.getPropertyValue("padding-left"),c.getPropertyValue("border-radius")].join("~");if(b.__azsg===sg&&b.style.minWidth&&r.style.minWidth)return;b.__azsg=sg;
 COPY.forEach(function(k){b.style.setProperty(k,c.getPropertyValue(k),"important")});
 b.style.setProperty("filter","none","important");
 [b,r].forEach(function(e){e.style.removeProperty("min-width");e.style.removeProperty("min-height")});
