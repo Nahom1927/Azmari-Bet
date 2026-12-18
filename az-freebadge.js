@@ -1,7 +1,7 @@
-/* AZFREEBADGE: "Free ads left" pill pinned bottom-left, 80% size, no movement (display only). */
+/* AZFREEBADGE v2: "Free ads left" pill locked bottom-left, 80% size, never moves. */
 (function () {
   var st = document.createElement('style');
-  st.textContent = '[data-azfb]{position:fixed!important;left:10px!important;right:auto!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 10px)!important;transform:scale(.8)!important;transform-origin:left bottom!important;transition:none!important;animation:none!important;pointer-events:none!important;margin:0!important;z-index:50!important}';
+  st.textContent = '[data-azfb]{position:fixed!important;left:10px!important;right:auto!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 10px)!important;transform:scale(.8)!important;transform-origin:left bottom!important;transition:none!important;animation:none!important;margin:0!important;z-index:50!important;pointer-events:none!important}';
   document.head.appendChild(st);
   function run() {
     try {
@@ -16,5 +16,5 @@
       }
     } catch (x) {}
   }
-  setInterval(run, 1500); setTimeout(run, 500);
+  setInterval(run, 1000); setTimeout(run, 300);
 })();
