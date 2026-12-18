@@ -2,7 +2,7 @@
 (function () {
   var st = document.createElement('style');
   st.textContent =
-    '.az-back-wrap{position:sticky;top:0;height:0;z-index:30}' +
+    '.az-back-wrap{display:none!important}' +
     '.az-back{position:absolute;left:10px;top:10px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(6,20,46,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.45);transition:transform .15s}' +
     '.az-back:active{transform:scale(.92)}' +
     '.az-back svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}' +
