@@ -77,19 +77,5 @@
     });
   }
 
-  document.addEventListener('change', function (e) {
-    var i = e.target;
-    if (!i || i.type !== 'file' || i.__azpe || !/image/i.test(i.accept || '') || !scope(i)) return;
-    var files = [].slice.call(i.files || []).filter(function (f) { return /^image\//.test(f.type); });
-    if (!files.length) return;
-    e.stopImmediatePropagation(); e.stopPropagation();
-    var res = [], p = Promise.resolve();
-    files.forEach(function (f, n) { p = p.then(function () { return edit(f, n + 1, files.length); }).then(function (r) { res.push(r); }); });
-    p.then(function () {
-      try {
-        var dt = new DataTransfer(); res.forEach(function (f) { dt.items.add(f); }); i.files = dt.files;
-        i.__azpe = 1; i.dispatchEvent(new Event('change', { bubbles: true })); i.__azpe = 0;
-      } catch (x) { i.__azpe = 0; }
-    });
-  }, true);
+    window.azEditPhoto = function (f) { return edit(f, 1, 1); };
 })();

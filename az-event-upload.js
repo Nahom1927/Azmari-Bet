@@ -46,7 +46,7 @@
       busy = true;
       try {
         toast("Uploading photo...");
-        m.p.push(await upload(await shrink(file)));
+        if (window.azEditPhoto) { try { file = await window.azEditPhoto(file); } catch (x) {} } toast("Uploading photo..."); m.p.push(await upload(await shrink(file)));
         render();
         toast("Photo uploaded");
       } catch (e) {
