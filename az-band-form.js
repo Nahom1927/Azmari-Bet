@@ -33,6 +33,7 @@
     document.querySelectorAll('label').forEach(function (l) {
       var t = (l.textContent || '').trim().toLowerCase();
       if (t === 'leader name') l.textContent = 'Band Manager name';
+      if (t.indexOf('leader phone') === 0) l.textContent = l.textContent.replace(/leader phone/i, 'Manager phone');
       var key = Object.keys(LISTS).filter(function (k) { return t === k || t.indexOf(k + ' (') === 0; })[0];
       if (!key) return;
       var inp = l.htmlFor ? document.getElementById(l.htmlFor) : l.nextElementSibling;
