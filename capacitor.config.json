@@ -1,5 +1,10 @@
 {
   "appId": "com.nahom1927.azmaribet",
   "appName": "Azmari",
-  "webDir": "www"
+  "webDir": "www",
+  "backgroundColor": "#06142e",
+  "android": { "backgroundColor": "#06142e" },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "css", "style": "DARK", "hidden": false }
+  }
 }
