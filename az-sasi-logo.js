@@ -3,7 +3,7 @@
   var st = document.createElement('style');
   st.textContent =
     '.az-sasi-box{margin:8px auto;zoom:.6;width:340px;box-sizing:border-box;padding:12px 10px 14px;border-radius:18px;background:#06142e;border:1px solid rgba(56,189,248,.35);text-align:center;color:#fff}' +
-    '.az-sasi-box .az-sasi{display:block;margin:4px auto;width:100%;max-width:280px;height:auto;background:none;border:0;padding:0}' +
+    '.az-sasi-box .az-sasi{display:block;margin:4px auto;width:100%;max-width:140px;height:auto;background:none;border:0;padding:0}' +
     '.az-sasi-box .mu{color:#a5f3fc!important;opacity:.85;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 2px}' +
     '.az-sasi-box .nz{color:#fff!important;font-weight:800;margin:6px 0 8px}' +
     '.az-sasi-box .cto{color:#60a5fa!important}' +
