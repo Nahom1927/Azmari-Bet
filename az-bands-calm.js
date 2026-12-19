@@ -7,5 +7,6 @@
     '#view .azb-card:not(.azb-gold),#view .azb-card:not(.azb-gold) *{animation-name:none!important}' +
     '#view .azb-card:not(.azb-gold) .azb-name{text-shadow:none!important}' +
     '#view .azb-card:not(.azb-gold)::before,#view .azb-card:not(.azb-gold)::after{display:none!important}';
+  st.textContent += "#view .azb-card .azn-call,#view .azb-card .az-callnow{box-shadow:none!important;text-shadow:none!important}";
   document.head.appendChild(st);
 })();
