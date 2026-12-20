@@ -71,4 +71,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk azmari.apk
+          gh release view v7.7.7 >/dev/null 2>&1 || gh release create v7.7.7 --title "Azmari app" --notes "Latest Azmari build"
+          gh release edit v7.7.7 --draft=false --latest=false || true
           gh release upload v7.7.7 azmari.apk --clobber
