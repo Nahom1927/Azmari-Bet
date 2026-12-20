@@ -2326,8 +2326,8 @@ function handle(url){var c=window.azSupabase;if(!url||url.indexOf(APP+":")!==0||
 if(P.Browser&&P.Browser.close)P.Browser.close().catch(function(){});
 var h=new URLSearchParams(url.split("#")[1]||""),q=new URLSearchParams((url.split("#")[0].split("?")[1])||"");
 if(h.get("access_token"))c.auth.setSession({access_token:h.get("access_token"),refresh_token:h.get("refresh_token")});
-else if(q.get("code"))c.auth.exchangeCodeForSession(q.get("code"));
-else{var e=h.get("error_description")||q.get("error_description");if(e)alert(e)}}
+else if(q.get("code"))c.auth.exchangeCodeForSession(q.get("code")).then(function(r){if(r&&r.error)alert("Login failed: "+r.error.message)});
+else{var e=h.get("error_description")||q.get("error_description");alert(e||"Login link came back without a code")}}
 if(P.App){P.App.addListener("appUrlOpen",function(e){handle(e&&e.url)});P.App.getLaunchUrl().then(function(r){if(r&&r.url)handle(r.url)}).catch(function(){})}
 var n=0;(function w(){var c=window.azSupabase;if(c&&c.auth)return wrap(c);if(++n<80)setTimeout(w,500)})();
 })();</script>
