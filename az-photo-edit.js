@@ -27,6 +27,13 @@
           '<div class="r" data-k="fil"></div>' +
           '<div class="r" style="max-width:340px;margin-top:auto"><button class="b" data-k="skip" style="background:#1b2a4a;color:#fff">Use original</button><button class="b" data-k="ok" style="background:linear-gradient(90deg,#2ad0ff,#1a8cff);color:#04121f">Apply</button></div>';
         document.body.appendChild(o);
+        (function () {
+          var cs = 'position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(20,40,80,.85);color:#fff;font:700 22px system-ui,sans-serif;line-height:44px;padding:0;cursor:pointer';
+          var bk = document.createElement('button'); bk.type = 'button'; bk.setAttribute('aria-label', 'Back'); bk.textContent = '\u2039'; bk.style.cssText = cs + ';left:10px;font-size:30px';
+          var xx = document.createElement('button'); xx.type = 'button'; xx.setAttribute('aria-label', 'Close'); xx.textContent = '\u2715'; xx.style.cssText = cs + ';right:10px';
+          bk.onclick = xx.onclick = function () { close(file); };
+          o.appendChild(bk); o.appendChild(xx);
+        })();
         var cv = o.querySelector('canvas'), cx = cv.getContext('2d');
         function q(k) { return o.querySelector('[data-k="' + k + '"]'); }
         function fstr() { return (S.f === 'none' ? '' : S.f + ' ') + 'brightness(' + S.b + '%) contrast(' + S.c + '%)'; }
