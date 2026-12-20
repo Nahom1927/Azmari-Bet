@@ -19,6 +19,8 @@ public class MainActivity extends BridgeActivity {
     try {
       final int dark = Color.parseColor("#06142e");
       Window w = getWindow();
+      w.clearFlags(android.view.WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS | android.view.WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
+      w.addFlags(android.view.WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
       View decor = w.getDecorView();
       decor.setBackgroundColor(dark);
       try { w.setStatusBarColor(dark); w.setNavigationBarColor(dark); } catch (Exception e) { }
