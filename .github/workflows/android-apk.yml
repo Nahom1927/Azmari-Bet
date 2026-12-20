@@ -36,6 +36,10 @@ jobs:
           cp -rf images icons www/ 2>/dev/null || true
           cp -rf portal student teacher www/ 2>/dev/null || true
 
+      - name: Android keyboard fix (no viewport-fit in the app copy)
+        run: |
+          sed -i -E "s/,[[:space:]]*viewport-fit=cover//; s/viewport-fit=cover,?[[:space:]]*//" www/index.html
+
       - name: Sync web files into Android project
         run: npx cap sync android
 
