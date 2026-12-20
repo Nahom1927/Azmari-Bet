@@ -44,6 +44,9 @@ jobs:
         run: |
           [ -f www/az-kbd-debug.js ] && sed -i "s/__BUILD__/${GITHUB_SHA::7}/" www/az-kbd-debug.js || true
 
+      - name: Add keyboard plugin
+        run: npm install @capacitor/keyboard@^8.0.0 --no-audit --no-fund
+
       - name: Sync web files into Android project
         run: npx cap sync android
 
