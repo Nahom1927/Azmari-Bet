@@ -84,6 +84,16 @@
       (PHOTOS[p.kind] ? '<label>Replace photos (optional, up to 4)</label><input type="file" id="azmp-ph" accept="image/*" multiple>' : '') +
       '<button type="button" class="s">Save changes</button><button type="button" class="b" id="azmp-back" style="margin-top:10px">Back</button>';
     body.querySelector('#azmp-back').onclick = list;
+    var ph0 = body.querySelector('#azmp-ph');
+    if (ph0) ph0.addEventListener('change', async function () {
+      var fl = Array.prototype.slice.call(ph0.files || [], 0, 4);
+      if (!fl.length || !window.azEditPhoto) return;
+      var out = [];
+      for (var i = 0; i < fl.length; i++) {
+        try { out.push(await window.azEditPhoto(fl[i])); } catch (e) { out.push(fl[i]); }
+      }
+      try { var dt = new DataTransfer(); out.forEach(function (f) { dt.items.add(f); }); ph0.files = dt.files; } catch (e) {}
+    });
     var btn = body.querySelector('.s');
     if (left <= 0) { btn.disabled = true; btn.textContent = 'No edits left'; return; }
     btn.onclick = async function () {
