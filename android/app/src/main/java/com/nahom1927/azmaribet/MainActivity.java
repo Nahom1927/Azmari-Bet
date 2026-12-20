@@ -5,7 +5,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
-import android.view.WindowManager;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -17,16 +16,13 @@ public class MainActivity extends BridgeActivity {
   private void paintBars() {
     try {
       Window w = getWindow();
-      w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION | WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
-      w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
       w.setStatusBarColor(DARK);
       w.setNavigationBarColor(DARK);
       if (Build.VERSION.SDK_INT >= 28) w.setNavigationBarDividerColor(DARK);
-      if (Build.VERSION.SDK_INT >= 29) { w.setNavigationBarContrastEnforced(false); w.setStatusBarContrastEnforced(false); }
+      w.getDecorView().setBackgroundColor(DARK);
+      w.setBackgroundDrawableResource(android.R.color.black);
       View d = w.getDecorView();
-      d.setBackgroundColor(DARK);
-      int f = d.getSystemUiVisibility();
-      f &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+      int f = d.getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
       if (Build.VERSION.SDK_INT >= 26) f &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
       d.setSystemUiVisibility(f);
     } catch (Exception e) { }
@@ -34,6 +30,7 @@ public class MainActivity extends BridgeActivity {
 
   @Override
   public void onCreate(Bundle savedInstanceState) {
+    try { setTheme(R.style.AppTheme_NoActionBar); } catch (Exception e) { }
     super.onCreate(savedInstanceState);
     try { getBridge().getWebView().getSettings().setTextZoom(100); } catch (Exception e) { }
     paintBars();
@@ -55,8 +52,5 @@ public class MainActivity extends BridgeActivity {
   }
 
   @Override
-  public void onResume() {
-    super.onResume();
-    paintBars();
-  }
+  public void onResume() { super.onResume(); paintBars(); }
 }
