@@ -3,8 +3,15 @@
   "appName": "Azmari",
   "webDir": "www",
   "backgroundColor": "#06142e",
-  "android": { "backgroundColor": "#06142e" },
+  "android": {
+    "backgroundColor": "#06142e",
+    "adjustMarginsForEdgeToEdge": "force"
+  },
   "plugins": {
-    "SystemBars": { "insetsHandling": "css", "style": "DARK", "hidden": false }
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK",
+      "hidden": false
+    }
   }
 }
