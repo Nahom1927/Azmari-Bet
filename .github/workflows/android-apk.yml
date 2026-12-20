@@ -40,6 +40,10 @@ jobs:
         run: |
           sed -i -E "s/,[[:space:]]*viewport-fit=cover//; s/viewport-fit=cover,?[[:space:]]*//" www/index.html
 
+      - name: Stamp build id
+        run: |
+          [ -f www/az-kbd-debug.js ] && sed -i "s/__BUILD__/${GITHUB_SHA::7}/" www/az-kbd-debug.js || true
+
       - name: Sync web files into Android project
         run: npx cap sync android
 
