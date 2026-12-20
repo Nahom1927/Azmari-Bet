@@ -36,12 +36,15 @@
 
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#03070F</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/az_blank</item>
+        <item name="windowSplashScreenAnimationDuration">0</item>
         <item name="android:windowBackground">#03070F</item>
+        <item name="android:background">#03070F</item>
         <item name="android:statusBarColor">#03070F</item>
         <item name="android:navigationBarColor">#03070F</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
-        <item name="android:background">@drawable/splash</item>
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
     </style>
 </resources>
