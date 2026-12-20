@@ -20,6 +20,7 @@
       var on = net && online[m[1].toLowerCase()];
       i.style.setProperty('border', '1.5px solid ' + (on ? GREEN : BLACK), 'important');
       i.style.setProperty('box-shadow', 'none', 'important');
+      var bt = i.closest('button.av[data-act="prof"]'); if (bt) { bt.classList.toggle('az-on', !!on); i.style.setProperty('border', '0', 'important'); }
     });
   }
   setInterval(run, 2000); setInterval(load, 30000);
