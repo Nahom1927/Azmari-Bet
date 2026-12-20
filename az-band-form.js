@@ -1,54 +1,51 @@
-/* AZBANDFORM v4: drop-downs for Genre / City / Event type (with "Other..."), label renames. */
+/* AZBANDFORM: dropdowns for City/Genre/Event types, "Band manager" labels, public About. Same field ids as before. */
 (function () {
-  var LISTS = {
-    'genre': ['Ethio Jazz', 'Traditional (Azmari)', 'Tizita', 'Gospel', 'Reggae', 'Hip Hop', 'Afrobeat', 'Pop', 'Rock', 'Soul / R&B', 'Orchestra', 'DJ / Electronic'],
-    'city': ['Addis Ababa', 'Adama', 'Hawassa', 'Bahir Dar', 'Gondar', 'Mekelle', 'Dire Dawa', 'Jimma', 'Dessie', 'Harar'],
-    'event type': [
-      'Wedding', 'Engagement', 'Henna / Kina night', 'Wedding reception', 'Anniversary', 'Birthday', 'Baby shower', 'Baptism / Christening',
-      'Graduation', 'Retirement party', 'Reunion', 'Private party', 'House party', 'Valentine\'s Day', 'New Year\'s Eve',
-      'Ethiopian New Year (Enkutatash)', 'Meskel', 'Timket', 'Christmas (Genna)', 'Easter (Fasika)', 'Eid', 'Church / Gospel event', 'Memorial / Tezkar',
-      'Concert', 'Festival', 'Club / Bar', 'Restaurant / Lounge', 'Hotel event', 'Street / Outdoor event', 'Cultural night',
-      'Corporate event', 'Product launch', '      'Corporate event', 'Product launch', '      'Corporate event', 'Product 'Charity / Fundraiser',
-      'School / University event', 'Sports event', 'Fashion show', 'Beauty pageant', 'Film premiere', 'Radio / TV show', 'Studio recording',
-      'Online / Livestream', 'Tourist / Cultural show', 'Neighborhood / Iddir event'
-    ]
-  };
+  var CITY = ['Addis Ababa','Adama','Hawassa','Bahir Dar','Mekelle','Dire Dawa','Gondar','Jimma'];
+  var GENRE = ['Ethio-jazz','Azmari','Afrobeat','Gospel','Pop','Traditional','Hip-hop','Reggae'];
+  var EVENTS = ['Wedding','Club','Church','Corporate','Birthday','Festival'];
+  function toSelect(id, list) {
+    var inp = document.getElementById(id);
+    if (!inp || inp.tagName !== 'INPUT') return;
+    var sel = document.createElement('select'); sel.id = id; sel.className = inp.className;
+    var v = (inp.value || '').trim();
+    function opt(val, txt) { var o = document.createElement('option'); o.value = val; o.textContent = txt; sel.appendChild(o); return o; }
+    opt('', 'Choose...');
+    list.forEach(function (x) { opt(x, x); });
+    var other = opt('', 'Other...');
+    var txt = document.createElement('input'); txt.type = 'text'; txt.maxLength = 60; txt.placeholder = 'Type here';
+    txt.className = inp.className; txt.style.display = 'none'; txt.style.marginTop = '6px';
+    sel.onchange = function () { var o = sel.options[sel.selectedIndex] === other; txt.style.display = o ? '' : 'none'; if (o) txt.focus(); };
+    txt.oninput = function () { other.value = txt.value.trim(); };
+    inp.parentNode.insertBefore(sel, inp); inp.parentNode.insertBefore(txt, inp); inp.remove();
+    if (v) {
+      var m = list.filter(function (x) { return x.toLowerCase() === v.toLowerCase(); })[0];
+      if (m) sel.value = m; else { txt.value = v; other.value = v; other.selected = true; txt.style.display = ''; }
+    }
+  }
+  function events() {
+    var inp = document.getElementById('azb-e');
+    if (!inp || inp.tagName !== 'INPUT' || inp.getAttribute('data-azf')) return;
+    inp.setAttribute('data-azf', '1'); inp.style.display = 'none';
+    var have = (inp.value || '').toLowerCase().split(/\s*,\s*/);
+    var w = document.createElement('div'); w.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 10px';
+    EVENTS.forEach(function (x) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:5px;align-items:center;margin:0;font-size:13px';
+      var c = document.createElement('input'); c.type = 'checkbox'; c.value = x; c.style.cssText = 'width:16px;height:16px;margin:0';
+      c.checked = have.indexOf(x.toLowerCase()) >= 0;
+      c.onchange = function () { inp.value = [].slice.call(w.querySelectorAll('input:checked')).map(function (e) { return e.value; }).join(', '); };
+      l.appendChild(c); l.appendChild(document.createTextNode(x)); w.appendChild(l);
+    });
+    inp.parentNode.insertBefore(w, inp);
+  }
+  function label(id, t) { var l = document.querySelector('label[for="' + id + '"]'); if (l && l.textContent !== t) l.textContent = t; }
   var raf = 0;
-  function setVal(inp, v) {
-    inp.value = v;
-    inp.dispatchEvent(new Event('input', { bubbles: true }));
-    inp.dispatchEvent(new Event('change', { bubbles: true }));
-  }
-  function build(inp, key) {
-    var sel = document.createElement('select');
-    sel.className = inp.className; sel.setAttribute('data-azbf', key);
-    sel.style.cssText = inp.style.cssText;
-    var first = document.createElement('option'); first.value = ''; first.textContent = 'Choose ' + key + '...'; sel.appendChild(first);
-    LISTS[key].forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
-    var ot = document.createElement('option'); ot.value = '__other'; ot.textContent = 'Other...'; sel.appendChild(ot);
-    var cur = (inp.value || '').trim();
-    if (cur) sel.value = LISTS[key].indexOf(cur) >= 0 ? cur : '__other';
-    sel.onchange = function () {
-      if (sel.value === '__other') { inp.style.display = ''; inp.value = ''; inp.focus(); }
-      else { inp.style.display = 'none'; setVal(inp, sel.value); }
-    };
-    inp.parentNode.insertBefore(sel, inp);
-    inp.style.display = (cur && sel.value === '__other') ? '' : 'none';
-  }
   function run() {
     raf = 0;
-    document.querySelectorAll('label').forEach(function (l) {
-      var t = (l.textContent || '').trim().toLowerCase();
-      if (t === 'leader name') l.textContent = 'Band Manager name';
-      if (t.indexOf('leader phone') === 0) l.textContent = l.textContent.replace(/leader phone/i, 'Manager phone');
-      var key = Object.keys(LISTS).filter(function (k) { return t === k || t.indexOf(k + ' ') === 0 || t.indexOf(k + '(') === 0; })[0];
-      if (!key) return;
-      var inp = l.htmlFor ? document.getElementById(l.htmlFor) : l.nextElementSibling;
-      if (!inp || inp.tagName !== 'INPUT' || (inp.previousElementSibling && inp.previousElementSibling.getAttribute('data-azbf'))) return;
-      build(inp, key);
-    });
+    if (!document.getElementById('azb-g')) return;
+    toSelect('azb-g', GENRE); toSelect('azb-c', CITY); events();
+    label('azb-l', 'Band manager'); label('azb-p', 'Manager phone (private, only admin sees it)');
+    label('azb-a', 'About (public, everyone can see it)'); label('azb-e', 'Event types (pick all that apply)');
   }
   new MutationObserver(function () { if (!raf) raf = requestAnimationFrame(run); })
     .observe(document.documentElement, { childList: true, subtree: true });
-  run();
 })();
