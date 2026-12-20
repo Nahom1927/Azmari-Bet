@@ -8,7 +8,6 @@
     "adjustMarginsForEdgeToEdge": "force"
   },
   "plugins": {
-    "Keyboard": { "resize": "none" },
     "SystemBars": {
       "insetsHandling": "css",
       "style": "DARK",
