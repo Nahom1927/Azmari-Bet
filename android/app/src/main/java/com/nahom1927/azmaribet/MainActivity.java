@@ -1,6 +1,10 @@
 package com.nahom1927.azmaribet;
 
 import android.Manifest;
+import android.content.Intent;
+import android.net.Uri;
+import android.provider.Settings;
+import android.webkit.JavascriptInterface;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.os.Build;
@@ -56,6 +60,7 @@ public class MainActivity extends BridgeActivity {
         }
       }
     } catch (Exception e) { }
+    try { getBridge().getWebView().addJavascriptInterface(new AzNative(), "AzNative"); } catch (Exception e) { }
     try {
       if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
         ActivityCompat.requestPermissions(this, new String[] { Manifest.permission.RECORD_AUDIO }, 7);
@@ -63,6 +68,31 @@ public class MainActivity extends BridgeActivity {
     } catch (Exception e) { }
   }
 
+  private class AzNative {
+    @JavascriptInterface
+    public boolean micOk() {
+      return ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
+    }
+    @JavascriptInterface
+    public void askMic() {
+      runOnUiThread(new Runnable() { public void run() {
+        try {
+          if (micOk()) return;
+          android.content.SharedPreferences p = getSharedPreferences("azmic", 0);
+          boolean asked = p.getBoolean("asked", false);
+          if (asked && !ActivityCompat.shouldShowRequestPermissionRationale(MainActivity.this, Manifest.permission.RECORD_AUDIO)) {
+            Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()));
+            startActivity(i);
+          } else {
+            p.edit().putBoolean("asked", true).apply();
+            ActivityCompat.requestPermissions(MainActivity.this, new String[] { Manifest.permission.RECORD_AUDIO }, 7);
+          }
+        } catch (Exception e) { }
+      } });
+    }
+  }
+
   @Override
-  public void onResume() { super.onResume(); paintBars(); }
+  public void onResume()
+ { super.onResume(); paintBars(); }
 }
