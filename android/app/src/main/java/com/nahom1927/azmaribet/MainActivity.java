@@ -1,10 +1,15 @@
 package com.nahom1927.azmaribet;
 
+import android.Manifest;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
+import android.view.WindowManager;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -16,6 +21,8 @@ public class MainActivity extends BridgeActivity {
   private void paintBars() {
     try {
       Window w = getWindow();
+      w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS | WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
+      w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
       w.setStatusBarColor(DARK);
       w.setNavigationBarColor(DARK);
       if (Build.VERSION.SDK_INT >= 28) w.setNavigationBarDividerColor(DARK);
@@ -41,12 +48,17 @@ public class MainActivity extends BridgeActivity {
         content.setBackgroundColor(DARK);
         if (Build.VERSION.SDK_INT >= 35) {
           ViewCompat.setOnApplyWindowInsetsListener(content, (v, insets) -> {
-            Insets b = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
+            Insets b = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             v.setPadding(b.left, b.top, b.right, b.bottom);
             return WindowInsetsCompat.CONSUMED;
           });
           ViewCompat.requestApplyInsets(content);
         }
+      }
+    } catch (Exception e) { }
+    try {
+      if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+        ActivityCompat.requestPermissions(this, new String[] { Manifest.permission.RECORD_AUDIO }, 7);
       }
     } catch (Exception e) { }
   }
