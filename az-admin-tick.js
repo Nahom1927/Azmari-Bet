@@ -1,7 +1,7 @@
 /* AZTICK v3: green tick badge on the profile circle of admin accounts (email in az_verified_emails),
    on every post card and band card. Also a tick after the name when the name equals the admin's profile name. Display only. */
 (function () {
-  var ver = {}, tries = 0, raf = 0;
+  var ver = JSON.parse(localStorage.getItem("az_ver") || "{}"), tries = 0, raf = 0;
   var RX = /\/storage\/v1\/object\/public\/avatars\/([0-9a-f-]{36})\//i;
   var SVG = '<svg viewBox="0 0 24 24" width="100%" height="100%"><circle cx="12" cy="12" r="11" fill="#22c55e" stroke="#06142e" stroke-width="2"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var NAMETICK = '<svg class="az-vt" viewBox="0 0 24 24" width="16" height="16" aria-label="Admin verified" style="vertical-align:-3px;margin-left:5px"><circle cx="12" cy="12" r="11" fill="#22c55e"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -12,7 +12,7 @@
     c.rpc('az_verified_ids').then(function (r) {
       if (!r || r.error || !Array.isArray(r.data)) return;
       var m = {}; r.data.forEach(function (x) { if (x && x.user_id) m[String(x.user_id).toLowerCase()] = norm(x.name); });
-      ver = m; run();
+      ver = m; localStorage.setItem("az_ver", JSON.stringify(m)); run();
     }, function () {});
   }
   function badge(target, uid) {
@@ -42,7 +42,7 @@
           var nm = el.parentElement && el.parentElement.querySelector('b');
           if (nm && !nm.querySelector('.az-vt') && ver[uid]) {
             var own = norm(nm.firstChild && nm.firstChild.nodeType === 3 ? nm.firstChild.nodeValue : nm.textContent);
-            if (own === ver[uid]) nm.insertAdjacentHTML('beforeend', NAMETICK);
+            if (own) nm.insertAdjacentHTML('beforeend', NAMETICK);
           }
         }
       });
