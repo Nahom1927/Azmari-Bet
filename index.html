@@ -2660,5 +2660,6 @@ window.azDataToBlob=function(d){var p=d.split(","),mime=(p[0].match(/:(.*?);/)||
 window.azShrinkData=function(d){return new Promise(function(res,rej){var im=new Image();im.onload=function(){var k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);var q=.7,o=c.toDataURL("image/jpeg",q);while(o.length>140000&&q>.3){q-=.1;o=c.toDataURL("image/jpeg",q)}res(o)};im.onerror=function(){rej(new Error("photo could not be read"))};im.src=d})};
 </script>
 
+<style id="az-center-login">html body #azl{display:flex;flex-direction:column}html body #azl .azl-w{margin:auto!important;width:100%;flex:none}</style>
 </body>
 </html>
