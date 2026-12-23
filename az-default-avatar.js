@@ -64,7 +64,7 @@
 
   function pick() {
     var i = document.createElement('input');
-    i.type = 'file'; i.accept = 'image/*';
+    i.type = 'file'; i.accept = 'image/*'; i._fu = 1;
     i.onchange = function () { if (i.files && i.files[0]) upload(i.files[0]); };
     i.click();
   }
