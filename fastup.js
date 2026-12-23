@@ -28,7 +28,7 @@ function note(msg) {
 }
 document.addEventListener('change', function (e) {
   var i = e.target;
-  if (!i || i.tagName !== 'INPUT' || i.type !== 'file' || i._fu || !i.files || !i.files.length) return;
+  if (!i || i.tagName !== 'INPUT' || i.type !== 'file' || i._fu || i.id === 'p-f1' || i.id === 'p-f2' || !i.files || !i.files.length) return;
   var big = false, k;
   for (k = 0; k < i.files.length; k++) if (/^image\//i.test(i.files[k].type) && i.files[k].size >= MIN) big = true;
   if (!big) return;
