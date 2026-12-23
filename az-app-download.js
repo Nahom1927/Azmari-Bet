@@ -13,7 +13,7 @@
     d.style.cssText = 'position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);z-index:99998;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:#06142e;border:1px solid #22c55e;color:#fff;font:600 13px system-ui,sans-serif;box-shadow:0 8px 26px rgba(0,0,0,.5)';
     var ic = document.createElement('img'); ic.src = 'icons/icon-192.png'; ic.alt = ''; ic.style.cssText = 'width:36px;height:36px;border-radius:9px;flex:none';
     var t = document.createElement('span'); t.style.flex = '1';
-    t.textContent = android ? 'Install the Azmari app for a faster, better experience' : 'Add the Azmari app to your Home Screen';
+    t.textContent = android ? 'Install the Azmari app. If your browser warns, tap "Download anyway". The app is safe.' : 'Add the Azmari app to your Home Screen';
     var b = document.createElement(android ? 'a' : 'button');
     b.textContent = 'Install';
     b.style.cssText = 'padding:9px 14px;border:0;border-radius:12px;background:linear-gradient(90deg,#2ad0ff,#1a8cff);color:#04121f;font:800 13px system-ui,sans-serif;text-decoration:none;cursor:pointer';
