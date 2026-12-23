@@ -10,3 +10,12 @@
     '{font-family:"Bodoni Moda","Noto Sans Ethiopic",-apple-system,sans-serif!important}';
   document.head.appendChild(st);
 })();
+
+/* AZNOBOLD: regular weight everywhere. */
+(function () {
+  var st = document.createElement('style');
+  st.textContent =
+    'html body, html body *:not(i):not(code):not(pre):not([class*="icon"]):not([class*="fa-"])' +
+    '{font-weight:400!important}';
+  document.head.appendChild(st);
+})();
