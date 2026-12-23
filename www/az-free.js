@@ -90,3 +90,19 @@
   window.addEventListener('load', function () { wrap(); load(); });
   setInterval(load, 60000);
 })();
+
+/* AZNODATE: hide the "Free until <date>" line. */
+(function () {
+  var re = /\s*Free until [A-Z][a-z]+ \d{1,2}(\s*\u00b7[^\n]*?\d{1,2})?/g;
+  function clean() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode;
+      if (/^(SCRIPT|STYLE)$/.test(p.nodeName) || n.nodeValue.indexOf('Free until ') < 0) continue;
+      n.nodeValue = n.nodeValue.replace(re, '');
+      if (!p.textContent.trim()) p.style.display = 'none';
+    }
+  }
+  new MutationObserver(clean).observe(document.body, { childList: true, subtree: true });
+  clean();
+})();
