@@ -138,3 +138,13 @@
   new MutationObserver(fix).observe(document.body, { childList: true, subtree: true });
   fix();
 })();
+
+/* AZSMALLBTN: compact shop banner, small centered Post free button. */
+(function () {
+  var st = document.createElement('style');
+  st.textContent =
+    '.azsl.azsl-ban{display:block!important;flex-grow:0!important;align-self:center!important;justify-self:stretch!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;white-space:pre-line!important;text-align:center!important;padding:10px 14px!important;font-size:13px!important;line-height:1.6!important}' +
+    '.azsl.azsl-ban:not(.azsl-full){flex-basis:auto!important}' +
+    '.azsl.azsl-btn{display:block!important;flex:0 0 auto!important;align-self:center!important;justify-self:center!important;width:auto!important;min-width:200px!important;height:42px!important;min-height:0!important;max-height:42px!important;margin:6px auto!important;padding:0 28px!important;border-radius:21px!important;font-size:14px!important;line-height:42px!important;white-space:nowrap!important}';
+  document.head.appendChild(st);
+})();
