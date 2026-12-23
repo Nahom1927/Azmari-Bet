@@ -106,3 +106,35 @@
   new MutationObserver(clean).observe(document.body, { childList: true, subtree: true });
   clean();
 })();
+
+/* AZSHOPLOOK: shop form - banner on top, full-width button under it. */
+(function () {
+  var st = document.createElement('style');
+  st.textContent =
+    '.azsl-row{flex-wrap:wrap!important}' +
+    '.azsl{width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;box-sizing:border-box!important;grid-column:1/-1!important}' +
+    '.azsl-full{flex:0 0 100%!important}' +
+    '.azsl-ban{margin:14px 0 10px!important;padding:12px 16px!important;border-radius:14px!important;text-align:center!important;font-size:14px!important;line-height:1.7!important;background:linear-gradient(135deg,rgba(34,197,94,.16),rgba(34,197,94,.05))!important;border:1px solid rgba(34,197,94,.55)!important}' +
+    '.azsl-btn{min-height:50px!important;margin:0!important;border-radius:14px!important;font-size:16px!important}';
+  document.head.appendChild(st);
+  function fix() {
+    var ban = null, all = document.querySelectorAll('div,p');
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i], t = e.textContent, p = e.parentElement;
+      if (t.indexOf('FREE to post') < 0 || t.indexOf('\u1290\u1343 \u1290\u12cd') < 0 || !p || !p.querySelector('button.azs-btn')) continue;
+      if (!ban || ban.contains(e)) ban = e;
+    }
+    if (!ban) return;
+    var box = ban.parentElement, s = getComputedStyle(box);
+    var row = s.display.indexOf('flex') >= 0 && s.flexDirection.indexOf('row') === 0;
+    if (row) box.classList.add('azsl-row');
+    var btns = box.querySelectorAll('button.azs-btn'), els = [ban];
+    for (var j = 0; j < btns.length; j++) if (btns[j].textContent.indexOf('Post free') >= 0) els.push(btns[j]);
+    els.forEach(function (el, k) {
+      el.classList.add('azsl', k ? 'azsl-btn' : 'azsl-ban');
+      if (row) el.classList.add('azsl-full');
+    });
+  }
+  new MutationObserver(fix).observe(document.body, { childList: true, subtree: true });
+  fix();
+})();
