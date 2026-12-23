@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin · Free / Paid</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>body{font:15px system-ui,"Noto Sans Ethiopic",sans-serif;background:#06122e;color:#fff;max-width:480px;margin:auto;padding:16px}
+a{color:#2ad0ff}section{border:1px solid #2a4a7a;border-radius:14px;padding:12px;margin:12px 0}h2{font-size:17px;margin:0}
+button,input{font:inherit;min-height:40px;border:0;border-radius:10px;margin:6px 6px 0 0;padding:0 12px}button{background:#173a7a;color:#fff}.on{color:#5ee6a8}</style>
+<a href="index.html">← Back</a><h1>Free / Paid</h1><p id="msg" role="status">Loading…</p><div id="list"></div>
+<script>
+var sb=supabase.createClient("https://rnqizccrzbolsynfsxbu.supabase.co","sb_publishable_1pbzO1FOGTjIjjE-yF7d1A__OFPESB2");
+var names={events:"Events",bands:"Bands",shop:"Shop",jobs:"Job seekers"};
+var msg=document.getElementById("msg"),list=document.getElementById("list");
+function el(t,x,p){var e=document.createElement(t);e.textContent=x;p.appendChild(e);return e}
+async function save(k,until){
+  msg.textContent="Saving…";
+  var r=await sb.from("az_free").update({free_until:until}).eq("section",k).select();
+  if(r.error||!r.data.length){msg.textContent="Not saved. Log in as admin in the app first.";return}
+  await load();msg.textContent="Saved ✅";
+}
+async function load(){
+  var r=await sb.from("az_free").select("*");
+  if(r.error){msg.textContent=r.error.message;return}
+  list.textContent="";msg.textContent="";
+  Object.keys(names).forEach(function(k){
+    var row=r.data.find(function(x){return x.section===k})||{},u=row.free_until;
+    var free=u&&(u==="infinity"||new Date(u)>new Date());
+    var s=el("section","",list);el("h2",names[k],s);
+    var p=el("p",!free?"Paid":u==="infinity"?"FREE until you turn it off":"FREE until "+new Date(u).toLocaleString(),s);
+    if(free)p.className="on";
+    [1,7,30].forEach(function(d){el("button",d+(d>1?" days":" day"),s).onclick=function(){save(k,new Date(Date.now()+d*864e5).toISOString())}});
+    el("button","Until I turn it off",s).onclick=function(){save(k,"infinity")};
+    el("button","Paid",s).onclick=function(){save(k,null)};
+    var i=el("input","",s);i.type="date";i.setAttribute("aria-label","Free until date");
+    el("button","Free until date",s).onclick=function(){
+      var t=new Date(i.value+"T23:59:59");
+      if(!(t>new Date())){msg.textContent="Pick today or a later date.";return}
+      save(k,t.toISOString());
+    };
+  });
+}
+load();
+</script>
