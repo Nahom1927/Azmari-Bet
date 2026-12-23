@@ -1,26 +1,29 @@
-/* AZEQUAL: on PC, cards in the same grid row get equal height. Phones unchanged. */
+/* AZEQUAL v2: on PC (>=900px) cards in the same visual row get equal height. Phones unchanged. */
 (function () {
-  var st = document.createElement('style');
-  st.textContent = '@media(min-width:900px){.az-eqp{align-items:stretch!important;align-content:stretch!important}' +
-    '.az-eqc{height:auto!important;align-self:stretch!important;box-sizing:border-box}}';
-  document.head.appendChild(st);
-  var raf = 0;
-  function scan() {
-    raf = 0;
-    document.querySelectorAll('button,a,[role="button"]').forEach(function (s) {
-      if (!/^share$/i.test((s.textContent || '').trim())) return;
-      var c = s, p = s.parentElement;
-      for (var i = 0; i < 8 && p && p !== document.body; i++) {
-        var d = getComputedStyle(p);
-        var multi = d.display === 'grid' || (d.display === 'flex' && d.flexWrap !== 'nowrap');
-        if (multi && p.children.length >= 2 && c.offsetWidth >= 200) {
-          p.classList.add('az-eqp'); c.classList.add('az-eqc'); return;
-        }
-        c = p; p = p.parentElement;
-      }
+  var MQ = window.matchMedia('(min-width:900px)'), t = 0;
+  function run() {
+    var cs = [].slice.call(document.querySelectorAll('.azb-card'));
+    cs.forEach(function (c) { c.style.minHeight = ''; });
+    if (!MQ.matches) return;
+    var rows = [];
+    cs.forEach(function (c) {
+      if (!c.offsetHeight) return;
+      var top = Math.round(c.getBoundingClientRect().top + window.scrollY);
+      var r = rows.filter(function (x) { return Math.abs(x.top - top) < 4; })[0];
+      if (!r) { r = { top: top, items: [] }; rows.push(r); }
+      r.items.push(c);
+    });
+    rows.forEach(function (r) {
+      if (r.items.length < 2) return;
+      var m = 0;
+      r.items.forEach(function (c) { m = Math.max(m, c.offsetHeight); });
+      r.items.forEach(function (c) { c.style.minHeight = m + 'px'; });
     });
   }
-  new MutationObserver(function () { if (!raf) raf = setTimeout(scan, 300); })
-    .observe(document.documentElement, { childList: true, subtree: true });
-  setTimeout(scan, 1200);
+  function q() { clearTimeout(t); t = setTimeout(run, 250); }
+  new MutationObserver(q).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('resize', q);
+  window.addEventListener('load', q);
+  setInterval(run, 5000);
+  q();
 })();
