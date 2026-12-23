@@ -1,6 +1,6 @@
 /* AZAPPDL v2: every open/refresh in a browser suggests installing the app. Hidden inside the installed app. */
 (function () {
-  var APK = 'https://github.com/Nahom1927/Azmari-Bet/releases/download/v7.7.7/azmari.apk';
+  var APK = 'azmari.apk';
   var ua = navigator.userAgent, android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
   try {
     if (!android && !ios) return;
