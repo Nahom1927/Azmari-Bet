@@ -27,6 +27,6 @@
   }
   function q() { clearTimeout(t); t = setTimeout(run, 300); }
   new MutationObserver(q).observe(document.documentElement, { childList: true, subtree: true });
-  window.addEventListener('resize', function () { orig = null; location.reload(); }, { once: true });
+  /* no reload on resize: it looped whenever the phone keyboard opened */
   q();
 })();
