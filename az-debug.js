@@ -15,3 +15,17 @@
     document.documentElement.appendChild(d);
   }, 10000);
 })();
+;(function () {
+  if (location.search.indexOf('debug=1') < 0) return;
+  setTimeout(function () {
+    var p = document.querySelector('html > pre'); if (!p) return;
+    function info(e) {
+      var c = getComputedStyle(e), r = e.getBoundingClientRect();
+      return e.tagName + '#' + e.id + ' ' + c.display + ' ' + c.visibility + ' op' + c.opacity + ' ' + c.direction +
+        ' x' + Math.round(r.left) + ' y' + Math.round(r.top) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height);
+    }
+    var list = [document.documentElement, document.body].concat([].filter.call(document.body.children, function (e) { return e.offsetHeight > 50; }));
+    p.style.direction = 'ltr'; p.style.textAlign = 'left';
+    p.textContent += '\nlang: ' + document.documentElement.lang + ', screen ' + innerWidth + 'x' + innerHeight + '\n' + list.slice(0, 12).map(info).join('\n');
+  }, 10500);
+})();
