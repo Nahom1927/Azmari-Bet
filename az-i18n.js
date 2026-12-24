@@ -31,9 +31,19 @@ if(!window.azPro){
     if (c === "en" || words[c] || loading[c]) return;
     loading[c] = 1;
     var s = document.createElement("script");
-    s.src = "i18n/" + c + ".js?v=3";
+    s.src = "i18n/" + c + ".js?v=4";
     s.onerror = function () { loading[c] = 0; };
     document.head.appendChild(s);
+  }
+  var AND = { am: " እና ", om: " fi ", so: " iyo ", ti: " ከምኡውን ", ar: " و", zh: "和", fr: " et ", es: " y " };
+  var YEARS = { am: "{n} ዓመት", om: "Waggaa {n}", so: "{n} sano", ti: "{n} ዓመት", ar: "{n} سنوات", zh: "{n}年", fr: "{n} ans", es: "{n} años" };
+  var GRADES = { am: "ከ{n} ክፍል", om: "Kutaa {n}", so: "Fasalka {n}", ti: "ክፍሊ {n}", ar: "الصفوف {n}", zh: "{n}年级", fr: "Classes {n}", es: "Grados {n}" };
+  function pattern(k, W, c) {
+    var m;
+    if ((m = /^(\d+) years?$/.exec(k))) return YEARS[c] && YEARS[c].replace("{n}", m[1]);
+    if ((m = /^grades (\d+\s*[–-]\s*\d+)$/.exec(k))) return GRADES[c] && GRADES[c].replace("{n}", m[1]);
+    var p = k.split(" and ");
+    if (p.length === 2 && own.call(W, p[0]) && own.call(W, p[1])) return W[p[0]] + AND[c] + W[p[1]];
   }
   function tr(s) {
     var c = code(), W = words[c];
@@ -42,9 +52,13 @@ if(!window.azPro){
     var all = /^([^A-Za-z]*)([\s\S]*?)(\s*)$/.exec(s);
     if (own.call(W, norm(all[2]))) return all[1] + W[norm(all[2])] + all[3];
     var out = s.split(" · ").map(function (part) {
+      var whole = pattern(norm(part), W, c);
+      if (whole) { hit = true; return whole; }
       var m = /^([^A-Za-z]*)([\s\S]*?)(\s*)$/.exec(part), k = norm(m[2]);
       if (!k) return part;
       if (own.call(W, k)) { hit = true; return m[1] + W[k] + m[3]; }
+      var made = pattern(k, W, c);
+      if (made) { hit = true; return m[1] + made + m[3]; }
       var lab = /^([^:：]{2,40}?)(\s*[:：][\s\S]*)$/.exec(m[2]);
       if (lab && own.call(W, norm(lab[1]))) { hit = true; return m[1] + W[norm(lab[1])] + lab[2] + m[3]; }
       return part;

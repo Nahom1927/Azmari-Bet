@@ -266,5 +266,10 @@ AZ_LANG("es", {
  "movie title": "Título de la película",
  "cinema": "Cine",
  "language": "Idioma",
- "age rating": "Clasificación por edad"
+ "age rating": "Clasificación por edad",
+ "adult": "Adulto",
+ "addis ababa": "Adís Abeba",
+ "bahir dar": "Bahir Dar",
+ "adama": "Adama",
+ "jigjiga": "Jijiga"
 });

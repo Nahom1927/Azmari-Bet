@@ -286,5 +286,10 @@ AZ_LANG("ar", {
  "price per kilo (birr)": "سعر الكيلو (بر)",
  "guest house": "بيت ضيافة",
  "guest house name": "اسم بيت الضيافة",
- "price per night (birr)": "سعر الليلة (بر)"
+ "price per night (birr)": "سعر الليلة (بر)",
+ "adult": "بالغ",
+ "addis ababa": "أديس أبابا",
+ "bahir dar": "بحر دار",
+ "adama": "أداما",
+ "jigjiga": "جيجيغا"
 });
