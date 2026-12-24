@@ -1,7 +1,24 @@
 /* AZFREE: banner + free button while the admin has a section switched to free. */
 (function () {
   var until = {};
-  var TXT = 'Post free · በነፃ ይለጥፉ';
+  /* [button, banner, sent message] in each app language */
+  var T = {
+    en: ['Post free', 'FREE to post now!', 'Sent. The admin will check it and approve it.'],
+    am: ['በነፃ ይለጥፉ', 'አሁን መለጠፍ ነፃ ነው!', 'ተልኳል። አስተዳዳሪው አይቶ ያጸድቀዋል።'],
+    om: ['Bilisaan maxxansi', 'Amma maxxansuun bilisa!', 'Ergameera. Bulchaan ilaalee ni mirkaneessa.'],
+    so: ['Bilaash ku daabac', 'Hadda daabacaaddu waa bilaash!', 'Waa la diray. Maamulaha ayaa eegi doona oo ansixin doona.'],
+    ti: ['ብናጻ ለጥፍ', 'ሕጂ ምልጣፍ ብናጻ እዩ!', 'ተላኢኹ። ኣመሓዳሪ ርእዩ ከጽድቖ እዩ።'],
+    ar: ['انشر مجانًا', 'النشر مجاني الآن!', 'تم الإرسال. سيراجعه المشرف ويوافق عليه.'],
+    zh: ['免费发布', '现在可以免费发布！', '已发送。管理员将审核并批准。'],
+    fr: ['Publier gratuitement', 'La publication est gratuite !', 'Envoyé. L’administrateur va vérifier et approuver.'],
+    es: ['Publicar gratis', '¡Publicar es gratis ahora!', 'Enviado. El administrador lo revisará y aprobará.']
+  };
+  function tx() {
+    var l = 'en';
+    try { l = lang; } catch (e) {}
+    return T[l === 'sgw' ? 'am' : l] || T.en;
+  }
+  function isFreeText(t) { return Object.keys(T).some(function (k) { return T[k][0] === t; }); }
   function free(s) { return !!until[s] && until[s] > Date.now(); }
   function load() {
     var sb = window.azSupabase; if (!sb) return;
@@ -11,18 +28,11 @@
       paint();
     });
   }
-  function dates(s) {
-    var d = new Date(until[s]);
-    if (until[s] - Date.now() > 400 * 864e5) return '';
-    var o = { month: 'long', day: 'numeric' };
-    return '\nFree until ' + d.toLocaleDateString('en-US', o) +
-      ' · ነፃነቱ እስከ ' + d.toLocaleDateString('am-ET-u-ca-ethiopic', o);
-  }
   function banner(btn, s, on) {
     var b = btn.previousElementSibling;
     if (b && !b.classList.contains('az-free-note')) b = null;
     if (!on) { if (b) b.remove(); return; }
-    var text = '🎉 FREE to post now!\nአሁን መለጠፍ ነፃ ነው!' + dates(s);
+    var text = '🎉 ' + tx()[1];
     if (!b) {
       b = document.createElement('div'); b.className = 'az-free-note';
       b.style.cssText = 'white-space:pre-line;text-align:center;font-weight:700;margin:10px 0;padding:10px;border:1px solid #22c55e;border-radius:12px;background:rgba(34,197,94,.12)';
@@ -32,9 +42,10 @@
   }
   function button(btn, s, on) {
     if (on) {
-      if (btn.textContent !== TXT) { btn.dataset.azOld = btn.textContent; btn.textContent = TXT; }
+      if (!btn.dataset.azOld) btn.dataset.azOld = btn.textContent;
+      if (btn.textContent !== tx()[0]) btn.textContent = tx()[0];
     } else if (btn.dataset.azOld) {
-      if (btn.textContent === TXT) btn.textContent = btn.dataset.azOld;
+      if (isFreeText(btn.textContent)) btn.textContent = btn.dataset.azOld;
       delete btn.dataset.azOld;
     }
     banner(btn, s, on);
@@ -76,7 +87,7 @@
         .then(function (r) {
           busy = false;
           if (!r.ok) return alert(r.msg);
-          alert('Sent. The admin will check it and approve it.\nተልኳል። አስተዳዳሪው አይቶ ያጸድቀዋል።');
+          alert(tx()[2]);
           if (o.done) o.done();
         });
     };
@@ -118,18 +129,15 @@
     '.azsl-btn{min-height:50px!important;margin:0!important;border-radius:14px!important;font-size:16px!important}';
   document.head.appendChild(st);
   function fix() {
-    var ban = null, all = document.querySelectorAll('div,p');
-    for (var i = 0; i < all.length; i++) {
-      var e = all[i], t = e.textContent, p = e.parentElement;
-      if (t.indexOf('FREE to post') < 0 || t.indexOf('\u1290\u1343 \u1290\u12cd') < 0 || !p || !p.querySelector('button.azs-btn')) continue;
-      if (!ban || ban.contains(e)) ban = e;
-    }
+    var ban = [].find.call(document.querySelectorAll('.az-free-note'), function (e) {
+      return e.parentElement && e.parentElement.querySelector('button.azs-btn');
+    });
     if (!ban) return;
     var box = ban.parentElement, s = getComputedStyle(box);
     var row = s.display.indexOf('flex') >= 0 && s.flexDirection.indexOf('row') === 0;
     if (row) box.classList.add('azsl-row');
     var btns = box.querySelectorAll('button.azs-btn'), els = [ban];
-    for (var j = 0; j < btns.length; j++) if (btns[j].textContent.indexOf('Post free') >= 0) els.push(btns[j]);
+    for (var j = 0; j < btns.length; j++) if (btns[j].dataset.azOld) els.push(btns[j]);
     els.forEach(function (el, k) {
       el.classList.add('azsl', k ? 'azsl-btn' : 'azsl-ban');
       if (row) el.classList.add('azsl-full');
