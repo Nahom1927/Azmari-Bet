@@ -2,6 +2,12 @@
 (function () {
   var LG = ['am','om','so','ti','ar','zh','fr','es'];
   var T = {
+"Movie":["ፊልም","Fiilmii","Filim","ፊልም","فيلم","电影","Film","Película"],
+"Hotel":["ሆቴል","Hoteela","Hudheel","ሆቴል","فندق","酒店","Hôtel","Hotel"],
+"Restaurant":["ምግብ ቤት","Mana nyaataa","Maqaaxi","ቤት መግቢ","مطعم","餐厅","Restaurant","Restaurante"],
+"Bar":["ባር","Baarii","Baar","ባር","حانة","酒吧","Bar","Bar"],
+"Siga bet (ሥጋ ቤት)":["ሥጋ ቤት","Mana foonii","Dukaanka hilibka","እንዳ ስጋ","محل لحوم","肉馆","Boucherie","Carnicería"],
+"Room reservation":["ክፍል ማስያዝ","Kutaa qabachuu","Qabsashada qolka","ክፍሊ ምትሓዝ","حجز غرفة","房间预订","Réservation de chambre","Reserva de habitación"],
     'Concert / Music': ['ኮንሰርት / ሙዚቃ','Konsartii / Muuziqaa','Bandhig / Muusik','ኮንሰርት / ሙዚቃ','حفلة / موسيقى','音乐会 / 音乐','Concert / Musique','Concierto / Música'],
     'Wedding / Party': ['ሠርግ / ድግስ',"Gaa'ela / Affeerraa",'Aroos / Xaflad','መርዓ / ድግስ','زفاف / حفلة','婚礼 / 派对','Mariage / Fête','Boda / Fiesta'],
     'Sports': ['ስፖርት','Ispoortii','Isboorti','ስፖርት','رياضة','体育','Sports','Deportes'],
