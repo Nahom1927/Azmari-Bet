@@ -601,7 +601,7 @@ store(){return `<div id="shop-root"></div>`},
 jobs(){const seek=S.jobs==="seek";return `<h2>${t("jobs")}</h2>${chips(["Job seekers","Job offers"],seek?"Job seekers":"Job offers","jt")}
 ${seek?`${azRenderPublicCards("seek")}${mediaUI("seek")}<button class="btn" data-act="seekpay">Create profile · 100 birr (${t("free")} 1st month)</button>`
 :jobsOffer()}`},
-bands(){return `<h2>Bands</h2>${azBandTop()}${azRenderPublicCards("band")}${mediaUI("band")}`},
+bands(){return `<h2 data-azbands>Bands</h2>${azBandTop()}${azRenderPublicCards("band")}${mediaUI("band")}`},
 events(){const e=S.ev,cur=TIERS.find(x=>x.k===e.tier);
 const sample=[{n:"Music night",k:5,o:"Tigist Mulugeta"},{n:"Azmari evening",k:4,o:"Meron Bekele"},{n:"Student concert",k:2,o:"Abel Girma"},{n:"Open mic",k:1,o:"Dawit Alemu"}];
 if(e.title)sample.push({n:e.title,k:e.tier,me:1});sample.sort((a,b)=>b.k-a.k);
@@ -1190,7 +1190,7 @@ var azNat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePla
 <script src="az-login.js?v=mn1"></script>
 <script defer src="azalerts.js?v=new1"></script>
 <script defer src="section-slideshow.js"></script>
-  <script src="azmari-bands.js?v=lz1"></script>
+  <script src="azmari-bands.js?v=lang1"></script>
   <script src="azmari-chat.js?v=mn1"></script>
   <script src="azmari-bandsui.js?v=mn1"></script>
   <script src="azmari-store.js?v=sold2"></script>
@@ -1319,7 +1319,7 @@ s.textContent="#azc-slot{position:static!important;float:right!important;margin:
 +"@media (prefers-reduced-motion:reduce){#azc-slot{animation:none}}";
 document.head.appendChild(s);
 function place(){try{var sl=document.getElementById("azc-slot");if(!sl)return;var hs=document.querySelectorAll("h2"),h=null;
-for(var i=0;i<hs.length;i++)if(hs[i].textContent.trim()==="Bands"){h=hs[i];break}
+for(var i=0;i<hs.length;i++)if((hs[i].hasAttribute("data-azbands")||hs[i].textContent.trim()==="Bands")){h=hs[i];break}
 if(!h){return}
 h.style.cssText+=";float:left;margin:0 0 8px";
 if(h.nextElementSibling!==sl)h.after(sl)}catch(e){}}
@@ -1357,7 +1357,7 @@ var t=document.createElement("div"),b=document.createElement("b"),sp=document.cr
 b.textContent=n;sp.textContent=[d.city,d.genre].filter(Boolean).join(" \u00B7 ");t.appendChild(b);t.appendChild(sp);c.appendChild(im);c.appendChild(t);row.appendChild(c)});
 w.appendChild(row);return w}
 function mount(){try{if(document.getElementById("azb-gold"))return;var hs=document.querySelectorAll("h2"),h=null;
-for(var i=0;i<hs.length;i++)if(hs[i].textContent.trim()==="Bands"){h=hs[i];break}
+for(var i=0;i<hs.length;i++)if((hs[i].hasAttribute("data-azbands")||hs[i].textContent.trim()==="Bands")){h=hs[i];break}
 if(!h)return;var ref=document.getElementById("azc-slot")||h;ref.after(build())}catch(e){}}
 var t=0;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;mount()},200)}).observe(document.body,{childList:true,subtree:true});
 setTimeout(mount,900);setInterval(function(){try{var o=document.getElementById("azb-gold");if(o&&o.parentNode){var n=build();o.replaceWith(n)}}catch(e){}},60000);
@@ -1451,7 +1451,7 @@ setInterval(run,1500);setTimeout(run,800);
 var TOP_SPEED=60, BOTTOM_SPEED=35, BOTTOM_REVERSE=true;
 var st=document.createElement("style");
 st.textContent=".azb-root>.azb-card:not(.azb-gold){display:none!important}"
-+".azmq6{position:relative;overflow:hidden;white-space:nowrap;margin:8px 0;padding:6px 0;border-radius:12px;background:rgba(11,26,69,.75);border:1px solid rgba(255,213,74,.35);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}"
++".azmq6{direction:ltr;position:relative;overflow:hidden;white-space:nowrap;margin:8px 0;padding:6px 0;border-radius:12px;background:rgba(11,26,69,.75);border:1px solid rgba(255,213,74,.35);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}"
 +".azmq6 .azmq-t{display:flex;width:max-content;will-change:transform;animation:azmq6 var(--d,40s) linear infinite}"
 +".azmq6.azmq-rev .azmq-t{animation-name:azmq6r}"
 +".azmq6 .azmq-g{display:flex;flex:0 0 auto;min-width:100vw}"
