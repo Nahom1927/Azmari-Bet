@@ -1485,7 +1485,7 @@ var v=document.getElementById("view");if(!v)return;
 var root=v.querySelector(".azb-root");if(!root||root.parentNode!==v)return;
 var anchor=root,fl=v.querySelector(':scope > [data-flow="1"]');if(fl)anchor=put(v,anchor,fl);
 [].slice.call(v.querySelectorAll(".azb-card.azb-gold")).forEach(function(g){if(g.parentNode===v)anchor=put(v,anchor,g)});
-var list=collect(),sl=v.querySelector(":scope > .azsl");
+var list=collect();try{if(list.length)localStorage.setItem("az_mq",JSON.stringify(list));else list=JSON.parse(localStorage.getItem("az_mq")||"[]")}catch(x){}var sl=v.querySelector(":scope > .azsl");
 if(list.length){var top=box("azmq6t",false),bot=box("azmq6b",BOTTOM_REVERSE);
 anchor=put(v,anchor,top);
 if(sl)anchor=put(v,anchor,sl);
@@ -1493,8 +1493,8 @@ put(v,anchor,bot);
 fill(top,list,TOP_SPEED);fill(bot,list.slice().reverse(),BOTTOM_SPEED)}
 else if(sl){put(v,anchor,sl)}
 }catch(e){}}
-setTimeout(loadActs,900);setInterval(loadActs,120000);
-setInterval(run,1000);setTimeout(run,900);
+setTimeout(loadActs,0);setTimeout(loadActs,900);setInterval(loadActs,120000);
+setInterval(run,1000);setTimeout(run,0);var rq=0;new MutationObserver(function(){if(!rq)rq=requestAnimationFrame(function(){rq=0;run()})}).observe(document.documentElement,{childList:true,subtree:true});
 }catch(e){}})();</script><script id="azb-picedit">(function(){try{
 var st=document.createElement("style");
 st.textContent=".azb-edpic{margin:8px 0 0;padding:8px 12px;border-radius:10px;border:1px solid rgba(120,180,255,.45);background:#0b1a45;color:#fff;font-size:12px;font-weight:800;cursor:pointer}.azb-gold .azb-edpic{background:#2a1d05;border-color:#d4a017;color:#ffe27a}";
@@ -2665,7 +2665,6 @@ window.azShrinkData=function(d){return new Promise(function(res,rej){var im=new 
 <script src="az-font.js?v=1798055134"></script>
 <script src="az-namefix.js?v=1798056251"></script>
 <script defer src="az-sasi-tick.js?v=1"></script>
-<script defer src="az-gold-first.js?v=1"></script>
 <script defer src="az-manager-label.js?v=1"></script>
 <script defer src="az-plain-bar.js?v=1"></script>
 </body>
