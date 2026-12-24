@@ -18,6 +18,16 @@ if(!window.azPro){
     try { l = lang; } catch (e) {}
     var i = LG.indexOf(l === "sgw" ? "am" : l), k = norm(s);
     if (i < 0) return s;
+    /* azLabels */ Object.assign(L, {"teams":["ቡድኖች","Gareewwan","Kooxaha","ጉጅለታት","الفرق","球队","Équipes","Equipos"],"date":["ቀን","Guyyaa","Taariikhda","ዕለት","التاريخ","日期","Date","Fecha"],"gate time":["የበር መክፈቻ ሰዓት","Sa'aatii balbalaa","Waqtiga albaabka","ሰዓት ምኽፋት ኣፍደገ","وقت فتح الأبواب","入场时间","Ouverture des portes","Apertura de puertas"],"ticket price (birr)":["የትኬት ዋጋ (ብር)","Gatii tikeetii (birrii)","Qiimaha tigidhka (birr)","ዋጋ ቲኬት (ብር)","سعر التذكرة (بر)","票价（比尔）","Prix du billet (birr)","Precio de la entrada (birr)"]});
+    var hit = false, parts = s.split(" · ").map(function (x) {
+      return x.replace(/^([^A-Za-z]*)([A-Za-z][^:：]*?)(\s*[:：])/, function (all, pre, key, colon) {
+        var t = L[norm(key).toLowerCase()];
+        if (!t) return all;
+        hit = true;
+        return pre + t[i] + colon;
+      });
+    });
+    if (hit) return parts.join(" · ");
     var m = /^([^A-Za-z]*)([\s\S]*?)(\s*)$/.exec(s), core = norm(m[2]).toLowerCase(), label = /^artist(\s*:[\s\S]*)$/i.exec(m[2]);
     if (label) return m[1] + L.artist[i] + label[1] + m[3];
     if (Object.prototype.hasOwnProperty.call(L, core)) return m[1] + L[core][i] + m[3];
