@@ -8,7 +8,7 @@ if(!window.azPro){
   if (!window.azPro) return;
   var words = {}, loading = {}, missing = {}, queue = new Set(), timer;
   var KEEP = "script,style,textarea,#lang,[contenteditable],.azsoc-c,.azmq6,.nz,.azb-meta,.azb-mem,[data-no-i18n]";
-  var TITLES = ["concert / music","wedding / party","sports","workshop / training","religious / cultural","business / expo","movie","hotel","restaurant","bar","siga bet (ሥጋ ቤት)","room reservation","online music school"];
+  var TITLES = ["concert / music","wedding / party","sports","workshop / training","religious / cultural","business / expo","movie","hotel","restaurant","bar","siga bet (ሥጋ ቤት)","room reservation","online music school","guest house"];
   var LOC = { am: "am-ET", om: "om-ET", so: "so-SO", ti: "ti-ET", ar: "ar", zh: "zh-CN", fr: "fr", es: "es" };
   function date(s) {
     var m = /^\s*(\d{1,2})\/(\d{1,2})\/(\d{4})\s*$/.exec(s), l = LOC[code()];
@@ -31,7 +31,7 @@ if(!window.azPro){
     if (c === "en" || words[c] || loading[c]) return;
     loading[c] = 1;
     var s = document.createElement("script");
-    s.src = "i18n/" + c + ".js?v=2";
+    s.src = "i18n/" + c + ".js?v=3";
     s.onerror = function () { loading[c] = 0; };
     document.head.appendChild(s);
   }
