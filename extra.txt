@@ -1,0 +1,7 @@
+Online music school|የኦንላይን ሙዚቃ ትምህርት ቤት|Mana barumsaa muuziqaa toora interneetii|Dugsiga muusikada ee internetka|ናይ ኦንላይን ቤት ትምህርቲ ሙዚቃ|مدرسة موسيقى عبر الإنترنت|在线音乐学校|École de musique en ligne|Escuela de música en línea
+Everywhere|በሁሉም ቦታ|Bakka hundatti|Meel kasta|ኣብ ኩሉ ቦታ|في كل مكان|各地|Partout|En todas partes
+Every where|በሁሉም ቦታ|Bakka hundatti|Meel kasta|ኣብ ኩሉ ቦታ|في كل مكان|各地|Partout|En todas partes
+Price|ዋጋ|Gatii|Qiimaha|ዋጋ|السعر|价格|Prix|Precio
+Genre|የሙዚቃ ዘውግ|Gosa muuziqaa|Nooca muusikada|ዓይነት ሙዚቃ|النوع الموسيقي|音乐类型|Genre|Género
+Leader|መሪ|Hogganaa|Hoggaamiye|መራሒ|القائد|负责人|Responsable|Líder
+Band members|የባንዱ አባላት|Miseensota baandii|Xubnaha kooxda|ኣባላት ባንድ|أعضاء الفرقة|乐队成员|Membres du groupe|Miembros de la banda

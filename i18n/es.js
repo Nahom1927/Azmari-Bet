@@ -226,5 +226,14 @@ AZ_LANG("es", {
  "description (max 300 characters)": "Descripción (máx. 300 caracteres)",
  "video of the week": "Video de la semana",
  "play radio": "Escuchar la radio",
- "dark or light mode": "Modo oscuro o claro"
+ "dark or light mode": "Modo oscuro o claro",
+ "online music school": "Escuela de música en línea",
+ "everywhere": "En todas partes",
+ "every where": "En todas partes",
+ "price": "Precio",
+ "leader": "Líder",
+ "new": "Nuevo",
+ "share": "Compartir",
+ "member": "Miembro",
+ "approved post": "Publicación aprobada"
 });

@@ -143,7 +143,7 @@ AZ_LANG("zh", {
  "location": "地点",
  "posted": "发布日期",
  "tuner": "调音器",
- "genre": "曲风",
+ "genre": "音乐类型",
  "my posts (edit or delete)": "我的帖子（编辑或删除）",
  "developed by": "开发者",
  "golden posts": "金牌帖子",
@@ -226,5 +226,14 @@ AZ_LANG("zh", {
  "description (max 300 characters)": "描述（最多300字）",
  "video of the week": "本周视频",
  "play radio": "播放电台",
- "dark or light mode": "深色或浅色模式"
+ "dark or light mode": "深色或浅色模式",
+ "online music school": "在线音乐学校",
+ "everywhere": "各地",
+ "every where": "各地",
+ "price": "价格",
+ "leader": "负责人",
+ "new": "新",
+ "share": "分享",
+ "member": "成员",
+ "approved post": "已审核帖子"
 });

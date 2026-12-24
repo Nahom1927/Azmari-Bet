@@ -223,5 +223,14 @@ AZ_LANG("so", {
  "description (max 300 characters)": "Sharaxaad (ugu badnaan 300 xaraf)",
  "video of the week": "Muuqaalka toddobaadka",
  "play radio": "Daar raadiyaha",
- "dark or light mode": "Muuqaal madow ama iftiin"
+ "dark or light mode": "Muuqaal madow ama iftiin",
+ "online music school": "Dugsiga muusikada ee internetka",
+ "everywhere": "Meel kasta",
+ "every where": "Meel kasta",
+ "price": "Qiimaha",
+ "leader": "Hoggaamiye",
+ "new": "Cusub",
+ "share": "La wadaag",
+ "member": "Xubin",
+ "approved post": "Qoraal la ansixiyay"
 });

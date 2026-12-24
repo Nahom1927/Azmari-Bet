@@ -7,7 +7,17 @@ if(!window.azPro){
 (function () {
   if (!window.azPro) return;
   var words = {}, loading = {}, missing = {}, queue = new Set(), timer;
-  var KEEP = "script,style,textarea,#lang,[contenteditable],.azb-name,.azsoc-c,.azmq6,.nz,.azb-info,.azb-card p,[data-no-i18n]";
+  var KEEP = "script,style,textarea,#lang,[contenteditable],.azsoc-c,.azmq6,.nz,.azb-meta,.azb-mem,[data-no-i18n]";
+  var TITLES = ["concert / music","wedding / party","sports","workshop / training","religious / cultural","business / expo","movie","hotel","restaurant","bar","siga bet (ሥጋ ቤት)","room reservation","online music school"];
+  var LOC = { am: "am-ET", om: "om-ET", so: "so-SO", ti: "ti-ET", ar: "ar", zh: "zh-CN", fr: "fr", es: "es" };
+  function date(s) {
+    var m = /^\s*(\d{1,2})\/(\d{1,2})\/(\d{4})\s*$/.exec(s), l = LOC[code()];
+    if (!m || !l) return s;
+    try {
+      if (!Intl.DateTimeFormat.supportedLocalesOf([l]).length) return s;
+      return new Date(+m[3], +m[1] - 1, +m[2]).toLocaleDateString(l, { year: "numeric", month: "long", day: "numeric", calendar: "gregory" });
+    } catch (e) { return s; }
+  }
   var ATTR = ["placeholder", "title", "aria-label"];
   var own = Object.prototype.hasOwnProperty;
   function code() {
@@ -21,7 +31,7 @@ if(!window.azPro){
     if (c === "en" || words[c] || loading[c]) return;
     loading[c] = 1;
     var s = document.createElement("script");
-    s.src = "i18n/" + c + ".js?v=1";
+    s.src = "i18n/" + c + ".js?v=2";
     s.onerror = function () { loading[c] = 0; };
     document.head.appendChild(s);
   }
@@ -49,7 +59,10 @@ if(!window.azPro){
     if (b && !b.querySelector("svg")) return; // let the icon script finish first
     if (p.tagName === "OPTION" && !p.hasAttribute("value")) p.setAttribute("value", p.text);
     if (n.__out === undefined || n.nodeValue !== n.__out) n.__src = n.nodeValue;
-    n.__out = tr(n.__src);
+    var key = norm(n.__src), value = p.closest(".azb-it") && !p.closest("b");
+    if (p.closest(".azb-name") && TITLES.indexOf(key) < 0) n.__out = n.__src; // a title someone typed
+    else if (value && !/^every ?where$/.test(key)) n.__out = date(n.__src); // what someone typed, or a date
+    else n.__out = tr(n.__src);
     if (n.__out !== n.nodeValue) n.nodeValue = n.__out;
   }
   function attrs(e) {

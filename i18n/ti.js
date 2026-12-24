@@ -223,5 +223,14 @@ AZ_LANG("ti", {
  "description (max 300 characters)": "መግለጺ (ክሳብ 300 ፊደላት)",
  "video of the week": "ቪድዮ ሰሙን",
  "play radio": "ሬድዮ ኣጻውት",
- "dark or light mode": "ጸልማት ወይ ብርሃን መልክዕ"
+ "dark or light mode": "ጸልማት ወይ ብርሃን መልክዕ",
+ "online music school": "ናይ ኦንላይን ቤት ትምህርቲ ሙዚቃ",
+ "everywhere": "ኣብ ኩሉ ቦታ",
+ "every where": "ኣብ ኩሉ ቦታ",
+ "price": "ዋጋ",
+ "leader": "መራሒ",
+ "new": "ሓድሽ",
+ "share": "ኣካፍል",
+ "member": "ኣባል",
+ "approved post": "ዝጸደቐ ልጥፊ"
 });
