@@ -1,5 +1,14 @@
 /* Azmari words: zh. One line per word: "english in lower case": "translation" */
 AZ_LANG("zh", {
+ "saxophone & guitar lessons": "萨克斯和吉他课程",
+ "traditional instruments & group classes": "传统乐器与小组课程",
+ "piano lessons": "钢琴课程",
+ "violin ensemble": "小提琴合奏",
+ "cello & strings": "大提琴与弦乐",
+ "electric guitar sessions": "电吉他课程",
+ "music for all! learn. play. inspire": "人人皆可学音乐！学习、演奏、启发",
+ "live events": "现场活动",
+ "see all": "查看全部",
  "azmari music center": "阿兹马里音乐中心",
  "fm radio": "FM 广播",
  "enjoy the best ethiopian music": "畅享最好的埃塞俄比亚音乐",

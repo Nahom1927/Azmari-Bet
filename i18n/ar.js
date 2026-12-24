@@ -1,5 +1,12 @@
 /* Azmari words: ar. One line per word: "english in lower case": "translation" */
 AZ_LANG("ar", {
+ "saxophone & guitar lessons": "دروس الساكسفون والغيتار",
+ "traditional instruments & group classes": "الآلات التقليدية ودروس جماعية",
+ "piano lessons": "دروس البيانو",
+ "violin ensemble": "فرقة الكمان",
+ "cello & strings": "التشيلو والآلات الوترية",
+ "electric guitar sessions": "حصص الغيتار الكهربائي",
+ "music for all! learn. play. inspire": "الموسيقى للجميع! تعلّم. اعزف. ألهِم",
  "azmari music center": "مركز أزماري للموسيقى",
  "fm radio": "راديو FM",
  "enjoy the best ethiopian music": "استمتع بأفضل الموسيقى الإثيوبية",

@@ -1,5 +1,12 @@
 /* Azmari words: om. One line per word: "english in lower case": "translation" */
 AZ_LANG("om", {
+ "saxophone & guitar lessons": "Barnoota saaksofoonii fi gitaaraa",
+ "traditional instruments & group classes": "Meeshaalee aadaa fi barnoota gareetiin",
+ "piano lessons": "Barnoota piyaanoo",
+ "violin ensemble": "Garee vaayoliinii",
+ "cello & strings": "Cheeloo fi meeshaalee ribuu",
+ "electric guitar sessions": "Shaakala gitaara elektirikii",
+ "music for all! learn. play. inspire": "Muuziqaan hundaafi! Baradhaa. Taphadhaa. Kakaasaa",
  "azmari music center": "Giddu-gala Muuziqaa Azmaarii",
  "fm radio": "Raadiyoo FM",
  "enjoy the best ethiopian music": "Muuziqaa Itoophiyaa filatamaa dhaggeeffadhaa",

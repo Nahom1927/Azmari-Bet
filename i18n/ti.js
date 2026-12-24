@@ -1,5 +1,12 @@
 /* Azmari words: ti. One line per word: "english in lower case": "translation" */
 AZ_LANG("ti", {
+ "saxophone & guitar lessons": "ትምህርቲ ሳክስፎንን ጊታርን",
+ "traditional instruments & group classes": "ባህላዊ መሳርሒታትን ናይ ጉጅለ ትምህርትን",
+ "piano lessons": "ትምህርቲ ፒያኖ",
+ "violin ensemble": "ጉጅለ ቫዮሊን",
+ "cello & strings": "ቸሎን ናይ ገመድ መሳርሒታትን",
+ "electric guitar sessions": "ልምምድ ኤሌክትሪክ ጊታር",
+ "music for all! learn. play. inspire": "ሙዚቃ ንኹሉ! ተማሃሩ። ተጻወቱ። ኣበራትዑ።",
  "azmari music center": "ማእከል ሙዚቃ ኣዝማሪ",
  "fm radio": "ኤፍኤም ሬድዮ",
  "enjoy the best ethiopian music": "ምርጥ ሙዚቃ ኢትዮጵያ ኣስተማቕሩ",

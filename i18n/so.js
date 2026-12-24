@@ -1,5 +1,12 @@
 /* Azmari words: so. One line per word: "english in lower case": "translation" */
 AZ_LANG("so", {
+ "saxophone & guitar lessons": "Casharrada saxophone iyo gitaar",
+ "traditional instruments & group classes": "Qalabka dhaqanka iyo casharrada kooxda",
+ "piano lessons": "Casharrada biyaanada",
+ "violin ensemble": "Kooxda fayoolinka",
+ "cello & strings": "Cello iyo qalabka xargaha",
+ "electric guitar sessions": "Casharrada gitaarka korontada",
+ "music for all! learn. play. inspire": "Muusik dhammaan! Baro. Ciyaar. Dhiirigeli",
  "azmari music center": "Xarunta Muusikada Azmari",
  "fm radio": "Raadiyaha FM",
  "enjoy the best ethiopian music": "Ku raaxayso muusikada ugu fiican Itoobiya",

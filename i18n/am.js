@@ -1,5 +1,12 @@
 /* Azmari words: am. One line per word: "english in lower case": "translation" */
 AZ_LANG("am", {
+ "saxophone & guitar lessons": "የሳክስፎን እና የጊታር ትምህርት",
+ "traditional instruments & group classes": "የባህል መሣሪያዎች እና የቡድን ትምህርት",
+ "piano lessons": "የፒያኖ ትምህርት",
+ "violin ensemble": "የቫዮሊን ስብስብ",
+ "cello & strings": "ቼሎ እና የክር መሣሪያዎች",
+ "electric guitar sessions": "የኤሌክትሪክ ጊታር ልምምድ",
+ "music for all! learn. play. inspire": "ሙዚቃ ለሁሉም! ይማሩ። ይጫወቱ። ያነሳሱ።",
  "azmari music center": "የአዝማሪ ሙዚቃ ማዕከል",
  "fm radio": "ኤፍኤም ሬዲዮ",
  "enjoy the best ethiopian music": "ምርጥ የኢትዮጵያ ሙዚቃ ያጣጥሙ",
