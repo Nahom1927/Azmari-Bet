@@ -1,5 +1,16 @@
 /* Azmari words: zh. One line per word: "english in lower case": "translation" */
 AZ_LANG("zh", {
+ "register your page": "注册您的主页",
+ "djs": "DJ",
+ "painters": "画家",
+ "creators": "创作者",
+ "photo / video": "摄影 / 视频",
+ "mcs": "主持人",
+ "dancers": "舞者",
+ "other": "其他",
+ "my booking requests": "我的预约请求",
+ "admin: approve": "管理员：审核",
+ "no approved pages here yet. be the first to register": "暂无已审核的主页，快来第一个注册",
  "saxophone & guitar lessons": "萨克斯和吉他课程",
  "traditional instruments & group classes": "传统乐器与小组课程",
  "piano lessons": "钢琴课程",

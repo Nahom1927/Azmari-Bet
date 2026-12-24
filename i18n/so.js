@@ -1,5 +1,16 @@
 /* Azmari words: so. One line per word: "english in lower case": "translation" */
 AZ_LANG("so", {
+ "register your page": "Diiwaangeli boggaaga",
+ "djs": "DJ-yada",
+ "painters": "Rinjiyeeyayaasha",
+ "creators": "Hal-abuurayaasha",
+ "photo / video": "Sawir / Fiidiyow",
+ "mcs": "Hagayaasha madasha",
+ "dancers": "Qoob-ka-ciyaarayaasha",
+ "other": "Kale",
+ "my booking requests": "Codsiyadayda ballanta",
+ "admin: approve": "Maamule: ansixi",
+ "no approved pages here yet. be the first to register": "Weli ma jiraan bogag la ansixiyay. Noqo kii ugu horreeya ee isdiiwaangeliya",
  "saxophone & guitar lessons": "Casharrada saxophone iyo gitaar",
  "traditional instruments & group classes": "Qalabka dhaqanka iyo casharrada kooxda",
  "piano lessons": "Casharrada biyaanada",

@@ -1,5 +1,16 @@
 /* Azmari words: ti. One line per word: "english in lower case": "translation" */
 AZ_LANG("ti", {
+ "register your page": "ገጽኩም መዝግቡ",
+ "djs": "ዲጄታት",
+ "painters": "ሰኣልቲ",
+ "creators": "ፈጠርቲ ትሕዝቶ",
+ "photo / video": "ፎቶ / ቪድዮ",
+ "mcs": "መራሕቲ መድረኽ",
+ "dancers": "ሳዕሳዕቲ",
+ "other": "ካልኦት",
+ "my booking requests": "ሕቶታት ምትሓዝ ናተይ",
+ "admin: approve": "ኣመሓዳሪ፦ ኣጽድቕ",
+ "no approved pages here yet. be the first to register": "ክሳብ ሕጂ ዝጸደቐ ገጽ የለን። ቀዳማይ ተመዝገቡ",
  "saxophone & guitar lessons": "ትምህርቲ ሳክስፎንን ጊታርን",
  "traditional instruments & group classes": "ባህላዊ መሳርሒታትን ናይ ጉጅለ ትምህርትን",
  "piano lessons": "ትምህርቲ ፒያኖ",
