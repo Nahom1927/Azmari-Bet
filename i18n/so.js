@@ -1,5 +1,6 @@
 /* Azmari words: so. One line per word: "english in lower case": "translation" */
 AZ_LANG("so", {
+ "fresh recommendations": "Talooyin cusub",
  "register your page": "Diiwaangeli boggaaga",
  "djs": "DJ-yada",
  "painters": "Rinjiyeeyayaasha",

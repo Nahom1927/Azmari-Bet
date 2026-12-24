@@ -1,5 +1,6 @@
 /* Azmari words: es. One line per word: "english in lower case": "translation" */
 AZ_LANG("es", {
+ "fresh recommendations": "Recomendaciones nuevas",
  "register your page": "Registra tu página",
  "djs": "DJs",
  "painters": "Pintores",

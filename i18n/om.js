@@ -1,5 +1,6 @@
 /* Azmari words: om. One line per word: "english in lower case": "translation" */
 AZ_LANG("om", {
+ "fresh recommendations": "Yaada haaraa",
  "register your page": "Fuula keessan galmeessaa",
  "djs": "DJota",
  "painters": "Fakkii kaastota",
