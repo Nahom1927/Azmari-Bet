@@ -1,5 +1,16 @@
 /* Azmari words: om. One line per word: "english in lower case": "translation" */
 AZ_LANG("om", {
+ "register your page": "Fuula keessan galmeessaa",
+ "djs": "DJota",
+ "painters": "Fakkii kaastota",
+ "creators": "Uumtota qabiyyee",
+ "photo / video": "Suuraa / Viidiyoo",
+ "mcs": "Dursitoota waltajjii",
+ "dancers": "Shubbistoota",
+ "other": "Kan biraa",
+ "my booking requests": "Gaaffiiwwan qabannoo koo",
+ "admin: approve": "Bulchaa: mirkaneessi",
+ "no approved pages here yet. be the first to register": "Hanga ammaatti fuulli mirkanaa'e hin jiru. Isin jalqaba galmaa'aa",
  "saxophone & guitar lessons": "Barnoota saaksofoonii fi gitaaraa",
  "traditional instruments & group classes": "Meeshaalee aadaa fi barnoota gareetiin",
  "piano lessons": "Barnoota piyaanoo",

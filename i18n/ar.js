@@ -1,5 +1,16 @@
 /* Azmari words: ar. One line per word: "english in lower case": "translation" */
 AZ_LANG("ar", {
+ "register your page": "سجّل صفحتك",
+ "djs": "منسقو الأغاني",
+ "painters": "الرسامون",
+ "creators": "صنّاع المحتوى",
+ "photo / video": "تصوير / فيديو",
+ "mcs": "مقدمو الحفلات",
+ "dancers": "الراقصون",
+ "other": "أخرى",
+ "my booking requests": "طلبات الحجز الخاصة بي",
+ "admin: approve": "المشرف: الموافقة",
+ "no approved pages here yet. be the first to register": "لا توجد صفحات معتمدة بعد. كن أول من يسجل",
  "saxophone & guitar lessons": "دروس الساكسفون والغيتار",
  "traditional instruments & group classes": "الآلات التقليدية ودروس جماعية",
  "piano lessons": "دروس البيانو",

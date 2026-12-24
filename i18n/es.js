@@ -1,5 +1,16 @@
 /* Azmari words: es. One line per word: "english in lower case": "translation" */
 AZ_LANG("es", {
+ "register your page": "Registra tu página",
+ "djs": "DJs",
+ "painters": "Pintores",
+ "creators": "Creadores",
+ "photo / video": "Foto / Video",
+ "mcs": "Presentadores",
+ "dancers": "Bailarines",
+ "other": "Otros",
+ "my booking requests": "Mis solicitudes de reserva",
+ "admin: approve": "Admin: aprobar",
+ "no approved pages here yet. be the first to register": "Aún no hay páginas aprobadas. Sé el primero en registrarte",
  "saxophone & guitar lessons": "Clases de saxofón y guitarra",
  "traditional instruments & group classes": "Instrumentos tradicionales y clases grupales",
  "piano lessons": "Clases de piano",

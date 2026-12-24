@@ -1,5 +1,16 @@
 /* Azmari words: am. One line per word: "english in lower case": "translation" */
 AZ_LANG("am", {
+ "register your page": "ገጽዎን ያስመዝግቡ",
+ "djs": "ዲጄዎች",
+ "painters": "ሠዓሊዎች",
+ "creators": "ይዘት ፈጣሪዎች",
+ "photo / video": "ፎቶ / ቪዲዮ",
+ "mcs": "የመድረክ መሪዎች",
+ "dancers": "ዳንሰኞች",
+ "other": "ሌሎች",
+ "my booking requests": "የእኔ የቦታ ማስያዣ ጥያቄዎች",
+ "admin: approve": "አስተዳዳሪ፦ አጽድቅ",
+ "no approved pages here yet. be the first to register": "እስካሁን የጸደቀ ገጽ የለም። ቀድመው ይመዝገቡ",
  "saxophone & guitar lessons": "የሳክስፎን እና የጊታር ትምህርት",
  "traditional instruments & group classes": "የባህል መሣሪያዎች እና የቡድን ትምህርት",
  "piano lessons": "የፒያኖ ትምህርት",
