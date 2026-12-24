@@ -1,5 +1,14 @@
 /* Azmari words: so. One line per word: "english in lower case": "translation" */
 AZ_LANG("so", {
+ "chat with seller": "La sheekayso iibiyaha",
+ "mark as available": "U calaamadee in la heli karo",
+ "sold out": "Waa la iibsaday",
+ "marked as sold": "Waxaa loo calaamadeeyay in la iibiyay",
+ "marked as available": "Waxaa loo calaamadeeyay in la heli karo",
+ "yesterday": "Shalay",
+ "used": "La isticmaalay",
+ "seller": "Iibiye",
+ "no description": "Faahfaahin ma jirto",
  "home": "Bogga hore",
  "academy": "Akadeemiyada",
  "store": "Dukaanka",

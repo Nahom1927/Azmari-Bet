@@ -1,5 +1,14 @@
 /* Azmari words: fr. One line per word: "english in lower case": "translation" */
 AZ_LANG("fr", {
+ "chat with seller": "Discuter avec le vendeur",
+ "mark as available": "Marquer comme disponible",
+ "sold out": "Épuisé",
+ "marked as sold": "Marqué comme vendu",
+ "marked as available": "Marqué comme disponible",
+ "yesterday": "Hier",
+ "used": "Occasion",
+ "seller": "Vendeur",
+ "no description": "Aucune description",
  "home": "Accueil",
  "academy": "Académie",
  "store": "Boutique",

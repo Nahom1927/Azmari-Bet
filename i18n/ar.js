@@ -1,5 +1,14 @@
 /* Azmari words: ar. One line per word: "english in lower case": "translation" */
 AZ_LANG("ar", {
+ "chat with seller": "دردش مع البائع",
+ "mark as available": "تحديد كمتاح",
+ "sold out": "نفدت الكمية",
+ "marked as sold": "تم تحديده كمباع",
+ "marked as available": "تم تحديده كمتاح",
+ "yesterday": "أمس",
+ "used": "مستعمل",
+ "seller": "البائع",
+ "no description": "لا يوجد وصف",
  "home": "الرئيسية",
  "academy": "الأكاديمية",
  "store": "المتجر",

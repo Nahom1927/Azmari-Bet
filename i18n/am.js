@@ -1,5 +1,14 @@
 /* Azmari words: am. One line per word: "english in lower case": "translation" */
 AZ_LANG("am", {
+ "chat with seller": "ከሻጩ ጋር ይወያዩ",
+ "mark as available": "እንደሚገኝ ምልክት ያድርጉ",
+ "sold out": "ተሽጦ አልቋል",
+ "marked as sold": "እንደተሸጠ ምልክት ተደርጓል",
+ "marked as available": "እንደሚገኝ ምልክት ተደርጓል",
+ "yesterday": "ትናንት",
+ "used": "ያገለገለ",
+ "seller": "ሻጭ",
+ "no description": "መግለጫ የለም",
  "home": "መነሻ",
  "academy": "አካዳሚ",
  "store": "መደብር",
