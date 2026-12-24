@@ -1,6 +1,6 @@
 /* AZPEDIT: crop + filters for photos picked in the Event post form. Display/edit only; upload code untouched. */
 (function () {
-  var FIL = [['Original', 'none'], ['Warm', 'sepia(.35) saturate(1.3) hue-rotate(-10deg)'], ['Cool', 'saturate(1.1) hue-rotate(15deg) brightness(1.03)'], ['B&W', 'grayscale(1) contrast(1.1)'], ['Vivid', 'saturate(1.6) contrast(1.1)'], ['Fade', 'contrast(.85) brightness(1.1) saturate(.8)'], ['Dark', 'brightness(.8) contrast(1.2)']];
+  var FIL = [['Original', 'none'], ['Clean face', 'face'], ['Neon blue team', 'neonface'], ['Warm', 'sepia(.35) saturate(1.3) hue-rotate(-10deg)'], ['Cool', 'saturate(1.1) hue-rotate(15deg) brightness(1.03)'], ['B&W', 'grayscale(1) contrast(1.1)'], ['Vivid', 'saturate(1.6) contrast(1.1)'], ['Fade', 'contrast(.85) brightness(1.1) saturate(.8)'], ['Dark', 'brightness(.8) contrast(1.2)']];
   var RAT = [['1:1', 1], ['4:3', 4 / 3], ['16:9', 16 / 9], ['3:4', 3 / 4], ['Original', 0]];
   var st = document.createElement('style');
   st.textContent = '#azpe{position:fixed;inset:0;z-index:2147483000;background:#030a1a;color:#fff;font:600 13px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px calc(env(safe-area-inset-bottom,0px) + 12px);overflow:auto}' +
@@ -36,7 +36,7 @@
         })();
         var cv = o.querySelector('canvas'), cx = cv.getContext('2d');
         function q(k) { return o.querySelector('[data-k="' + k + '"]'); }
-        function fstr() { return (S.f === 'none' ? '' : S.f + ' ') + 'brightness(' + S.b + '%) contrast(' + S.c + '%)'; }
+        function fstr() { return (S.f === 'none' || /face$/.test(S.f) ? '' : S.f + ' ') + 'brightness(' + S.b + '%) contrast(' + S.c + '%)'; }
         function size() {
           var r = S.r || iw / ih; pw = Math.min(340, innerWidth - 24); ph = pw / r;
           var mx = innerHeight * 0.4; if (ph > mx) { ph = mx; pw = ph * r; }
@@ -52,6 +52,7 @@
           try { c.filter = fstr(); } catch (e) {}
           c.drawImage(img, k * (pw / 2 + S.ox - iw * sc / 2), k * (ph / 2 + S.oy - ih * sc / 2), iw * sc * k, ih * sc * k);
           c.restore();
+          if (window.azFace && /face$/.test(S.f)) window.azFace(c.canvas, S.f === 'neonface');
         }
         function draw() { paint(cx, cv.width / pw); }
         function chips(k, list, cur, fn) {
