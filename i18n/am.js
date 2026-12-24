@@ -127,7 +127,7 @@ AZ_LANG("am", {
  "event template": "የዝግጅት አብነት",
  "my posts (edit)": "የእኔ ልጥፎች (አርትዕ)",
  "band": "ባንድ",
- "band members": "የባንድ አባላት",
+ "band members": "የባንዱ አባላት",
  "new album / single": "አዲስ አልበም / ነጠላ",
  "join now": "አሁን ይቀላቀሉ",
  "teams": "ቡድኖች",
@@ -149,7 +149,7 @@ AZ_LANG("am", {
  "location": "አድራሻ",
  "posted": "የተለጠፈበት",
  "tuner": "ማስተካከያ",
- "genre": "የሙዚቃ ዘርፍ",
+ "genre": "የሙዚቃ ዘውግ",
  "my posts (edit or delete)": "የእኔ ልጥፎች (አርትዕ ወይም ሰርዝ)",
  "developed by": "የተሰራው በ",
  "golden posts": "የወርቅ ልጥፎች",
@@ -232,5 +232,14 @@ AZ_LANG("am", {
  "description (max 300 characters)": "መግለጫ (እስከ 300 ፊደላት)",
  "video of the week": "የሳምንቱ ቪዲዮ",
  "play radio": "ሬዲዮ አጫውት",
- "dark or light mode": "ጨለማ ወይም ብርሃን ገጽታ"
+ "dark or light mode": "ጨለማ ወይም ብርሃን ገጽታ",
+ "online music school": "የኦንላይን ሙዚቃ ትምህርት ቤት",
+ "everywhere": "በሁሉም ቦታ",
+ "every where": "በሁሉም ቦታ",
+ "price": "ዋጋ",
+ "leader": "መሪ",
+ "new": "አዲስ",
+ "share": "አጋራ",
+ "member": "አባል",
+ "approved post": "የጸደቀ ልጥፍ"
 });

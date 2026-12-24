@@ -227,5 +227,14 @@ AZ_LANG("om", {
  "description (max 300 characters)": "Ibsa (hanga qubee 300)",
  "video of the week": "Viidiyoo torbanii",
  "play radio": "Raadiyoo taphachiisi",
- "dark or light mode": "Haala dukkanaa yookiin ifaa"
+ "dark or light mode": "Haala dukkanaa yookiin ifaa",
+ "online music school": "Mana barumsaa muuziqaa toora interneetii",
+ "everywhere": "Bakka hundatti",
+ "every where": "Bakka hundatti",
+ "price": "Gatii",
+ "leader": "Hogganaa",
+ "new": "Haaraa",
+ "share": "Qoodi",
+ "member": "Miseensa",
+ "approved post": "Maxxansa mirkanaa'e"
 });

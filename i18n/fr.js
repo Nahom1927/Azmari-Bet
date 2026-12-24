@@ -226,5 +226,14 @@ AZ_LANG("fr", {
  "description (max 300 characters)": "Description (300 caractères max.)",
  "video of the week": "Vidéo de la semaine",
  "play radio": "Écouter la radio",
- "dark or light mode": "Mode sombre ou clair"
+ "dark or light mode": "Mode sombre ou clair",
+ "online music school": "École de musique en ligne",
+ "everywhere": "Partout",
+ "every where": "Partout",
+ "price": "Prix",
+ "leader": "Responsable",
+ "new": "Nouveau",
+ "share": "Partager",
+ "member": "Membre",
+ "approved post": "Publication approuvée"
 });

@@ -226,5 +226,14 @@ AZ_LANG("ar", {
  "description (max 300 characters)": "الوصف (300 حرف كحد أقصى)",
  "video of the week": "فيديو الأسبوع",
  "play radio": "شغّل الراديو",
- "dark or light mode": "الوضع الداكن أو الفاتح"
+ "dark or light mode": "الوضع الداكن أو الفاتح",
+ "online music school": "مدرسة موسيقى عبر الإنترنت",
+ "everywhere": "في كل مكان",
+ "every where": "في كل مكان",
+ "price": "السعر",
+ "leader": "القائد",
+ "new": "جديد",
+ "share": "مشاركة",
+ "member": "عضو",
+ "approved post": "منشور معتمد"
 });
