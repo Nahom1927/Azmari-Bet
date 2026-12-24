@@ -10,11 +10,17 @@ if(!window.azPro){
   var ATTR = ["placeholder", "title", "aria-label"];
   function norm(s) { return String(s).replace(/\s+/g, " ").replace(/[.。]$/, "").trim(); }
   Object.keys(D).forEach(function (k) { M[norm(k)] = D[k]; });
+  var L = {};
+  Object.keys(M).forEach(function (k) { L[k.toLowerCase()] = M[k]; });
+  Object.assign(L, {"event":["ዝግጅት","Sagantaa","Munaasabad","ዝግጅት","فعالية","活动","Événement","Evento"],"location":["አድራሻ","Bakka","Goobta","ቦታ","الموقع","地点","Lieu","Ubicación"],"posted":["የተለጠፈበት","Kan maxxanfame","La daabacay","ዝተለጠፈሉ","تاريخ النشر","发布日期","Publié le","Publicado"],"approved by admin":["በአስተዳዳሪ የጸደቀ","Bulchaan mirkanaa'eera","Maamulaha ayaa ansixiyay","ብኣመሓዳሪ ዝጸደቐ","معتمد من المشرف","管理员已审核","Approuvé par l'admin","Aprobado por el administrador"],"artist":["አርቲስት","Artistii","Fanaanka","ኣርቲስት","الفنان","艺术家","Artiste","Artista"],"silver":["ብር ደረጃ","Meetii","Qalin","ብሩር","فضي","银牌","Argent","Plata"],"gold":["ወርቅ","Warqee","Dahab","ወርቂ","ذهبي","金牌","Or","Oro"],"platinum":["ፕላቲነም","Pilaatiniyeemii","Balaatiniyam","ፕላቲነም","بلاتيني","铂金","Platine","Platino"],"concert / music":["ኮንሰርት / ሙዚቃ","Konsartii / Muuziqaa","Bandhig / Muusik","ኮንሰርት / ሙዚቃ","حفلة / موسيقى","音乐会 / 音乐","Concert / Musique","Concierto / Música"],"wedding / party":["ሠርግ / ድግስ","Gaa'ela / Affeerraa","Aroos / Xaflad","መርዓ / ድግስ","زفاف / حفلة","婚礼 / 派对","Mariage / Fête","Boda / Fiesta"],"sports":["ስፖርት","Ispoortii","Isboorti","ስፖርት","رياضة","体育","Sports","Deportes"],"movie":["ፊልም","Fiilmii","Filim","ፊልም","فيلم","电影","Film","Película"]});
   function tr(s) {
     var l = "en";
     try { l = lang; } catch (e) {}
     var i = LG.indexOf(l === "sgw" ? "am" : l), k = norm(s);
     if (i < 0) return s;
+    var m = /^([^A-Za-z]*)([\s\S]*?)(\s*)$/.exec(s), core = norm(m[2]).toLowerCase(), label = /^artist(\s*:[\s\S]*)$/i.exec(m[2]);
+    if (label) return m[1] + L.artist[i] + label[1] + m[3];
+    if (Object.prototype.hasOwnProperty.call(L, core)) return m[1] + L[core][i] + m[3];
     if (Object.prototype.hasOwnProperty.call(M, k)) return s.replace(s.trim(), function () { return M[k][i]; });
     if (/[A-Za-z]{2}/.test(k) && k.length < 90) miss[k] = 1;
     return s;
@@ -22,6 +28,8 @@ if(!window.azPro){
   function text(n) {
     var p = n.parentElement;
     if (!p || p.closest(KEEP + ",script,style,textarea")) return;
+    var b = p.closest(".evx-tabs button, .bnd-tabs button, .az-callnow, .azb-acts > *");
+    if (b && !b.querySelector("svg")) return;
     if (p.tagName === "OPTION" && !p.hasAttribute("value")) p.setAttribute("value", p.text);
     if (n.__out === undefined || n.nodeValue !== n.__out) n.__src = n.nodeValue;
     n.__out = tr(n.__src);
@@ -54,7 +62,7 @@ if(!window.azPro){
   function add(n) { queue.add(n); if (!timer) timer = setTimeout(flush, 60); }
   new MutationObserver(function (ms) {
     ms.forEach(function (m) {
-      if (m.type === "childList") m.addedNodes.forEach(add);
+      if (m.type === "childList") m.addedNodes.forEach(function (x) { add(x.nodeName.toLowerCase() === "svg" ? m.target : x); });
       else add(m.target);
     });
   }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR });
