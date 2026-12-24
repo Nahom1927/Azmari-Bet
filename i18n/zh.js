@@ -1,5 +1,12 @@
 /* Azmari words: zh. One line per word: "english in lower case": "translation" */
 AZ_LANG("zh", {
+ "preview order": "排序预览",
+ "payment policy": "付款政策",
+ "you": "您",
+ "music night": "音乐之夜",
+ "azmari evening": "阿兹马里之夜",
+ "student concert": "学生音乐会",
+ "open mic": "开放麦",
  "chat with seller": "与卖家聊天",
  "mark as available": "标记为在售",
  "sold out": "已售罄",

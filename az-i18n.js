@@ -31,7 +31,7 @@ if(!window.azPro){
     if (c === "en" || words[c] || loading[c]) return;
     loading[c] = 1;
     var s = document.createElement("script");
-    s.src = "i18n/" + c + ".js?v=5";
+    s.src = "i18n/" + c + ".js?v=6";
     s.onerror = function () { loading[c] = 0; };
     document.head.appendChild(s);
   }
@@ -39,6 +39,7 @@ if(!window.azPro){
   var YEARS = { am: "{n} ዓመት", om: "Waggaa {n}", so: "{n} sano", ti: "{n} ዓመት", ar: "{n} سنوات", zh: "{n}年", fr: "{n} ans", es: "{n} años" };
   var GRADES = { am: "ከ{n} ክፍል", om: "Kutaa {n}", so: "Fasalka {n}", ti: "ክፍሊ {n}", ar: "الصفوف {n}", zh: "{n}年级", fr: "Classes {n}", es: "Grados {n}" };
   var AGO = {"min": {"am": "ከ{n} ደቂቃ በፊት", "om": "Daqiiqaa {n} dura", "so": "{n} daqiiqo kahor", "ti": "ቅድሚ {n} ደቒቕ", "ar": "منذ {n} دقيقة", "zh": "{n}分钟前", "fr": "Il y a {n} min", "es": "Hace {n} min"}, "hours": {"am": "ከ{n} ሰዓት በፊት", "om": "Sa'aatii {n} dura", "so": "{n} saacadood kahor", "ti": "ቅድሚ {n} ሰዓት", "ar": "منذ {n} ساعة", "zh": "{n}小时前", "fr": "Il y a {n} h", "es": "Hace {n} h"}, "days": {"am": "ከ{n} ቀን በፊት", "om": "Guyyaa {n} dura", "so": "{n} maalmood kahor", "ti": "ቅድሚ {n} መዓልቲ", "ar": "منذ {n} يوم", "zh": "{n}天前", "fr": "Il y a {n} j", "es": "Hace {n} días"}};
+  var BY = {"am": "አቅራቢ፦ {n}", "om": "Kan qopheesse: {n}", "so": "Waxaa qabtay: {n}", "ti": "ኣቕራቢ፦ {n}", "ar": "بواسطة {n}", "zh": "主办：{n}", "fr": "par {n}", "es": "por {n}"};
   function pattern(k, W, c) {
     var m;
     if ((m = /^(\d+) years?$/.exec(k))) return YEARS[c] && YEARS[c].replace("{n}", m[1]);
@@ -50,6 +51,8 @@ if(!window.azPro){
     var c = code(), W = words[c];
     if (c === "en" || !W) return s;
     var hit = false;
+    var by = /^by ([A-Z][^·•\n]{1,60})$/.exec(s.trim());
+    if (by && BY[c]) return s.replace(s.trim(), function () { return BY[c].replace("{n}", function () { return by[1]; }); });
     var all = /^([^A-Za-z]*)([\s\S]*?)(\s*)$/.exec(s);
     if (own.call(W, norm(all[2]))) return all[1] + W[norm(all[2])] + all[3];
     var sep = s.indexOf(" • ") >= 0 ? " • " : " · ";
