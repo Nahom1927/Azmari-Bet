@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html translate="no" lang="en">
 <head>
-<meta name="google" content="notranslate">
-<script src="az-debug.js?v=2"></script>
 <meta name="theme-color" content="#06142e">
 <script src="az-noblock.js?v=1"></script>
 <script src="az-form-guard.js?v=1"></script>
@@ -26,7 +24,7 @@
 <script src="az-band-owner-pic.js?v=2"></script>
 <script src="az-band-about.js?v=1"></script>
 <script src="az-amharic.js?v=1"></script>
-<script src="az-band-strip.js?v=6"></script>
+<script src="az-band-strip.js?v=5"></script>
 <script src="az-band-form.js?v=4"></script>
 <script src="az-no-count.js?v=1"></script>
 <script src="az-photo-edit.js?v=3"></script>
@@ -411,7 +409,6 @@ body {
 }
 </style>
 
-<style id="az-ltr">html,body{direction:ltr!important}</style>
 </head>
 <body>
 <script src="az-gate.js?v=mn2"></script>
@@ -1488,7 +1485,7 @@ var v=document.getElementById("view");if(!v)return;
 var root=v.querySelector(".azb-root");if(!root||root.parentNode!==v)return;
 var anchor=root,fl=v.querySelector(':scope > [data-flow="1"]');if(fl)anchor=put(v,anchor,fl);
 [].slice.call(v.querySelectorAll(".azb-card.azb-gold")).forEach(function(g){if(g.parentNode===v)anchor=put(v,anchor,g)});
-var list=collect();try{if(list.length)localStorage.setItem("az_mq",JSON.stringify(list));else list=JSON.parse(localStorage.getItem("az_mq")||"[]")}catch(x){}var sl=v.querySelector(":scope > .azsl");
+var list=collect(),sl=v.querySelector(":scope > .azsl");
 if(list.length){var top=box("azmq6t",false),bot=box("azmq6b",BOTTOM_REVERSE);
 anchor=put(v,anchor,top);
 if(sl)anchor=put(v,anchor,sl);
@@ -1496,8 +1493,8 @@ put(v,anchor,bot);
 fill(top,list,TOP_SPEED);fill(bot,list.slice().reverse(),BOTTOM_SPEED)}
 else if(sl){put(v,anchor,sl)}
 }catch(e){}}
-setTimeout(loadActs,0);setTimeout(loadActs,900);setInterval(loadActs,120000);
-setInterval(run,1000);setTimeout(run,0);var rq=0;new MutationObserver(function(){if(!rq)rq=requestAnimationFrame(function(){rq=0;run()})}).observe(document.documentElement,{childList:true,subtree:true});
+setTimeout(loadActs,900);setInterval(loadActs,120000);
+setInterval(run,1000);setTimeout(run,900);
 }catch(e){}})();</script><script id="azb-picedit">(function(){try{
 var st=document.createElement("style");
 st.textContent=".azb-edpic{margin:8px 0 0;padding:8px 12px;border-radius:10px;border:1px solid rgba(120,180,255,.45);background:#0b1a45;color:#fff;font-size:12px;font-weight:800;cursor:pointer}.azb-gold .azb-edpic{background:#2a1d05;border-color:#d4a017;color:#ffe27a}";
@@ -2240,7 +2237,7 @@ async function pollVis(){var r=await rpc("azn_visitor_unread");if(r.error)return
 D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".azn-chat,.azn-book");if(!b)return;e.preventDefault();e.stopPropagation();openVisitor({k:b.getAttribute("data-azn-k"),t:b.getAttribute("data-azn-t"),p:b.getAttribute("data-azn-p")},b.classList.contains("azn-book")?"book":"chat")},true);
 setInterval(paint,1500);setInterval(pollOwner,8000);setInterval(pollVis,8000);setTimeout(pollOwner,1500);setTimeout(pollVis,2000);
 }catch(e){console.error("azn-chat",e)}})();</script>
-<script defer src="evx.js?v=mn1"></script><script defer src="bnd.js?v=mn1"></script><!-- bcall.js off --><script src="bandcall.js?v=mn1" defer></script><script src="post-edit.js?v=mn1" defer></script><script src="cards-new.js?v=mn1" defer></script><script src="job-chat.js?v=mn1" defer></script><script src="fields.js?v=mn1" defer></script><script src="az-account.js?v=mn1" defer></script><script src="az-i18n.js?v=mn1"></script><script defer src="az-profile.js?v=fast1"></script><script defer src="az-auth.js?v=new1"></script>
+<script defer src="evx.js?v=mn1"></script><script defer src="bnd.js?v=mn1"></script><!-- bcall.js off --><script src="bandcall.js?v=mn1" defer></script><script src="post-edit.js?v=mn1" defer></script><script src="cards-new.js?v=mn1" defer></script><script src="job-chat.js?v=mn1" defer></script><script src="fields.js?v=mn1" defer></script><script src="az-account.js?v=mn1" defer></script><script src="az-i18n.js?v=mn1"></script><script defer src="az-profile.js?v=save1"></script><script defer src="az-auth.js?v=new1"></script>
 <script defer src="az-mid-login.js?v=1"></script>
 <script defer src="az-oldlogin-off.js?v=2"></script>
 <script defer src="az-nologin.js?v=mn1"></script>
@@ -2667,8 +2664,5 @@ window.azShrinkData=function(d){return new Promise(function(res,rej){var im=new 
 <style id="az-center-login">html body #azl{display:flex;flex-direction:column}html body #azl .azl-w{margin:auto!important;width:100%;flex:none}</style>
 <script src="az-font.js?v=1798055134"></script>
 <script src="az-namefix.js?v=1798056251"></script>
-<script defer src="az-sasi-tick.js?v=1"></script>
-<script defer src="az-manager-label.js?v=1"></script>
-<script defer src="az-plain-bar.js?v=1"></script>
 </body>
 </html>

@@ -1,8 +1,7 @@
 /* AZSTRIP v5: both strips show "BAND NAME · member - role · ..." from approved band posts (azb_list), newest first.
    Repaints whenever the app's own code overwrites them; refreshes from the server every 20 s. */
 (function () {
-  var rows = null, tries = 0, raf = 0;
-  try { rows = JSON.parse(localStorage.getItem('az_strip') || 'null'); } catch (x) {}
+  var rows = null, tries = 0;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function parse(m) {
     if (!m) return [];
@@ -36,7 +35,7 @@
     if (!rows) return;
     var p = parts(); if (!p.length) return;
     var fwd = p.join(''), rev = p.slice().reverse().join('');
-    var dur = Math.max(15, Math.round(fwd.replace(/<[^>]+>/g, '').length * 0.08)) + 's';
+    var dur = Math.max(40, Math.round(fwd.replace(/<[^>]+>/g, '').length * 0.22)) + 's';
     document.querySelectorAll('.azmq-t').forEach(function (t) {
       var h = t.closest('.azmq-rev') ? rev : fwd;
       t.querySelectorAll('.azmq-g').forEach(function (g) {
@@ -47,14 +46,12 @@
   }
   function load() {
     var c = window.azSupabase;
-    if (!c || !c.rpc) { if (++tries < 300) setTimeout(load, 200); return; }
+    if (!c || !c.rpc) { if (++tries < 60) setTimeout(load, 1000); return; }
     c.rpc('azb_list').then(function (r) {
-      if (r && !r.error && Array.isArray(r.data)) { rows = r.data; apply(); try { localStorage.setItem('az_strip', JSON.stringify(rows.map(function (a) { return { name: a.name, members: a.members, leader_name: a.leader_name }; }))); } catch (x) {} }
+      if (r && !r.error && Array.isArray(r.data)) { rows = r.data; apply(); }
     }, function () {});
   }
   setInterval(apply, 2000);
-  new MutationObserver(function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; apply(); }); }).observe(document.documentElement, { childList: true, subtree: true });
-  apply();
   setInterval(load, 20000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
   load();
