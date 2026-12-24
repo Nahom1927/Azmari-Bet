@@ -7,7 +7,7 @@
   function run() {
     raf = 0;
     try {
-      var cb = [].find.call(document.querySelectorAll('button'), function (b) { return /^\s*chat with seller\s*$/i.test(b.textContent); });
+      var cb = document.querySelector('button.azs-contact');
       if (!cb) return;
       var card = cb;
       while (card && card !== document.body && getComputedStyle(card).position !== 'fixed') card = card.parentElement;

@@ -1,5 +1,14 @@
 /* Azmari words: om. One line per word: "english in lower case": "translation" */
 AZ_LANG("om", {
+ "chat with seller": "Gurguraa waliin haasa'i",
+ "mark as available": "Akka jirutti mallatteessi",
+ "sold out": "Gurguramee dhumeera",
+ "marked as sold": "Akka gurgurametti mallattaa'eera",
+ "marked as available": "Akka jirutti mallattaa'eera",
+ "yesterday": "Kaleessa",
+ "used": "Kan itti fayyadamame",
+ "seller": "Gurguraa",
+ "no description": "Ibsi hin jiru",
  "home": "Mana",
  "academy": "Akaadaamii",
  "store": "Suuqii",

@@ -31,13 +31,14 @@ if(!window.azPro){
     if (c === "en" || words[c] || loading[c]) return;
     loading[c] = 1;
     var s = document.createElement("script");
-    s.src = "i18n/" + c + ".js?v=4";
+    s.src = "i18n/" + c + ".js?v=5";
     s.onerror = function () { loading[c] = 0; };
     document.head.appendChild(s);
   }
   var AND = { am: " እና ", om: " fi ", so: " iyo ", ti: " ከምኡውን ", ar: " و", zh: "和", fr: " et ", es: " y " };
   var YEARS = { am: "{n} ዓመት", om: "Waggaa {n}", so: "{n} sano", ti: "{n} ዓመት", ar: "{n} سنوات", zh: "{n}年", fr: "{n} ans", es: "{n} años" };
   var GRADES = { am: "ከ{n} ክፍል", om: "Kutaa {n}", so: "Fasalka {n}", ti: "ክፍሊ {n}", ar: "الصفوف {n}", zh: "{n}年级", fr: "Classes {n}", es: "Grados {n}" };
+  var AGO = {"min": {"am": "ከ{n} ደቂቃ በፊት", "om": "Daqiiqaa {n} dura", "so": "{n} daqiiqo kahor", "ti": "ቅድሚ {n} ደቒቕ", "ar": "منذ {n} دقيقة", "zh": "{n}分钟前", "fr": "Il y a {n} min", "es": "Hace {n} min"}, "hours": {"am": "ከ{n} ሰዓት በፊት", "om": "Sa'aatii {n} dura", "so": "{n} saacadood kahor", "ti": "ቅድሚ {n} ሰዓት", "ar": "منذ {n} ساعة", "zh": "{n}小时前", "fr": "Il y a {n} h", "es": "Hace {n} h"}, "days": {"am": "ከ{n} ቀን በፊት", "om": "Guyyaa {n} dura", "so": "{n} maalmood kahor", "ti": "ቅድሚ {n} መዓልቲ", "ar": "منذ {n} يوم", "zh": "{n}天前", "fr": "Il y a {n} j", "es": "Hace {n} días"}};
   function pattern(k, W, c) {
     var m;
     if ((m = /^(\d+) years?$/.exec(k))) return YEARS[c] && YEARS[c].replace("{n}", m[1]);
@@ -51,7 +52,10 @@ if(!window.azPro){
     var hit = false;
     var all = /^([^A-Za-z]*)([\s\S]*?)(\s*)$/.exec(s);
     if (own.call(W, norm(all[2]))) return all[1] + W[norm(all[2])] + all[3];
-    var out = s.split(" · ").map(function (part) {
+    var sep = s.indexOf(" • ") >= 0 ? " • " : " · ";
+    var out = s.split(sep).map(function (part) {
+      var age = /^(\d+) (min|hours|days) ago$/.exec(norm(part));
+      if (age && AGO[age[2]][c]) { hit = true; return AGO[age[2]][c].replace("{n}", age[1]); }
       var whole = pattern(norm(part), W, c);
       if (whole) { hit = true; return whole; }
       var m = /^([^A-Za-z]*)([\s\S]*?)(\s*)$/.exec(part), k = norm(m[2]);
@@ -62,7 +66,7 @@ if(!window.azPro){
       var lab = /^([^:：]{2,40}?)(\s*[:：][\s\S]*)$/.exec(m[2]);
       if (lab && own.call(W, norm(lab[1]))) { hit = true; return m[1] + W[norm(lab[1])] + lab[2] + m[3]; }
       return part;
-    }).join(" · ");
+    }).join(sep);
     if (!hit && /[A-Za-z]{2}/.test(s) && s.length < 90) missing[s.trim()] = 1;
     return out;
   }

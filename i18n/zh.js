@@ -1,5 +1,14 @@
 /* Azmari words: zh. One line per word: "english in lower case": "translation" */
 AZ_LANG("zh", {
+ "chat with seller": "与卖家聊天",
+ "mark as available": "标记为在售",
+ "sold out": "已售罄",
+ "marked as sold": "已标记为已售",
+ "marked as available": "已标记为在售",
+ "yesterday": "昨天",
+ "used": "二手",
+ "seller": "卖家",
+ "no description": "暂无描述",
  "home": "首页",
  "academy": "学院",
  "store": "商店",

@@ -32,7 +32,7 @@
     raf = 0;
     try {
       [].forEach.call(document.querySelectorAll('button'), function (b) {
-        if (b.getAttribute('data-azpro') || !/^\s*chat with seller\s*$/i.test(b.textContent)) return;
+        if (b.getAttribute('data-azpro') || !(b.classList.contains('azs-contact') || /^\s*chat with seller\s*$/i.test(b.textContent))) return;
         var row = b.parentElement, card = row, call;
         b.setAttribute('data-azpro', '1'); b.classList.add('az-chat');
         call = [].find.call(row.children, function (c) { return c !== b && /call/i.test(c.textContent); });

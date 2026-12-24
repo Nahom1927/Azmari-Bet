@@ -1,5 +1,14 @@
 /* Azmari words: ti. One line per word: "english in lower case": "translation" */
 AZ_LANG("ti", {
+ "chat with seller": "ምስ ሸያጢ ተዘራረብ",
+ "mark as available": "ከም ዘሎ ምልክት ግበር",
+ "sold out": "ተሸይጡ ወዲኡ",
+ "marked as sold": "ከም ዝተሸጠ ተመልኪቱ",
+ "marked as available": "ከም ዘሎ ተመልኪቱ",
+ "yesterday": "ትማሊ",
+ "used": "ዝተጠቕመሉ",
+ "seller": "ሸያጢ",
+ "no description": "መግለጺ የለን",
  "home": "መበገሲ",
  "academy": "ኣካዳሚ",
  "store": "ድኳን",
