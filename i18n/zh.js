@@ -266,5 +266,10 @@ AZ_LANG("zh", {
  "movie title": "电影名称",
  "cinema": "影院",
  "language": "语言",
- "age rating": "年龄分级"
+ "age rating": "年龄分级",
+ "adult": "成人",
+ "addis ababa": "亚的斯亚贝巴",
+ "bahir dar": "巴赫达尔",
+ "adama": "阿达玛",
+ "jigjiga": "吉吉加"
 });

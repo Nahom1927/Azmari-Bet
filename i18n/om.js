@@ -287,5 +287,10 @@ AZ_LANG("om", {
  "price per kilo (birr)": "Gatii kiiloo (birrii)",
  "guest house": "Mana keessummaa",
  "guest house name": "Maqaa mana keessummaa",
- "price per night (birr)": "Gatii halkan tokkoo (birrii)"
+ "price per night (birr)": "Gatii halkan tokkoo (birrii)",
+ "adult": "Ga'eessa",
+ "addis ababa": "Finfinnee",
+ "bahir dar": "Baahir Daar",
+ "adama": "Adaamaa",
+ "jigjiga": "Jijjigaa"
 });

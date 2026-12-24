@@ -283,5 +283,10 @@ AZ_LANG("so", {
  "price per kilo (birr)": "Qiimaha kiiladii (birr)",
  "guest house": "Guriga martida",
  "guest house name": "Magaca guriga martida",
- "price per night (birr)": "Qiimaha habeenkii (birr)"
+ "price per night (birr)": "Qiimaha habeenkii (birr)",
+ "adult": "Qof weyn",
+ "addis ababa": "Addis Ababa",
+ "bahir dar": "Bahir Dar",
+ "adama": "Adama",
+ "jigjiga": "Jigjiga"
 });

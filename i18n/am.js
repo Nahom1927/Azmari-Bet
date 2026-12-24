@@ -292,5 +292,10 @@ AZ_LANG("am", {
  "price per kilo (birr)": "የኪሎ ዋጋ (ብር)",
  "guest house": "የእንግዳ ማረፊያ",
  "guest house name": "የእንግዳ ማረፊያው ስም",
- "price per night (birr)": "የአንድ ሌሊት ዋጋ (ብር)"
+ "price per night (birr)": "የአንድ ሌሊት ዋጋ (ብር)",
+ "adult": "አዋቂ",
+ "addis ababa": "አዲስ አበባ",
+ "bahir dar": "ባሕር ዳር",
+ "adama": "አዳማ",
+ "jigjiga": "ጅግጅጋ"
 });

@@ -283,5 +283,10 @@ AZ_LANG("ti", {
  "price per kilo (birr)": "ዋጋ ኪሎ (ብር)",
  "guest house": "ቤት ኣጋይሽ",
  "guest house name": "ስም ቤት ኣጋይሽ",
- "price per night (birr)": "ዋጋ ንሓደ ለይቲ (ብር)"
+ "price per night (birr)": "ዋጋ ንሓደ ለይቲ (ብር)",
+ "adult": "ዓቢ",
+ "addis ababa": "ኣዲስ ኣበባ",
+ "bahir dar": "ባሕር ዳር",
+ "adama": "ኣዳማ",
+ "jigjiga": "ጅግጅጋ"
 });
