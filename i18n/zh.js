@@ -1,5 +1,6 @@
 /* Azmari words: zh. One line per word: "english in lower case": "translation" */
 AZ_LANG("zh", {
+ "fresh recommendations": "新推荐",
  "register your page": "注册您的主页",
  "djs": "DJ",
  "painters": "画家",

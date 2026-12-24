@@ -1,5 +1,6 @@
 /* Azmari words: am. One line per word: "english in lower case": "translation" */
 AZ_LANG("am", {
+ "fresh recommendations": "አዳዲስ ምክሮች",
  "register your page": "ገጽዎን ያስመዝግቡ",
  "djs": "ዲጄዎች",
  "painters": "ሠዓሊዎች",

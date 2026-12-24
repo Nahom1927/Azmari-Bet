@@ -1,5 +1,6 @@
 /* Azmari words: ti. One line per word: "english in lower case": "translation" */
 AZ_LANG("ti", {
+ "fresh recommendations": "ሓደሽቲ ለበዋታት",
  "register your page": "ገጽኩም መዝግቡ",
  "djs": "ዲጄታት",
  "painters": "ሰኣልቲ",
