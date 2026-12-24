@@ -2,6 +2,10 @@
 (function () {
   var LG = ['am','om','so','ti','ar','zh','fr','es'];
   var T = {
+"Contact":["አግኙ","Qunnamaa","La xiriir","ርኸቡ","تواصل","联系","Contacter","Contactar"],
+"Mark as sold":["ተሽጧል ብለው ምልክት ያድርጉ","Gurgurameera jedhi","U calaamadee in la iibiyay","ከም ዝተሸጠ ምልክት ግበር","تحديد كمباع","标记为已售","Marquer comme vendu","Marcar como vendido"],
+"Audio":["የድምፅ መሣሪያዎች","Meeshaalee sagalee","Qalabka codka","መሳርሒታት ድምፂ","الصوتيات","音响设备","Audio","Audio"],
+"Rental":["ኪራይ","Kiraa","Kiro","ክራይ","إيجار","租赁","Location","Alquiler"],
     'Sell': ['ሽጥ','Gurguri','Iibi','ሽጥ','بيع','出售','Vendre','Vender'],
     'Chats': ['ውይይቶች','Haasawa','Sheekooyinka','ዕላላት','المحادثات','聊天','Discussions','Chats'],
     'My ads': ['የእኔ ማስታወቂያዎች','Beeksisa koo','Xayeysiisyadayda','መፋለጢታተይ','إعلاناتي','我的广告','Mes annonces','Mis anuncios'],
