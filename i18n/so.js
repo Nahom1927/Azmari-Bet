@@ -1,5 +1,11 @@
 /* Azmari words: so. One line per word: "english in lower case": "translation" */
 AZ_LANG("so", {
+ "preview order": "Horudhaca kala horreynta",
+ "you": "Adiga",
+ "music night": "Habeenka muusikada",
+ "azmari evening": "Fiidka Azmari",
+ "student concert": "Bandhigga ardayda",
+ "open mic": "Masrax furan",
  "chat with seller": "La sheekayso iibiyaha",
  "mark as available": "U calaamadee in la heli karo",
  "sold out": "Waa la iibsaday",

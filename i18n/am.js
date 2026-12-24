@@ -1,5 +1,11 @@
 /* Azmari words: am. One line per word: "english in lower case": "translation" */
 AZ_LANG("am", {
+ "preview order": "የቅደም ተከተል ቅድመ እይታ",
+ "you": "እርስዎ",
+ "music night": "የሙዚቃ ምሽት",
+ "azmari evening": "የአዝማሪ ምሽት",
+ "student concert": "የተማሪዎች ኮንሰርት",
+ "open mic": "ክፍት መድረክ",
  "chat with seller": "ከሻጩ ጋር ይወያዩ",
  "mark as available": "እንደሚገኝ ምልክት ያድርጉ",
  "sold out": "ተሽጦ አልቋል",

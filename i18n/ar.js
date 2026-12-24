@@ -1,5 +1,11 @@
 /* Azmari words: ar. One line per word: "english in lower case": "translation" */
 AZ_LANG("ar", {
+ "preview order": "معاينة الترتيب",
+ "you": "أنت",
+ "music night": "ليلة موسيقية",
+ "azmari evening": "أمسية أزماري",
+ "student concert": "حفل الطلاب",
+ "open mic": "المنصة المفتوحة",
  "chat with seller": "دردش مع البائع",
  "mark as available": "تحديد كمتاح",
  "sold out": "نفدت الكمية",

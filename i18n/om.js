@@ -1,5 +1,11 @@
 /* Azmari words: om. One line per word: "english in lower case": "translation" */
 AZ_LANG("om", {
+ "preview order": "Durargii tartiibaa",
+ "you": "Isin",
+ "music night": "Galgala muuziqaa",
+ "azmari evening": "Galgala Azmaarii",
+ "student concert": "Konsartii barattootaa",
+ "open mic": "Waltajjii banaa",
  "chat with seller": "Gurguraa waliin haasa'i",
  "mark as available": "Akka jirutti mallatteessi",
  "sold out": "Gurguramee dhumeera",

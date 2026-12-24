@@ -1,5 +1,12 @@
 /* Azmari words: fr. One line per word: "english in lower case": "translation" */
 AZ_LANG("fr", {
+ "preview order": "Aperçu du classement",
+ "payment policy": "Politique de paiement",
+ "you": "Vous",
+ "music night": "Soirée musicale",
+ "azmari evening": "Soirée azmari",
+ "student concert": "Concert des élèves",
+ "open mic": "Scène ouverte",
  "chat with seller": "Discuter avec le vendeur",
  "mark as available": "Marquer comme disponible",
  "sold out": "Épuisé",

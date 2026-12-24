@@ -1,5 +1,11 @@
 /* Azmari words: ti. One line per word: "english in lower case": "translation" */
 AZ_LANG("ti", {
+ "preview order": "ቅድመ ምርኢት ቅደም ተኸተል",
+ "you": "ንስኻ",
+ "music night": "ምሸት ሙዚቃ",
+ "azmari evening": "ምሸት ኣዝማሪ",
+ "student concert": "ኮንሰርት ተምሃሮ",
+ "open mic": "ክፉት መድረኽ",
  "chat with seller": "ምስ ሸያጢ ተዘራረብ",
  "mark as available": "ከም ዘሎ ምልክት ግበር",
  "sold out": "ተሸይጡ ወዲኡ",
