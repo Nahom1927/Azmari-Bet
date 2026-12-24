@@ -1,5 +1,14 @@
 /* Azmari words: es. One line per word: "english in lower case": "translation" */
 AZ_LANG("es", {
+ "saxophone & guitar lessons": "Clases de saxofón y guitarra",
+ "traditional instruments & group classes": "Instrumentos tradicionales y clases grupales",
+ "piano lessons": "Clases de piano",
+ "violin ensemble": "Conjunto de violines",
+ "cello & strings": "Violonchelo y cuerdas",
+ "electric guitar sessions": "Sesiones de guitarra eléctrica",
+ "music for all! learn. play. inspire": "¡Música para todos! Aprende. Toca. Inspira",
+ "live events": "Eventos en vivo",
+ "see all": "Ver todo",
  "azmari music center": "Centro musical Azmari",
  "fm radio": "Radio FM",
  "enjoy the best ethiopian music": "Disfruta la mejor música etíope",
