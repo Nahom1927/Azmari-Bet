@@ -31,7 +31,7 @@ if(!window.azPro){
     if (c === "en" || words[c] || loading[c]) return;
     loading[c] = 1;
     var s = document.createElement("script");
-    s.src = "i18n/" + c + ".js?v=10";
+    s.src = "i18n/" + c + ".js?v=11";
     s.onerror = function () { loading[c] = 0; };
     document.head.appendChild(s);
   }
