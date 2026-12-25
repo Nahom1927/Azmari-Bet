@@ -4,41 +4,64 @@ var D=document,mp,name="",lines=[],hidden=false,box,key=function(){return"azk:"+
 function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 function btn(x,f){var b=el("button","",x);b.type="button";b.onclick=f;return b}
 function parse(t){var o=[];t.split("\n").forEach(function(l){var m=l.match(/^\s*\[(\d+):(\d+(?:\.\d+)?)\](.*)/);if(m)o.push({t:m[1]*60+ +m[2],x:m[3].trim()})});return o.sort(function(a,b){return a.t-b.t})}
-var css=el("style");css.textContent=".azk{position:absolute;left:8px;right:8px;top:8px;z-index:6;border-radius:20px;padding:10px;text-align:center;color:#fff;background:rgba(3,14,40,.88);border:1px solid #38c6ff;box-shadow:0 0 18px #1e7dff88}.azk.mini{left:auto;background:none;border:0;box-shadow:none;top:52px}.azk p{margin:6px 0;opacity:.55;min-height:1.3em}.azk .now{opacity:1;font-size:22px;font-weight:700}.azk .now span{background:linear-gradient(var(--d,90deg),#22e0ff var(--p),#fff var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}.azk button,.azke button{margin:4px;padding:8px 12px;border-radius:14px;border:1px solid #38c6ff;background:#0a2260;color:#fff}.azk:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#030e28}.azk:fullscreen .now{font-size:40px}.azke{position:fixed;inset:0;z-index:99999;background:#030a1cf5;color:#fff;padding:16px;overflow:auto;text-align:center}.azke textarea{width:100%;height:45vh;background:#04122e;color:#fff;border-radius:14px;padding:10px;box-sizing:border-box}";D.head.appendChild(css);
-/* vocal fader: removes sound that sits in the centre of a stereo mix, keeps the bass */
-var ac,dry,wet,amount=0;
-function vocals(v){amount=v;
- if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C||!v)return;ac=new C();
-  var src=ac.createMediaElementSource(mp),sp=ac.createChannelSplitter(2),inv=ac.createGain(),diff=ac.createGain(),low=ac.createBiquadFilter();
-  dry=ac.createGain();wet=ac.createGain();wet.gain.value=0;inv.gain.value=-1;low.type="lowpass";low.frequency.value=160;
-  var st=ac.createGain();st.channelCount=2;st.channelCountMode="explicit";src.connect(st);
-  st.connect(dry).connect(ac.destination);st.connect(sp);sp.connect(diff,0);sp.connect(inv,1);inv.connect(diff);diff.connect(wet);st.connect(low).connect(wet);wet.connect(ac.destination);
-  mp.addEventListener("play",function(){ac.resume()})}
- ac.resume();dry.gain.setTargetAtTime(1-v,ac.currentTime,.15);wet.gain.setTargetAtTime(v,ac.currentTime,.15)}
-/* speech-to-text in the browser (Whisper). The song is not uploaded. */
-var asr,busy=false,LANG={"አማርኛ Amharic":"amharic","English":"english","العربية Arabic":"arabic","Soomaali":"somali","Français":"french","Español":"spanish","中文":"chinese"};
-async function generate(lang,say){
- var url=mp.src;say("Downloading the speech tool (large the first time, use Wi-Fi)…");
- if(!asr){var T=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");asr=await T.pipeline("automatic-speech-recognition","Xenova/whisper-base",{dtype:"q8"})}
- say("Listening to the song… this can take several minutes. Keep this page open.");
+var css=el("style");css.textContent=".azk{position:relative;margin-top:10px;border-radius:20px;padding:10px;text-align:center;color:#fff;background:rgba(3,14,40,.88);border:1px solid #38c6ff;box-shadow:0 0 18px #1e7dff88}.azk.mini{background:none;border:0;box-shadow:none}.azk p{margin:6px 0;opacity:.55;min-height:1.3em}.azk .now{opacity:1;font-size:22px;font-weight:700}.azk .now span{background:linear-gradient(var(--d,90deg),#22e0ff var(--p),#fff var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}.azk button,.azke button{margin:4px;padding:8px 12px;border-radius:14px;border:1px solid #38c6ff;background:#0a2260;color:#fff}.azk:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#030e28}.azk:fullscreen .now{font-size:40px}.azke{position:fixed;inset:0;z-index:99999;background:#030a1cf5;color:#fff;padding:16px;overflow:auto;text-align:center}.azke textarea{width:100%;height:45vh;background:#04122e;color:#fff;border-radius:14px;padding:10px;box-sizing:border-box}";D.head.appendChild(css);
+/* sound desk: song > repair and noise filters > vocal fader. All runs live on the device. */
+var ac,dry,wet,amount=0,fx={},on={repair:false,noise:false};
+function graph(){
+ if(ac){ac.resume();return true}var C=window.AudioContext||window.webkitAudioContext;if(!C||!mp)return false;ac=new C();
+ function f(type,freq,q){var n=ac.createBiquadFilter();n.type=type;n.frequency.value=freq;if(q)n.Q.value=q;return n}
+ function g(v){var n=ac.createGain();n.gain.value=v;return n}
+ var st=g(1);st.channelCount=2;st.channelCountMode="explicit";ac.createMediaElementSource(mp).connect(st);
+ fx={hp:f("highpass",10),hum:f("peaking",50,8),bass:f("lowshelf",110),voice:f("peaking",3000,.8),air:f("highshelf",7500),comp:ac.createDynamicsCompressor(),out:g(1)};
+ fx.comp.threshold.value=0;fx.comp.ratio.value=1;
+ st.connect(fx.hp).connect(fx.hum).connect(fx.bass).connect(fx.voice).connect(fx.air).connect(fx.comp).connect(fx.out);
+ var sp=ac.createChannelSplitter(2),inv=g(-1),diff=g(1),l1=f("lowpass",120),l2=f("lowpass",120);dry=g(1);wet=g(0);
+ fx.out.connect(dry).connect(ac.destination);fx.out.connect(sp);sp.connect(diff,0);sp.connect(inv,1);inv.connect(diff);diff.connect(wet);
+ fx.out.connect(l1).connect(l2).connect(wet);wet.connect(ac.destination);
+ mp.addEventListener("play",function(){ac.resume()});ac.resume();return true}
+function set(p,v){p.setTargetAtTime(v,ac.currentTime,.1)}
+function apply(){if(!graph())return;var r=on.repair,n=on.noise;
+ set(dry.gain,1-amount);set(wet.gain,amount);
+ set(fx.hp.frequency,n?70:r?35:10);set(fx.hum.gain,n?-18:0);set(fx.bass.gain,r?5:0);set(fx.voice.gain,r?3:0);
+ set(fx.air.gain,n?-10:r?4:0);set(fx.comp.threshold,r?-22:0);set(fx.comp.ratio,r?3:1);set(fx.out.gain,r?1.15:1)}
+function vocals(v){amount=+v;apply()}
+/* lyrics from the song (Whisper), in a background worker so the player does not freeze */
+var worker,jobs={},auto=true,lang="amharic",busy=false,note="";
+try{auto=localStorage.getItem("azk_auto")!=="0";lang=localStorage.getItem("azk_lang")||lang}catch(e){}
+var LANG={"አማርኛ Amharic":"amharic","English":"english","العربية Arabic":"arabic","Soomaali":"somali","Français":"french","Español":"spanish","中文":"chinese"};
+var CODE='var p;onmessage=async function(e){try{if(!p){var T=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");p=T.pipeline("automatic-speech-recognition","Xenova/whisper-base",{dtype:"q8"})}var asr=await p;postMessage({r:await asr(e.data.d,{language:e.data.l,task:"transcribe",return_timestamps:true,chunk_length_s:30,stride_length_s:5})})}catch(x){p=null;postMessage({e:x.message})}}';
+async function generate(url,l){
  var buf=await(await fetch(url)).arrayBuffer(),C=window.AudioContext||window.webkitAudioContext,c=new C({sampleRate:16000}),a=await c.decodeAudioData(buf);c.close();
- var d=a.getChannelData(0),r=await asr(d,{language:lang,task:"transcribe",return_timestamps:true,chunk_length_s:30,stride_length_s:5});
+ var d=a.getChannelData(0).slice();
+ if(!worker)worker=new Worker(URL.createObjectURL(new Blob([CODE],{type:"text/javascript"})),{type:"module"});
+ var r=await new Promise(function(ok,no){worker.onmessage=function(e){e.data.e?no(Error(e.data.e)):ok(e.data.r)};worker.onerror=function(){worker=null;no(Error("speech tool did not load"))};worker.postMessage({d:d,l:l},[d.buffer])});
  return(r.chunks||[]).filter(function(k){return k.text.trim()}).map(function(k){var t=k.timestamp[0]||0,m=Math.floor(t/60);return"["+m+":"+(t-m*60).toFixed(2)+"]"+k.text.trim()}).join("\n")}
+async function autoRun(){
+ if(!auto||busy||lines.length||(navigator.connection&&navigator.connection.saveData))return;
+ busy=true;var song=name;note="✨ Writing lyrics… this can take minutes";draw();
+ try{var t=await generate(mp.src,lang);if(t){localStorage.setItem("azk:"+song,t);note="Auto lyrics may have mistakes. Tap ✎ to fix."}else note="No words recognised"}
+ catch(e){note="Lyrics failed: "+e.message}
+ busy=false;if(song===name){var n=note;load();note=n;draw()}else{note="";autoRun()}}
 function editor(){
  var w=el("div","azke"),a=el("textarea"),msg=el("p","","Paste the words, one line per row. Then press Start timing."),rows,i,out;
  w.setAttribute("data-no-i18n","");a.dir="auto";a.value=localStorage.getItem(key())||"";
  var tap=btn("Tap when this line starts",function(){var s=mp.currentTime,m=Math.floor(s/60);out.push("["+m+":"+(s-m*60).toFixed(2)+"]"+rows[i++]);
   if(i<rows.length)msg.textContent=rows[i];else{a.value=out.join("\n");tap.hidden=true;msg.textContent="Done. Press Save."}});tap.hidden=true;
  var sel=el("select");Object.keys(LANG).forEach(function(k){var o=el("option","",k);o.value=LANG[k];sel.appendChild(o)});
- var gen=btn("✨ Generate from song",async function(){if(busy)return;busy=true;var song=name;
-  try{var t=await generate(sel.value,function(x){msg.textContent=x});if(song!==name)msg.textContent="The song changed. Close and try again.";else if(t){a.value=t;msg.textContent="Check and correct the words, then press Save."}else msg.textContent="No words were recognised."}
-  catch(e){msg.textContent="Could not generate on this device: "+e.message}busy=false});
+ sel.value=lang;sel.onchange=function(){lang=sel.value;try{localStorage.setItem("azk_lang",lang)}catch(e){}};
+ var gen=btn("✨ Generate from song",async function(){if(busy){msg.textContent="Already writing lyrics. Please wait.";return}busy=true;var song=name;msg.textContent="Writing lyrics… keep this page open.";
+  try{var t=await generate(mp.src,lang);if(song===name&&t){a.value=t;msg.textContent="Check the words, then press Save."}else msg.textContent="No words recognised."}
+  catch(e){msg.textContent="Could not generate: "+e.message}busy=false});
  w.append(el("h3","",name),msg,sel,gen,a,tap,el("br"),
   btn("Start timing",function(){rows=a.value.split("\n").map(function(l){return l.replace(/^\s*\[[\d:.]+\]/,"").trim()}).filter(Boolean);if(!rows.length)return;i=0;out=[];msg.textContent=rows[0];tap.hidden=false;mp.currentTime=0;mp.play()}),
   btn("Save",function(){if(!parse(a.value).length){msg.textContent="Time the lines first (or paste an LRC file).";return}try{localStorage.setItem(key(),a.value)}catch(e){msg.textContent="Could not save on this device.";return}w.remove();load()}),
   btn("Close",function(){w.remove()}));
  D.body.appendChild(w)}
-function fader(){var l=el("label","azkv","🎙 Vocal remover "),r=el("input");r.type="range";r.min=0;r.max=100;r.value=amount*100;r.oninput=function(){vocals(r.value/100)};l.appendChild(r);return l}
+function fader(){var w=el("div","azkv"),l=el("label","","🎙 Vocal remover "),r=el("input"),pc=el("b",""," "+Math.round(amount*100)+"%");r.type="range";r.min=0;r.max=100;r.value=amount*100;r.oninput=function(){vocals(r.value/100);pc.textContent=" "+r.value+"%"};l.append(r,pc);w.append(l);
+ function tog(k,x){var b=btn(x+(on[k]?" ✓":""),function(){on[k]=!on[k];apply();b.textContent=x+(on[k]?" ✓":"")});w.append(b)}
+ tog("repair","🛠 Repair old song + beat");tog("noise","🔇 Reduce noise");
+ w.append(btn("✨ Auto lyrics: "+(auto?"on":"off"),function(){auto=!auto;try{localStorage.setItem("azk_auto",auto?"1":"0")}catch(e){}draw();autoRun()}));
+ if(note)w.append(el("p","",note));return w}
 function load(){var t="";try{t=localStorage.getItem(key())||""}catch(e){}lines=parse(t);hidden=false;draw()}
 function draw(){
  if(box)box.remove();box=el("div","azk");box.setAttribute("data-no-i18n","");
@@ -61,6 +84,6 @@ function tick(){
     s[1].style.setProperty("--d",/^[^A-Za-z\u1200-\u137F]*[\u0590-\u08FF]/.test(s[1].textContent)?"270deg":"90deg")}}}
  requestAnimationFrame(tick)}
 css.textContent+=".azkv{display:block;font-size:12px;margin-top:6px}.azkv input{vertical-align:middle;width:120px}";
-window.azKara=function(audio,song){mp=audio;if(song!==name||!box){name=song;load()}};
+window.azKara=function(audio,song){mp=audio;if(song!==name||!box){name=song;note="";load();autoRun()}if(on.repair||on.noise||amount)apply()};
 requestAnimationFrame(tick);
 })();
