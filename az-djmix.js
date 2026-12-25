@@ -1,7 +1,7 @@
 /* NAHI DJ Mixer: opened from the FM Radio tab. The design is the artwork az-djmix.webp; live parts sit on top. */
 (function () {
   'use strict';
-  var IMG = 'az-djmix.webp?v=1', W = 1672, H = 941, D = document, root, ac, eq = {}, fx = {}, master, raf = 0, rot = false, scale = 1;
+  var IMG = 'az-djmix.webp?v=3', W = 1672, H = 941, D = document, root, ac, eq = {}, fx = {}, master, raf = 0, rot = false, scale = 1;
   var v = { bass: 0, mid: 0, treble: 0, x: 0.5, vol: 0.8, pitch: 0, tempo: 0 }, on = { d3: false, boost: true, echo: false, reverb: false }, muted = false, decks = [], sel = 0, amt = { echo: 0.6, reverb: 0.5 };
   var css = '#azdj{position:fixed;inset:0;z-index:2147483000;background:#000;overflow:hidden;direction:ltr;touch-action:none;user-select:none;-webkit-user-select:none}' +
     '#azdj .s{position:absolute;width:' + W + 'px;height:' + H + 'px;transform-origin:0 0;background:url(' + IMG + ');font-family:Arial,sans-serif;color:#fff}' +
@@ -149,7 +149,7 @@
       sync.classList.toggle('lit', k.sync !== 1); apply();
     };
     var cx = B ? 1327 : 361;
-    k.disc = crop(cx - 140, 408, 280, 280, true); k.angle = 0;
+    k.disc = crop(cx - 121, 427, 242, 242, true); k.angle = 0;
     k.meter = el('', B ? 1036 : 600, 404, 42, 300, 'background:#030b1a');
     k.level = el('', 4, 0, 34, 300, 'bottom:0;top:auto;background:repeating-linear-gradient(to top,#18e0ff 0 8px,#030b1a 8px 14px)', k.meter);
     k.wave = el('canvas', B ? 846 : 26, 134, B ? 735 : 800, 100); k.wave.width = B ? 735 : 800; k.wave.height = 100;
@@ -162,7 +162,7 @@
     drag(k.meter, function (p) { k.vol = clamp((704 - p[1]) / 300, 0, 1); refresh(); });
     painters.push(function () { k.mark.style.top = (1 - k.vol) * 295 + 'px'; k.tab.classList.toggle('lit', sel === i); });
     /* drag the record to scratch: one full turn moves 1.8 s */
-    var plate = el('', cx - 140, 408, 280, 280, 'border-radius:50%;cursor:grab'), was = false, last = 0;
+    var plate = el('', cx - 121, 427, 242, 242, 'border-radius:50%;cursor:grab'), was = false, last = 0;
     function angle(p) { return Math.atan2(p[1] - 548, p[0] - cx) * 180 / Math.PI; }
     drag(plate, function (p, d, first) {
       if (first) { was = !k.a.paused; k.a.pause(); k.held = true; last = angle(p); return; }
