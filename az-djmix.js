@@ -228,7 +228,8 @@
     });
   }
   function fit() {
-    rot = innerHeight > innerWidth;
+    /* only touch screens get turned sideways; a narrow computer window stays upright */
+    rot = innerHeight > innerWidth && matchMedia('(pointer: coarse)').matches;
     var vw = rot ? innerHeight : innerWidth, vh = rot ? innerWidth : innerHeight;
     scale = Math.min(vw / W, vh / H);
     var x = (vw - W * scale) / 2, y = (vh - H * scale) / 2;
@@ -275,8 +276,16 @@
     addEventListener('resize', function () { if (root.style.display !== 'none') fit(); });
     refresh();
   }
-  function open() { if (!root) build(); root.style.display = 'block'; fit(); cancelAnimationFrame(raf); tick(); }
-  function close() { root.style.display = 'none'; cancelAnimationFrame(raf); decks.forEach(function (k) { k.a.pause(); }); }
+  function open() { if (!root) build(); root.style.display = 'block'; fit(); cancelAnimationFrame(raf); tick(); landscape(); }
+  /* on phones that allow it (mostly Android), go full screen and turn the screen to landscape */
+  function landscape() {
+    if (!matchMedia('(pointer: coarse)').matches || !root.requestFullscreen) return;
+    root.requestFullscreen().then(function () { return screen.orientation.lock('landscape'); }).catch(function () {});
+  }
+  function close() {
+    try { screen.orientation.unlock(); } catch (e) {}
+    if (D.fullscreenElement === root) D.exitFullscreen().catch(function () {});
+    root.style.display = 'none'; cancelAnimationFrame(raf); decks.forEach(function (k) { k.a.pause(); }); }
   window.azDjMixer = open;
   var st2 = D.createElement('style');
   st2.textContent = '#azdj-open{display:block;width:100%;margin:10px 0 0;padding:12px;border-radius:14px;border:1.5px solid #18cfff;background:#061a36;color:#fff;font:800 15px sans-serif;cursor:pointer}';
