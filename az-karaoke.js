@@ -29,29 +29,30 @@ function vocals(v){amount=+v;apply()}
 var worker,jobs={},auto=true,lang="amharic",busy=false,note="";
 try{auto=localStorage.getItem("azk_auto")!=="0";lang=localStorage.getItem("azk_lang")||lang}catch(e){}
 var LANG={"አማርኛ Amharic":"amharic","English":"english","العربية Arabic":"arabic","Soomaali":"somali","Français":"french","Español":"spanish","中文":"chinese"};
-var CODE='var p;onmessage=async function(e){try{if(!p){var T=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");p=T.pipeline("automatic-speech-recognition","Xenova/whisper-base",{dtype:"q8"})}var asr=await p;postMessage({r:await asr(e.data.d,{language:e.data.l,task:"transcribe",return_timestamps:true,chunk_length_s:30,stride_length_s:5})})}catch(x){p=null;postMessage({e:x.message})}}';
+var CODE='var p,files={};onmessage=async function(e){try{if(!p){var T=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");p=T.pipeline("automatic-speech-recognition","Xenova/whisper-base",{dtype:"q8",progress_callback:function(x){if(x.status!=="progress")return;files[x.file]=[x.loaded,x.total];var a=0,b=0;for(var k in files){a+=files[k][0];b+=files[k][1]}postMessage({dl:Math.floor(a/b*100)})}})}var asr=await p,d=e.data.d,step=30*16000,out=[];postMessage({pc:0});for(var i=0;i<d.length;i+=step){var r=await asr(d.slice(i,i+step),{language:e.data.l,task:"transcribe",return_timestamps:true});(r.chunks||[]).forEach(function(c){out.push({text:c.text,t:(c.timestamp[0]||0)+i/16000})});postMessage({pc:Math.floor(Math.min(1,(i+step)/d.length)*100)})}postMessage({out:out})}catch(x){p=null;postMessage({e:x.message})}}';
+function status(x){note=x;D.querySelectorAll(".azk-note,.azk-msg").forEach(function(e){e.textContent=x})}
 async function generate(url,l){
  var buf=await(await fetch(url)).arrayBuffer(),C=window.AudioContext||window.webkitAudioContext,c=new C({sampleRate:16000}),a=await c.decodeAudioData(buf);c.close();
  var d=a.getChannelData(0).slice();
  if(!worker)worker=new Worker(URL.createObjectURL(new Blob([CODE],{type:"text/javascript"})),{type:"module"});
- var r=await new Promise(function(ok,no){worker.onmessage=function(e){e.data.e?no(Error(e.data.e)):ok(e.data.r)};worker.onerror=function(){worker=null;no(Error("speech tool did not load"))};worker.postMessage({d:d,l:l},[d.buffer])});
- return(r.chunks||[]).filter(function(k){return k.text.trim()}).map(function(k){var t=k.timestamp[0]||0,m=Math.floor(t/60);return"["+m+":"+(t-m*60).toFixed(2)+"]"+k.text.trim()}).join("\n")}
+ var r=await new Promise(function(ok,no){worker.onmessage=function(e){var m=e.data;if(m.e)no(Error(m.e));else if(m.out)ok(m.out);else status(m.dl!==undefined?"⬇ Downloading speech tool "+m.dl+"%":"✨ Writing lyrics "+m.pc+"%")};worker.onerror=function(){worker=null;no(Error("speech tool did not load"))};worker.postMessage({d:d,l:l},[d.buffer])});
+ return r.filter(function(k){return k.text.trim()}).map(function(k){var t=k.t,m=Math.floor(t/60);return"["+m+":"+(t-m*60).toFixed(2)+"]"+k.text.trim()}).join("\n")}
 async function autoRun(){
  if(!auto||busy||lines.length||(navigator.connection&&navigator.connection.saveData))return;
- busy=true;var song=name;note="✨ Writing lyrics… this can take minutes";draw();
+ busy=true;var song=name;note="✨ Starting lyrics 0%";draw();
  try{var t=await generate(mp.src,lang);if(t){localStorage.setItem("azk:"+song,t);note="Auto lyrics may have mistakes. Tap ✎ to fix."}else note="No words recognised"}
  catch(e){note="Lyrics failed: "+e.message}
  busy=false;if(song===name){var n=note;load();note=n;draw()}else{note="";autoRun()}}
 function editor(){
- var w=el("div","azke"),a=el("textarea"),msg=el("p","","Paste the words, one line per row. Then press Start timing."),rows,i,out;
+ var w=el("div","azke"),a=el("textarea"),msg=el("p","azk-own","Paste the words, one line per row. Then press Start timing."),rows,i,out;
  w.setAttribute("data-no-i18n","");a.dir="auto";a.value=localStorage.getItem(key())||"";
  var tap=btn("Tap when this line starts",function(){var s=mp.currentTime,m=Math.floor(s/60);out.push("["+m+":"+(s-m*60).toFixed(2)+"]"+rows[i++]);
   if(i<rows.length)msg.textContent=rows[i];else{a.value=out.join("\n");tap.hidden=true;msg.textContent="Done. Press Save."}});tap.hidden=true;
  var sel=el("select");Object.keys(LANG).forEach(function(k){var o=el("option","",k);o.value=LANG[k];sel.appendChild(o)});
  sel.value=lang;sel.onchange=function(){lang=sel.value;try{localStorage.setItem("azk_lang",lang)}catch(e){}};
- var gen=btn("✨ Generate from song",async function(){if(busy){msg.textContent="Already writing lyrics. Please wait.";return}busy=true;var song=name;msg.textContent="Writing lyrics… keep this page open.";
+ var gen=btn("✨ Generate from song",async function(){if(busy){msg.textContent="Already writing lyrics. Please wait.";return}busy=true;var song=name;msg.className="azk-msg";msg.textContent="✨ Starting lyrics 0%";
   try{var t=await generate(mp.src,lang);if(song===name&&t){a.value=t;msg.textContent="Check the words, then press Save."}else msg.textContent="No words recognised."}
-  catch(e){msg.textContent="Could not generate: "+e.message}busy=false});
+  catch(e){msg.textContent="Could not generate: "+e.message}busy=false;var m=msg.textContent;msg.className="";msg.textContent=m});
  w.append(el("h3","",name),msg,sel,gen,a,tap,el("br"),
   btn("Start timing",function(){rows=a.value.split("\n").map(function(l){return l.replace(/^\s*\[[\d:.]+\]/,"").trim()}).filter(Boolean);if(!rows.length)return;i=0;out=[];msg.textContent=rows[0];tap.hidden=false;mp.currentTime=0;mp.play()}),
   btn("Save",function(){if(!parse(a.value).length){msg.textContent="Time the lines first (or paste an LRC file).";return}try{localStorage.setItem(key(),a.value)}catch(e){msg.textContent="Could not save on this device.";return}w.remove();load()}),
@@ -61,7 +62,7 @@ function fader(){var w=el("div","azkv"),l=el("label","","🎙 Vocal remover "),r
  function tog(k,x){var b=btn(x+(on[k]?" ✓":""),function(){on[k]=!on[k];apply();b.textContent=x+(on[k]?" ✓":"")});w.append(b)}
  tog("repair","🛠 Repair old song + beat");tog("noise","🔇 Reduce noise");
  w.append(btn("✨ Auto lyrics: "+(auto?"on":"off"),function(){auto=!auto;try{localStorage.setItem("azk_auto",auto?"1":"0")}catch(e){}draw();autoRun()}));
- if(note)w.append(el("p","",note));return w}
+ w.append(el("p","azk-note",note));return w}
 function load(){var t="";try{t=localStorage.getItem(key())||""}catch(e){}lines=parse(t);hidden=false;draw()}
 function draw(){
  if(box)box.remove();box=el("div","azk");box.setAttribute("data-no-i18n","");
