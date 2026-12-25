@@ -47,8 +47,11 @@ function draw(){
  if(!lines.length||hidden){}else{["prev","now","next"].forEach(function(c){var p=el("p",c);p.dir="auto";p.appendChild(el("span"));box.appendChild(p)});
   box.append(btn("⛶",function(){D.fullscreenElement?D.exitFullscreen():box.requestFullscreen&&box.requestFullscreen()}),btn("✎",editor),btn("✕",function(){hidden=true;draw()}))}
 }
+var intro=el("div","azk mini");intro.setAttribute("data-no-i18n","");intro.style.cssText="position:static;margin-top:8px;padding:0";
+intro.appendChild(btn("🎤 Lyrics + vocal remover",function(){var f=D.querySelector("#am-files");if(f)f.click()}));
 function tick(){
  var pn=D.querySelector(".azm-pn");
+ if(pn){var idle=!mp||!box||(mp.paused&&(!mp.currentTime||mp.ended));if(idle){if(intro.parentNode!==pn)pn.appendChild(intro)}else intro.remove()}
  if(mp&&box&&pn){
   var off=mp.paused&&(!mp.currentTime||mp.ended);
   if(off){box.remove()}else{if(box.parentNode!==pn)pn.appendChild(box);
