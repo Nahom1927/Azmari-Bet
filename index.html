@@ -1229,15 +1229,17 @@ var im=new Image();im.onload=function(){try{var c=document.createElement("canvas
 mk();setInterval(mk,1500);
 try{var o=azBuildPostData;azBuildPostData=function(){var d=o.apply(this,arguments);try{if(d&&typeof d==="object"&&small&&small.length<20000)d.author_pic=small}catch(e){}return d}}catch(e){}
 })();</script><script id="azb-own">(function(){document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-act="ph"]');if(!b)return;var n=b.getAttribute("data-v")||"",me="";try{me=(acct&&acct.name)||""}catch(x){}if((me&&n===me)||n==="My photo"||(function(){try{var d=function(v){return String(v==null?"":v).replace(/\D/g,"").slice(-9)},ph=d(acct.phone);if(ph.length<9)return false;var k=String(n).trim().toLowerCase(),P=window.AZ_PUBLIC_POSTS||[];for(var i=0;i<P.length;i++){var p=P[i];if(!p||d(p.author_phone)!==ph)continue;var D=p.data||{};var c=[D.band_name,D.author_name,D.name,D.author,p.author_name,p.name];for(var j=0;j<c.length;j++){if(c[j]&&String(c[j]).trim().toLowerCase()===k)return true}}}catch(x){}return false})())return;e.stopImmediatePropagation();e.preventDefault();try{toast(me?"You can only change your own photo.":"Log in to change your photo.")}catch(x){}},true)})();</script><script id="azb-keepview">(function(){
-var K="azb_view",SKIP={tuner:1};
+var K="azb_view",SKIP={tuner:1},s=null,ready=false;
+try{s=localStorage.getItem(K)}catch(e){}
 function ok(v){try{return typeof v==="string"&&typeof V!=="undefined"&&typeof V[v]==="function"&&!SKIP[v]}catch(e){return false}}
-function save(){try{if(typeof view==="string"&&ok(view))localStorage.setItem(K,view)}catch(e){}}
-try{
-var o=render;
-render=function(){var r=o.apply(this,arguments);save();return r};
-var s=null;try{s=localStorage.getItem(K)}catch(e){}
-if(ok(s)&&s!==view){view=s;render()}else save();
-}catch(e){}
+function save(){if(!ready)return;try{if(ok(view))localStorage.setItem(K,view)}catch(e){}}
+try{var o=render;render=function(){var r=o.apply(this,arguments);save();return r}}catch(e){return}
+var moved=false;
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-go]"))moved=true},true);
+/* some pages (Bands, Music Center) are added by later scripts, so restore after they have loaded */
+function restore(){if(ready)return;if(s&&!ok(s)&&!SKIP[s]&&document.readyState!=="complete")return;ready=true;
+try{if(!moved&&s&&ok(s)&&s!==view){view=s;render()}else save()}catch(e){}}
+document.addEventListener("DOMContentLoaded",restore);addEventListener("load",restore);
 })();</script><script id="azb-onelogin">(function(){
 var K="azb_acct_keep",OUT="azb_signed_out";
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
