@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var IMG = 'az-djmix.webp?v=1', W = 1672, H = 941, D = document, root, ac, eq = {}, fx = {}, master, raf = 0, rot = false, scale = 1;
-  var v = { bass: 0, mid: 0, treble: 0, x: 0.5, vol: 0.8, pitch: 0, tempo: 0 }, on = { d3: false, boost: true, echo: false, reverb: false }, muted = false, decks = [];
+  var v = { bass: 0, mid: 0, treble: 0, x: 0.5, vol: 0.8, pitch: 0, tempo: 0 }, on = { d3: false, boost: true, echo: false, reverb: false }, muted = false, decks = [], sel = 0, amt = { echo: 0.6, reverb: 0.5 };
   var css = '#azdj{position:fixed;inset:0;z-index:2147483000;background:#000;overflow:hidden;direction:ltr;touch-action:none;user-select:none;-webkit-user-select:none}' +
     '#azdj .s{position:absolute;width:' + W + 'px;height:' + H + 'px;transform-origin:0 0;background:url(' + IMG + ');font-family:Arial,sans-serif;color:#fff}' +
     '#azdj .s *{position:absolute;box-sizing:border-box;margin:0;padding:0}#azdj .crop{background:url(' + IMG + ')}' +
@@ -55,16 +55,16 @@
   }
   function apply() {
     decks.forEach(function (k, i) {
-      var r = (k.sync || 1) * (1 + v.pitch / 100) * (1 + v.tempo / 100), keep = v.pitch === 0;
+      var r = k.sync * (1 + k.pitch / 100) * (1 + k.tempo / 100), keep = k.pitch === 0;
       k.a.preservesPitch = k.a.mozPreservesPitch = k.a.webkitPreservesPitch = keep;
       k.a.playbackRate = k.a.defaultPlaybackRate = clamp(r, 0.5, 2);
-      if (k.gain) k.gain.gain.value = Math.min(1, 2 * (i ? v.x : 1 - v.x));
+      if (k.gain) k.gain.gain.value = k.vol * Math.max(0, Math.cos((i ? 1 - v.x : v.x) * Math.PI / 2));
     });
     if (!ac) return;
     eq.bass.gain.value = v.bass; eq.mid.gain.value = v.mid; eq.treble.gain.value = v.treble;
     eq.boost.gain.value = on.boost ? 8 : 0;
     if (fx.d3) fx.d3.gain.value = on.d3 ? 0.9 : 0;
-    fx.echo.gain.value = on.echo ? 0.6 : 0; fx.reverb.gain.value = on.reverb ? 0.5 : 0;
+    fx.echo.gain.value = on.echo ? amt.echo : 0; fx.reverb.gain.value = on.reverb ? amt.reverb : 0;
     master.gain.value = muted ? 0 : v.vol;
   }
   /* rough tempo estimate from loudness jumps; good enough for SYNC, not exact */
@@ -83,19 +83,44 @@
     if (k.a.src) URL.revokeObjectURL(k.a.src);
     k.a.src = URL.createObjectURL(file); k.cue = 0; k.sync = 1; k.bpm = 0; k.peaks = null; k.wave.style.display = 'none';
     var n = file.name.replace(/\.[^.]+$/, ''), m = n.split(' - ');
-    k.title.textContent = m.length > 1 ? m.slice(1).join(' - ') : n; k.artist.textContent = 'Artist: ' + (m.length > 1 ? m[0] : 'Unknown');
+    k.name = m.length > 1 ? m.slice(1).join(' - ') : n; k.by = m.length > 1 ? m[0] : 'Unknown'; info(k);
+    tags(file, k);
     apply();
     var token = k.token = (k.token || 0) + 1, r = new FileReader();
-    r.onload = function () { ac.decodeAudioData(r.result, function (b) { if (token === k.token) { analyse(k, b); k.wave.style.display = 'block'; } }, function () {}); };
+    r.onload = function () { ac.decodeAudioData(r.result, function (b) { if (token === k.token) { analyse(k, b); k.wave.style.display = 'block'; info(k); } }, function () {}); };
     r.readAsArrayBuffer(file);
   }
+  function info(k) {
+    k.title.textContent = k.name;
+    k.artist.textContent = 'Artist: ' + k.by + (k.bpm ? ' · ' + Math.round(k.bpm * k.a.playbackRate) + ' BPM' : '');
+  }
+  /* title and artist from MP3 ID3v2 tags, when the file has them */
+  function tags(file, k) {
+    var token = k.a.src, r = new FileReader();
+    r.onload = function () {
+      var b = new Uint8Array(r.result), i = 10;
+      if (b[0] !== 73 || b[1] !== 68 || b[2] !== 51 || b[3] < 3 || k.a.src !== token) return;
+      while (i + 10 < b.length && b[i]) {
+        var id = String.fromCharCode(b[i], b[i + 1], b[i + 2], b[i + 3]), m = b[3] === 4 ? 128 : 256;
+        var len = ((b[i + 4] * m + b[i + 5]) * m + b[i + 6]) * m + b[i + 7];
+        if ((id === 'TIT2' || id === 'TPE1') && len > 1 && i + 10 + len <= b.length) {
+          var enc = ['windows-1252', 'utf-16', 'utf-16be', 'utf-8'][b[i + 10]] || 'utf-8';
+          var t = new TextDecoder(enc).decode(b.subarray(i + 11, i + 10 + len)).replace(/\0/g, '').trim();
+          if (t) k[id === 'TIT2' ? 'name' : 'by'] = t;
+        }
+        i += 10 + len;
+      }
+      info(k);
+    };
+    r.readAsArrayBuffer(file.slice(0, 262144));
+  }
   function play(k) {
-    if (!k.a.src) return k.file.click();
+    if (!k.a.src || k.a.error) return k.file.click();
     audio();
     if (k.a.paused) k.a.play().catch(function () { k.title.textContent = 'Cannot play this file'; }); else k.a.pause();
   }
   function deck(i) {
-    var B = i === 1, o = B ? 1022 : 0, k = { a: new Audio(), cue: 0, sync: 1 };
+    var B = i === 1, o = B ? 1022 : 0, k = { a: new Audio(), cue: 0, sync: 1, pitch: 0, tempo: 0, vol: 1 };
     el('', o + 116, 292, 262, 50, 'background:#030b1a');
     k.title = el('', o + 122, 295, 250, 26, 'font-size:23px;font-weight:700;white-space:nowrap;overflow:hidden');
     k.artist = el('', o + 122, 322, 250, 20, 'font-size:17px;white-space:nowrap;overflow:hidden');
@@ -128,6 +153,27 @@
     k.meter = el('', B ? 1036 : 600, 404, 42, 300, 'background:#030b1a');
     k.level = el('', 4, 0, 34, 300, 'bottom:0;top:auto;background:repeating-linear-gradient(to top,#18e0ff 0 8px,#030b1a 8px 14px)', k.meter);
     k.wave = el('canvas', B ? 846 : 26, 134, B ? 735 : 800, 100); k.wave.width = B ? 735 : 800; k.wave.height = 100;
+    k.a.onerror = function () { k.title.textContent = 'Cannot play this file'; k.artist.textContent = 'Tap to choose another'; k.wave.style.display = 'none'; };
+    k.tab = el('hot', B ? 1496 : 22, 242, 150, 36);
+    k.tab.onclick = function () { sel = i; refresh(); };
+    /* drag a level meter to set that deck's volume */
+    k.mark = el('', 0, 0, 42, 5, 'background:#fff;border-radius:3px;box-shadow:0 0 6px #18cfff', k.meter);
+    k.meter.style.cursor = 'ns-resize';
+    drag(k.meter, function (p) { k.vol = clamp((704 - p[1]) / 300, 0, 1); refresh(); });
+    painters.push(function () { k.mark.style.top = (1 - k.vol) * 295 + 'px'; k.tab.classList.toggle('lit', sel === i); });
+    /* drag the record to scratch: one full turn moves 1.8 s */
+    var plate = el('', cx - 140, 408, 280, 280, 'border-radius:50%;cursor:grab'), was = false, last = 0;
+    function angle(p) { return Math.atan2(p[1] - 548, p[0] - cx) * 180 / Math.PI; }
+    drag(plate, function (p, d, first) {
+      if (first) { was = !k.a.paused; k.a.pause(); k.held = true; last = angle(p); return; }
+      var turn = (angle(p) - last + 540) % 360 - 180; last = angle(p);
+      k.angle += turn; k.disc.style.transform = 'rotate(' + k.angle + 'deg)';
+      if (!k.a.duration) return;
+      k.a.currentTime = clamp(k.a.currentTime + turn / 200, 0, k.a.duration);
+      k.a.play().catch(function () {}); clearTimeout(k.quiet); k.quiet = setTimeout(function () { if (k.held) k.a.pause(); }, 90);
+    });
+    function release() { if (!k.held) return; k.held = false; clearTimeout(k.quiet); if (was) k.a.play().catch(function () {}); else k.a.pause(); }
+    plate.addEventListener('pointerup', release); plate.addEventListener('pointercancel', release);
     decks[i] = k;
   }
   function knob(x, y, r, get, set, min, max) {
@@ -137,7 +183,7 @@
     return function () { c.style.transform = 'rotate(' + ((get() - (min + max) / 2) / (max - min) * 270) + 'deg)'; };
   }
   var painters = [];
-  function refresh() { apply(); painters.forEach(function (f) { f(); }); }
+  function refresh() { apply(); painters.forEach(function (f) { f(); }); decks.forEach(function (k) { if (k.name) info(k); }); }
   function eqColumn(name, x) {
     var get = function () { return v[name]; }, set = function (n) { v[name] = n; };
     painters.push(knob(x, 475, 31, get, set, -12, 12));
@@ -154,13 +200,13 @@
     el('', 8, 17, 206, 6, 'background:#3a4658;border-radius:3px', area);
     var fill = el('', 8, 17, 0, 6, 'background:#18cfff;border-radius:3px', area);
     var dot = el('', 0, 4, 32, 32, 'border-radius:50%;background:#0d3f78;border:3px solid #8fdcff;box-shadow:0 0 10px #18cfff', area);
-    function set(n) { v[name] = clamp(Math.round(n * 2) / 2, -16, 16); refresh(); }
+    function set(n) { decks[sel][name] = clamp(Math.round(n * 2) / 2, -16, 16); refresh(); }
     drag(area, function (p) { set((p[0] - x0 - 103) / 206 * 32); });
-    el('hot', minus, 779, 44, 34).onclick = function () { set(v[name] - 0.5); };
-    el('hot', minus + 162, 779, 44, 34).onclick = function () { set(v[name] + 0.5); };
+    el('hot', minus, 779, 44, 34).onclick = function () { set(decks[sel][name] - 0.5); };
+    el('hot', minus + 162, 779, 44, 34).onclick = function () { set(decks[sel][name] + 0.5); };
     painters.push(function () {
-      var w = (v[name] + 16) / 32 * 206; fill.style.width = w + 'px'; dot.style.left = w - 8 + 'px';
-      val.textContent = (v[name] > 0 ? '+' : '') + v[name].toFixed(name === 'pitch' ? 1 : 0) + '%';
+      var n = decks[sel][name], w = (n + 16) / 32 * 206; fill.style.width = w + 'px'; dot.style.left = w - 8 + 'px';
+      val.textContent = (n > 0 ? '+' : '') + n.toFixed(n % 1 || name === 'pitch' ? 1 : 0) + '%';
     });
   }
   function time(s) { s = Math.floor(s || 0); return '00:' + ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + s % 60).slice(-2); }
@@ -170,7 +216,7 @@
       var a = k.a, part = a.duration ? a.currentTime / a.duration : 0, level = 0;
       k.time.innerHTML = '<b style="position:static;color:#27e1ff">' + time(a.currentTime) + '</b> / ' + time(a.duration);
       k.fill.style.width = part * 456 + 'px';
-      if (!a.paused) {
+      if (!a.paused && !k.held) {
         k.angle = (k.angle + 3.3 * a.playbackRate) % 360; k.disc.style.transform = 'rotate(' + k.angle + 'deg)';
         if (k.an) { var d = new Uint8Array(k.an.frequencyBinCount); k.an.getByteFrequencyData(d); level = d.reduce(function (s, x) { return s + x; }, 0) / d.length / 150; }
       }
@@ -207,10 +253,25 @@
     mute.onclick = function () { muted = !muted; mute.classList.toggle('dim', muted); apply(); };
     [['d3', 31, 776, 'lit'], ['boost', 160, 776, 'dim'], ['echo', 31, 821, 'lit'], ['reverb', 160, 821, 'lit']].forEach(function (f) {
       var b = el('hot', f[1], f[2], f[1] > 100 ? 127 : 112, 36);
-      b.onclick = function () { on[f[0]] = !on[f[0]]; b.classList.toggle(f[3], f[3] === 'dim' ? !on[f[0]] : on[f[0]]); audio(); apply(); };
+      var moved = 0;
+      b.onclick = function () { if (moved > 8) return; on[f[0]] = !on[f[0]]; b.classList.toggle(f[3], f[3] === 'dim' ? !on[f[0]] : on[f[0]]); audio(); apply(); };
+      if (amt[f[0]] !== undefined) {
+        b.title = 'Drag up or down to set strength';
+        drag(b, function (p, d, first) { if (first) { moved = 0; return; } moved += Math.abs(d[1]); amt[f[0]] = clamp(amt[f[0]] - d[1] / 150, 0.05, 1); apply(); });
+      }
     });
     el('hot', 1612, 4, 54, 44, 'font-size:30px;text-align:center;line-height:44px').textContent = '✕';
     root.firstChild.lastChild.onclick = close;
+    root.addEventListener('dragover', function (e) { e.preventDefault(); });
+    root.addEventListener('drop', function (e) {
+      e.preventDefault();
+      var f = e.dataTransfer.files[0];
+      if (f) load(decks[pt(e)[0] < W / 2 ? 0 : 1], f);
+    });
+    addEventListener('keydown', function (e) {
+      if (root.style.display === 'none' || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      e.preventDefault(); v.x = clamp(v.x + (e.key === 'ArrowLeft' ? -0.05 : 0.05), 0, 1); refresh();
+    });
     addEventListener('resize', function () { if (root.style.display !== 'none') fit(); });
     refresh();
   }
