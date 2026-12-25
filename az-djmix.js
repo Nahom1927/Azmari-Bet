@@ -279,7 +279,7 @@
   function close() { root.style.display = 'none'; cancelAnimationFrame(raf); decks.forEach(function (k) { k.a.pause(); }); }
   window.azDjMixer = open;
   var st2 = D.createElement('style');
-  st2.textContent = '#azdj-open{display:none;width:100%;margin:10px 0 0;padding:12px;border-radius:14px;border:1.5px solid #18cfff;background:#061a36;color:#fff;font:800 15px sans-serif;cursor:pointer}#am-root[data-t=radio] #azdj-open{display:block}';
+  st2.textContent = '#azdj-open{display:block;width:100%;margin:10px 0 0;padding:12px;border-radius:14px;border:1.5px solid #18cfff;background:#061a36;color:#fff;font:800 15px sans-serif;cursor:pointer}';
   D.head.appendChild(st2);
   new MutationObserver(function () {
     var bar = D.querySelector('#am-root .azm-bar1');
