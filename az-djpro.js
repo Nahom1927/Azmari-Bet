@@ -30,12 +30,10 @@ function K(e){e.setAttribute('data-k',1);return e}
 function lit(e,on,c){c=c||'#35d6ff';e.setAttribute('fill-opacity',0);e.setAttribute('stroke',c);e.setAttribute('stroke-width',3);e.setAttribute('opacity',on?1:0);e.style.filter=''}
 function param(v,apply){var p={v:v,init:v,views:[],set:function(x){p.v=clamp(x,0,1);p.views.forEach(function(f){f(p.v)});if(ac)apply(p.v)},apply:function(){apply(p.v)}};params.push(p);return p}
 var params=[];
-var BG='az-djpro9bg.webp',SRC='az-djpro9.webp',uid=0;
-function patch(cx,cy,r){var id='k'+(uid++),cp=n('clipPath',{id:id},svg.querySelector('defs'));cp.appendChild(circ(cx,cy,r,"#000"));var g=K(n('g',{'clip-path':'url(#'+id+')'})),m=K(n('image',{href:SRC,width:1536,height:1024},g));m.setAttribute('pointer-events','none');return function(deg){m.setAttribute('transform','rotate('+deg+' '+cx+' '+cy+')')}}
+var BG='az-djpro9bg.webp';
 function P(t,a,q){return K(n(t,a,q))}
 function cap(x,y,r){P('circle',{cx:x,cy:y,r:r+3,fill:'#05080f',stroke:'#1684ff','stroke-width':1.5,'pointer-events':'none'});P('circle',{cx:x,cy:y,r:r,fill:'url(#cap)',stroke:'#8795a8','stroke-width':1,'pointer-events':'none'});var l=P('line',{x1:x,y1:y-r*.3,x2:x,y2:y-r+1.5,stroke:'#fff','stroke-width':3,'stroke-linecap':'round','pointer-events':'none'});return function(deg){l.setAttribute('transform','rotate('+deg+' '+x+' '+y+')')}}
 function knob(x,y,r,p){var cy=y-(y===343?11:8),turn=cap(x,cy,14);p.views.push(function(v){turn(v*270-135)});turn(p.v*270-135);var k=circ(x,cy,23,'transparent');drag(k,function(a,dx,dy){var v=p.v-(dy-dx)/160;if(p.detent&&Math.abs(v-.5)<.012&&Math.abs(dy-dx)<3)v=.5;p.set(v)});k.ondblclick=function(){p.set(p.init)}}
-function sprite(b){var v=K(n('svg',{width:b[2],height:b[3],viewBox:b.join(' '),'pointer-events':'none'}));K(n('image',{href:SRC,width:1536,height:1024},v));return v}
 function fader(x,y,len,p){var L=x<768,ch4=y===640,t=ch4?678:y===705?714:668,h=(ch4?773:y===705?832:818)-t,cx=y===705?(L?96:1447):x,w=ch4?34:40;
  var bw=y===705?58:46;P('rect',{x:cx-bw/2,y:ch4?617:t-19,width:bw,height:ch4?175:h+38,rx:6,fill:'#070b13',stroke:'#1b2a40'});P('rect',{x:cx-3,y:t-8,width:6,height:h+16,rx:3,fill:'#000',stroke:'#2b5d8f'});
  for(var i=0;i<=10;i++)P('path',{d:'M'+(cx-17)+' '+(t+h*i/10)+'h9m16 0h9',stroke:i===5?'#35d6ff':'#8795a8','stroke-width':1.5});
@@ -187,7 +185,7 @@ function loadArt(){if(artOk||artBusy)return;artBusy=true;
   cover.id='azdj-load';cover.msg=el('div','','',cover);var st='padding:10px 18px;border-radius:10px;border:1.5px solid #18cfff;background:#061a36;color:#fff;font:700 15px Arial,sans-serif;cursor:pointer';
   cover.retry=el('button',st,'Try again',cover);cover.retry.onclick=loadArt;el('button',st,'Close',cover).onclick=function(){root.style.display='none'}}
  cover.msg.textContent='Loading mixer\u2026 slow internet can take a while.';cover.retry.style.display='none';
- var left=2,bad=false;[BG,SRC].forEach(function(u){var i=new Image();i.onload=done;i.onerror=function(){bad=true;done()};i.src=u});
+ var left=1,bad=false;[BG].forEach(function(u){var i=new Image();i.onload=done;i.onerror=function(){bad=true;done()};i.src=u});
  function done(){if(--left)return;artBusy=false;if(bad){cover.msg.textContent='The mixer picture did not load. Check your internet.';cover.retry.style.display='';return}
   artOk=true;[].forEach.call(svg.querySelectorAll('image'),function(e){e.setAttribute('href',e.getAttribute('href'))});cover.remove()}}
 window.azDjMixer=function(){if(!root)build();root.style.display='block';fit();loadArt()};
