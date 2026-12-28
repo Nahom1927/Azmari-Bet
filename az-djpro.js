@@ -335,6 +335,13 @@ function payScreen(state,d){if(!d)lock();var again=function(){d?download():check
     note.textContent=r.error?'Could not send. Try again.':r.data==='used'?'That transaction number was already used.':r.data==='many'?'Too many tries today. Try again tomorrow.':'Check the number: 8 to 20 letters and digits.'}).catch(function(){note.textContent='No connection. Try again.'})});
   note=gel('p','','color:#ffb3b3;margin:8px 0 0');closeBtn()}
 var wantDl=/[?&]install=1/.test(location.search);
+function allowInstall(yes){
+  put('az_dj_paid',yes?'1':'');
+  if(!/\/mixer\//.test(location.pathname))return;
+  var l=D.querySelector('link[rel=manifest]');
+  if(yes&&!l){l=D.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';D.head.appendChild(l)}
+  if(!yes&&l)l.remove()}
+allowInstall(get('az_dj_paid')==='1');
 function opened(){if(wantDl){wantDl=false;download()}}
 function download(){screen('Download mixer','Checking your payment...');closeBtn();
   client().then(function(sb){return sb.auth.getSession().then(function(s){
@@ -342,6 +349,7 @@ function download(){screen('Download mixer','Checking your payment...');closeBtn
     if(!u||u.is_anonymous)return signIn('Sign in first, then press Download again.');
     return sb.rpc('dj_status',{p_device:device()}).then(function(r){
       if(r.error)throw r.error;
+      allowInstall(r.data.state==='paid');
       if(r.data.state!=='paid')return payScreen(r.data.state==='trial'&&get('az_dj_sent')?'pending':r.data.state,true);
       put('az_dj_sent','');
       screen('Payment confirmed','Your mixer is ready to install.');
@@ -359,10 +367,11 @@ function check(show){
   if(show&&!cached())screen('NAHI DJ','Checking your access...');
   return client().then(function(sb){return sb.auth.getSession().then(function(s){
     var u=s.data.session&&s.data.session.user;
-    if(!u||u.is_anonymous){put(LK,'');return signIn()}
+    if(!u||u.is_anonymous){put(LK,'');allowInstall(false);return signIn()}
     return sb.rpc('dj_status',{p_device:device()}).then(function(r){
       if(r.error)throw r.error;
       var d=r.data;
+      allowInstall(d.state==='paid');
       if(d.state==='paid'||d.state==='trial'){put(LK,JSON.stringify({until:Date.now()+d.seconds_left*1000,seen:Date.now()}));if(show){hide();openMixer();opened()}}
       else{put(LK,'');payScreen(d.state)}})})}).catch(function(e){console.error(e);if(!cached()){offline()}})}
 window.azDjMixer=function(){if(cached()){hide();openMixer();opened();check(false)}else check(true)};
