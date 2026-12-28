@@ -175,9 +175,11 @@ function build(){root=D.createElement('div');root.style.cssText='position:fixed;
   /* side frames: hide the old slanted edges and leftover ends */
   cover(566,322,16,332);cover(566,654,9,18);cover(566,672,16,180);cover(969,322,19,320);cover(977,642,11,210);
   cover(633,801,10,51);cover(913,801,14,51);cover(578,640,54,12);cover(924,640,54,12);
-  line('M637 325V654M637 672V812');
-  line('M777.5 325V342M777.5 576V812');
-  [570,707,848,918,985].forEach(function(x){line('M'+x+' 325V812')});
+  cover(566,851,16,24);cover(969,851,19,24);cover(633,851,10,22);cover(913,851,14,22);line('M637 322V654M637 672V874');
+  line('M777.5 322V342M777.5 576V798');
+  /* closing lines */
+  [707,848].forEach(function(x){line('M'+x+' 322V798')});line('M918 322V874');line('M637 798H918');
+  P('rect',{x:570,y:324.5,width:415,height:549.5,rx:6,fill:'none',stroke:'#6b7585','stroke-width':1.5,'pointer-events':'none'});
   line('M570 646H637');line('M918 646H985')})();
   var lm=[meter(943,760,11,9,9),meter(958,760,11,9,9)];[[594,0],[610,1],[935,2],[951,3]].forEach(function(q){ch[q[1]].meter=meter(q[0],350,10,24,9);ch[q[1]].meter(0);K(txt(q[0]+5,334,String(q[1]+1),10))});lm.push(meter(771,350,5,24,9),meter(779,350,5,24,9));lm.forEach(function(f){f(0)});
  txt(606,664,'HEADPHONES',11);circ(606,706,19,'url(#metal)','#1b4d85',3);txt(606,739,'LEVEL',11);circ(605,778,16,'#000','#c3cdd9',4);txt(605,818,'🎧',20);
