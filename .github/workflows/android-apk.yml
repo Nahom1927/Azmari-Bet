@@ -2,8 +2,15 @@ name: Android APK
 
 on:
   push:
+<<<<<<< HEAD
     branches: [version-2.2.0, capacitor8]
+=======
+    branches: [main, version-2.2.0, capacitor8]
+>>>>>>> origin/main
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-debug-apk:
@@ -28,10 +35,28 @@ jobs:
 
       - name: Copy web files into www
         run: |
+<<<<<<< HEAD
           cp -f *.html *.js *.css www/
           cp -f manifest.json www/ 2>/dev/null || true
           cp -rf images icons www/ 2>/dev/null || true
           cp -rf portal student teacher www/
+=======
+          cp -f *.html *.js www/; cp -f *.css www/ 2>/dev/null || true
+          cp -f manifest.json www/ 2>/dev/null || true
+          cp -rf images icons www/ 2>/dev/null || true
+          cp -rf portal student teacher www/ 2>/dev/null || true
+
+      - name: Android keyboard fix (no viewport-fit in the app copy)
+        run: |
+          sed -i -E "s/,[[:space:]]*viewport-fit=cover//; s/viewport-fit=cover,?[[:space:]]*//" www/index.html
+
+      - name: Stamp build id
+        run: |
+          [ -f www/az-kbd-debug.js ] && sed -i "s/__BUILD__/${GITHUB_SHA::7}/" www/az-kbd-debug.js || true
+
+      - name: Add keyboard plugin
+        run: npm install @capacitor/keyboard@^8.0.0 --no-audit --no-fund
+>>>>>>> origin/main
 
       - name: Sync web files into Android project
         run: npx cap sync android
@@ -54,3 +79,12 @@ jobs:
         with:
           name: azmari-bet-2.2.0-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish APK to a permanent link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk azmari.apk
+          gh release view v7.7.7 >/dev/null 2>&1 || gh release create v7.7.7 --title "Azmari app" --notes "Latest Azmari build"
+          gh release edit v7.7.7 --draft=false --latest=false || true
+          gh release upload v7.7.7 azmari.apk --clobber

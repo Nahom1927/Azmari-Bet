@@ -118,6 +118,16 @@ async function load() {
     app.appendChild(card);
   });
 }
+window.onerror = function (m) { app.appendChild(el("p", "Error: " + m, "color:#ffb3b3")); };
+var _load = load;
+load = async function () {
+  try {
+    await Promise.race([_load(), new Promise(function (_, j) { setTimeout(function () { j(new Error("Session check timed out")); }, 8000); })]);
+  } catch (e) {
+    login("Please log in again. (" + e.message + ")");
+  }
+};
 load();
 </script>
+
 </body></html>

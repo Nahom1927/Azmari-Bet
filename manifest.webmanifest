@@ -1,17 +1,38 @@
 {
   "id": "/Azmari-Bet/",
+<<<<<<< HEAD
   "name": "Azmari · አዝማሪ",
   "short_name": "Azmari",
   "description": "Azmari · አዝማሪ",
+=======
+  "name": "Azmari \u00b7 \u12a0\u12dd\u121b\u122a",
+  "short_name": "Azmari",
+  "description": "Azmari \u00b7 \u12a0\u12dd\u121b\u122a",
+>>>>>>> origin/main
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#060b1a",
-  "theme_color": "#060b1a",
+  "background_color": "#06152f",
+  "theme_color": "#06152f",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

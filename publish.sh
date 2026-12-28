@@ -1,7 +1,7 @@
 #!/bin/bash
-# Usage: ./publish.sh [version]   e.g. ./publish.sh v1.1.0
+# Usage: ./publish.sh [version]   e.g. ./publish.sh v7.7.7
 set -e
-V="${1:-v1.1.0}"
+V="${1:-v7.7.7}"
 git init
 git add .
 git commit -m "Azmari Bet $V" || true

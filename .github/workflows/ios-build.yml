@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 name: iOS build check
+=======
+name: iOS build
+>>>>>>> origin/main
 
 on:
   workflow_dispatch:
@@ -21,6 +25,7 @@ jobs:
 
       - name: Copy web files into www
         run: |
+<<<<<<< HEAD
           cp -f *.html *.js *.css www/
           cp -f manifest.json www/ 2>/dev/null || true
           cp -rf images icons www/ 2>/dev/null || true
@@ -52,3 +57,39 @@ jobs:
         with:
           name: azmari-ios-simulator
           path: azmari-ios-simulator.zip
+=======
+          mkdir -p www
+          cp -f *.html *.js www/
+          cp -f *.css www/ 2>/dev/null || true
+          cp -f manifest.json www/ 2>/dev/null || true
+          cp -rf images icons www/ 2>/dev/null || true
+          cp -rf portal student teacher www/ 2>/dev/null || true
+
+      - name: Add iOS project
+        run: |
+          [ -d ios ] || npx cap add ios
+          [ -f ios-icon-1024.png ] && cp -f ios-icon-1024.png ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png || true
+          npx cap sync ios
+
+      - name: Build for iPhone (unsigned)
+        run: |
+          cd ios/App
+          if [ -d App.xcworkspace ]; then TARGET="-workspace App.xcworkspace"; else TARGET="-project App.xcodeproj"; fi
+          xcodebuild $TARGET -scheme App -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40
+          mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qr ../../Azmari-unsigned.ipa Payload
+
+      - name: Upload app file
+        uses: actions/upload-artifact@v4
+        with:
+          name: azmari-ios-ipa
+          path: Azmari-unsigned.ipa
+
+      - name: Upload Xcode project
+        uses: actions/upload-artifact@v4
+        with:
+          name: azmari-ios-xcode-project
+          path: |
+            ios
+            !ios/App/build
+>>>>>>> origin/main
