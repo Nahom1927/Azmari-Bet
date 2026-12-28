@@ -187,7 +187,7 @@ var yt=[],mst;
 function stopYT(){[0,1,2,3].forEach(function(d){if(yt[d]){yt[d].box.remove();yt[d]=null}})}
 /* matching side buttons, stacked under Library */
 function azSide(b,slot,icon,label){
-  b.style.cssText='pointer-events:auto;position:absolute;left:8px;top:'+(8+slot*36)+'px;width:132px;height:30px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:7px;border:1px solid #2b6fae;background:linear-gradient(#0c2547,#061329);color:#dbefff;font:600 12px Arial,sans-serif;white-space:nowrap;cursor:pointer';
+  b.style.cssText='margin:0;pointer-events:auto;position:absolute;left:8px;top:'+(8+slot*36)+'px;width:132px;height:30px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:7px;border:1px solid #2b6fae;background:linear-gradient(#0c2547,#061329);color:#dbefff;font:600 12px Arial,sans-serif;white-space:nowrap;cursor:pointer';
   b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#35d6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="'+icon+'"/></svg><span>'+label+'</span>'}
 /* compact Library panel */
 function azTidy(box,add,link,note,list,auto,dirb){
@@ -321,7 +321,7 @@ function keys(){
   if(!matchMedia('(pointer:fine)').matches)return;
   var b=el('button','pointer-events:auto;position:absolute;left:8px;bottom:8px;padding:8px 12px;border-radius:8px;border:1.5px solid #1fc8ff;background:#07306b;color:#fff;font:700 13px Arial;cursor:pointer','\u2328 Keys',layer);b.type='button';b.onclick=function(){help();b.blur()};azSide(b,1,'M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M8 14h8','Shortcuts');
   helpBox=el('div','display:none;pointer-events:auto;z-index:5;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:520px;max-width:94%;max-height:90%;overflow:auto;box-sizing:border-box;padding:16px;background:#06122c;border:2px solid #1fc8ff;border-radius:12px;color:#fff;font:13px Arial','',layer);
-  var cx=el('button','float:right;position:sticky;top:0;width:30px;height:30px;border-radius:7px;border:1px solid #2b6fae;background:#0c2547;color:#dbefff;font:700 14px Arial;cursor:pointer','\u2715',helpBox);cx.type='button';cx.setAttribute('aria-label','Close shortcuts');cx.onclick=function(){helpBox.style.display='none'};
+  var cx=el('button','float:right;margin:0;padding:0;position:sticky;top:0;width:30px;height:30px;border-radius:7px;border:1px solid #2b6fae;background:#0c2547;color:#dbefff;font:700 14px Arial;cursor:pointer','\u2715',helpBox);cx.type='button';cx.setAttribute('aria-label','Close shortcuts');cx.onclick=function(){helpBox.style.display='none'};
   el('div','font:800 17px Arial;color:#ffd21f;margin-bottom:8px','Keyboard (Esc closes)',helpBox);
   var tb=el('table','width:100%;border-collapse:collapse','',helpBox);
   [['Control','Deck A','Deck B'],['Play / pause','D','L'],['Cue','F',';'],['Back / forward 5 s','A / S','J / K'],['Reverse','Shift+A','Shift+J'],['Sync','1','6'],['Loop / half / double','Q W E','U I O'],['Pads 1\u20134 (Shift: 5\u20138)','Z X C V','M , . /'],['Clear hot cue','Option+pad','Option+pad'],['Headphone cue','T','Y'],['Bass kill','B','N'],['Scratch (hold)','2','7'],['Vinyl on / off','3','8'],['Effect on / off','5','0'],['Next effect','[',']'],['Choose a knob','R','P'],['Load song','Shift+\u2190','Shift+\u2192'],
