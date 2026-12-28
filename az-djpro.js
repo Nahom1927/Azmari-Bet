@@ -160,7 +160,18 @@ function build(){root=D.createElement('div');root.style.cssText='position:fixed;
  /* LED lines */[[579,58],[918,52]].forEach(function(q){P('rect',{x:q[0],y:320,width:q[1],height:256,fill:'#05080b','pointer-events':'none'})});
  [638,707,848,917].forEach(function(x){P('path',{d:'M'+x+' 322V574',stroke:'#2f6db5','stroke-width':1.5,'pointer-events':'none'})});
  [[588,345,38,227],[929,345,38,227],[768,345,19,227],[937,752,39,94]].forEach(function(q){P('rect',{x:q[0],y:q[1],width:q[2],height:q[3],rx:6,fill:'#04070e',stroke:'#2b6fae','stroke-width':1.5,'pointer-events':'none'})});
- var lm=[meter(943,760,11,9,9),meter(958,760,11,9,9)];[[594,0],[610,1],[935,2],[951,3]].forEach(function(q){ch[q[1]].meter=meter(q[0],350,10,24,9);ch[q[1]].meter(0);K(txt(q[0]+5,334,String(q[1]+1),10))});lm.push(meter(771,350,5,24,9),meter(779,350,5,24,9));lm.forEach(function(f){f(0)});
+  /* gray lines: hide the uneven white ones, then draw matching lines */
+ (function(){function cover(x,y,w,h){P('rect',{x:x,y:y,width:w,height:h,fill:'#04060a','pointer-events':'none'})}
+  function line(d){P('path',{d:d,fill:'none',stroke:'#6b7585','stroke-width':1.5,'stroke-linecap':'round','pointer-events':'none'})}
+  cover(633,320,10,335);cover(633,672,10,129);cover(638,655,5,17);
+  cover(773,320,11,25);cover(773,573,11,228);
+  [[702,11],[843,11],[912,12]].forEach(function(q){cover(q[0],320,q[1],481)});
+  cover(578,640,54,12);cover(924,640,54,12);
+  line('M637 325V654M637 672V796');
+  line('M777.5 325V342M777.5 576V796');
+  [707,848,918].forEach(function(x){line('M'+x+' 325V796')});
+  line('M584 646H630');line('M925 646H971')})();
+  var lm=[meter(943,760,11,9,9),meter(958,760,11,9,9)];[[594,0],[610,1],[935,2],[951,3]].forEach(function(q){ch[q[1]].meter=meter(q[0],350,10,24,9);ch[q[1]].meter(0);K(txt(q[0]+5,334,String(q[1]+1),10))});lm.push(meter(771,350,5,24,9),meter(779,350,5,24,9));lm.forEach(function(f){f(0)});
  txt(606,664,'HEADPHONES',11);circ(606,706,19,'url(#metal)','#1b4d85',3);txt(606,739,'LEVEL',11);circ(605,778,16,'#000','#c3cdd9',4);txt(605,818,'🎧',20);
  knob(606,706,18,HP=param(.8,function(v){hpv=v;M.hp.gain.value=v}));picker();/* top line cover */P('rect',{x:562,y:306,width:420,height:17,rx:3,fill:'#000','pointer-events':'none'});note=P('text',{x:775,y:308,'text-anchor':'middle',fill:'#fff','font-size':13,'font-weight':700,'pointer-events':'none'});
  var master=mst=param(.8,function(v){M.out.gain.value=v});txt(953,664,'MASTER',11);knob(954,706,18,master,'LEVEL');
