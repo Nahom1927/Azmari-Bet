@@ -157,6 +157,8 @@ function build(){root=D.createElement('div');root.style.cssText='position:fixed;
 var logo=function(p,x,y,z){k(n('circle',{cx:x,cy:y,r:13*z,fill:'#0a1a38',stroke:'#2b6fae','stroke-width':1.5*z},p));T(p,x,y,'<S>',11*z,'#7fd0ff')};
 var small=k(n('g',{role:'button',tabindex:0,'aria-label':'Developer information',style:'cursor:pointer'}));R(small,{x:1196,y:151,width:228,height:93,rx:5,fill:'#06142c',stroke:'#2b6fae','stroke-width':1.5});
 T(small,1310,163,'DEVELOPED BY',10,'#8fdcff');logo(small,1243,186,1);T(small,1326,180,'SASI',20,'#fff');T(small,1326,197,'DEVELOPERS',11,'#4aa8ff');T(small,1310,216,'NAHOM ZEWGE \u00b7 SE/CEO',13,'#fff');T(small,1310,233,'+251 911 898 184',13,'#dbefff');
+/* card in the middle screen */
+small.setAttribute('transform','translate(-540,-46)');setTimeout(function(){svg.appendChild(small);if(big.parentNode===svg)svg.appendChild(big)},0);
 if(!(window.Capacitor&&Capacitor.isNativePlatform())&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone){var dl=k(n('g',{role:'button',tabindex:0,'aria-label':'Download mixer',style:'cursor:pointer'}));R(dl,{x:116,y:151,width:228,height:93,rx:5,fill:'#06142c',stroke:'#ffd21f','stroke-width':2});T(dl,230,185,'DOWNLOAD MIXER',19,'#ffd21f');T(dl,230,216,'Works offline',13,'#dbefff');dl.addEventListener('click',function(){download()})}
 var big=k(n('g',{style:'display:none;cursor:pointer'}));R(big,{x:0,y:6,width:1540,height:974,fill:'#02060d','fill-opacity':.85});R(big,{x:470,y:260,width:600,height:440,rx:28,fill:'#06142c',stroke:'#2aa8ff','stroke-width':3});
 T(big,770,310,'DEVELOPED BY',24,'#8fdcff');logo(big,640,400,3.6);T(big,845,385,'SASI',64,'#fff');T(big,845,435,'DEVELOPERS',30,'#4aa8ff');T(big,770,505,'NAHOM ZEWGE \u00b7 SE/CEO',34,'#fff');
