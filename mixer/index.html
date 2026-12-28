@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NAHI DJ Mixer</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#02060d">
+<style>body{margin:0;min-height:100vh;background:#02060d;color:#fff;font:16px Arial,sans-serif;text-align:center}main{padding:18vh 16px}
+button{font:700 16px Arial;color:#fff;background:#07306b;border:1.5px solid #1fc8ff;border-radius:12px;padding:12px 20px;margin:6px;cursor:pointer}
+#install{position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:2147483647;font-size:13px;padding:7px 14px}
+#msg{position:fixed;left:8px;right:8px;bottom:46px;z-index:2147483647;pointer-events:none;color:#ffd21f}</style></head><body>
+<main><h1>NAHI DJ Mixer</h1><button id="open">Open mixer</button></main>
+<button id="install">&#11015; Install mixer</button><div id="msg"></div>
+<script src="../az-djpro.js?v=23"></script>
+<script>
+var ev,I=document.getElementById('install'),M=document.getElementById('msg'),t;
+function say(s,ms){M.textContent=s;clearTimeout(t);t=setTimeout(function(){M.textContent=''},ms||8000)}
+document.getElementById('open').onclick=function(){azDjMixer()};azDjMixer();
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)I.remove();
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e});
+addEventListener('appinstalled',function(){I.remove();say('Installed')});
+I.onclick=function(){if(ev){ev.prompt();ev=null}else say('Chrome: menu \u2192 Install. iPhone: Share \u2192 Add to Home Screen. Mac Safari: File \u2192 Add to Dock.')};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(){say('Ready to use offline',4000)}).catch(function(){say('Offline setup failed. Reload while online.')});
+</script></body></html>
