@@ -221,5 +221,57 @@ function fit(){rot=innerHeight>innerWidth&&matchMedia('(pointer:coarse)').matche
 function skin(){artOk=true;hidden.forEach(function(e){e.setAttribute('opacity',0)});[].forEach.call(svg.querySelectorAll('image'),function(e){e.setAttribute('href',e.getAttribute('href'))});skinG.removeAttribute('display');lits.forEach(paint);lamps();uncover()}
 var veil;function uncover(){if(veil){veil.remove();veil=null}}
 function loadArt(){if(artOk||artBusy)return;artBusy=true;var i=new Image();i.onload=function(){artBusy=false;skin()};i.onerror=function(){artBusy=false;if(++tries<4)setTimeout(loadArt,4000*tries)};i.src=BG}
-window.azDjMixer=function(){if(!root)build();root.style.display='block';if(!artOk&&!veil){veil=D.createElement('div');veil.style.cssText='position:absolute;inset:0;z-index:99;background:#02060d;color:#35d6ff;font:700 18px Arial;display:flex;align-items:center;justify-content:center';veil.textContent='NAHI DJ…';root.appendChild(veil);setTimeout(uncover,15000)}audio();fit();tries=0;loadArt()};
-new MutationObserver(function(){var bar=D.querySelector('#am-root .azm-bar1');if(!bar||D.getElementById('azdj-open'))return;var b=D.createElement('button');b.type='button';b.id='azdj-open';b.textContent='🎛 NAHI DJ Mixer';b.style.cssText='display:block;width:100%;margin:10px 0 0;padding:12px;border-radius:14px;border:1.5px solid #18cfff;background:#061a36;color:#fff;font:800 15px sans-serif;cursor:pointer';b.onclick=window.azDjMixer;bar.after(b);if(!(navigator.connection&&navigator.connection.saveData))setTimeout(function(){new Image().src=BG},1500);if(!window.Capacitor||!Capacitor.isNativePlatform()){var l=D.createElement('a');l.href='mixer/';l.textContent='⬇ Install mixer (works offline)';l.style.cssText=b.style.cssText+';box-sizing:border-box;text-align:center;text-decoration:none';b.after(l)}}).observe(D.documentElement,{childList:true,subtree:true})})();
+function openMixer(){if(!root)build();root.style.display='block';if(!artOk&&!veil){veil=D.createElement('div');veil.style.cssText='position:absolute;inset:0;z-index:99;background:#02060d;color:#35d6ff;font:700 18px Arial;display:flex;align-items:center;justify-content:center';veil.textContent='NAHI DJ…';root.appendChild(veil);setTimeout(uncover,15000)}audio();fit();tries=0;loadArt()};
+new MutationObserver(function(){var bar=D.querySelector('#am-root .azm-bar1');if(!bar||D.getElementById('azdj-open'))return;var b=D.createElement('button');b.type='button';b.id='azdj-open';b.textContent='🎛 NAHI DJ Mixer';b.style.cssText='display:block;width:100%;margin:10px 0 0;padding:12px;border-radius:14px;border:1.5px solid #18cfff;background:#061a36;color:#fff;font:800 15px sans-serif;cursor:pointer';b.onclick=window.azDjMixer;bar.after(b);if(!(navigator.connection&&navigator.connection.saveData))setTimeout(function(){new Image().src=BG},1500);if(!window.Capacitor||!Capacitor.isNativePlatform()){var l=D.createElement('a');l.href='mixer/';l.textContent='⬇ Install mixer (works offline)';l.style.cssText=b.style.cssText+';box-sizing:border-box;text-align:center;text-decoration:none';b.after(l)}}).observe(D.documentElement,{childList:true,subtree:true})
+/* 2-day trial, then 5,000 birr by Telebirr with admin approval */
+var gate,gsb,LK='az_dj_lic',DK='az_dj_device';
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function device(){var d=get(DK);if(!d){var a=new Uint8Array(16);crypto.getRandomValues(a);d=[].map.call(a,function(b){return('0'+b.toString(16)).slice(-2)}).join('');put(DK,d)}return d}
+function cached(){try{var c=JSON.parse(get(LK));if(c&&Date.now()<c.until&&Date.now()>c.seen-36e5){c.seen=Math.max(c.seen,Date.now());put(LK,JSON.stringify(c));return true}}catch(e){}return false}
+function client(){return new Promise(function(ok,no){
+  function make(){gsb=gsb||window.azSupabase||window.supabase.createClient('https://rnqizccrzbolsynfsxbu.supabase.co','sb_publishable_1pbzO1FOGTjIjjE-yF7d1A__OFPESB2');ok(gsb)}
+  if(gsb||window.azSupabase||(window.supabase&&window.supabase.createClient))return make();
+  var s=D.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';s.onload=make;s.onerror=function(){s.remove();no()};D.head.appendChild(s)})}
+function lock(){if(root){root.style.display='none';stopYT();if(mr&&mr.state==='recording')mr.stop();ch.forEach(function(c){if(c.a)c.a.pause();c.auto=false});if(ac)ac.suspend()}}
+function el(t,text,css){var e=D.createElement(t);if(text)e.textContent=text;if(css)e.style.cssText=css;gate.firstChild.appendChild(e);return e}
+var BS='display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:14px;border:1.5px solid #18cfff;background:#07306b;color:#fff;font:800 15px sans-serif;cursor:pointer;text-align:center;text-decoration:none';
+function button(t,fn){var b=el('button',t,BS);b.type='button';b.onclick=fn;return b}
+function input(type,hint){var i=el('input','',BS+';background:#fff;color:#000;font:16px sans-serif;cursor:text');i.type=type;i.placeholder=hint;return i}
+function screen(title,text){
+  if(!gate){gate=D.createElement('div');gate.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#02060d;overflow:auto;padding:24px 14px;box-sizing:border-box';gate.appendChild(D.createElement('div')).style.cssText='max-width:380px;margin:0 auto;padding:18px;border-radius:18px;border:1.5px solid #18cfff;background:#061a36;color:#fff;font:15px sans-serif;text-align:center';D.body.appendChild(gate);
+    ['keydown','keyup'].forEach(function(n){gate.addEventListener(n,function(e){e.stopPropagation()})})}
+  gate.style.display='block';gate.firstChild.textContent='';el('h2',title,'margin:0 0 8px;color:#ffd21f');if(text)el('p',text,'margin:6px 0;line-height:1.5')}
+function hide(){if(gate)gate.style.display='none'}
+function closeBtn(){button('Close',hide)}
+function offline(){lock();screen('No connection','Connect to the internet to check your mixer access.');button('Try again',function(){check(true)});closeBtn()}
+function signIn(msg){lock();screen('Sign in to NAHI DJ',msg||'Use your Azmari account. Your free 2-day trial starts after you sign in.');
+  var m=input('email','Email'),p=input('password','Password'),note;
+  button('Sign in',function(){note.textContent='Signing in...';client().then(function(sb){return sb.auth.signInWithPassword({email:m.value.trim(),password:p.value})}).then(function(r){if(r.error)note.textContent=r.error.message;else check(true)}).catch(function(){note.textContent='No connection. Try again.'})});
+  note=el('p','','color:#ffb3b3;margin:8px 0 0');
+  if(/\/mixer\//.test(location.pathname)){var a=el('a','New, or use Google? Sign in on Azmari first',BS);a.href='../'}
+  button('I have signed in',function(){check(true)});closeBtn()}
+function payScreen(state){lock();
+  if(state==='pending'){screen('Waiting for approval','We received your transaction number. The mixer opens after the admin confirms the payment.');button('Check again',function(){check(true)});closeBtn();return}
+  if(state==='other_device'){screen('Used on another device','This account is unlocked on a different phone or computer. To move it, call +251 911 898 184.');button('Check again',function(){check(true)});closeBtn();return}
+  screen('Your free trial has ended',state==='rejected'?'Your last transaction number was not accepted. Check it and send again.':'Unlock the mixer for 5,000 birr (one time).');
+  el('p','1. Pay 5,000 birr by Telebirr to');el('div','0911898184','font:800 26px monospace;color:#ffd21f;user-select:all');el('p','2. Enter the transaction number');
+  var t=input('text','Transaction number'),note;
+  button('Send for approval',function(){note.textContent='Sending...';client().then(function(sb){return sb.rpc('dj_pay',{p_device:device(),p_ref:t.value})}).then(function(r){
+    if(!r.error&&(r.data==='ok'||r.data==='waiting'))return payScreen('pending');
+    note.textContent=r.error?'Could not send. Try again.':r.data==='used'?'That transaction number was already used.':r.data==='many'?'Too many tries today. Try again tomorrow.':'Check the number: 8 to 20 letters and digits.'}).catch(function(){note.textContent='No connection. Try again.'})});
+  note=el('p','','color:#ffb3b3;margin:8px 0 0');closeBtn()}
+/* show=true: open the mixer if allowed. show=false: quiet re-check that only locks. */
+function check(show){
+  if(show&&!cached())screen('NAHI DJ','Checking your access...');
+  return client().then(function(sb){return sb.auth.getSession().then(function(s){
+    var u=s.data.session&&s.data.session.user;
+    if(!u||u.is_anonymous){put(LK,'');return signIn()}
+    return sb.rpc('dj_status',{p_device:device()}).then(function(r){
+      if(r.error)throw r.error;
+      var d=r.data;
+      if(d.state==='paid'||d.state==='trial'){put(LK,JSON.stringify({until:Date.now()+d.seconds_left*1000,seen:Date.now()}));if(show){hide();openMixer()}}
+      else{put(LK,'');payScreen(d.state)}})})}).catch(function(){if(!cached()){offline()}})}
+window.azDjMixer=function(){if(cached()){hide();openMixer();check(false)}else check(true)};
+setInterval(function(){if(root&&root.style.display!=='none'&&!cached()){lock();check(true)}},30000);
+})();

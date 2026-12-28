@@ -93,10 +93,11 @@ async function decide(o, approve) {
 async function load() {
   var s = (await sb.auth.getSession()).data.session;
   if (!s) { login(); return; }
+  if (tab === "dj mixer") return loadDj();
   var r = tab === "expiring" ? await sb.rpc("admin_expiring", { p_days: 7 }) : await sb.rpc("admin_list_orders", { p_status: tab });
   app.textContent = "";
   var top = el("div", "", "margin-bottom:12px");
-  ["pending", "approved", "rejected", "expiring"].forEach(function (t) {
+  ["pending", "approved", "rejected", "expiring", "dj mixer"].forEach(function (t) {
     top.appendChild(btn(t, function () { tab = t; load(); }, t === tab ? "#29c5ff" : "#8899aa"));
   });
   top.appendChild(btn("Refresh", load, "#cfd8e3"));
@@ -115,6 +116,38 @@ async function load() {
       card.appendChild(btn("Approve", function () { decide(o, true); }, "#5ee38a"));
       card.appendChild(btn("Reject", function () { decide(o, false); }, "#ff8a8a"));
     }
+    app.appendChild(card);
+  });
+}
+var djStatus = "pending";
+async function loadDj() {
+  var r = await sb.rpc("dj_admin_list", { p_status: djStatus });
+  app.textContent = "";
+  app.appendChild(btn("\u2190 orders", function () { tab = "pending"; load(); }, "#cfd8e3"));
+  ["pending", "approved", "rejected"].forEach(function (t) {
+    app.appendChild(btn("dj " + t, function () { djStatus = t; load(); }, t === djStatus ? "#29c5ff" : "#8899aa"));
+  });
+  app.appendChild(btn("Refresh", load, "#cfd8e3"));
+  if (r.error) { app.appendChild(el("p", "Not allowed or error: " + r.error.message, "color:#ffb3b3")); return; }
+  if (!r.data.length) app.appendChild(el("p", "No " + djStatus + " DJ mixer payments."));
+  r.data.forEach(function (o) {
+    var card = el("div", "", "border:1px solid #445;border-radius:10px;padding:12px;margin:10px 0;background:#141b33");
+    card.appendChild(el("div", "DJ mixer \u00b7 5000 ETB", "font-weight:bold;font-size:17px"));
+    card.appendChild(el("div", o.email || "(no email)"));
+    card.appendChild(el("div", "Transaction ID: " + o.reference, "font-family:monospace;margin:4px 0"));
+    card.appendChild(el("div", "Submitted: " + new Date(o.created_at).toLocaleString("en-GB", { timeZone: "Africa/Addis_Ababa" }), "opacity:.85;font-size:13px"));
+    function act(text, question, fn, args, bg) {
+      card.appendChild(btn(text, async function () {
+        if (!confirm(question)) return;
+        var x = await sb.rpc(fn, args);
+        if (x.error) alert(x.error.message); else load();
+      }, bg));
+    }
+    if (djStatus === "pending") {
+      act("Approve", "Did you see 5000 ETB with transaction ID " + o.reference + " in YOUR OWN Telebirr records?", "dj_admin_decide", { p_id: o.id, p_approve: true }, "#5ee38a");
+      act("Reject", "Reject " + o.reference + "?", "dj_admin_decide", { p_id: o.id, p_approve: false }, "#ff8a8a");
+    }
+    if (djStatus === "approved") act("Allow new phone", "Move " + o.email + " to the next device they open?", "dj_admin_new_phone", { p_id: o.id }, "#ffd27a");
     app.appendChild(card);
   });
 }
