@@ -32,14 +32,13 @@ function paint(e){var own=e.getAttribute('data-own');if(own){e.setAttribute('fil
 function lit(e,on,c){if(lits.indexOf(e)<0){lits.push(e);e.s0=e.getAttribute('stroke')||'#2b5d8f';e.w0=e.getAttribute('stroke-width')||2}e.on=on;e.c=c||'#35d6ff';paint(e)}
 function param(v,apply){var p={v:v,init:v,views:[],set:function(x){p.v=clamp(x,0,1);p.views.forEach(function(f){f(p.v)});if(ac)apply(p.v)},apply:function(){apply(p.v)}};params.push(p);return p}
 var params=[];
-var BG=new URL('az-djpro13bg.webp?v=1',document.currentScript.src).href;
+var BG=new URL('az-djpro14bg.webp?v=1',document.currentScript.src).href;
 function P(t,a,q){return K(n(t,a,q))}
 function cap(x,y,r){P('circle',{cx:x,cy:y,r:r+3,fill:'#05080f',stroke:'#1684ff','stroke-width':1.5,'pointer-events':'none'});P('circle',{cx:x,cy:y,r:r,fill:'url(#cap)',stroke:'#8795a8','stroke-width':1,'pointer-events':'none'});var l=P('line',{x1:x,y1:y-r*.3,x2:x,y2:y-r+1.5,stroke:'#fff','stroke-width':3,'stroke-linecap':'round','pointer-events':'none'});return function(deg){l.setAttribute('transform','rotate('+deg+' '+x+' '+y+')')}}
 function knob(x,y,r,p){var cy=y-(y===343?11:8),turn=cap(x,cy,14);p.views.push(function(v){turn(v*270-135)});turn(p.v*270-135);var k=circ(x,cy,23,'transparent');drag(k,function(a,dx,dy){var v=p.v-(dy-dx)/160;if(p.detent&&Math.abs(v-.5)<.012&&Math.abs(dy-dx)<3)v=.5;p.set(v)});k.ondblclick=function(){p.set(p.init)}}
 /* pro pitch sliders: one framed design for all four */
 function pitchStrip(x,y,p){
-  var outer=y===705,L=x<768,cx=outer?(L?95:1448):x,top=outer?672:620,bot=858,t=top+40,len=bot-40-t;
-  if(!outer&&L)P('rect',{x:498,y:579,width:46,height:40,rx:12,fill:'#252e41','pointer-events':'none'});
+  var outer=y===705,L=x<768,cx=outer?(L?95:1448):x,top=outer?672:632,bot=858,t=top+40,len=bot-40-t;
   var g=n('g',{transform:'rotate('+(outer?4.2:1.8)*(L?1:-1)+' '+cx+' '+(top+bot)/2+')'});
   function add(tag,a){var e=P(tag,a);g.appendChild(e);return e}
   function label(dy,text,size,fill){var e=K(txt(cx,dy,text,size,fill));g.appendChild(e);return e}
@@ -83,8 +82,8 @@ function route(id){audio();M.hp.disconnect();M.lim.disconnect();M.lim.connect(M.
  if(id==='split'){split=ac.createChannelMerger(2);[M.lim,M.hp].forEach(function(src,i){var m=G(1);m.channelCount=1;m.channelCountMode='explicit';src.connect(m);m.connect(split,0,i)});split.connect(ac.destination);return say('Split: left speakers, right headphones')}
  if(split){split.disconnect();split=null}M.lim.connect(ac.destination);if(!id)return say('Headphones off');
  hpDest=hpDest||ac.createMediaStreamDestination();M.hp.connect(hpDest);hpEl=hpEl||new Audio();hpEl.srcObject=hpDest.stream;hpEl.setSinkId(id).then(function(){return hpEl.play()}).then(function(){say('Headphones connected')},function(){say('Could not use that device')})}
-function picker(){var fo=n('foreignObject',{x:574,y:826,width:66,height:28});K(fo);var s=D.createElement('select');s.setAttribute('aria-label','Headphone output');s.style.cssText='width:66px;height:26px;font:11px sans-serif;background:#061a36;color:#fff;border:1px solid #35d6ff;border-radius:5px';fo.appendChild(s);
- function fill(list){var v=s.value;s.length=0;s.add(new Option('🎧 Off',''));s.add(new Option('Split cable','split'));list.forEach(function(d,i){if(d.kind==='audiooutput'&&d.deviceId&&d.deviceId!=='default')s.add(new Option(d.label||'Output '+(i+1),d.deviceId))});if('setSinkId'in HTMLMediaElement.prototype)s.add(new Option('Find devices…','ask'));s.value=v}
+function picker(){var fo=n('foreignObject',{x:575,y:826,width:58,height:28});K(fo);var s=D.createElement('select');s.setAttribute('aria-label','Headphone output');s.style.cssText='width:58px;height:26px;font:10px sans-serif;background:#061a36;color:#fff;border:1px solid #35d6ff;border-radius:5px';fo.appendChild(s);
+ function fill(list){var v=s.value;s.length=0;s.add(new Option('🎧 Off',''));s.add(new Option('Split','split'));list.forEach(function(d,i){if(d.kind==='audiooutput'&&d.deviceId&&d.deviceId!=='default')s.add(new Option(d.label||'Output '+(i+1),d.deviceId))});if('setSinkId'in HTMLMediaElement.prototype)s.add(new Option('Find devices…','ask'));s.value=v}
  function scan(){if(navigator.mediaDevices&&'setSinkId'in HTMLMediaElement.prototype)navigator.mediaDevices.enumerateDevices().then(fill)}fill([]);scan();
  s.onchange=function(){if(s.value!=='ask')return route(s.value);s.value='';navigator.mediaDevices.getUserMedia({audio:true}).then(function(m){m.getTracks().forEach(function(t){t.stop()});scan();say('Now pick your headphones')},function(){say('Permission needed to list devices')})}}
 function mix(){if(!ac)return;ch.forEach(function(c){var side=c.i%2;c.g.gain.setTargetAtTime(c.vol.v*Math.cos((side?1-xf:xf)*Math.PI/2)*(c.auto&&c.level||1),ac.currentTime,.05)})}
