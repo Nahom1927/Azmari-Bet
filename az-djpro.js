@@ -48,7 +48,7 @@ function channel(i){var c={a:new Audio(),i:i,bpm:0,cues:[],cue:0,mode:0,fx:i===1
   q.arrayBuffer().then(function(b){ac.decodeAudioData(b,function(d){c.buf=d;c.rbuf=null;c.level=loudness(d);mix();bpm(c,d);var x=d.getChannelData(0),s=Math.floor(x.length/200),j,m,t;c.peaks=[];for(j=0;j<200;j++){for(m=0,t=j*s;t<(j+1)*s;t+=30)m=Math.max(m,Math.abs(x[t]));c.peaks.push(m)}})})};
  c.play=function(){audio();if(c.rev)return stopRev(c,true);if(!c.a.src)return f.click();if(c.a.paused)c.a.play();else c.a.pause()};
  c.cueBtn=function(){if(!c.a.src)return f.click();if(!c.a.paused){c.a.pause();c.a.currentTime=c.cue}else c.cue=c.a.currentTime};
- function eq(k){return function(v){var db=v<.5?-40*Math.pow(1-v*2,1.6):(v-.5)*18;c.eq[k].gain.setTargetAtTime(db,ac.currentTime,.015);say(['LOW','MID','HIGH'][k]+' '+(db>0?'+':'')+db.toFixed(1)+' dB')}}
+ function eq(k){return function(v){var db=v<.5?-40*Math.pow(1-v*2,1.6):(v-.5)*18;c.eq[k].gain.setTargetAtTime(db,ac.currentTime,.015);say(yt[c.i]?'YouTube: EQ works on song files only':['LOW','MID','HIGH'][k]+' '+(db>0?'+':'')+db.toFixed(1)+' dB')}}
  c.gain=param(.5,function(v){c.gn.gain.value=v*2});c.hi=param(.5,eq(2));c.mid=param(.5,eq(1));c.low=param(.5,eq(0));c.hi.detent=c.mid.detent=c.low.detent=true;c.vol=param(1,mix);c.pitch=param(.5,function(){rate(c)});c.lvl=param(.5,function(){fx(c)});c.filt=param(.5,function(){fx(c)});return c}
 function rate(c){c.a.playbackRate=c.a.defaultPlaybackRate=c.sync*(1+(c.pitch?c.pitch.v-.5:0)+(c.fine?c.fine.v-.5:0)*.08)}
 function audio(){if(ac){if(ac.state!=='running')ac.resume();return}ac=new(window.AudioContext||window.webkitAudioContext)();var bus=G(1);M={bus:bus,cue:G(1),hp:G(hpv),out:G(.8),lim:ac.createDynamicsCompressor(),rec:ac.createMediaStreamDestination(),an:ac.createAnalyser()};
@@ -66,7 +66,7 @@ function picker(){var fo=n('foreignObject',{x:574,y:826,width:66,height:28});K(f
  function scan(){if(navigator.mediaDevices&&'setSinkId'in HTMLMediaElement.prototype)navigator.mediaDevices.enumerateDevices().then(fill)}fill([]);scan();
  s.onchange=function(){if(s.value!=='ask')return route(s.value);s.value='';navigator.mediaDevices.getUserMedia({audio:true}).then(function(m){m.getTracks().forEach(function(t){t.stop()});scan();say('Now pick your headphones')},function(){say('Permission needed to list devices')})}}
 function mix(){if(!ac)return;ch.forEach(function(c){var side=c.i%2;c.g.gain.setTargetAtTime(c.vol.v*Math.cos((side?1-xf:xf)*Math.PI/2)*(c.auto&&c.level||1),ac.currentTime,.05)})}
-function fx(c,name){if(!ac)return;var u=c.u,t=name||FX[c.fx],on=c.on||!!name,m=on?(name?.8:c.lvl.v):0,fv=c.filt.v,len=60/(c.bpm||120)*beat,low=fv<.48,high=fv>.52;
+function fx(c,name){if(!ac)return;if(yt[c.i]&&(c.on||name))say('YouTube: effects work on song files only');var u=c.u,t=name||FX[c.fx],on=c.on||!!name,m=on?(name?.8:c.lvl.v):0,fv=c.filt.v,len=60/(c.bpm||120)*beat,low=fv<.48,high=fv>.52;
  u.f.type=high?'highpass':'lowpass';u.f.frequency.value=low?100*Math.pow(200,fv/.48):high?20*Math.pow(300,(fv-.52)/.48):t==='FILTER'&&on?200*Math.pow(60,1-m):20000;u.f.Q.value=t==='FILTER'&&on?8:.7;
  u.echo.gain.value=t==='ECHO'||t==='DELAY'?m:0;u.dl.delayTime.value=clamp(t==='DELAY'?len/2:len,.02,2);u.fb.gain.value=t==='DELAY'?.3:.6;u.rv.gain.value=t==='REVERB'?m*1.6:0;u.fl.gain.value=t==='FLANGER'?m:0;u.ph.gain.value=0;u.ws.curve=curve(0)}
 var lampFa;
@@ -163,31 +163,33 @@ function build(){root=D.createElement('div');root.style.cssText='position:fixed;
  [].forEach.call(svg.querySelectorAll('rect,circle,polygon,path,line,text'),function(e){if(g.contains(e)||e.closest('defs')||e.hasAttribute('data-k')||keep.indexOf(e)>=0)return;var t=e.textContent;if(e.tagName==='text'){if(!/REC|SAVE|✕|ECHO|REVERB|DELAY|FLANGER|FILTER|BEAT$/.test(t)||+e.getAttribute('x')>900&&+e.getAttribute('x')<1100)hidden.push(e)}else if(!e.hasAttribute('opacity')&&!(e.tagName==='rect'&&+e.getAttribute('y')<55&&+e.getAttribute('height')<36))hidden.push(e)});
  library();addEventListener('resize',fit)}
 var layer,XF;
-function place(w){var W=parseFloat(layer.style.width),H=parseFloat(layer.style.height),k=Math.min(W/1540,H/974);w.style.left=(W-1540*k)/2+(w.d?772:490)*k+'px';w.style.top=(H-974*k)/2+56*k+'px';w.style.width=280*k+'px';w.style.height=188*k+'px'}
+function place(w){var W=parseFloat(layer.style.width),H=parseFloat(layer.style.height),k=Math.min(W/1540,H/974);w.style.left=(W-1540*k)/2+(w.d%2?772:490)*k+'px';w.style.top=(H-974*k)/2+(w.d>1?150:56)*k+'px';w.style.width=280*k+'px';w.style.height=94*k+'px'}
 function el(t,css,text,p){var e=D.createElement(t);e.style.cssText=css;if(text)e.textContent=text;p.appendChild(e);return e}
 var yt=[],mst;
-function stopYT(){[0,1].forEach(function(d){if(yt[d]){yt[d].box.remove();yt[d]=null}})}
+function stopYT(){[0,1,2,3].forEach(function(d){if(yt[d]){yt[d].box.remove();yt[d]=null}})}
 function library(){layer=el('div','','',root);var songs=[],db,mem=0;
  var B='pointer-events:auto;cursor:pointer;border:1.5px solid #1fc8ff;border-radius:7px;background:#07306b;color:#fff;font:700 13px Arial,sans-serif;padding:8px 11px';
  var open=el('button',B+';position:absolute;left:8px;top:8px','☰ Library ▾',layer);open.id='azlib-btn';
  var box=el('div','pointer-events:auto;position:absolute;left:6px;top:46px;width:384px;max-width:94%;max-height:70%;overflow:auto;touch-action:auto;display:none;box-sizing:border-box;padding:12px;background:#06122c;border:2px solid #1fc8ff;border-radius:10px;box-shadow:0 0 18px #1684ff88;color:#fff;font:13px Arial,sans-serif','',layer);box.id='azlib';
  var add=el('button',B,'＋ Add songs',box);
  var link=el('input','display:block;width:100%;box-sizing:border-box;margin:10px 0 8px;padding:9px;font-size:16px','',box);link.placeholder='Paste a YouTube link';link.onkeydown=function(e){e.stopPropagation()};
- [0,1].forEach(function(d){var b=el('button',B+';margin-right:5px','▶ Deck '+'AB'[d],box);b.onclick=function(){youtube(d,link.value)}});
+ [0,1,2,3].forEach(function(d){var b=el('button',B+';margin-right:5px','YT → CH '+(d+1),box);b.onclick=function(){youtube(d,link.value)}});
+ function drop(d){if(!yt[d])return;var c=ch[d];yt[d].box.remove();yt[d]=null;c.a=c.el;c.el=null;c.name='No track'}
+ ch.forEach(function(c){var L=c.load;c.load=function(q){if(q)drop(c.i);L(q)}});
  var note=el('div','color:#ffd21f;margin-top:6px','',box),list=el('div','margin-top:6px;border-top:1px solid #16407a','',box);
  var f=el('input','display:none','',box);f.type='file';f.accept='audio/*';f.multiple=true;
  function youtube(d,url){var m=url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/);if(!m){note.textContent='Paste a full YouTube link first.';return}note.textContent='';audio();
-  var c=ch[d];stopRev(c);if(yt[d])yt[d].box.remove();c.a.pause();c.el=c.el||c.a;c.buf=null;c.peaks=null;c.bpm=0;c.cue=0;c.cues=[];c.loop=null;c.sync=1;c.name='YouTube';
+  var c=ch[d];stopRev(c);if(yt[d])yt[d].box.remove();c.a.pause();c.el=c.el||c.a;c.buf=null;c.peaks=null;c.bpm=0;c.cue=0;c.cues=[];c.loop=null;c.sync=1;c.name='YouTube';if(on&&d<2)auto.onclick();
   var w=el('div','pointer-events:auto;position:absolute;display:flex;flex-direction:column;background:#000;border:1px solid #1fc8ff;box-sizing:border-box','',layer);w.d=d;
-  var x=el('button',B+';padding:1px;font-size:11px','Deck '+'AB'[d]+' · close ✕',w),fr=el('iframe','flex:1;width:100%;min-height:0;border:0','',w);
+  var bar=el('div','display:flex','',w),go=el('button',B+';flex:1;padding:0;font-size:11px','CH '+(d+1)+' ▶❚❚',bar),x=el('button',B+';padding:0 7px;font-size:11px','✕',bar),fr=el('iframe','flex:1;width:100%;min-height:0;border:0','',w);
   function cmd(f,v){fr.contentWindow&&fr.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:v||[]}),'https://www.youtube.com')}
   var st={t:0,d:0,r:1,p:false},want=1,p={src:url,get paused(){return !st.p},get duration(){return st.d},get currentTime(){return st.t},set currentTime(v){st.t=v;cmd('seekTo',[v,true])},get playbackRate(){return want},set playbackRate(v){want=v;cmd('setPlaybackRate',[v])},play:function(){st.p=true;cmd('playVideo')},pause:function(){st.p=false;cmd('pauseVideo')}};
-  fr.allow='autoplay; encrypted-media';fr.referrerPolicy='strict-origin-when-cross-origin';fr.src='https://www.youtube.com/embed/'+m[1]+'?autoplay=1&playsinline=1&enablejsapi=1';
+  fr.allow='autoplay; encrypted-media';fr.referrerPolicy='strict-origin-when-cross-origin';fr.src='https://www.youtube.com/embed/'+m[1]+'?autoplay=0&rel=0&playsinline=1&enablejsapi=1';
   fr.onload=function(){fr.contentWindow.postMessage('{"event":"listening"}','https://www.youtube.com');p.playbackRate=want};
-  c.a=p;rate(c);yt[d]={box:w,fr:fr,st:st};x.onclick=function(){w.remove();yt[d]=null;c.a=c.el;c.el=null;c.name='No track'};place(w);box.style.display='none';
+  c.a=p;rate(c);yt[d]={box:w,fr:fr,st:st};go.onclick=function(){audio();c.play()};x.onclick=function(){drop(d)};place(w);box.style.display='none';
   if(!songs.some(function(q){return q.yt===url}))save({name:'YouTube '+m[1],yt:url})}
  addEventListener('message',function(e){if(e.origin!=='https://www.youtube.com')return;yt.forEach(function(y,d){if(!y||e.source!==y.fr.contentWindow)return;var i;try{i=JSON.parse(e.data).info}catch(x){return}if(!i)return;if(i.currentTime!=null)y.st.t=i.currentTime;if(i.duration)y.st.d=i.duration;if(i.playerState!=null)y.st.p=i.playerState===1||i.playerState===3;if(i.videoData&&i.videoData.title){ch[d].name=i.videoData.title.slice(0,24);var s=songs.filter(function(q){return q.yt===ch[d].a.src})[0];if(s&&s.name!==ch[d].name){s.name=ch[d].name;if(db&&s.id>0)store('readwrite').put({id:s.id,name:s.name,yt:s.yt})}}})});
- setInterval(function(){yt.forEach(function(y,d){if(!y||!y.fr.contentWindow)return;var v=Math.round(100*Math.min(1,ch[d].vol.v*ch[d].gain.v*2)*Math.cos((d?1-xf:xf)*Math.PI/2)*mst.v);y.fr.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[v]}),'https://www.youtube.com')})},250);
+ setInterval(function(){yt.forEach(function(y,d){if(!y||!y.fr.contentWindow)return;var v=Math.round(100*Math.min(1,ch[d].vol.v*ch[d].gain.v*2)*Math.cos((d%2?1-xf:xf)*Math.PI/2)*mst.v);y.fr.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[v]}),'https://www.youtube.com')})},250);
  function save(s){s.id=--mem;songs.push(s);if(!db)return warn();try{var o={name:s.name};if(s.yt)o.yt=s.yt;else o.file=s.file;var r=store('readwrite').add(o);r.onsuccess=function(){s.id=r.result};r.onerror=warn}catch(e){warn()}}
  var auto=el('button',B+';margin-top:8px;margin-right:5px','▶ Auto non-stop',box),dirb=el('button',B+';margin-top:8px','📁 Add folder',box),dir=el('input','display:none','',box),on=0,cur=0,idx=0,fading=0;
  dir.type='file';dir.webkitdirectory=true;dirb.onclick=function(){dir.click()};
@@ -197,7 +199,7 @@ function library(){layer=el('div','','',root);var songs=[],db,mem=0;
  function warn(){note.textContent='Could not save. Songs stay only until you reload.'}
  function store(mode){return db.transaction('songs',mode).objectStore('songs')}
  function draw(){list.textContent='';songs.forEach(function(s){var row=el('div','display:flex;flex-wrap:wrap;gap:5px;padding:8px 0;border-bottom:1px solid #123a66','',list);el('span','width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis','♪ '+s.name,row);
-   if(s.yt)[0,1].forEach(function(d){el('button',B,'▶ Deck '+'AB'[d],row).onclick=function(){youtube(d,s.yt)}});else [0,1,2,3].forEach(function(c){var b=el('button',B,'CH '+(c+1),row);b.setAttribute('data-d',c);b.onclick=function(){if(yt[c]){yt[c].box.remove();yt[c]=null}ch[c].load(s.file);box.style.display='none'}});
+   if(s.yt)[0,1,2,3].forEach(function(d){el('button',B,'CH '+(d+1),row).onclick=function(){youtube(d,s.yt)}});else [0,1,2,3].forEach(function(c){var b=el('button',B,'CH '+(c+1),row);b.setAttribute('data-d',c);b.onclick=function(){ch[c].load(s.file);box.style.display='none'}});
    el('button',B+';border-color:#ff3b5c','Remove',row).onclick=function(){songs.splice(songs.indexOf(s),1);if(db&&s.id>0)store('readwrite').delete(s.id);draw()}})}
  add.onclick=function(){f.click()};
  f.onchange=dir.onchange=function(){[].forEach.call(this.files,function(file){if(/^audio|\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(file.type||file.name)||/\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(file.name))save({name:file.name,file:file})});this.value='';draw()};
