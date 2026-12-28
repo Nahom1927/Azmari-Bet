@@ -6,15 +6,14 @@ button{font:700 16px Arial;color:#fff;background:#07306b;border:1.5px solid #1fc
 #install{position:fixed;right:64px;top:8px;z-index:2147483647;font-size:13px;padding:7px 14px}
 #msg{position:fixed;left:8px;right:8px;bottom:46px;z-index:2147483647;pointer-events:none;color:#ffd21f}</style></head><body>
 <main><h1>NAHI DJ Mixer</h1><button id="open">Open mixer</button></main>
-<button id="install">&#11015; Install mixer</button><div id="msg"></div>
-<script src="../az-djpro.js?v=30"></script>
+<div id="msg"></div>
+<script src="../az-djpro.js?v=31"></script>
 <script>
-var ev,I=document.getElementById('install'),M=document.getElementById('msg'),t;
+var ev,M=document.getElementById('msg'),t;
 function say(s,ms){M.textContent=s;clearTimeout(t);t=setTimeout(function(){M.textContent=''},ms||8000)}
 document.getElementById('open').onclick=function(){azDjMixer()};azDjMixer();
-if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)I.remove();
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e});
-addEventListener('appinstalled',function(){I.remove();say('Installed')});
-I.onclick=function(){if(ev){ev.prompt();ev=null}else say('Chrome: menu \u2192 Install. iPhone: Share \u2192 Add to Home Screen. Mac Safari: File \u2192 Add to Dock.')};
+addEventListener('appinstalled',function(){say('Installed')});
+window.azInstall=function(){if(ev){ev.prompt();ev=null}else say('Chrome: menu \u2192 Install. iPhone: Share \u2192 Add to Home Screen. Mac Safari: File \u2192 Add to Dock.')};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(){say('Ready to use offline',4000)}).catch(function(){say('Offline setup failed. Reload while online.')});
 </script></body></html>
