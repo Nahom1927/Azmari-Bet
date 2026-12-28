@@ -2,11 +2,7 @@ name: Android APK
 
 on:
   push:
-<<<<<<< HEAD
-    branches: [version-2.2.0, capacitor8]
-=======
     branches: [main, version-2.2.0, capacitor8]
->>>>>>> origin/main
   workflow_dispatch:
 
 permissions:
@@ -35,12 +31,6 @@ jobs:
 
       - name: Copy web files into www
         run: |
-<<<<<<< HEAD
-          cp -f *.html *.js *.css www/
-          cp -f manifest.json www/ 2>/dev/null || true
-          cp -rf images icons www/ 2>/dev/null || true
-          cp -rf portal student teacher www/
-=======
           cp -f *.html *.js www/; cp -f *.css www/ 2>/dev/null || true
           cp -f manifest.json www/ 2>/dev/null || true
           cp -rf images icons www/ 2>/dev/null || true
@@ -56,7 +46,6 @@ jobs:
 
       - name: Add keyboard plugin
         run: npm install @capacitor/keyboard@^8.0.0 --no-audit --no-fund
->>>>>>> origin/main
 
       - name: Sync web files into Android project
         run: npx cap sync android

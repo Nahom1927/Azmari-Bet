@@ -1,10 +1,6 @@
 {
   "appId": "com.nahom1927.azmaribet",
   "appName": "Azmari",
-<<<<<<< HEAD
-  "webDir": "www"
-}
-=======
   "webDir": "www",
   "backgroundColor": "#06142e",
   "android": {
@@ -19,4 +15,3 @@
     }
   }
 }
->>>>>>> origin/main

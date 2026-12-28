@@ -58,22 +58,15 @@ button.alt{background:#2a3350;color:#e8ecf4}button.bad{background:#e5484d;color:
     ['pending', 'approved', 'rejected'].forEach(function (t) {
       tabs.append(h('button', { class: t === tab ? 'on' : '', onclick: function () { tab = t; listView(); } }, t[0].toUpperCase() + t.slice(1)));
     });
-<<<<<<< HEAD
-    var out = h('div', {}, 'Loading...');
-    show(h('h1', {}, 'Shop admin'), h('button', { class: 'alt', onclick: async function () { await sb.auth.signOut(); loginView(); } }, 'Log out'), tabs, out);
-=======
     var out = h('div', {}, 'Loading...'), pay = h('div', {});
     show(h('h1', {}, 'Shop admin'), h('button', { class: 'alt', onclick: async function () { await sb.auth.signOut(); loginView(); } }, 'Log out'), pay, tabs, out);
     payView(pay);
->>>>>>> origin/main
     var r = await sb.from('azs_listings').select('*').eq('status', tab).order('created_at', { ascending: false }).limit(100);
     if (r.error) { out.replaceChildren(h('div', { class: 'err' }, r.error.message)); return; }
     if (!r.data.length) { out.replaceChildren(h('p', { class: 'meta' }, 'No ' + tab + ' ads.')); return; }
     out.replaceChildren.apply(out, r.data.map(card));
   }
 
-<<<<<<< HEAD
-=======
   async function payView(box) {
     var r = await sb.from('azs_ad_packs').select('*').eq('status', 'pending').order('created_at', { ascending: false }).limit(50);
     if (r.error) { box.replaceChildren(h('div', { class: 'err' }, 'Store payments: ' + r.error.message)); return; }
@@ -96,7 +89,6 @@ button.alt{background:#2a3350;color:#e8ecf4}button.bad{background:#e5484d;color:
     })));
   }
 
->>>>>>> origin/main
   function card(l) {
     var imgs = h('div', { class: 'imgs' });
     (l.images || []).forEach(function (u) {

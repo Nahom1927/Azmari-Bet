@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-name: iOS build check
-=======
 name: iOS build
->>>>>>> origin/main
 
 on:
   workflow_dispatch:
@@ -25,39 +21,6 @@ jobs:
 
       - name: Copy web files into www
         run: |
-<<<<<<< HEAD
-          cp -f *.html *.js *.css www/
-          cp -f manifest.json www/ 2>/dev/null || true
-          cp -rf images icons www/ 2>/dev/null || true
-          cp -rf portal student teacher www/
-
-      - name: Add iOS project
-        run: |
-          if [ ! -d ios ]; then npx cap add ios; fi
-          npx cap sync ios
-
-      - name: Permission texts (microphone, camera, photos)
-        run: |
-          P=ios/App/App/Info.plist
-          /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string Azmari uses the microphone for the tuner." $P || true
-          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string Azmari uses the camera to take photos for posts." $P || true
-          /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string Azmari uses your photos for posts and profiles." $P || true
-
-      - name: Show Xcode version
-        run: xcodebuild -version
-
-      - name: Build for simulator (no signing)
-        run: |
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
-
-      - name: Zip the app
-        run: cd build/Build/Products/Debug-iphonesimulator && zip -r ../../../../azmari-ios-simulator.zip App.app
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: azmari-ios-simulator
-          path: azmari-ios-simulator.zip
-=======
           mkdir -p www
           cp -f *.html *.js www/
           cp -f *.css www/ 2>/dev/null || true
@@ -92,4 +55,3 @@ jobs:
           path: |
             ios
             !ios/App/build
->>>>>>> origin/main

@@ -1,17 +1,5 @@
 package com.nahom1927.azmaribet;
 
-<<<<<<< HEAD
-import android.os.Bundle;
-import com.getcapacitor.BridgeActivity;
-
-public class MainActivity extends BridgeActivity {
-  @Override
-  public void onCreate(Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
-    try { getBridge().getWebView().getSettings().setTextZoom(100); } catch (Exception e) { }
-    try { /* azBars */ android.view.Window w = getWindow(); w.setStatusBarColor(0xFF03070F); w.setNavigationBarColor(0xFF03070F); } catch (Exception e) { }
-  }
-=======
 import android.Manifest;
 import android.content.Intent;
 import android.net.Uri;
@@ -102,5 +90,4 @@ public class MainActivity extends BridgeActivity {
   @Override
   public void onResume()
  { super.onResume(); paintBars(); }
->>>>>>> origin/main
 }

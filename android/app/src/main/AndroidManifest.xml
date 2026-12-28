@@ -10,10 +10,7 @@
         android:theme="@style/AppTheme">
 
         <activity
-<<<<<<< HEAD
-=======
             android:windowSoftInputMode="adjustResize"
->>>>>>> origin/main
             android:screenOrientation="portrait"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|density"
             android:name=".MainActivity"

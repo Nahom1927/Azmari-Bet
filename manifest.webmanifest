@@ -1,14 +1,8 @@
 {
   "id": "/Azmari-Bet/",
-<<<<<<< HEAD
-  "name": "Azmari · አዝማሪ",
-  "short_name": "Azmari",
-  "description": "Azmari · አዝማሪ",
-=======
   "name": "Azmari \u00b7 \u12a0\u12dd\u121b\u122a",
   "short_name": "Azmari",
   "description": "Azmari \u00b7 \u12a0\u12dd\u121b\u122a",
->>>>>>> origin/main
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
