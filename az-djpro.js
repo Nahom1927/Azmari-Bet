@@ -181,5 +181,14 @@ function library(){layer=el('div','','',root);var songs=[],db,mem=0;
  try{var req=indexedDB.open('azdj',1);req.onupgradeneeded=function(){req.result.createObjectStore('songs',{keyPath:'id',autoIncrement:true})};
   req.onsuccess=function(){db=req.result;var all=store('readonly').getAll();all.onsuccess=function(){songs=all.result.concat(songs);draw()}};req.onerror=warn}catch(e){warn()}}
 function fit(){rot=innerHeight>innerWidth&&matchMedia('(pointer:coarse)').matches;var w=rot?innerHeight:innerWidth,h=rot?innerWidth:innerHeight;svg.style.cssText='position:absolute;left:50%;top:50%;width:'+w+'px;height:'+h+'px;transform:translate(-50%,-50%)'+(rot?' rotate(90deg)':'');layer.style.cssText=svg.style.cssText+';pointer-events:none';svg.style.touchAction='none'}
-window.azDjMixer=function(){if(!root)build();root.style.display='block';fit()};
-new MutationObserver(function(){var bar=D.querySelector('#am-root .azm-bar1');if(!bar||D.getElementById('azdj-open'))return;var b=D.createElement('button');b.type='button';b.id='azdj-open';b.textContent='🎛 NAHI DJ Mixer';b.style.cssText='display:block;width:100%;margin:10px 0 0;padding:12px;border-radius:14px;border:1.5px solid #18cfff;background:#061a36;color:#fff;font:800 15px sans-serif;cursor:pointer';b.onclick=window.azDjMixer;bar.after(b);if(!(navigator.connection&&navigator.connection.saveData))setTimeout(function(){[BG,SRC].forEach(function(u){new Image().src=u})},1500)}).observe(D.documentElement,{childList:true,subtree:true})})();
+var cover,artOk=false,artBusy=false;
+function loadArt(){if(artOk||artBusy)return;artBusy=true;
+ if(!cover){cover=el('div','position:absolute;inset:0;background:#02060d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:700 17px Arial,sans-serif;text-align:center;padding:20px','',root);
+  cover.id='azdj-load';cover.msg=el('div','','',cover);var st='padding:10px 18px;border-radius:10px;border:1.5px solid #18cfff;background:#061a36;color:#fff;font:700 15px Arial,sans-serif;cursor:pointer';
+  cover.retry=el('button',st,'Try again',cover);cover.retry.onclick=loadArt;el('button',st,'Close',cover).onclick=function(){root.style.display='none'}}
+ cover.msg.textContent='Loading mixer\u2026 slow internet can take a while.';cover.retry.style.display='none';
+ var left=2,bad=false;[BG,SRC].forEach(function(u){var i=new Image();i.onload=done;i.onerror=function(){bad=true;done()};i.src=u});
+ function done(){if(--left)return;artBusy=false;if(bad){cover.msg.textContent='The mixer picture did not load. Check your internet.';cover.retry.style.display='';return}
+  artOk=true;[].forEach.call(svg.querySelectorAll('image'),function(e){e.setAttribute('href',e.getAttribute('href'))});cover.remove()}}
+window.azDjMixer=function(){if(!root)build();root.style.display='block';fit();loadArt()};
+new MutationObserver(function(){var bar=D.querySelector('#am-root .azm-bar1');if(!bar||D.getElementById('azdj-open'))return;var b=D.createElement('button');b.type='button';b.id='azdj-open';b.textContent='🎛 NAHI DJ Mixer';b.style.cssText='display:block;width:100%;margin:10px 0 0;padding:12px;border-radius:14px;border:1.5px solid #18cfff;background:#061a36;color:#fff;font:800 15px sans-serif;cursor:pointer';b.onclick=window.azDjMixer;bar.after(b)}).observe(D.documentElement,{childList:true,subtree:true})})();
