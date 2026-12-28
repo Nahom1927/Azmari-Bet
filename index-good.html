@@ -2669,5 +2669,51 @@ window.azShrinkData=function(d){return new Promise(function(res,rej){var im=new 
 <style id="az-radio-bg">.azm-pn{isolation:isolate}.azm-pn::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;right:0;width:68%;height:350px;background:url(azmari-radio-girl.jpg) 40% 20%/cover no-repeat;opacity:.45;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(180deg,#000 55%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(180deg,#000 55%,transparent);mask-composite:intersect}.azm-pn :is(.azm-name,.azm-sub,.azm-tm){text-shadow:0 1px 4px #000,0 0 8px #000!important}</style>
 <script src="az-karaoke.js?v=8" defer></script>
 <script defer src="az-djpro.js?v=32"></script>
+<script id="dev-tag-zoom">
+(function(){
+  var tag, card, timer;
+  function find(){
+    var all = document.querySelectorAll('body *:not(script):not(style)'), best = null;
+    for (var i = 0; i < all.length; i++){
+      var t = all[i].textContent;
+      if (/developed\s*by/i.test(t) && /sasi/i.test(t) && all[i].getClientRects().length &&
+          (!best || best.contains(all[i]))) best = all[i];
+    }
+    return best;
+  }
+  function away(){
+    var r = tag.getBoundingClientRect();
+    return 'translate(' + (r.left + r.width/2 - innerWidth/2) + 'px,' +
+      (r.top + r.height/2 - innerHeight/2) + 'px) scale(' + Math.max(r.width / card.offsetWidth, .05) + ')';
+  }
+  function close(){
+    if (!card) return;
+    var c = card, back = away(); card = null; clearTimeout(timer);
+    c.style.transform = back; c.style.opacity = '0';
+    setTimeout(function(){ c.remove(); }, 800);
+  }
+  function show(seconds){
+    if (card) return;
+    card = document.createElement('div');
+    card.style.cssText = 'position:fixed;left:0;right:0;top:0;bottom:0;margin:auto;width:min(92vw,640px);height:max-content;box-sizing:border-box;padding:28px 16px;background:#05080f;color:#fff;text-align:center;font:600 clamp(16px,4vw,28px)/1.7 Georgia,serif;border-top:4px solid #3b9cff;border-bottom:4px solid #ff8c1a;box-shadow:0 0 0 100vmax rgba(0,0,0,.6);z-index:2147483647;pointer-events:none;white-space:pre-line;transition:transform .8s,opacity .8s';
+    card.textContent = tag.innerText.trim().replace(/\n\s*\n/g, '\n');
+    document.body.appendChild(card);
+    card.style.transition = 'none'; card.style.transform = away(); card.style.opacity = '0';
+    card.offsetWidth;
+    card.style.transition = 'transform .8s,opacity .8s'; card.style.transform = 'none'; card.style.opacity = '1';
+    timer = setTimeout(close, seconds * 1000);
+  }
+  document.addEventListener('click', function(e){
+    if (!tag || !tag.isConnected) tag = find();
+    if (!tag) return;
+    var r = tag.getBoundingClientRect();
+    if (tag.contains(e.target) || (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom)) show(10);
+  }, true);
+  var wait = setInterval(function(){
+    tag = find();
+    if (tag){ clearInterval(wait); show(7); }
+  }, 500);
+})();
+</script>
 </body>
 </html>
