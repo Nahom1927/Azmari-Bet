@@ -158,8 +158,8 @@ var logo=function(p,x,y,z){k(n('circle',{cx:x,cy:y,r:13*z,fill:'#0a1a38',stroke:
 var small=k(n('g',{role:'button',tabindex:0,'aria-label':'Developer information',style:'cursor:pointer'}));R(small,{x:1196,y:151,width:228,height:93,rx:5,fill:'#06142c',stroke:'#2b6fae','stroke-width':1.5});
 T(small,1310,163,'DEVELOPED BY',10,'#8fdcff');logo(small,1243,186,1);T(small,1326,180,'SASI',20,'#fff');T(small,1326,197,'DEVELOPERS',11,'#4aa8ff');T(small,1310,216,'NAHOM ZEWGE \u00b7 SE/CEO',13,'#fff');T(small,1310,233,'+251 911 898 184',13,'#dbefff');
 /* card in the middle screen */
-small.setAttribute('transform','translate(-540,-46)');setTimeout(function(){svg.appendChild(small);if(big.parentNode===svg)svg.appendChild(big)},0);
-if(!(window.Capacitor&&Capacitor.isNativePlatform())&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone){var dl=k(n('g',{role:'button',tabindex:0,'aria-label':'Download mixer',style:'cursor:pointer'}));R(dl,{x:116,y:151,width:228,height:93,rx:5,fill:'#06142c',stroke:'#ffd21f','stroke-width':2});T(dl,230,185,'DOWNLOAD MIXER',19,'#ffd21f');T(dl,230,216,'Works offline',13,'#dbefff');dl.addEventListener('click',function(){download()})}
+small.setAttribute('transform','translate(770,148) scale(.6) translate(-1310,-197.5)');small.setAttribute('opacity','.7');setTimeout(function(){var r=small.querySelector('rect');r.setAttribute('fill-opacity',0);r.setAttribute('stroke-opacity',0);svg.appendChild(small);if(big.parentNode===svg)svg.appendChild(big)},0);
+if(!(window.Capacitor&&Capacitor.isNativePlatform())&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone){setTimeout(function(){var b=el('button','pointer-events:auto;position:absolute;right:8px;bottom:8px;padding:9px 16px;border-radius:10px;border:2px solid #ffd21f;background:#07306b;color:#fff;font:800 14px Arial;cursor:pointer','\u2b07 Download mixer',layer);b.type='button';b.onclick=function(){download()}},0)}
 var big=k(n('g',{style:'display:none;cursor:pointer'}));R(big,{x:0,y:6,width:1540,height:974,fill:'#02060d','fill-opacity':.85});R(big,{x:470,y:260,width:600,height:440,rx:28,fill:'#06142c',stroke:'#2aa8ff','stroke-width':3});
 T(big,770,310,'DEVELOPED BY',24,'#8fdcff');logo(big,640,400,3.6);T(big,845,385,'SASI',64,'#fff');T(big,845,435,'DEVELOPERS',30,'#4aa8ff');T(big,770,505,'NAHOM ZEWGE \u00b7 SE/CEO',34,'#fff');
 var a=k(n('a',{href:'tel:+251911898184'},big));R(a,{x:600,y:545,width:340,height:60,rx:30,fill:'#0b2442',stroke:'#2aa8ff'});T(a,770,575,'\u260e +251 911 898 184',28,'#fff');T(big,770,660,'\u00a9 2026 Azmari. All rights reserved.',20,'#9fb8e0');
@@ -255,13 +255,13 @@ function signIn(msg){lock();screen('Sign in to NAHI DJ',msg||'Use your Azmari ac
   if(/\/mixer\//.test(location.pathname)){var a=gel('a','New, or use Google? Sign in on Azmari first',BS);a.href='../'}
   button('I have signed in',function(){check(true)});closeBtn()}
 function payScreen(state,d){if(!d)lock();var again=function(){d?download():check(true)};
-  if(state==='pending'){screen('Waiting for approval','We received your transaction number. The mixer opens after the admin confirms the payment.');button('Check again',again);closeBtn();return}
+  if(state==='pending'){screen('Waiting for approval','We received your transaction number. This screen updates when the admin approves it.');var c=gel('a','Call admin for fast approval: +251 911 898 184',BS+';background:#0b7a3b;border-color:#3dff5a');c.href='tel:+251911898184';button('Check again',again);button('Enter the number again',function(){put('az_dj_sent','');payScreen(d?'trial':'expired',d)});closeBtn();watch(d,again);return}
   if(state==='other_device'){screen('Used on another device','This account is unlocked on a different phone or computer. To move it, call +251 911 898 184.');button('Check again',function(){check(true)});closeBtn();return}
   screen(d&&state==='trial'?'Pay to download':'Your free trial has ended',state==='rejected'?'Your last transaction number was not accepted. Check it and send again.':'Unlock the mixer for 5,000 birr (one time).');
   gel('p','1. Pay 5,000 birr by Telebirr to');gel('div','0911898184','font:800 26px monospace;color:#ffd21f;user-select:all');gel('p','2. Enter the transaction number');
   var t=input('text','Transaction number'),note;
   button('Send for approval',function(){note.textContent='Sending...';client().then(function(sb){return sb.rpc('dj_pay',{p_device:device(),p_ref:t.value})}).then(function(r){
-    if(!r.error&&(r.data==='ok'||r.data==='waiting'))return payScreen('pending',d);
+    if(!r.error&&(r.data==='ok'||r.data==='waiting'))return put('az_dj_sent','1'),payScreen('pending',d);
     note.textContent=r.error?'Could not send. Try again.':r.data==='used'?'That transaction number was already used.':r.data==='many'?'Too many tries today. Try again tomorrow.':'Check the number: 8 to 20 letters and digits.'}).catch(function(){note.textContent='No connection. Try again.'})});
   note=gel('p','','color:#ffb3b3;margin:8px 0 0');closeBtn()}
 var wantDl=/[?&]install=1/.test(location.search);
@@ -272,11 +272,18 @@ function download(){screen('Download mixer','Checking your payment...');closeBtn
     if(!u||u.is_anonymous)return signIn('Sign in first, then press Download again.');
     return sb.rpc('dj_status',{p_device:device()}).then(function(r){
       if(r.error)throw r.error;
-      if(r.data.state!=='paid')return payScreen(r.data.state,true);
+      if(r.data.state!=='paid')return payScreen(r.data.state==='trial'&&get('az_dj_sent')?'pending':r.data.state,true);
+      put('az_dj_sent','');
       screen('Payment confirmed','Your mixer is ready to install.');
       if(/\/mixer\//.test(location.pathname))button('Install now',function(){hide();window.azInstall()});
       else{var a=gel('a','Continue to install',BS);a.href='mixer/?install=1'}
       closeBtn()})})}).catch(function(){screen('No connection','Connect to the internet and try again.');closeBtn()})}
+var watcher;
+function watch(d,again){clearTimeout(watcher);watcher=setTimeout(function(){
+  if(!gate||gate.style.display==='none'||gate.textContent.indexOf('Waiting for approval')<0)return;
+  client().then(function(sb){return sb.rpc('dj_status',{p_device:device()})}).then(function(r){
+    var st=r.data&&r.data.state;
+    if(st==='paid')again();else if(st==='rejected')payScreen(st,d);else watch(d,again)}).catch(function(){watch(d,again)})},15000)}
 /* show=true: open the mixer if allowed. show=false: quiet re-check that only locks. */
 function check(show){
   if(show&&!cached())screen('NAHI DJ','Checking your access...');
