@@ -158,7 +158,7 @@ var small=k(n('g',{role:'button',tabindex:0,'aria-label':'Developer information'
 T(small,1310,163,'DEVELOPED BY',10,'#8fdcff');logo(small,1243,186,1);T(small,1326,180,'SASI',20,'#fff');T(small,1326,197,'DEVELOPERS',11,'#4aa8ff');T(small,1310,216,'NAHOM ZEWGE \u00b7 SE/CEO',13,'#fff');T(small,1310,233,'+251 911 898 184',13,'#dbefff');
 /* card in the middle screen */
 small.setAttribute('transform','translate(770,148) scale(.6) translate(-1310,-197.5)');small.setAttribute('opacity','.7');setTimeout(function(){var r=small.querySelector('rect');r.setAttribute('fill-opacity',0);r.setAttribute('stroke-opacity',0);svg.appendChild(small);if(big.parentNode===svg)svg.appendChild(big)},0);
-if(!(window.Capacitor&&Capacitor.isNativePlatform())&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone){setTimeout(function(){var b=el('button','pointer-events:auto;position:absolute;right:8px;bottom:8px;padding:9px 16px;border-radius:10px;border:2px solid #ffd21f;background:#07306b;color:#fff;font:800 14px Arial;cursor:pointer','\u2b07 Download mixer',layer);b.type='button';b.onclick=function(){download()}},0)}
+if(!(window.Capacitor&&Capacitor.isNativePlatform())&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone){setTimeout(function(){var b=el('button','pointer-events:auto;position:absolute;right:8px;bottom:8px;padding:9px 16px;border-radius:10px;border:2px solid #ffd21f;background:#07306b;color:#fff;font:800 14px Arial;cursor:pointer','\u2b07 Download mixer',layer);b.type='button';b.onclick=function(){download()};azSide(b,matchMedia('(pointer:fine)').matches?2:1,'M12 4v11M7 11l5 5 5-5M5 20h14','Download')},0)}
 var big=k(n('g',{style:'display:none;cursor:pointer'}));R(big,{x:0,y:6,width:1540,height:974,fill:'#02060d','fill-opacity':.85});R(big,{x:470,y:260,width:600,height:440,rx:28,fill:'#06142c',stroke:'#2aa8ff','stroke-width':3});
 T(big,770,310,'DEVELOPED BY',24,'#8fdcff');logo(big,640,400,3.6);T(big,845,385,'SASI',64,'#fff');T(big,845,435,'DEVELOPERS',30,'#4aa8ff');T(big,770,505,'NAHOM ZEWGE \u00b7 SE/CEO',34,'#fff');
 var a=k(n('a',{href:'tel:+251911898184'},big));R(a,{x:600,y:545,width:340,height:60,rx:30,fill:'#0b2442',stroke:'#2aa8ff'});T(a,770,575,'\u260e +251 911 898 184',28,'#fff');T(big,770,660,'\u00a9 2026 Azmari. All rights reserved.',20,'#9fb8e0');
@@ -185,10 +185,14 @@ function place(w){var W=parseFloat(layer.style.width),H=parseFloat(layer.style.h
 function el(t,css,text,p){var e=D.createElement(t);e.style.cssText=css;if(text)e.textContent=text;p.appendChild(e);return e}
 var yt=[],mst;
 function stopYT(){[0,1,2,3].forEach(function(d){if(yt[d]){yt[d].box.remove();yt[d]=null}})}
+/* matching side buttons, stacked under Library */
+function azSide(b,slot,icon,label){
+  b.style.cssText='pointer-events:auto;position:absolute;left:8px;top:'+(8+slot*36)+'px;width:132px;height:30px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:7px;border:1px solid #2b6fae;background:linear-gradient(#0c2547,#061329);color:#dbefff;font:600 12px Arial,sans-serif;white-space:nowrap;cursor:pointer';
+  b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#35d6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="'+icon+'"/></svg><span>'+label+'</span>'}
 function library(){layer=el('div','','',root);var songs=[],db,mem=0;
  var B='pointer-events:auto;cursor:pointer;border:1.5px solid #1fc8ff;border-radius:7px;background:#07306b;color:#fff;font:700 13px Arial,sans-serif;padding:8px 11px';
- var open=el('button',B+';position:absolute;left:8px;top:8px','☰ Library ▾',layer);open.id='azlib-btn';
- var box=el('div','pointer-events:auto;position:absolute;left:6px;top:46px;width:384px;max-width:94%;max-height:70%;overflow:auto;touch-action:auto;display:none;box-sizing:border-box;padding:12px;background:#06122c;border:2px solid #1fc8ff;border-radius:10px;box-shadow:0 0 18px #1684ff88;color:#fff;font:13px Arial,sans-serif','',layer);box.id='azlib';
+ var open=el('button',B+';position:absolute;left:8px;top:8px','☰ Library ▾',layer);open.id='azlib-btn';azSide(open,0,'M4 6h16M4 12h16M4 18h16','Library');
+ var box=el('div','pointer-events:auto;z-index:5;position:absolute;left:6px;top:46px;width:384px;max-width:94%;max-height:70%;overflow:auto;touch-action:auto;display:none;box-sizing:border-box;padding:12px;background:#06122c;border:2px solid #1fc8ff;border-radius:10px;box-shadow:0 0 18px #1684ff88;color:#fff;font:13px Arial,sans-serif','',layer);box.id='azlib';
  var add=el('button',B,'＋ Add songs',box);
  var link=el('input','display:block;width:100%;box-sizing:border-box;margin:10px 0 8px;padding:9px;font-size:16px','',box);link.placeholder='Paste a YouTube link';link.onkeydown=function(e){e.stopPropagation()};
  [0,1,2,3].forEach(function(d){var b=el('button',B+';margin-right:5px','YT → CH '+(d+1),box);b.onclick=function(){youtube(d,link.value)}});
@@ -284,8 +288,8 @@ function keys(){
   addEventListener('keyup',function(e){if(e.code==='Space'&&!off())e.preventDefault();release(e.code)});
   addEventListener('blur',function(){Object.keys(held).forEach(release)});
   if(!matchMedia('(pointer:fine)').matches)return;
-  var b=el('button','pointer-events:auto;position:absolute;left:8px;bottom:8px;padding:8px 12px;border-radius:8px;border:1.5px solid #1fc8ff;background:#07306b;color:#fff;font:700 13px Arial;cursor:pointer','\u2328 Keys',layer);b.type='button';b.onclick=function(){help();b.blur()};
-  helpBox=el('div','display:none;pointer-events:auto;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:520px;max-width:94%;max-height:90%;overflow:auto;box-sizing:border-box;padding:16px;background:#06122c;border:2px solid #1fc8ff;border-radius:12px;color:#fff;font:13px Arial','',layer);
+  var b=el('button','pointer-events:auto;position:absolute;left:8px;bottom:8px;padding:8px 12px;border-radius:8px;border:1.5px solid #1fc8ff;background:#07306b;color:#fff;font:700 13px Arial;cursor:pointer','\u2328 Keys',layer);b.type='button';b.onclick=function(){help();b.blur()};azSide(b,1,'M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M8 14h8','Shortcuts');
+  helpBox=el('div','display:none;pointer-events:auto;z-index:5;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:520px;max-width:94%;max-height:90%;overflow:auto;box-sizing:border-box;padding:16px;background:#06122c;border:2px solid #1fc8ff;border-radius:12px;color:#fff;font:13px Arial','',layer);
   el('div','font:800 17px Arial;color:#ffd21f;margin-bottom:8px','Keyboard (Esc closes)',helpBox);
   var tb=el('table','width:100%;border-collapse:collapse','',helpBox);
   [['Control','Deck A','Deck B'],['Play / pause','D','L'],['Cue','F',';'],['Back / forward 5 s','A / S','J / K'],['Reverse','Shift+A','Shift+J'],['Sync','1','6'],['Loop / half / double','Q W E','U I O'],['Pads 1\u20134 (Shift: 5\u20138)','Z X C V','M , . /'],['Clear hot cue','Option+pad','Option+pad'],['Headphone cue','T','Y'],['Bass kill','B','N'],['Scratch (hold)','2','7'],['Vinyl on / off','3','8'],['Effect on / off','5','0'],['Next effect','[',']'],['Choose a knob','R','P'],['Load song','Shift+\u2190','Shift+\u2192'],
