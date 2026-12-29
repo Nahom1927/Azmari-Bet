@@ -112,16 +112,7 @@ function fx(c,name){if(!ac)return;if(yt[c.i]&&(c.on||name))say('YouTube: effects
 var lampFa,fxName;
 function pickFx(j){j=(j+FX.length)%FX.length;[0,1].forEach(function(i){ch[i].fx=j;fx(ch[i])});if(fxName)fxName.textContent=FX[j];lamps();say('Effect: '+FX[j])}
 function lamps(){[0,1].forEach(function(i){var c=ch[i];if(c&&c.onBtn)lit(c.onBtn,c.on)});var b=ch[1];if(b&&b.sel)b.sel.forEach(function(e,q){lit(e,q===b.fx)});if(lampFa)lit(lampFa,ch[0].on&&ch[1].on)}
-/* party clap */var clapBuf;
-function partyClap(){if(!clapBuf){var sr=ac.sampleRate,len=Math.floor(sr*1.8),size=Math.floor(sr*.035),peak=0,q,i;clapBuf=ac.createBuffer(2,len,sr);
-  [0,1].forEach(function(side){var d=clapBuf.getChannelData(side);
-    function one(at,amp){var s=Math.floor(at*sr),low=0,soft=0,j,w;for(j=0;j<size&&s+j<len;j++){w=Math.random()*2-1;low+=(w-low)*.12;soft+=(w-low-soft)*.6;d[s+j]+=soft*amp*Math.exp(-j/(sr*.007))}}
-    [0,.3,.6].forEach(function(beat){for(var h=0;h<9;h++)one(beat+(h?Math.random()*.018:0),.6)});
-    for(var h=0;h<230;h++){var at=Math.random()*1.7;one(at,(.08+Math.random()*.22)*(1-at/1.8))}});
-  for(q=0;q<2;q++){var x=clapBuf.getChannelData(q);for(i=0;i<len;i++)peak=Math.max(peak,Math.abs(x[i]))}
-  for(q=0;q<2;q++){var y=clapBuf.getChannelData(q);for(i=0;i<len;i++)y[i]*=.95/peak}}
-  var src=ac.createBufferSource();src.buffer=clapBuf;src.connect(M.bus);src.start()}
-function hit(k){if(k===0)return partyClap();var o=ac.createOscillator(),g=G(.6),t=ac.currentTime;o.type=['sine','triangle','square','sawtooth'][k%4];o.frequency.setValueAtTime(110*(1+k),t);o.frequency.exponentialRampToValueAtTime(40,t+.25);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(M.bus);o.start(t);o.stop(t+.3)}
+function hit(k){var o=ac.createOscillator(),g=G(.6),t=ac.currentTime;o.type=['sine','triangle','square','sawtooth'][k%4];o.frequency.setValueAtTime(110*(1+k),t);o.frequency.exponentialRampToValueAtTime(40,t+.25);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(M.bus);o.start(t);o.stop(t+.3)}
 function poly(p,st,fill){return n('polygon',{points:p,fill:fill||'url(#panel)',stroke:st||'#1684ff','stroke-width':4,'stroke-linejoin':'round'})}
 function loop(c,beats){if(!c.a.duration)return;c.beats=beats;c.loop={at:c.loop?c.loop.at:c.a.currentTime,len:60/(c.bpm||120)*beats}}
 function flash(r,col){var f=r.cloneNode();f.style.cssText='pointer-events:none';f.setAttribute('fill',col);f.setAttribute('fill-opacity',.6);f.setAttribute('opacity',1);f.setAttribute('data-k',1);r.parentNode.appendChild(f);setTimeout(function(){f.remove()},140)}
