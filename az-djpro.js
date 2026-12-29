@@ -269,7 +269,6 @@ var df=n('defs',{});[['panel','#1c2431','#080c13'],['metal','#c3cdd9','#232b38']
  knob(606,706,18,HP=param(.8,function(v){hpv=v;M.hp.gain.value=v}));picker();stemPanel();
  /* bottom cut light: same cut corners as the top of the screen */
  P('rect',{x:510,y:294.5,width:514,height:11.5,fill:'#03060f','pointer-events':'none'});
- P('path',{d:'M510 300H1024',stroke:'#8d9bb5','stroke-width':1.2,'pointer-events':'none'});
  ['M445 288L456.5 300H510','M1088 288L1078 300H1024'].forEach(function(d){[['#0a35d6',10,.5],['#1684ff',6,1],['#8af2ff',2.6,1]].forEach(function(q){
   P('path',{d:d,fill:'none',stroke:q[0],'stroke-width':q[1],'stroke-opacity':q[2],'stroke-linecap':'round','stroke-linejoin':'round','pointer-events':'none'})})});
  /* top line cover */P('rect',{x:562,y:306,width:420,height:17,rx:3,fill:'#000','pointer-events':'none'});note=P('text',{x:775,y:308,'text-anchor':'middle',fill:'#fff','font-size':13,'font-weight':700,'pointer-events':'none'});
