@@ -118,11 +118,15 @@ var PADS=[['CLAP'],['VOICE FX','fx-vo'],['VOICE','voice-sound01'],['SEQ FX','fx_
   padRaw={},padBuf={},padPlaying={},padText=[],padClapBuf;
 function padFetch(f){if(!padRaw[f])padRaw[f]=fetch((/\/mixer\//.test(location.pathname)?'../':'')+'sounds/dj/'+f+'.mp3').then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).catch(function(e){delete padRaw[f];throw e});return padRaw[f]}
 /* decode once, skip the silence at the start and even out the loudness */
-function padDecode(f){if(!padBuf[f])padBuf[f]=padFetch(f).then(function(a){return new Promise(function(ok,no){ac.decodeAudioData(a.slice(0),ok,no)})}).then(function(b){
-  var peak=0,first=b.length;for(var q=0;q<b.numberOfChannels;q++){var d=b.getChannelData(q);for(var i=0;i<d.length;i++){var v=Math.abs(d[i]);if(v>peak)peak=v;if(v>.02&&i<first)first=i}}
-  var loud=0,x=b.getChannelData(0),win=Math.floor(b.sampleRate*.4),step=Math.floor(win/4);
-  for(var at=0;at===0||at+win<x.length;at+=step){var sum=0,end=Math.min(x.length,at+win);for(var n=at;n<end;n++)sum+=x[n]*x[n];loud=Math.max(loud,Math.sqrt(sum/win))}
-  return{b:b,at:first<b.length?first/b.sampleRate:0,gain:Math.min(3,.9/(peak||1),.25/(loud||1))}}).catch(function(e){delete padBuf[f];throw e});return padBuf[f]}
+function padEven(b){
+  var win=Math.floor(b.sampleRate*.4),step=Math.floor(win/4),loud=0,first=b.length,q,i,at;
+  for(q=0;q<b.numberOfChannels;q++){var d=b.getChannelData(q);
+    for(i=0;i<d.length;i++)if(Math.abs(d[i])>.02){if(i<first)first=i;break}
+    for(at=0;at===0||at+win<=d.length;at+=step){var sum=0,end=Math.min(d.length,at+win);for(i=at;i<end;i++)sum+=d[i]*d[i];loud=Math.max(loud,Math.sqrt(sum/win))}}
+  var g=Math.min(8,.3/(loud||1));
+  for(q=0;q<b.numberOfChannels;q++){var x=b.getChannelData(q);for(i=0;i<x.length;i++){var v=x[i]*g,a=Math.abs(v);x[i]=a>.7?(v<0?-1:1)*(.7+.29*Math.tanh((a-.7)/.29)):v}}
+  return{b:b,at:first<b.length?first/b.sampleRate:0,gain:1}}
+function padDecode(f){if(!padBuf[f])padBuf[f]=padFetch(f).then(function(a){return new Promise(function(ok,no){ac.decodeAudioData(a.slice(0),ok,no)})}).then(padEven).catch(function(e){delete padBuf[f];throw e});return padBuf[f]}
 function padLoad(){audio();PADS.forEach(function(p){if(p[1])padDecode(p[1]).catch(function(){})})}
 function padClap(){if(!padClapBuf){var sr=ac.sampleRate,len=Math.floor(sr*1.6),size=Math.floor(sr*.035),peak=0,i;padClapBuf=ac.createBuffer(1,len,sr);var d=padClapBuf.getChannelData(0);
     var one=function(at,amp){var s=Math.floor(at*sr),low=0,soft=0,j,w;for(j=0;j<size&&s+j<len;j++){w=Math.random()*2-1;low+=(w-low)*.12;soft+=(w-low-soft)*.6;d[s+j]+=soft*amp*Math.exp(-j/(sr*.007))}};
@@ -135,7 +139,7 @@ function padStop(k){var s=padPlaying[k];if(s){delete padPlaying[k];s.onended=nul
 function hit(k){var p=PADS[k],f=p[1];say(p[0]);
   if(p[0]==='CLAP')return padClap();
   if(!f){var n=k>12?k-13:3,o=ac.createOscillator(),g=G(.6),t=ac.currentTime;o.type=['sine','triangle','square','sawtooth'][n%4];o.frequency.setValueAtTime(110*(1+n),t);o.frequency.exponentialRampToValueAtTime(40,t+.25);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(M.bus);o.start(t);o.stop(t+.3);return}
-  var was=padPlaying[k];if(was){var long=was.buffer.duration>3;padStop(k);if(long)return}
+  if(padPlaying[k])return padStop(k);
   padDecode(f).then(function(s){padStop(k);var src=ac.createBufferSource(),g=G(s.gain);src.buffer=s.b;src.connect(g);g.connect(M.bus);src.onended=function(){delete padPlaying[k];padName(k)};padPlaying[k]=src;padName(k,true);src.start(0,s.at)}).catch(function(){say('Could not load '+p[0])})}
 setInterval(function(){if(root&&root.style.display==='none')Object.keys(padPlaying).forEach(padStop)},500);
 function poly(p,st,fill){return n('polygon',{points:p,fill:fill||'url(#panel)',stroke:st||'#1684ff','stroke-width':4,'stroke-linejoin':'round'})}
@@ -609,7 +613,7 @@ function keys(){
     el('div','font:800 17px Arial;color:#ffd21f;margin-bottom:6px','User manual',p);
     [['Start',[['Add songs','Open Library, add songs, then load one on each deck'],['A / B, 1\u20134','Open a song file for that deck or channel']]],
      ['Decks',[['\u25b6\u275a\u275a','Play or pause'],['CUE','Playing: stop at the cue point. Paused: set it'],['SYNC','Match tempo and beat to the other deck'],['LOOP \u25c0 \u25b6','Loop on or off, shorter, longer'],['\u25c0\u25c0 \u25b6\u25b6','Skip 5 seconds'],['VINYL','Dragging the disc holds the song like a record'],['REVERSE','Play backwards'],['SCRATCH','Hold to scratch']]],
-     ['Pads',[['HOT CUE','Tap to save or jump. Hold to clear'],['PAD FX','Hold a pad for an effect'],['SLICER','Hold to repeat one beat of the current 8'],['SAMPLER','Tap to play. Tap a long sound again to stop'],['LOOP (screen)','Pads set the loop length']]],
+     ['Pads',[['HOT CUE','Tap to save or jump. Hold to clear'],['PAD FX','Hold a pad for an effect'],['SLICER','Hold to repeat one beat of the current 8'],['SAMPLER','Tap to play. Tap again to stop'],['LOOP (screen)','Pads set the loop length']]],
      ['Mixer',[['GAIN HIGH MID LOW','Loudness and tone (song files)'],['CUE 1\u20134','Send a channel to headphones'],['SPLIT / M.CUE','Split speakers and headphones / hear master'],['FADE','Smooth move to deck A or B'],['MIXER (screen)','Resets ALL knobs and sliders']]],
      ['Effects',[['Name buttons','Choose Echo, Reverb, Delay, Flanger or Filter'],['ON / LEVEL','Effect on or off, and strength'],['\u25c0 \u2605 \u25b6','Shorter beat, 1 beat, longer beat']]],
      ['Stems (song files)',[['VOCAL OFF','Removes the centre voice'],['BEAT OFF','Reduces drums'],['VOCAL ONLY','Keeps mainly the centre voice'],['BASS OFF','Removes bass']]],
