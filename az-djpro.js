@@ -381,13 +381,25 @@ function voxWorklet(){
   function fft(re,im,inv){var i,j,k,b,t,len;for(i=1,j=0;i<N;i++){for(b=N>>1;j&b;b>>=1)j^=b;j|=b;if(i<j){t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
     for(len=2;len<=N;len<<=1){var h=len>>1,step=N/len;for(i=0;i<N;i+=len)for(k=0;k<h;k++){var c=cos[k*step],s=inv?sin[k*step]:-sin[k*step],a=i+k,d=a+h,xr=re[d]*c-im[d]*s,xi=re[d]*s+im[d]*c;re[d]=re[a]-xr;im[d]=im[a]-xi;re[a]+=xr;im[a]+=xi}}}
   function buf(n){return new Float32Array(n)}
+  var T=21,W=8,tmp=new Float32Array(64);
+  function median(a,n){for(var i=1;i<n;i++){var v=a[i],j=i-1;while(j>=0&&a[j]>v){a[j+1]=a[j];j--}a[j+1]=v}return a[n>>1]}
+  function low(a,n){median(a,n);return a[Math.floor(n*.4)]}
+  function drumGains(self,L,R){var k,j,n,M=N/2+1,mag=self.mag,hist=self.hist;
+    for(k=0;k<M;k++)mag[k]=Math.sqrt(L.re[k]*L.re[k]+L.im[k]*L.im[k]+R.re[k]*R.re[k]+R.im[k]*R.im[k]);
+    for(k=0;k<M;k++){hist[k*T+self.t]=mag[k];for(j=0;j<T;j++)tmp[j]=hist[k*T+j];var held=low(tmp,T);
+      for(n=0,j=Math.max(0,k-W);j<=Math.min(M-1,k+W);j++)tmp[n++]=mag[j];var wide=median(tmp,n);
+      var p=wide*wide/(wide*wide+held*held+1e-12);if(k<10&&mag[k]>1.6*held)p=1;
+      self.gain[k]=1-Math.max(0,Math.min(1,(p-.2)/.35))}
+    self.t=(self.t+1)%T}
   registerProcessor('nahi-vox',class extends AudioWorkletProcessor{
-    constructor(){super();this.n=0;this.c=[0,1].map(function(){return{x:buf(N),fresh:buf(H),acc:buf(N),ready:buf(H),re:buf(N),im:buf(N)}})}
+    constructor(){super();this.n=0;var self=this;this.t=0;this.vocal=false;this.beat=false;this.mag=buf(N/2+1);this.gain=buf(N/2+1);this.hist=buf((N/2+1)*21);this.port.onmessage=function(e){self.vocal=e.data.vocal;self.beat=e.data.beat};this.c=[0,1].map(function(){return{x:buf(N),fresh:buf(H),acc:buf(N),ready:buf(H),re:buf(N),im:buf(N)}})}
     frame(){var c=this.c,i,k;c.forEach(function(q){q.x.copyWithin(0,H);q.x.set(q.fresh,N-H);for(var i=0;i<N;i++){q.re[i]=q.x[i]*win[i];q.im[i]=0}fft(q.re,q.im)});
       var L=c[0],R=c[1];
+      if(this.beat)drumGains(this,L,R);
       for(k=0;k<=N/2;k++){var a=L.re[k],b=L.im[k],d=R.re[k],e=R.im[k],p=a*a+b*b+d*d+e*e,same=p>1e-12?2*(a*d+b*e)/p:0;
-        var m=Math.max(0,Math.min(1,(same-.7)/.25))*band[k];if(!m)continue;
+        var m=this.vocal?Math.max(0,Math.min(1,(same-.7)/.25))*band[k]:0;
         var vr=m*(a+d)/2,vi=m*(b+e)/2;L.re[k]-=vr;L.im[k]-=vi;R.re[k]-=vr;R.im[k]-=vi;
+        if(this.beat){var g=this.gain[k];L.re[k]*=g;L.im[k]*=g;R.re[k]*=g;R.im[k]*=g}
         if(k&&k<N/2){var j=N-k;L.re[j]=L.re[k];L.im[j]=-L.im[k];R.re[j]=R.re[k];R.im[j]=-R.im[k]}}
       c.forEach(function(q){fft(q.re,q.im,true);for(i=0;i<N;i++)q.acc[i]+=q.re[i]/N*win[i]*.5;q.ready.set(q.acc.subarray(0,H));q.acc.copyWithin(0,H);q.acc.fill(0,N-H)})}
     process(inputs,outputs){var inp=inputs[0],out=outputs[0],len=out[0].length;
@@ -398,30 +410,30 @@ function stemUnit(src,dest){
   function filt(type,f){var b=ac.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=-3.01;return b}
   function chain(from,list){list.forEach(function(q){from.connect(q);from=q});return from}
   var inp=G(1);inp.channelCount=2;inp.channelCountMode='explicit';src.connect(inp);
-  var dry=G(1),noVox=G(0),aca=G(0),bass=[filt('highpass',20),filt('highpass',20)],sum=G(1),ready=false,last={};
+  var dry=G(1),noVox=G(0),aca=G(0),bass=[filt('highpass',20),filt('highpass',20)],sum=G(1),ready=false,last={},node;
   inp.connect(dry);dry.connect(sum);noVox.connect(sum);
   var split=ac.createChannelSplitter(2),mid=G(1),l=G(.5),r=G(.5);inp.connect(split);split.connect(l,0);split.connect(r,1);l.connect(mid);r.connect(mid);
   /* acapella: only the centre of the voice range */
   var vox=chain(mid,[filt('highpass',180),filt('highpass',180),filt('lowpass',6500),filt('lowpass',6500)]);vox.connect(aca);aca.connect(sum);
   chain(sum,bass).connect(dest);
-  function set(state){last=state;var t=ac.currentTime,v=state.vocal&&ready?1:0,a=state.aca?1:0;
+  function set(state){last=state;var t=ac.currentTime,v=(state.vocal||state.beat)&&ready?1:0,a=state.aca?1:0;if(node)node.port.postMessage({vocal:!!state.vocal,beat:!!state.beat});
     dry.gain.setTargetAtTime(v||a?0:1,t,.02);noVox.gain.setTargetAtTime(v,t,.02);aca.gain.setTargetAtTime(a,t,.02);
     bass.forEach(function(b){b.frequency.setTargetAtTime(state.bass?220:20,t,.02)})}
   if(ac.audioWorklet){
     if(!ac.voxModule)ac.voxModule=ac.audioWorklet.addModule(URL.createObjectURL(new Blob(['('+voxWorklet+')()'],{type:'text/javascript'})));
-    ac.voxModule.then(function(){var w=new AudioWorkletNode(ac,'nahi-vox',{outputChannelCount:[2]});inp.connect(w);w.connect(noVox);ready=true;set(last)},function(){say('Vocal off is not supported in this browser')})}
+    ac.voxModule.then(function(){var w=new AudioWorkletNode(ac,'nahi-vox',{outputChannelCount:[2]});inp.connect(w);w.connect(noVox);node=w;ready=true;set(last)},function(){say('Vocal off is not supported in this browser')})}
   return set}
 function stemPanel(){
   function words(x,y,t,size,fill){var e=K(txt(x,y,t,size,fill));[['font-family','Arial,Helvetica,sans-serif'],['font-weight','800']].forEach(function(q){e.style.setProperty(q[0],q[1],'important')});return e}
   /* deck A on the left panel, deck B on the matching right panel */
   [0,1].forEach(function(i){var cx=i?1311:230,all={};
     P('rect',{x:cx-109,y:143,width:218,height:103,rx:8,fill:'#040a16',stroke:'#1f4b7d','stroke-width':1.5,'pointer-events':'none'});
-    words(cx,166,'STEMS  '+'AB'[i],13,'#35d6ff');
-    [['vocal','VOCAL OFF',-70],['aca','ACAPELLA',0],['bass','BASS OFF',70]].forEach(function(d){
-      var r=K(btn(cx+d[2],208,65,40,'','#35d6ff',function(){var c=ch[i];if(yt[i])return say('YouTube: stems work on song files only');
-        var st=c.stems||(c.stems={});st[d[0]]=!st[d[0]];if(st[d[0]]&&d[0]==='vocal')st.aca=false;if(st[d[0]]&&d[0]==='aca')st.vocal=false;
+    words(cx,159,'STEMS  '+'AB'[i],12,'#35d6ff');
+    [['vocal','VOCAL OFF',-52,188],['beat','BEAT OFF',52,188],['aca','ACAPELLA',-52,222],['bass','BASS OFF',52,222]].forEach(function(d){
+      var r=K(btn(cx+d[2],d[3],98,28,'','#35d6ff',function(){var c=ch[i];if(yt[i])return say('YouTube: stems work on song files only');
+        var st=c.stems||(c.stems={});st[d[0]]=!st[d[0]];if(st[d[0]]&&(d[0]==='vocal'||d[0]==='beat'))st.aca=false;if(st[d[0]]&&d[0]==='aca')st.vocal=st.beat=false;
         if(c.stem)c.stem(st);for(var k in all)all[k].setAttribute('fill',st[k]?'#1684ff':'#081427');say('AB'[i]+' '+d[1]+(st[d[0]]?' on':' cancelled'))}));
-      r.nextSibling.textContent='';all[d[0]]=r;words(cx+d[2],208,d[1],10,'#fff')})})}
+      r.nextSibling.textContent='';all[d[0]]=r;words(cx+d[2],d[3],d[1],11,'#fff')})})}
 function library(){layer=el('div','','',root);var songs=[],db,mem=0;
  var B='pointer-events:auto;cursor:pointer;border:1.5px solid #1fc8ff;border-radius:7px;background:#07306b;color:#fff;font:700 13px Arial,sans-serif;padding:8px 11px';
  var open=el('button',B+';position:absolute;left:8px;top:8px','☰ Library ▾',layer);open.id='azlib-btn';azSide(open,0,'M4 6h16M4 12h16M4 18h16','Library');
