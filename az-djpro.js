@@ -113,9 +113,13 @@ var lampFa,fxName;
 function pickFx(j){j=(j+FX.length)%FX.length;[0,1].forEach(function(i){ch[i].fx=j;fx(ch[i])});if(fxName)fxName.textContent=FX[j];lamps();say('Effect: '+FX[j])}
 function lamps(){[0,1].forEach(function(i){var c=ch[i];if(c&&c.onBtn)lit(c.onBtn,c.on)});var b=ch[1];if(b&&b.sel)b.sel.forEach(function(e,q){lit(e,q===b.fx)});if(lampFa)lit(lampFa,ch[0].on&&ch[1].on)}
 /* sampler sounds */
-var PADS=[['CLAP'],['VOICE FX','fx-vo'],['VOICE','voice-sound01'],['SEQ FX','fx_sequal'],['FLEXI','flexitone'],['BEEP','beep'],['BEEP 2','beep-sound'],['DRUM'],
-  ['CLAP'],['COCK','Gun_Cocked_Pumped'],['SHOT','Gun_shot'],['M.GUN','machinegun'],['BOMB','BOM'],['DRUM 1'],['DRUM 2'],['DRUM 3']],
-  padRaw={},padBuf={},padPlaying={},padText=[],padClapBuf;
+var PADS=[['REGGAE','Reggae_Horn'],['VOICE FX','fx-vo'],['VOICE','voice-sound01'],['SEQ FX','fx_sequal'],['FLEXI','flexitone'],['BEEP','beep'],['BEEP 2','beep-sound'],['DRUM'],
+  ['FAHHH','Fahhh'],['COCK','Gun_Cocked_Pumped'],['SHOT','Gun_shot'],['M.GUN','machinegun'],['BOMB','BOM'],['DRUM 1'],['DRUM 2'],['DRUM 3'],
+  ['AIR HORN','air-horn-djmix-1'],['HORN HALL','air-horn-hall'],['2X HORN','double-horn'],['TWO HORN','two-horn'],['BOMB HORN','bomb_and_horn'],['SWORD','Unsheathe-the-sword'],['CROSS','Crossing-swords'],['CLASH','Clashing-swords'],
+  ['POLICE','police-car-siren'],['BUZZER','police-car-buzzer'],['LONG','siren-long'],['DOWN','Siren_down'],['SIREN 1','Siren-Sound1'],['SIREN 2','Siren-Sound2'],['SIREN 3','Siren-Sound3'],['HALL','siren-hall'],
+  ['KILL BILL','Kill-Bill-Siren'],['LASER','Laser_dancehall'],['DELAY','Conductor-Delay'],['-'],['-'],['-'],['-'],['-'],
+  ['-'],['-'],['-'],['-'],['-'],['-'],['-'],['-']],
+  padRaw={},padBuf={},padPlaying={},padText=[];
 function padFetch(f){if(!padRaw[f])padRaw[f]=fetch((/\/mixer\//.test(location.pathname)?'../':'')+'sounds/dj/'+f+'.mp3').then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).catch(function(e){delete padRaw[f];throw e});return padRaw[f]}
 /* decode once, skip the silence at the start and even out the loudness */
 function padEven(b){
@@ -128,16 +132,10 @@ function padEven(b){
   return{b:b,at:first<b.length?first/b.sampleRate:0,gain:1}}
 function padDecode(f){if(!padBuf[f])padBuf[f]=padFetch(f).then(function(a){return new Promise(function(ok,no){ac.decodeAudioData(a.slice(0),ok,no)})}).then(padEven).catch(function(e){delete padBuf[f];throw e});return padBuf[f]}
 function padLoad(){audio();PADS.forEach(function(p){if(p[1])padDecode(p[1]).catch(function(){})})}
-function padClap(){if(!padClapBuf){var sr=ac.sampleRate,len=Math.floor(sr*1.6),size=Math.floor(sr*.035),peak=0,i;padClapBuf=ac.createBuffer(1,len,sr);var d=padClapBuf.getChannelData(0);
-    var one=function(at,amp){var s=Math.floor(at*sr),low=0,soft=0,j,w;for(j=0;j<size&&s+j<len;j++){w=Math.random()*2-1;low+=(w-low)*.12;soft+=(w-low-soft)*.6;d[s+j]+=soft*amp*Math.exp(-j/(sr*.007))}};
-    [0,.28,.56].forEach(function(beat){for(var h=0;h<9;h++)one(beat+(h?Math.random()*.018:0),.6)});
-    for(var h=0;h<200;h++){var at=Math.random()*1.5;one(at,(.08+Math.random()*.2)*(1-at/1.6))}
-    for(i=0;i<len;i++)peak=Math.max(peak,Math.abs(d[i]));for(i=0;i<len;i++)d[i]*=.95/peak}
-  var src=ac.createBufferSource();src.buffer=padClapBuf;src.connect(M.bus);src.start()}
-function padName(k,on){var t=padText[k];if(t)t.textContent=(on?'\u25a0 ':'')+PADS[k][0]}
+function padName(k,on){var t=padText[k%16],c=ch[(k%16)>>3];if(t&&(c.bank||0)===(k>>4))t.textContent=PADS[k][0]==='-'?'':(on?'\u25a0 ':'')+PADS[k][0]}
 function padStop(k){var s=padPlaying[k];if(s){delete padPlaying[k];s.onended=null;s.stop();padName(k)}}
 function hit(k){var p=PADS[k],f=p[1];say(p[0]);
-  if(p[0]==='CLAP')return padClap();
+  if(p[0]==='-')return;
   if(!f){var n=k>12?k-13:3,o=ac.createOscillator(),g=G(.6),t=ac.currentTime;o.type=['sine','triangle','square','sawtooth'][n%4];o.frequency.setValueAtTime(110*(1+n),t);o.frequency.exponentialRampToValueAtTime(40,t+.25);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(M.bus);o.start(t);o.stop(t+.3);return}
   if(padPlaying[k])return padStop(k);
   padDecode(f).then(function(s){padStop(k);var src=ac.createBufferSource(),g=G(s.gain);src.buffer=s.b;src.connect(g);g.connect(M.bus);src.onended=function(){delete padPlaying[k];padName(k)};padPlaying[k]=src;padName(k,true);src.start(0,s.at)}).catch(function(){say('Could not load '+p[0])})}
@@ -194,11 +192,11 @@ function deck(i){var c=ch[i],X=function(x){return i?1542-x:x},B=function(a,b){re
   [4,6,8,10,12,10,8,6,4].forEach(function(h,j){for(var k=0;k<h;k++)P('rect',{x:cx-34.75+j*8,y:535-k*3.2,width:5.5,height:2.3,rx:.5,fill:k>8?'#a8f4ff':k>3?'#35d6ff':'#1684ff','pointer-events':'none'})})})();
  drag(circ(x,y,153,'transparent'),function(p,dx,dy,first){if(first){stopRev(c);was=!c.a.paused;if(c.vinyl)c.a.pause();return}var q=Math.atan2(p.y-y,p.x-x)-Math.atan2(p.y-dy-y,p.x-dx-x);q=Math.atan2(Math.sin(q),Math.cos(q));c.turn(q*57.3);if(!c.a.duration)return;var at=clamp(c.a.currentTime+q*(c.vinyl?.6:.15),0,c.a.duration);if(c.vinyl&&c.buf&&q)grain(c,at,q<0?-1.5:1.5,.06);c.a.currentTime=at},function(){if(c.vinyl&&was)c.a.play()});
  var tabs=['HOT CUE','PAD FX','SLICER','SAMPLER'].map(function(t,j){return btn(B([192,268,343,420],[1128,1201,1274,1349])[j],721,64,24,t,'#2b5d8f',function(){c.setMode(j)})});
- c.setMode=function(j){c.mode=j;setTimeout(function(){for(var q=0;q<8;q++)if(padText[i*8+q])padText[i*8+q].style.display=c.mode===3?'':'none'},0);if(j===3)padLoad();tabs.forEach(function(e,q){lit(e,q===j)})};c.setMode(0);
+ c.setMode=function(j){var b=j===3&&c.mode===3?((c.bank||0)+1)%3:0;c.bank=b;c.mode=j;if(j===3){for(var q=0;q<8;q++){var m=i*8+q+b*16;padName(m,!!padPlaying[m])}say('AB'[i]+' sampler bank '+(b+1))}setTimeout(function(){for(var q=0;q<8;q++)if(padText[i*8+q])padText[i*8+q].style.display=c.mode===3?'':'none'},0);if(j===3)padLoad();tabs.forEach(function(e,q){lit(e,q===j)})};c.setMode(0);
  COL.forEach(function(col,j){var r=box((j>3?B([181,258,335,413],[1137,1212,1287,1361]):B([188,264,340,417],[1132,1208,1282,1356]))[j%4]-31,(j>3?804:745),62,53,col,'#081427',9),t=0;r.setAttribute('stroke-width',5);r.setAttribute('fill',col);/* solid pads */r.style.cursor='pointer';(c.pads=c.pads||[])[j]=r;
-  var pn=K(txt(+r.getAttribute('x')+31,+r.getAttribute('y')+27,PADS[i*8+j][0],11,'#fff'));pn.style.cssText='paint-order:stroke;stroke:#000;stroke-width:3px;display:none';padText[i*8+j]=pn;
+  var pn=K(txt(+r.getAttribute('x')+31,+r.getAttribute('y')+27,PADS[i*8+j][0],10,'#06101f'));pn.style.cssText='stroke:none;letter-spacing:.3px;display:none';pn.style.setProperty('font-family','Helvetica Neue,Helvetica,Arial,sans-serif','important');pn.style.setProperty('font-weight','700','important');padText[i*8+j]=pn;
   var d=c;/* pads both channels */
-  r.onpointerdown=function(){audio();lit(r,1,col);t=Date.now();var o=ch[i+2];d=o.a.src&&(!c.a.src||(c.a.paused&&!o.a.paused))?o:c;if(c.mode===3)return hit(i*8+j);if(c.mode===1){fx(c,FX[j%5]);fx(o,FX[j%5]);return}if(!d.a.duration)return say('Load a song on side '+'AB'[i]+' first');
+  r.onpointerdown=function(){audio();lit(r,1,col);t=Date.now();var o=ch[i+2];d=o.a.src&&(!c.a.src||(c.a.paused&&!o.a.paused))?o:c;if(c.mode===3)return hit(i*8+j+(c.bank||0)*16);if(c.mode===1){fx(c,FX[j%5]);fx(o,FX[j%5]);return}if(!d.a.duration)return say('Load a song on side '+'AB'[i]+' first');
    if(c.mode===4){d.loop=null;loop(d,[.25,.5,1,2,4,8,16,32][j])}else if(c.mode===2){var P=60/(d.bpm||120),now=d.a.currentTime,b0=d.beat0||0,bar=b0+Math.floor((now-b0)/(8*P))*8*P;if(!d.slice)d.slice={t:now,w:Date.now()};d.loop={at:Math.max(0,bar+j*P),len:P};d.a.currentTime=d.loop.at}else if(d.cues[j]===undefined)d.cues[j]=d.a.currentTime;else d.a.currentTime=d.cues[j]};
   r.onpointerup=r.onpointerleave=function(){if(!t)return;if(c.mode===2){d.loop=null;if(d.slice){if(!d.a.paused)d.a.currentTime=d.slice.t+(Date.now()-d.slice.w)/1000*d.a.playbackRate;d.slice=null}}if(c.mode===1){fx(c);fx(ch[i+2])}if(c.mode===0&&Date.now()-t>800)d.cues[j]=undefined;t=0;setTimeout(function(){if(!t)lit(r,0)},150)}});
  var on,fxb=[],name,sel=function(j){c.fx=(j+5)%5;c.sel=fxb;if(name)name.textContent=FX[c.fx];fx(c);lamps()};
