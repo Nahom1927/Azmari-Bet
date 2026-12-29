@@ -24,6 +24,11 @@ input.connect(dry);dry.connect(output);wet.gain.value=0;wet.connect(output);var 
 return{input:input,output:output,set:function(st){var r=Math.pow(2,st/12),on=Math.abs(st)>.05,f=Math.abs(1-r)/W,now=ac.currentTime;dry.gain.setTargetAtTime(on?0:1,now,.02);wet.gain.setTargetAtTime(on?1:0,now,.02);if(!on)return;parts.forEach(function(q){q.a.playbackRate.setValueAtTime(f,now);q.b.playbackRate.setValueAtTime(f,now);q.depth.gain.setValueAtTime(r>1?-W:W,now);q.dl.delayTime.setValueAtTime(r>1?W+.005:.005,now)})}}}
 function syncLamps(){[0,1].forEach(function(d){if(ch[d].syncFace)ch[d].syncFace.setAttribute('fill',ch[d].synced?'#1272d8':'#0b1424');(ch[d].syncBtns||[]).forEach(function(b){lit(b,!!ch[d].synced)})})}
 function align(c){var o=ch[1-c.i];if(!c.synced||c.a.paused||o.a.paused||!c.bpm||!o.bpm)return;var P=60/c.bpm,d=((o.a.currentTime-o.beat0)/(60/o.bpm))%1-((c.a.currentTime-c.beat0)/P)%1;d-=Math.round(d);c.a.currentTime=Math.max(0,c.a.currentTime+d*P)}
+/* sync-hold: while SYNC is on, put the beats back after a skip, cue or loop */
+function hold(){[0,1].forEach(function(i){var c=ch[i],o=ch&&ch[1-i];if(!c||!o||!c.synced||c.a.paused||o.a.paused||c.a.seeking||o.a.seeking||c.rev||o.rev||!c.bpm||!o.bpm){if(c)c.off=0;return}
+ var d=((o.a.currentTime-o.beat0)/(60/o.bpm))%1-((c.a.currentTime-c.beat0)/(60/c.bpm))%1;d-=Math.round(d);
+ c.off=Math.abs(d)*60/c.bpm/c.a.playbackRate>.06?(c.off||0)+1:0;if(c.off>1){c.off=0;align(c)}})}
+setInterval(hold,400);
 function wav(q){var n=q.length,c=q.numberOfChannels,v=new DataView(new ArrayBuffer(44+n*c*2)),o=0,i,j,d=[];
  function str(t){for(var x=0;x<t.length;x++)v.setUint8(o++,t.charCodeAt(x))}function u32(x){v.setUint32(o,x,true);o+=4}function u16(x){v.setUint16(o,x,true);o+=2}
  str('RIFF');u32(36+n*c*2);str('WAVEfmt ');u32(16);u16(1);u16(c);u32(q.sampleRate);u32(q.sampleRate*c*2);u16(c*2);u16(16);str('data');u32(n*c*2);
