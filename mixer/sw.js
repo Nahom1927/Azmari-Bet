@@ -1,4 +1,4 @@
-const C="nahi-mixer-v2612290414.23",F=["./","manifest.webmanifest","icon-192.png","icon-512.png","../az-djpro.js?v=2612290414.23","../az-djpro15bg.webp?v=1"];
+const C="nahi-mixer-v2612290414.24",F=["./","manifest.webmanifest","icon-192.png","icon-512.png","../az-djpro.js?v=2612290414.24","../az-djpro15bg.webp?v=1"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("nahi-mixer")&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||!r.url.startsWith(self.location.origin))return;
