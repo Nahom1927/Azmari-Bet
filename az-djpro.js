@@ -402,7 +402,7 @@ function voxWorklet(){
         if(this.beat){var g=this.gain[k];L.re[k]*=g;L.im[k]*=g;R.re[k]*=g;R.im[k]*=g}
         if(k&&k<N/2){var j=N-k;L.re[j]=L.re[k];L.im[j]=-L.im[k];R.re[j]=R.re[k];R.im[j]=-R.im[k]}}
       c.forEach(function(q){fft(q.re,q.im,true);for(i=0;i<N;i++)q.acc[i]+=q.re[i]/N*win[i]*.5;q.ready.set(q.acc.subarray(0,H));q.acc.copyWithin(0,H);q.acc.fill(0,N-H)})}
-    process(inputs,outputs){var inp=inputs[0],out=outputs[0],len=out[0].length;
+    process(inputs,outputs){var inp=inputs[0],out=outputs[0],len=out[0].length;/* idle when off */if(!this.vocal&&!this.beat)return true;
       for(var i=0;i<len;i++){for(var h=0;h<2;h++){var q=this.c[h];out[h][i]=q.ready[this.n];q.fresh[this.n]=inp[h]?inp[h][i]:inp[0]?inp[0][i]:0}
         if(++this.n===H){this.n=0;this.frame()}}
       return true}})}
