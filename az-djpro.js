@@ -392,17 +392,17 @@ function voxWorklet(){
       self.gain[k]=1-Math.max(0,Math.min(1,(p-.2)/.35))}
     self.t=(self.t+1)%T}
   registerProcessor('nahi-vox',class extends AudioWorkletProcessor{
-    constructor(){super();this.n=128*Math.floor(Math.random()*8);this.used=false;var self=this;this.t=0;this.vocal=false;this.beat=false;this.mag=buf(N/2+1);this.gain=buf(N/2+1);this.hist=buf((N/2+1)*21);this.port.onmessage=function(e){self.vocal=e.data.vocal;self.beat=e.data.beat};this.c=[0,1].map(function(){return{x:buf(N),fresh:buf(H),acc:buf(N),ready:buf(H),re:buf(N),im:buf(N)}})}
+    constructor(){super();this.n=128*Math.floor(Math.random()*8);this.used=false;var self=this;this.t=0;this.vocal=false;this.beat=false;this.mag=buf(N/2+1);this.gain=buf(N/2+1);this.hist=buf((N/2+1)*21);this.port.onmessage=function(e){self.vocal=e.data.vocal;self.beat=e.data.beat;self.only=e.data.only};/* strong vocal only */this.c=[0,1].map(function(){return{x:buf(N),fresh:buf(H),acc:buf(N),ready:buf(H),re:buf(N),im:buf(N)}})}
     frame(){var c=this.c,i,k;c.forEach(function(q){q.x.copyWithin(0,H);q.x.set(q.fresh,N-H);for(var i=0;i<N;i++){q.re[i]=q.x[i]*win[i];q.im[i]=0}fft(q.re,q.im)});
       var L=c[0],R=c[1];
-      if(this.beat)drumGains(this,L,R);
+      if(this.beat||this.only)drumGains(this,L,R);
       for(k=0;k<=N/2;k++){var a=L.re[k],b=L.im[k],d=R.re[k],e=R.im[k],p=a*a+b*b+d*d+e*e,same=p>1e-12?2*(a*d+b*e)/p:0;
-        var m=this.vocal?Math.max(0,Math.min(1,(same-.7)/.25))*band[k]:0;
-        var vr=m*(a+d)/2,vi=m*(b+e)/2;L.re[k]-=vr;L.im[k]-=vi;R.re[k]-=vr;R.im[k]-=vi;
-        if(this.beat){var g=this.gain[k];L.re[k]*=g;L.im[k]*=g;R.re[k]*=g;R.im[k]*=g}
+        var m=(this.vocal||this.only)?Math.max(0,Math.min(1,(same-.7)/.25))*band[k]:0;
+        var vr=m*(a+d)/2,vi=m*(b+e)/2;if(this.only){L.re[k]=R.re[k]=vr;L.im[k]=R.im[k]=vi}else{L.re[k]-=vr;L.im[k]-=vi;R.re[k]-=vr;R.im[k]-=vi}
+        if(this.beat||this.only){var g=this.gain[k];L.re[k]*=g;L.im[k]*=g;R.re[k]*=g;R.im[k]*=g}
         if(k&&k<N/2){var j=N-k;L.re[j]=L.re[k];L.im[j]=-L.im[k];R.re[j]=R.re[k];R.im[j]=-R.im[k]}}
       c.forEach(function(q){fft(q.re,q.im,true);for(i=0;i<N;i++)q.acc[i]+=q.re[i]/N*win[i];q.ready.set(q.acc.subarray(0,H));q.acc.copyWithin(0,H);q.acc.fill(0,N-H)})}
-    process(inputs,outputs){var inp=inputs[0],out=outputs[0],len=out[0].length;/* idle when off */if(!this.vocal&&!this.beat){if(this.used){this.used=false;this.hist.fill(0);this.c.forEach(function(q){q.x.fill(0);q.fresh.fill(0);q.acc.fill(0);q.ready.fill(0)})}return true}this.used=true;
+    process(inputs,outputs){var inp=inputs[0],out=outputs[0],len=out[0].length;/* idle when off */if(!this.vocal&&!this.beat&&!this.only){if(this.used){this.used=false;this.hist.fill(0);this.c.forEach(function(q){q.x.fill(0);q.fresh.fill(0);q.acc.fill(0);q.ready.fill(0)})}return true}this.used=true;
       for(var i=0;i<len;i++){for(var h=0;h<2;h++){var q=this.c[h];out[h][i]=q.ready[this.n];q.fresh[this.n]=inp[h]?inp[h][i]:inp[0]?inp[0][i]:0}
         if(++this.n===H){this.n=0;this.frame()}}
       return true}})}
@@ -416,7 +416,7 @@ function stemUnit(src,dest){
   /* acapella: only the centre of the voice range */
   var vox=chain(mid,[filt('highpass',180),filt('highpass',180),filt('lowpass',6500),filt('lowpass',6500)]);vox.connect(aca);aca.connect(sum);
   chain(sum,bass).connect(dest);
-  function set(state){last=state;var t=ac.currentTime,v=(state.vocal||state.beat)&&ready?1:0,a=state.aca?1:0;if(node)node.port.postMessage({vocal:!!state.vocal,beat:!!state.beat});
+  function set(state){last=state;var t=ac.currentTime,v=(state.vocal||state.beat||state.aca)&&ready?1:0,a=state.aca&&!ready?1:0;if(node)node.port.postMessage({vocal:!!state.vocal,beat:!!state.beat,only:!!state.aca});
     dry.gain.setTargetAtTime(v||a?0:1,t,.02);noVox.gain.setTargetAtTime(v,t,.02);aca.gain.setTargetAtTime(a,t,.02);
     bass.forEach(function(b){b.frequency.setTargetAtTime(state.bass?220:20,t,.02)})}
   if(ac.audioWorklet){
