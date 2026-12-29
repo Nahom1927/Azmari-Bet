@@ -511,7 +511,7 @@ function keys(){
     on(k[10],function(e){press(c.sc);held[e.code]=function(){c.sc.onpointerup()}});
     on(k[11],function(){press(c.vb);say('Vinyl '+(c.vinyl?'on':'off'))});
     on(k[12],function(){press(c.onBtn)});
-    k[13].forEach(function(code,j){on(code,function(e){pad(i,j+(e.shiftKey?4:0),e)})})});
+    k[13].forEach(function(code,j){/* pad key labels */var key=(i?['M',',','.','/']:['Z','X','C','V'])[j];[0,4].forEach(function(n){var r=ch[i].pads[j+n],b=r.getBBox(),t=txt(b.x+b.width/2,b.y+b.height/2,(n?'\u21e7 ':'')+key,13,'#dbefff');r.parentNode.appendChild(t)});on(code,function(e){pad(i,j+(e.shiftKey?4:0),e)})})});
   function cross(d,e){if(!e.repeat||e.code.indexOf('Arrow')===0)XF.set(xf+d*(e.shiftKey?.01:.05))}
   on('KeyG',function(e){cross(-1,e)});on('KeyH',function(e){cross(1,e)});
   on('ArrowLeft',function(e){if(e.shiftKey)ch[0].file.click();else cross(-1,e)});
@@ -555,7 +555,7 @@ function keys(){
   var cx=el('button','float:right;margin:0;padding:0;position:sticky;top:0;width:30px;height:30px;border-radius:7px;border:1px solid #2b6fae;background:#0c2547;color:#dbefff;font:700 14px Arial;cursor:pointer','\u2715',helpBox);cx.type='button';cx.setAttribute('aria-label','Close shortcuts');cx.onclick=function(){helpBox.style.display='none'};
   el('div','font:800 17px Arial;color:#ffd21f;margin-bottom:8px','Keyboard (Esc closes)',helpBox);
   var tb=el('table','width:100%;border-collapse:collapse','',helpBox);
-  [['Control','Deck A','Deck B'],['Play / pause','D','L'],['Cue','F',';'],['Back / forward 5 s','A / S','J / K'],['Reverse','Shift+A','Shift+J'],['Sync','1','6'],['Loop / half / double','Q W E','U I O'],['Pads 1\u20134 (Shift: 5\u20138)','Z X C V','M , . /'],['Clear hot cue','Option+pad','Option+pad'],['Headphone cue','T','Y'],['Bass kill','B','N'],['Scratch (hold)','2','7'],['Vinyl on / off','3','8'],['Effect on / off','5','0'],['Next effect','[',']'],['Choose a knob','R','P'],['Load song','Shift+\u2190','Shift+\u2192'],
+  [['Control','Deck A','Deck B'],['Play / pause','D','L'],['Cue','F',';'],['Back / forward 5 s','A / S','J / K'],['Reverse','Shift+A','Shift+J'],['Sync','1','6'],['Loop / half / double','Q W E','U I O'],['Top pads 1\u20134','Z X C V','M , . /'],['Bottom pads 5\u20138','Shift + Z X C V','Shift + M , . /'],['Clear hot cue','Option+pad','Option+pad'],['Headphone cue','T','Y'],['Bass kill','B','N'],['Scratch (hold)','2','7'],['Vinyl on / off','3','8'],['Effect on / off','5','0'],['Next effect','[',']'],['Choose a knob','R','P'],['Load song','Shift+\u2190','Shift+\u2192'],
    ['Crossfader','G H or \u2190 \u2192'],['Turn chosen knob','\u2191 \u2193 (Shift: fine)'],['Reset chosen knob','Delete'],['Master, headphones, FX level, CH 2/4','\u2019 then \u2191 \u2193'],['Back to 1 beat','4'],['Pad mode','Tab'],['Library','Space'],['Record / save','- / =']].forEach(function(row,n){var tr=el('tr','border-top:1px solid #16407a','',tb);row.forEach(function(t,j){var td=el('td','padding:3px 6px;'+(n&&j?'font-weight:700;color:#7fd0ff':'')+(n?'':'font-weight:700;color:#ffd21f'),t,tr);if(row.length===2&&j)td.colSpan=2})});
 }
 /* 2-day trial, then 5,000 birr by Telebirr with admin approval */
