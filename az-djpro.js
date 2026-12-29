@@ -426,14 +426,14 @@ function stemUnit(src,dest){
 function stemPanel(){
   function words(x,y,t,size,fill){var e=K(txt(x,y,t,size,fill));[['font-family','Arial,Helvetica,sans-serif'],['font-weight','800']].forEach(function(q){e.style.setProperty(q[0],q[1],'important')});return e}
   /* one panel for both decks */
-  P('rect',{x:1202,y:143,width:218,height:103,rx:8,fill:'#040a16',stroke:'#1f4b7d','stroke-width':1.5,'pointer-events':'none'});
+  /* built-in look */P('rect',{x:1202,y:143,width:218,height:103,fill:'#03060f','pointer-events':'none'});P('path',{d:'M1204 169H1418M1225 205H1418M1224 172V240',fill:'none',stroke:'#6b7585','stroke-width':1,'stroke-linecap':'round','pointer-events':'none'});
   words(1311,158,'STEMS',12,'#dbefff');
   [0,1].forEach(function(i){var y=i?222:188,all={};words(1214,y,'AB'[i],14,'#35d6ff');
     [['vocal','VOCAL','OFF'],['beat','BEAT','OFF'],['aca','VOCAL','ONLY'],['bass','BASS','OFF']].forEach(function(d,j){var x=1249+j*48;
       var r=K(btn(x,y,45,30,'','#35d6ff',function(){var c=ch[i];if(yt[i])return say('YouTube: stems work on song files only');
         var k=d[0],st=c.stems||(c.stems={});st[k]=!st[k];if(st[k]&&(k==='vocal'||k==='beat'))st.aca=false;if(st[k]&&k==='aca')st.vocal=st.beat=false;
         if(c.stem)c.stem(st);for(var q in all)all[q].setAttribute('fill',st[q]?'#1684ff':'#081427');say('AB'[i]+' '+d[1]+' '+d[2]+(st[k]?' on':' cancelled'))}));
-      r.nextSibling.textContent='';all[d[0]]=r;words(x,y-5.5,d[1],9.5,'#fff');words(x,y+6.5,d[2],9.5,'#fff')})})}
+      r.setAttribute('rx',3);r.setAttribute('stroke','#44536e');r.setAttribute('stroke-width',1);r.style.filter='none';r.nextSibling.textContent='';all[d[0]]=r;words(x,y-5.5,d[1],9.5,'#fff');words(x,y+6.5,d[2],9.5,'#fff')})})}
 function library(){layer=el('div','','',root);var songs=[],db,mem=0;
  var B='pointer-events:auto;cursor:pointer;border:1.5px solid #1fc8ff;border-radius:7px;background:#07306b;color:#fff;font:700 13px Arial,sans-serif;padding:8px 11px';
  var open=el('button',B+';position:absolute;left:8px;top:8px','☰ Library ▾',layer);open.id='azlib-btn';azSide(open,0,'M4 6h16M4 12h16M4 18h16','Library');
