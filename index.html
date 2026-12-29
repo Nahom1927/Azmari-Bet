@@ -2669,5 +2669,24 @@ window.azShrinkData=function(d){return new Promise(function(res,rej){var im=new 
 <style id="az-radio-bg">.azm-pn{isolation:isolate}.azm-pn::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;right:0;width:68%;height:350px;background:url(azmari-radio-girl.jpg) 40% 20%/cover no-repeat;opacity:.45;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(180deg,#000 55%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(180deg,#000 55%,transparent);mask-composite:intersect}.azm-pn :is(.azm-name,.azm-sub,.azm-tm){text-shadow:0 1px 4px #000,0 0 8px #000!important}</style>
 <script src="az-karaoke.js?v=8" defer></script>
 <script defer src="az-djpro.js?v=1798575872"></script>
+<script id="az-photo-look">(function(){
+/* new and old post photos are toned toward the piano lesson photo, on screen only */
+var MEAN=44,SPREAD=45,SEL=".azsl img,.mth img,.card img",done={};
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function measure(src,cb){var p=new Image();p.crossOrigin="anonymous";p.onload=function(){try{
+  if(p.naturalWidth<300)return cb("");
+  var c=document.createElement("canvas"),x=c.getContext("2d");c.width=c.height=48;x.drawImage(p,0,0,48,48);
+  var d=x.getImageData(0,0,48,48).data,n=0,sum=0,sq=0;
+  for(var k=0;k<d.length;k+=4){var l=.299*d[k]+.587*d[k+1]+.114*d[k+2];n++;sum+=l;sq+=l*l}
+  var m=sum/n,sd=Math.sqrt(Math.max(0,sq/n-m*m));
+  var b=clamp(Math.pow(MEAN/(m||1),.5),.82,1.12),t=clamp(SPREAD/(sd*b||1),.88,1.1);
+  cb("brightness("+b.toFixed(2)+") contrast("+t.toFixed(2)+")")}catch(e){cb("")}};
+  p.onerror=function(){cb("")};p.src=src}
+function tone(img){var src=img.getAttribute("src");if(!src||img.getAttribute("data-look")===src)return;
+  img.setAttribute("data-look",src);
+  if(done[src]!==undefined){img.style.filter=done[src];return}
+  measure(src,function(f){done[src]=f;img.style.filter=f})}
+var wait;function scan(){clearTimeout(wait);wait=setTimeout(function(){document.querySelectorAll(SEL).forEach(tone)},150)}
+new MutationObserver(scan).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});scan()})();</script>
 </body>
 </html>
