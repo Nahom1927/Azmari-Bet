@@ -373,35 +373,55 @@ function ledClock(){
     digits.forEach(function(seg,i){seg.forEach(function(e,j){e.setAttribute('stroke',t[i]>=0&&MAP[t[i]].indexOf(j)>=0?'#ff2b3a':'#2a080b')})});
     half.textContent=now.getHours()<12?'AM':'PM'}
   show();return show}
-/* stems: vocal off, acapella and bass off (filter based, song files only) */
+/* stems: VOCAL OFF removes only centred voice-range sound, instruments on the sides stay */
+function voxWorklet(){
+  var N=2048,H=512,cos=[],sin=[],win=[],band=[];
+  for(var i=0;i<N;i++){win[i]=Math.sin(Math.PI*(i+.5)/N);if(i<N/2){cos[i]=Math.cos(2*Math.PI*i/N);sin[i]=Math.sin(2*Math.PI*i/N)}}
+  for(var k=0;k<=N/2;k++){var f=k*sampleRate/N;band[k]=Math.max(0,Math.min(1,(f-120)/60,(8000-f)/2500))}
+  function fft(re,im,inv){var i,j,k,b,t,len;for(i=1,j=0;i<N;i++){for(b=N>>1;j&b;b>>=1)j^=b;j|=b;if(i<j){t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+    for(len=2;len<=N;len<<=1){var h=len>>1,step=N/len;for(i=0;i<N;i+=len)for(k=0;k<h;k++){var c=cos[k*step],s=inv?sin[k*step]:-sin[k*step],a=i+k,d=a+h,xr=re[d]*c-im[d]*s,xi=re[d]*s+im[d]*c;re[d]=re[a]-xr;im[d]=im[a]-xi;re[a]+=xr;im[a]+=xi}}}
+  function buf(n){return new Float32Array(n)}
+  registerProcessor('nahi-vox',class extends AudioWorkletProcessor{
+    constructor(){super();this.n=0;this.c=[0,1].map(function(){return{x:buf(N),fresh:buf(H),acc:buf(N),ready:buf(H),re:buf(N),im:buf(N)}})}
+    frame(){var c=this.c,i,k;c.forEach(function(q){q.x.copyWithin(0,H);q.x.set(q.fresh,N-H);for(var i=0;i<N;i++){q.re[i]=q.x[i]*win[i];q.im[i]=0}fft(q.re,q.im)});
+      var L=c[0],R=c[1];
+      for(k=0;k<=N/2;k++){var a=L.re[k],b=L.im[k],d=R.re[k],e=R.im[k],p=a*a+b*b+d*d+e*e,same=p>1e-12?2*(a*d+b*e)/p:0;
+        var m=Math.max(0,Math.min(1,(same-.7)/.25))*band[k];if(!m)continue;
+        var vr=m*(a+d)/2,vi=m*(b+e)/2;L.re[k]-=vr;L.im[k]-=vi;R.re[k]-=vr;R.im[k]-=vi;
+        if(k&&k<N/2){var j=N-k;L.re[j]=L.re[k];L.im[j]=-L.im[k];R.re[j]=R.re[k];R.im[j]=-R.im[k]}}
+      c.forEach(function(q){fft(q.re,q.im,true);for(i=0;i<N;i++)q.acc[i]+=q.re[i]/N*win[i]*.5;q.ready.set(q.acc.subarray(0,H));q.acc.copyWithin(0,H);q.acc.fill(0,N-H)})}
+    process(inputs,outputs){var inp=inputs[0],out=outputs[0],len=out[0].length;
+      for(var i=0;i<len;i++){for(var h=0;h<2;h++){var q=this.c[h];out[h][i]=q.ready[this.n];q.fresh[this.n]=inp[h]?inp[h][i]:inp[0]?inp[0][i]:0}
+        if(++this.n===H){this.n=0;this.frame()}}
+      return true}})}
 function stemUnit(src,dest){
   function filt(type,f){var b=ac.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=-3.01;return b}
   function chain(from,list){list.forEach(function(q){from.connect(q);from=q});return from}
   var inp=G(1);inp.channelCount=2;inp.channelCountMode='explicit';src.connect(inp);
-  var dry=G(1),noVox=G(0),aca=G(0),bass=[filt('highpass',20),filt('highpass',20)],sum=G(1);
-  inp.connect(dry);dry.connect(sum);
-  var split=ac.createChannelSplitter(2),mid=G(1),side=G(1),neg=G(-1),sideNeg=G(-1),merge=ac.createChannelMerger(2);
-  inp.connect(split);var l=G(.5),r=G(.5);split.connect(l,0);split.connect(r,1);l.connect(mid);r.connect(mid);l.connect(side);r.connect(neg);neg.connect(side);
-  /* vocal off: keep the sides, plus the centre only below and above the voice */
-  var low=chain(mid,[filt('lowpass',150),filt('lowpass',150)]),high=chain(mid,[filt('highpass',7000),filt('highpass',7000)]);
-  [low,high].forEach(function(q){q.connect(merge,0,0);q.connect(merge,0,1)});side.connect(merge,0,0);side.connect(sideNeg);sideNeg.connect(merge,0,1);
-  merge.connect(noVox);noVox.connect(sum);
+  var dry=G(1),noVox=G(0),aca=G(0),bass=[filt('highpass',20),filt('highpass',20)],sum=G(1),ready=false,last={};
+  inp.connect(dry);dry.connect(sum);noVox.connect(sum);
+  var split=ac.createChannelSplitter(2),mid=G(1),l=G(.5),r=G(.5);inp.connect(split);split.connect(l,0);split.connect(r,1);l.connect(mid);r.connect(mid);
   /* acapella: only the centre of the voice range */
   var vox=chain(mid,[filt('highpass',180),filt('highpass',180),filt('lowpass',6500),filt('lowpass',6500)]);vox.connect(aca);aca.connect(sum);
   chain(sum,bass).connect(dest);
-  return function(state){var t=ac.currentTime,v=state.vocal?1:0,a=state.aca?1:0;
+  function set(state){last=state;var t=ac.currentTime,v=state.vocal&&ready?1:0,a=state.aca?1:0;
     dry.gain.setTargetAtTime(v||a?0:1,t,.02);noVox.gain.setTargetAtTime(v,t,.02);aca.gain.setTargetAtTime(a,t,.02);
-    bass.forEach(function(b){b.frequency.setTargetAtTime(state.bass?220:20,t,.02)})}}
+    bass.forEach(function(b){b.frequency.setTargetAtTime(state.bass?220:20,t,.02)})}
+  if(ac.audioWorklet){
+    if(!ac.voxModule)ac.voxModule=ac.audioWorklet.addModule(URL.createObjectURL(new Blob(['('+voxWorklet+')()'],{type:'text/javascript'})));
+    ac.voxModule.then(function(){var w=new AudioWorkletNode(ac,'nahi-vox',{outputChannelCount:[2]});inp.connect(w);w.connect(noVox);ready=true;set(last)},function(){say('Vocal off is not supported in this browser')})}
+  return set}
 function stemPanel(){
-  P('rect',{x:121,y:143,width:218,height:103,rx:8,fill:'#040a16',stroke:'#1f4b7d','stroke-width':1.5,'pointer-events':'none'});
   function words(x,y,t,size,fill){var e=K(txt(x,y,t,size,fill));[['font-family','Arial,Helvetica,sans-serif'],['font-weight','800']].forEach(function(q){e.style.setProperty(q[0],q[1],'important')});return e}
-  words(230,157,'STEMS',11,'#dbefff');
-  [0,1].forEach(function(i){var y=188+i*34,all={};words(132,y,'AB'[i],14,'#35d6ff');
-    [['vocal','VOCAL OFF',171],['aca','ACAPELLA',236],['bass','BASS OFF',301]].forEach(function(d){
-      var r=K(btn(d[2],y,61,26,'','#35d6ff',function(){var c=ch[i];if(yt[i])return say('YouTube: stems work on song files only');
+  /* deck A on the left panel, deck B on the matching right panel */
+  [0,1].forEach(function(i){var cx=i?1311:230,all={};
+    P('rect',{x:cx-109,y:143,width:218,height:103,rx:8,fill:'#040a16',stroke:'#1f4b7d','stroke-width':1.5,'pointer-events':'none'});
+    words(cx,166,'STEMS  '+'AB'[i],13,'#35d6ff');
+    [['vocal','VOCAL OFF',-70],['aca','ACAPELLA',0],['bass','BASS OFF',70]].forEach(function(d){
+      var r=K(btn(cx+d[2],208,65,40,'','#35d6ff',function(){var c=ch[i];if(yt[i])return say('YouTube: stems work on song files only');
         var st=c.stems||(c.stems={});st[d[0]]=!st[d[0]];if(st[d[0]]&&d[0]==='vocal')st.aca=false;if(st[d[0]]&&d[0]==='aca')st.vocal=false;
         if(c.stem)c.stem(st);for(var k in all)all[k].setAttribute('fill',st[k]?'#1684ff':'#081427');say('AB'[i]+' '+d[1]+(st[d[0]]?' on':' cancelled'))}));
-      r.nextSibling.textContent='';all[d[0]]=r;words(d[2],y,d[1],9,'#fff')})})}
+      r.nextSibling.textContent='';all[d[0]]=r;words(cx+d[2],208,d[1],10,'#fff')})})}
 function library(){layer=el('div','','',root);var songs=[],db,mem=0;
  var B='pointer-events:auto;cursor:pointer;border:1.5px solid #1fc8ff;border-radius:7px;background:#07306b;color:#fff;font:700 13px Arial,sans-serif;padding:8px 11px';
  var open=el('button',B+';position:absolute;left:8px;top:8px','☰ Library ▾',layer);open.id='azlib-btn';azSide(open,0,'M4 6h16M4 12h16M4 18h16','Library');
