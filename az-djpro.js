@@ -120,7 +120,9 @@ function padFetch(f){if(!padRaw[f])padRaw[f]=fetch((/\/mixer\//.test(location.pa
 /* decode once, skip the silence at the start and even out the loudness */
 function padDecode(f){if(!padBuf[f])padBuf[f]=padFetch(f).then(function(a){return new Promise(function(ok,no){ac.decodeAudioData(a.slice(0),ok,no)})}).then(function(b){
   var peak=0,first=b.length;for(var q=0;q<b.numberOfChannels;q++){var d=b.getChannelData(q);for(var i=0;i<d.length;i++){var v=Math.abs(d[i]);if(v>peak)peak=v;if(v>.02&&i<first)first=i}}
-  return{b:b,at:first<b.length?first/b.sampleRate:0,gain:Math.min(3,.9/(peak||1))}}).catch(function(e){delete padBuf[f];throw e});return padBuf[f]}
+  var loud=0,x=b.getChannelData(0),win=Math.floor(b.sampleRate*.4),step=Math.floor(win/4);
+  for(var at=0;at===0||at+win<x.length;at+=step){var sum=0,end=Math.min(x.length,at+win);for(var n=at;n<end;n++)sum+=x[n]*x[n];loud=Math.max(loud,Math.sqrt(sum/win))}
+  return{b:b,at:first<b.length?first/b.sampleRate:0,gain:Math.min(3,.9/(peak||1),.25/(loud||1))}}).catch(function(e){delete padBuf[f];throw e});return padBuf[f]}
 function padLoad(){audio();PADS.forEach(function(p){if(p[1])padDecode(p[1]).catch(function(){})})}
 function padClap(){if(!padClapBuf){var sr=ac.sampleRate,len=Math.floor(sr*1.6),size=Math.floor(sr*.035),peak=0,i;padClapBuf=ac.createBuffer(1,len,sr);var d=padClapBuf.getChannelData(0);
     var one=function(at,amp){var s=Math.floor(at*sr),low=0,soft=0,j,w;for(j=0;j<size&&s+j<len;j++){w=Math.random()*2-1;low+=(w-low)*.12;soft+=(w-low-soft)*.6;d[s+j]+=soft*amp*Math.exp(-j/(sr*.007))}};
