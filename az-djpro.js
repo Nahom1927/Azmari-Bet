@@ -48,7 +48,7 @@ function paint(e){var own=e.getAttribute('data-own');if(own){e.setAttribute('fil
 function lit(e,on,c){if(lits.indexOf(e)<0){lits.push(e);e.s0=e.getAttribute('stroke')||'#2b5d8f';e.w0=e.getAttribute('stroke-width')||2}e.on=on;e.c=c||'#35d6ff';paint(e)}
 function param(v,apply){var p={v:v,init:v,views:[],set:function(x){p.v=clamp(x,0,1);p.views.forEach(function(f){f(p.v)});if(ac)apply(p.v)},apply:function(){apply(p.v)}};params.push(p);return p}
 var params=[];
-var BG=new URL('az-djpro15bg.webp?v=1',document.currentScript.src).href;
+var BG=new URL('az-djpro17bg.webp?v=1',document.currentScript.src).href;
 function P(t,a,q){return K(n(t,a,q))}
 function cap(x,y,r){P('circle',{cx:x,cy:y,r:r+3,fill:'#05080f',stroke:'#1684ff','stroke-width':1.5,'pointer-events':'none'});P('circle',{cx:x,cy:y,r:r,fill:'url(#cap)',stroke:'#8795a8','stroke-width':1,'pointer-events':'none'});var l=P('line',{x1:x,y1:y-r*.3,x2:x,y2:y-r+1.5,stroke:'#fff','stroke-width':3,'stroke-linecap':'round','pointer-events':'none'});return function(deg){l.setAttribute('transform','rotate('+deg+' '+x+' '+y+')')}}
 function knob(x,y,r,p){var cy=y-(y===343?11:8),turn=cap(x,cy,14);p.views.push(function(v){turn(v*270-135)});turn(p.v*270-135);var k=circ(x,cy,23,'transparent');drag(k,function(a,dx,dy){var v=p.v-(dy-dx)/160;if(p.detent&&Math.abs(v-.5)<.012&&Math.abs(dy-dx)<3)v=.5;p.set(v)});k.ondblclick=function(){p.set(p.init)}}
@@ -551,7 +551,7 @@ function skin(){artOk=true;hidden.forEach(function(e){e.setAttribute('opacity',0
 var veil;function uncover(){if(veil){veil.remove();veil=null}}
 function loadArt(){if(artOk||artBusy)return;artBusy=true;var i=new Image();i.onload=function(){artBusy=false;skin()};i.onerror=function(){artBusy=false;if(++tries<4)setTimeout(loadArt,4000*tries)};i.src=BG}
 function openMixer(){if(!root)build();root.style.display='block';if(!artOk&&!veil){veil=D.createElement('div');veil.style.cssText='position:absolute;inset:0;z-index:99;background:#02060d;color:#35d6ff;font:700 18px Arial;display:flex;align-items:center;justify-content:center';veil.textContent='NAHI DJ…';root.appendChild(veil);setTimeout(uncover,15000)}audio();fit();tries=0;loadArt()};
-new MutationObserver(function(){var bar=D.querySelector('#am-root .azm-bar1');if(!bar||D.getElementById('azdj-open'))return;var b=D.createElement('button');b.type='button';b.id='azdj-open';b.textContent='🎛 NAHI DJ Mixer';b.style.cssText='display:block;width:100%;margin:10px 0 0;padding:12px;border-radius:14px;border:1.5px solid #18cfff;background:#061a36;color:#fff;font:800 15px sans-serif;cursor:pointer';b.onclick=window.azDjMixer;bar.after(b);if(!(navigator.connection&&navigator.connection.saveData))setTimeout(function(){new Image().src=BG},1500);}).observe(D.documentElement,{childList:true,subtree:true})
+new MutationObserver(function(){var bar=D.querySelector('#am-root .azm-bar1');if(!bar||D.getElementById('azdj-open'))return;var b=D.createElement('button');b.type='button';b.id='azdj-open';b.textContent='🎛 NAHI DJ Mixer';b.style.cssText='display:block;width:100%;margin:10px 0 0;padding:12px;border-radius:14px;border:1.5px solid #18cfff;background:#061a36;color:#fff;font:800 15px Arial,sans-serif;cursor:pointer';b.onclick=window.azDjMixer;bar.after(b);if(!(navigator.connection&&navigator.connection.saveData))setTimeout(function(){new Image().src=BG},1500);}).observe(D.documentElement,{childList:true,subtree:true})
 
 /* keyboard control (layout follows Mixxx, a common DJ program) */
 var HP,selK,held={},helpBox;
@@ -643,11 +643,11 @@ function client(){return new Promise(function(ok,no){
   var s=D.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';s.onload=make;s.onerror=function(){s.remove();no()};D.head.appendChild(s)})}
 function lock(){if(root){root.style.display='none';stopYT();if(mr&&mr.state==='recording')mr.stop();ch.forEach(function(c){if(c.a)c.a.pause();c.auto=false});if(ac)ac.suspend()}}
 function gel(t,text,css){var e=D.createElement(t);if(text)e.textContent=text;if(css)e.style.cssText=css;gate.firstChild.appendChild(e);return e}
-var BS='display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:14px;border:1.5px solid #18cfff;background:#07306b;color:#fff;font:800 15px sans-serif;cursor:pointer;text-align:center;text-decoration:none';
+var BS='display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:14px;border:1.5px solid #18cfff;background:#07306b;color:#fff;font:800 15px Arial,sans-serif;cursor:pointer;text-align:center;text-decoration:none';
 function button(t,fn){var b=gel('button',t,BS);b.type='button';b.onclick=fn;return b}
-function input(type,hint){var i=gel('input','',BS+';background:#fff;color:#000;font:16px sans-serif;cursor:text');i.type=type;i.placeholder=hint;return i}
+function input(type,hint){var i=gel('input','',BS+';background:#fff;color:#000;font:16px Arial,sans-serif;cursor:text');i.type=type;i.placeholder=hint;return i}
 function screen(title,text){
-  if(!gate){gate=D.createElement('div');gate.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#02060d;overflow:auto;padding:24px 14px;box-sizing:border-box';gate.appendChild(D.createElement('div')).style.cssText='max-width:380px;margin:0 auto;padding:18px;border-radius:18px;border:1.5px solid #18cfff;background:#061a36;color:#fff;font:15px sans-serif;text-align:center';D.body.appendChild(gate);
+  if(!gate){gate=D.createElement('div');gate.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#02060d;overflow:auto;padding:24px 14px;box-sizing:border-box';gate.appendChild(D.createElement('div')).style.cssText='max-width:380px;margin:0 auto;padding:18px;border-radius:18px;border:1.5px solid #18cfff;background:#061a36;color:#fff;font:15px Arial,sans-serif;text-align:center';D.body.appendChild(gate);
     ['keydown','keyup'].forEach(function(n){gate.addEventListener(n,function(e){e.stopPropagation()})})}
   gate.style.display='block';gate.firstChild.textContent='';gel('h2',title,'margin:0 0 8px;color:#ffd21f');if(text)gel('p',text,'margin:6px 0;line-height:1.5')}
 function hide(){if(gate)gate.style.display='none'}
@@ -663,7 +663,7 @@ function payScreen(state,d){if(!d)lock();var again=function(){d?download():check
   if(state==='pending'){screen('Waiting for approval','We received your transaction number. This screen updates when the admin approves it.');var c=gel('a','Call admin for fast approval: +251 911 898 184',BS+';background:#0b7a3b;border-color:#3dff5a');c.href='tel:+251911898184';button('Check again',again);button('Enter the number again',function(){put('az_dj_sent','');payScreen(d?'trial':'expired',d)});closeBtn();watch(d,again);return}
   if(state==='other_device'){screen('Used on another device','This account is unlocked on a different phone or computer. To move it, call +251 911 898 184.');button('Check again',function(){check(true)});closeBtn();return}
   screen(d&&state==='trial'?'Pay to download':'Your free trial has ended',state==='rejected'?'Your last transaction number was not accepted. Check it and send again.':'Unlock the mixer for 5,000 birr (one time).');
-  gel('p','1. Pay 5,000 birr by Telebirr to');gel('div','0911898184','font:800 26px monospace;color:#ffd21f;user-select:all');gel('p','2. Enter the transaction number');
+  gel('p','1. Pay 5,000 birr by Telebirr to');gel('div','0911898184','font:800 26px Arial,sans-serif;color:#ffd21f;user-select:all');gel('p','2. Enter the transaction number');
   var t=input('text','Transaction number'),note;
   button('Send for approval',function(){note.textContent='Sending...';client().then(function(sb){return sb.rpc('dj_pay',{p_device:device(),p_ref:t.value})}).then(function(r){
     if(!r.error&&(r.data==='ok'||r.data==='waiting'))return put('az_dj_sent','1'),payScreen('pending',d);
