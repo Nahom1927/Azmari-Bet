@@ -89,9 +89,9 @@ function channel(i){var c={a:new Audio(),i:i,bpm:0,cues:[],cue:0,mode:0,fx:i===1
  c.gain=param(.5,function(v){c.gn.gain.setTargetAtTime(v*2,ac.currentTime,.015)});c.hi=param(.5,eq(2));c.mid=param(.5,eq(1));c.low=param(.5,eq(0));c.hi.detent=c.mid.detent=c.low.detent=true;c.vol=param(1,mix);c.pitch=param(.5,function(v){var st=(v-.5)*12;if(!c.ps)return;c.ps.set(st)});c.lvl=param(.5,function(){fx(c)});c.filt=param(.5,function(){fx(c)});return c}
 function rate(c){var o=c.i<2?ch[1-c.i]:null,f=1+((c.fine?c.fine.v:.5)-.5)*.32;if(c.synced&&o&&o.bpm&&c.bpm){var v=o.bpm*o.a.playbackRate/(c.bpm*f);while(v>1.45)v/=2;while(v<.69)v*=2;c.sync=v}c.a.preservesPitch=c.a.webkitPreservesPitch=true;c.a.playbackRate=c.a.defaultPlaybackRate=c.sync*f;if(ac&&c.u&&c.on)fx(c);if(o&&o.synced&&!c.synced)rate(o)}
 function audio(){if(ac){if(ac.state!=='running')ac.resume();return}ac=new(window.AudioContext||window.webkitAudioContext)();var bus=G(1);M={bus:bus,cue:G(1),hp:G(hpv),out:G(.8),lim:ac.createDynamicsCompressor(),rec:ac.createMediaStreamDestination(),an:ac.createAnalyser()};
- M.comp=M.lim;M.comp.threshold.value=-3;M.comp.knee.value=4;M.comp.ratio.value=20;M.comp.attack.value=.002;M.comp.release.value=.2;M.lim=G(.82);M.comp.connect(M.lim);bus.connect(M.out);M.out.connect(M.comp);M.lim.connect(ac.destination);M.lim.connect(M.rec);M.lim.connect(M.an);M.cue.connect(M.hp);
+ M.comp=M.lim;M.comp.threshold.value=-3;M.comp.knee.value=4;M.comp.ratio.value=20;M.comp.attack.value=.002;M.comp.release.value=.2;M.lim=G(.82);M.comp.connect(M.lim);bus.connect(M.out);var rumble=ac.createBiquadFilter();rumble.type='highpass';rumble.frequency.value=22;rumble.Q.value=-3.01;M.out.connect(rumble);rumble.connect(M.comp);M.lim.connect(ac.destination);M.lim.connect(M.rec);M.lim.connect(M.an);M.cue.connect(M.hp);
  ch.forEach(function(c){c.gn=G(1);c.eq=[['lowshelf',250],['peaking',1000],['highshelf',4000]].map(function(e){var b=ac.createBiquadFilter();b.type=e[0];b.frequency.value=e[1];b.Q.value=.7;return b});c.g=G(1);var pre=G(1);c.u=unit(pre);pre.connect(c.g);c.pfl=G(c.cueOn?1:0);pre.connect(c.pfl);c.pfl.connect(M.cue);c.an=ac.createAnalyser();c.an.fftSize=256;
-  ac.createMediaElementSource(c.a).connect(c.gn);c.ps=shifter(ac);c.gn.connect(c.ps.input);c.ps.output.connect(c.eq[0]);c.eq[0].connect(c.eq[1]);c.eq[1].connect(c.eq[2]);c.eq[2].connect(c.u.in);c.g.connect(c.an);c.g.connect(bus)});params.forEach(function(p){p.apply()});mix()}
+  ac.createMediaElementSource(c.a).connect(c.gn);c.ps=shifter(ac);c.stem=stemUnit(c.gn,c.ps.input);if(c.stems)c.stem(c.stems);c.ps.output.connect(c.eq[0]);c.eq[0].connect(c.eq[1]);c.eq[1].connect(c.eq[2]);c.eq[2].connect(c.u.in);c.g.connect(c.an);c.g.connect(bus)});params.forEach(function(p){p.apply()});mix()}
 var hpv=.8,hpEl,hpDest,split,note,noteT;
 function say(t){if(!note)return;note.textContent=t;clearTimeout(noteT);noteT=setTimeout(function(){note.textContent=''},1400)}
 function route(id){audio();M.hp.disconnect();M.lim.disconnect();M.lim.connect(M.rec);M.lim.connect(M.an);if(hpEl)hpEl.pause();
@@ -231,7 +231,7 @@ var df=n('defs',{});[['panel','#1c2431','#080c13'],['metal','#c3cdd9','#232b38']
   line('M570 646H637');line('M918 646H985')})();
   var lm=[meter(943,760,11,9,9),meter(958,760,11,9,9)];[[594,0],[610,1],[935,2],[951,3]].forEach(function(q){ch[q[1]].meter=meter(q[0],350,10,24,9);ch[q[1]].meter(0);K(txt(q[0]+5,334,String(q[1]+1),10))});lm.push(meter(771,350,5,24,9),meter(779,350,5,24,9));lm.forEach(function(f){f(0)});
  txt(606,664,'HEADPHONES',11);circ(606,706,19,'url(#metal)','#1b4d85',3);txt(606,739,'LEVEL',11);circ(605,778,16,'#000','#c3cdd9',4);txt(605,818,'🎧',20);
- knob(606,706,18,HP=param(.8,function(v){hpv=v;M.hp.gain.value=v}));picker();
+ knob(606,706,18,HP=param(.8,function(v){hpv=v;M.hp.gain.value=v}));picker();stemPanel();
  /* bottom cut light: same cut corners as the top of the screen */
  P('rect',{x:510,y:294.5,width:514,height:11.5,fill:'#03060f','pointer-events':'none'});
  P('path',{d:'M510 300H1024',stroke:'#8d9bb5','stroke-width':1.2,'pointer-events':'none'});
@@ -373,6 +373,35 @@ function ledClock(){
     digits.forEach(function(seg,i){seg.forEach(function(e,j){e.setAttribute('stroke',t[i]>=0&&MAP[t[i]].indexOf(j)>=0?'#ff2b3a':'#2a080b')})});
     half.textContent=now.getHours()<12?'AM':'PM'}
   show();return show}
+/* stems: vocal off, acapella and bass off (filter based, song files only) */
+function stemUnit(src,dest){
+  function filt(type,f){var b=ac.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=-3.01;return b}
+  function chain(from,list){list.forEach(function(q){from.connect(q);from=q});return from}
+  var inp=G(1);inp.channelCount=2;inp.channelCountMode='explicit';src.connect(inp);
+  var dry=G(1),noVox=G(0),aca=G(0),bass=[filt('highpass',20),filt('highpass',20)],sum=G(1);
+  inp.connect(dry);dry.connect(sum);
+  var split=ac.createChannelSplitter(2),mid=G(1),side=G(1),neg=G(-1),sideNeg=G(-1),merge=ac.createChannelMerger(2);
+  inp.connect(split);var l=G(.5),r=G(.5);split.connect(l,0);split.connect(r,1);l.connect(mid);r.connect(mid);l.connect(side);r.connect(neg);neg.connect(side);
+  /* vocal off: keep the sides, plus the centre only below and above the voice */
+  var low=chain(mid,[filt('lowpass',150),filt('lowpass',150)]),high=chain(mid,[filt('highpass',7000),filt('highpass',7000)]);
+  [low,high].forEach(function(q){q.connect(merge,0,0);q.connect(merge,0,1)});side.connect(merge,0,0);side.connect(sideNeg);sideNeg.connect(merge,0,1);
+  merge.connect(noVox);noVox.connect(sum);
+  /* acapella: only the centre of the voice range */
+  var vox=chain(mid,[filt('highpass',180),filt('highpass',180),filt('lowpass',6500),filt('lowpass',6500)]);vox.connect(aca);aca.connect(sum);
+  chain(sum,bass).connect(dest);
+  return function(state){var t=ac.currentTime,v=state.vocal?1:0,a=state.aca?1:0;
+    dry.gain.setTargetAtTime(v||a?0:1,t,.02);noVox.gain.setTargetAtTime(v,t,.02);aca.gain.setTargetAtTime(a,t,.02);
+    bass.forEach(function(b){b.frequency.setTargetAtTime(state.bass?220:20,t,.02)})}}
+function stemPanel(){
+  P('rect',{x:121,y:143,width:218,height:103,rx:8,fill:'#040a16',stroke:'#1f4b7d','stroke-width':1.5,'pointer-events':'none'});
+  function words(x,y,t,size,fill){var e=K(txt(x,y,t,size,fill));[['font-family','Arial,Helvetica,sans-serif'],['font-weight','800']].forEach(function(q){e.style.setProperty(q[0],q[1],'important')});return e}
+  words(230,157,'STEMS',11,'#dbefff');
+  [0,1].forEach(function(i){var y=188+i*34,all={};words(132,y,'AB'[i],14,'#35d6ff');
+    [['vocal','VOCAL OFF',171],['aca','ACAPELLA',236],['bass','BASS OFF',301]].forEach(function(d){
+      var r=K(btn(d[2],y,61,26,'','#35d6ff',function(){var c=ch[i];if(yt[i])return say('YouTube: stems work on song files only');
+        var st=c.stems||(c.stems={});st[d[0]]=!st[d[0]];if(st[d[0]]&&d[0]==='vocal')st.aca=false;if(st[d[0]]&&d[0]==='aca')st.vocal=false;
+        if(c.stem)c.stem(st);for(var k in all)all[k].setAttribute('fill',st[k]?'#1684ff':'#081427');say('AB'[i]+' '+d[1]+(st[d[0]]?' on':' cancelled'))}));
+      r.nextSibling.textContent='';all[d[0]]=r;words(d[2],y,d[1],9,'#fff')})})}
 function library(){layer=el('div','','',root);var songs=[],db,mem=0;
  var B='pointer-events:auto;cursor:pointer;border:1.5px solid #1fc8ff;border-radius:7px;background:#07306b;color:#fff;font:700 13px Arial,sans-serif;padding:8px 11px';
  var open=el('button',B+';position:absolute;left:8px;top:8px','☰ Library ▾',layer);open.id='azlib-btn';azSide(open,0,'M4 6h16M4 12h16M4 18h16','Library');
