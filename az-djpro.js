@@ -323,7 +323,7 @@ big.addEventListener('click',function(e){if(!a.contains(e.target))show(false)})}
  [[524,64,84,36],[958,64,84,36],[588,92,364,134],[606,64,324,30],[492,205,84,18],[966,205,84,18],[488,233,566,17],[126,150,210,90],[952,31,46,19],[500,28,142,24],[480,352,82,44]].forEach(function(q){n('rect',{x:q[0],y:q[1],width:q[2],height:q[3],rx:4,fill:'#05080f'},g)});
  var keep=[info[0].name,info[0].time,info[0].bpm,info[1].name,info[1].time,info[1].bpm,clock];
  [].forEach.call(svg.querySelectorAll('rect,circle,polygon,path,line,text'),function(e){if(g.contains(e)||e.closest('defs')||e.hasAttribute('data-k')||keep.indexOf(e)>=0)return;var t=e.textContent;if(e.tagName==='text'){if(!/REC|SAVE|✕|ECHO|REVERB|DELAY|FLANGER|FILTER|BEAT$/.test(t)||+e.getAttribute('x')>900&&+e.getAttribute('x')<1100)hidden.push(e)}else if(!e.hasAttribute('opacity')&&!(e.tagName==='rect'&&+e.getAttribute('y')<55&&+e.getAttribute('height')<36))hidden.push(e)});
- library();keys();addEventListener('resize',fit)}
+ library();keys();padStudio();addEventListener('resize',fit)}
 var layer,XF;
 function place(w){var W=parseFloat(layer.style.width),H=parseFloat(layer.style.height),k=Math.min(W/1540,H/974);w.style.left=(W-1540*k)/2+(w.d%2?772:490)*k+'px';w.style.top=(H-974*k)/2+(w.d>1?150:56)*k+'px';w.style.width=280*k+'px';w.style.height=94*k+'px'}
 function el(t,css,text,p){var e=D.createElement(t);e.style.cssText=css;if(text)e.textContent=text;p.appendChild(e);return e}
@@ -466,6 +466,42 @@ function stemPanel(){
         var k=d[0],st=c.stems||(c.stems={});st[k]=!st[k];if(st[k]&&(k==='vocal'||k==='beat'))st.aca=false;if(st[k]&&k==='aca')st.vocal=st.beat=false;
         o.stems=st;[c,o].forEach(function(x){if(x.stem)x.stem(st)});for(var q in all)all[q].setAttribute('fill',st[q]?'#1684ff':'#081427');say('AB'[i]+' '+d[1]+' '+d[2]+(st[k]?' on':' cancelled'))}));
       r.setAttribute('rx',3);r.setAttribute('stroke','#44536e');r.setAttribute('stroke-width',1);r.style.filter='none';r.nextSibling.textContent='';all[d[0]]=r;words(x,y-5.5,d[1],9.5,'#fff');words(x,y+6.5,d[2],9.5,'#fff')})})}
+/* load your own samples (saved in this browser) */
+var padChoose;
+function padStudio(){
+  var stock=PADS.map(function(p){return p.slice()}),db,box,pick=D.createElement('input'),target,tab=0;
+  pick.type='file';pick.accept='audio/*';pick.style.display='none';root.appendChild(pick);
+  function store(mode,fn){if(db)try{fn(db.transaction('pads',mode).objectStore('pads'))}catch(e){}}
+  function use(k,name,data){var f='my:'+k,n=name.replace(/\.[^.]+$/,'').slice(0,9).toUpperCase();if(n==='CLAP'||n==='-'||!n)n='MY '+(k%8+1);
+    padStop(k);delete padBuf[f];padRaw[f]=Promise.resolve(data);PADS[k]=[n,f];padName(k);draw()}
+  function reset(k){padStop(k);delete padRaw['my:'+k];delete padBuf['my:'+k];PADS[k]=stock[k].slice();store('readwrite',function(s){s['delete'](k)});padName(k);draw()}
+  padChoose=function(k){target=k;pick.value='';pick.click()};
+  pick.onchange=function(){var file=pick.files[0],k=target;if(!file)return;audio();
+    if(file.size>15e6)return say('File is too big (15 MB max)');
+    file.arrayBuffer().then(function(data){
+      ac.decodeAudioData(data.slice(0),function(){use(k,file.name,data);store('readwrite',function(s){s.put({name:file.name,data:data},k)});say('Loaded '+PADS[k][0])},function(){say('This file cannot be played')})})};
+  function small(text,parent,fn){var b=el('button','margin:0;padding:6px 8px;border-radius:6px;border:1px solid #2b6fae;background:#0c2547;color:#dbefff;font:600 12px Arial;cursor:pointer',text,parent);b.type='button';b.onclick=fn;return b}
+  function draw(){if(!box||box.style.display==='none')return;box.textContent='';
+    var head=el('div','display:flex;gap:6px;align-items:center;margin-bottom:10px','',box);
+    el('div','flex:1;font:700 14px Arial','Load samples',head);
+    for(var b=0;b<PADS.length/16;b++)(function(b){var t=small('Bank '+(b+1),head,function(){tab=b;draw()});if(b===tab)t.style.background='#12579e'})(b);
+    small('\u2715',head,function(){box.style.display='none'});
+    var cols=el('div','display:flex;gap:10px','',box);
+    [0,1].forEach(function(i){var col=el('div','flex:1;min-width:0','',cols);el('div','font:700 12px Arial;color:#7fd0ff;margin-bottom:4px','Deck '+'AB'[i],col);
+      for(var j=0;j<8;j++)(function(k,j){var row=el('div','display:flex;gap:4px;margin-bottom:4px','',col),n=PADS[k][0];
+        var m=small((j+1)+'  '+(n==='-'?'+ Load':n),row,function(){padChoose(k)});m.style.cssText+=';flex:1;min-width:0;text-align:left;overflow:hidden;white-space:nowrap';
+        if(PADS[k][1]==='my:'+k)small('\u21ba',row,function(){reset(k)}).title='Put the original back'})(tab*16+i*8+j,j)});
+    el('div','font-size:11px;color:#8fb4e8;margin-top:6px','Click a pad to choose a sound. It stays on this device.',box)}
+  box=el('div','display:none;z-index:6;pointer-events:auto;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:440px;max-width:96%;max-height:94%;overflow:auto;box-sizing:border-box;padding:12px;background:#071226;border:1px solid #2b6fae;border-radius:12px;color:#fff;font:12px Arial','',layer);
+  var open=el('button','','',layer);open.type='button';azSide(open,matchMedia('(pointer:fine)').matches?3:2,'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.5 13v7M13 16.5h7','Samples');
+  open.onclick=function(){box.style.display=box.style.display==='none'?'block':'none';draw()};
+  /* right-click a sampler pad to load a sound */
+  function padAt(e){for(var i=0;i<2;i++){var c=ch[i],j=(c.pads||[]).indexOf(e.target);if(j>=0&&c.mode===3)return (c.bank||0)*16+i*8+j}return -1}
+  svg.addEventListener('pointerdown',function(e){if((e.button===2||e.ctrlKey)&&padAt(e)>=0)e.stopPropagation()},true);
+  svg.addEventListener('contextmenu',function(e){var k=padAt(e);if(k>=0){e.preventDefault();padChoose(k)}});
+  try{var q=indexedDB.open('az-pads',1);q.onupgradeneeded=function(){q.result.createObjectStore('pads')};
+    q.onsuccess=function(){db=q.result;store('readonly',function(s){s.openCursor().onsuccess=function(e){var c=e.target.result;if(!c)return;if(c.key<PADS.length)use(c.key,c.value.name,c.value.data);c['continue']()}})}}catch(e){}
+}
 function library(){layer=el('div','','',root);var songs=[],db,mem=0;
  var B='pointer-events:auto;cursor:pointer;border:1.5px solid #1fc8ff;border-radius:7px;background:#07306b;color:#fff;font:700 13px Arial,sans-serif;padding:8px 11px';
  var open=el('button',B+';position:absolute;left:8px;top:8px','☰ Library ▾',layer);open.id='azlib-btn';azSide(open,0,'M4 6h16M4 12h16M4 18h16','Library');
@@ -529,7 +565,7 @@ function keys(){
   function turn(dir,fine){if(!selK)return say('Pick a knob first: R, P or \u2019');var step=selK.pitch?(fine?.001:.005):(fine?.01:.05);selK.p.set(Math.round((selK.p.v+dir*step)*1000)/1000);tell()}
   function kill(i){var p=ch[i].low;if(p.v>0){p.was=p.v;p.set(0)}else p.set(p.was||.5)}
   function fxStep(i,d){pickFx(ch[i].fx+d)}
-  function pad(i,j,e){var c=ch[i],r=c.pads[j];if(e.altKey){if(c.mode===0){c.cues[j]=undefined;say('Hot cue '+(j+1)+' cleared')}return}press(r);held[e.code]=function(){if(r.onpointerup)r.onpointerup()}}
+  function pad(i,j,e){var c=ch[i],r=c.pads[j];if(e.altKey){if(c.mode===3&&padChoose)padChoose((c.bank||0)*16+i*8+j);if(c.mode===0){c.cues[j]=undefined;say('Hot cue '+(j+1)+' cleared')}return}press(r);held[e.code]=function(){if(r.onpointerup)r.onpointerup()}}
   function help(){if(helpBox.style.display==='none')helpBox.style.display='block';else helpBox.style.display='none'}
   var map={},on=function(code,fn){map[code]=fn};
   [['KeyD','KeyF','KeyA','KeyS','Digit1','KeyQ','KeyW','KeyE','KeyT','KeyB','Digit2','Digit3','Digit5',['KeyZ','KeyX','KeyC','KeyV']],
@@ -588,7 +624,7 @@ function keys(){
   el('div','font:800 17px Arial;color:#ffd21f;margin-bottom:8px','Keyboard (Esc closes)',helpBox);
   var tb=el('table','width:100%;border-collapse:collapse','',helpBox);
   [['Control','Deck A','Deck B'],['Play / pause','D','L'],['Cue','F',';'],['Back / forward 5 s','A / S','J / K'],['Reverse','Shift+A','Shift+J'],['Sync','1','6'],['Loop / half / double','Q W E','U I O'],['Top pads 1\u20134','Z X C V','M , . /'],['Bottom pads 5\u20138','Shift + Z X C V','Shift + M , . /'],['Clear hot cue','Option+pad','Option+pad'],['Headphone cue','T','Y'],['Bass kill','B','N'],['Scratch (hold)','2','7'],['Vinyl on / off','3','8'],['Effect on / off','5','0'],['Next effect','[',']'],['Choose a knob','R','P'],['Load song','Shift+\u2190','Shift+\u2192'],
-   ['Crossfader','G H or \u2190 \u2192'],['Turn chosen knob','\u2191 \u2193 (Shift: fine)'],['Reset chosen knob','Delete'],['Master, headphones, FX level, CH 2/4','\u2019 then \u2191 \u2193'],['Back to 1 beat','4'],['Pad mode','Tab'],['Library','Space'],['Record / save','- / =']].forEach(function(row,n){var tr=el('tr','border-top:1px solid #16407a','',tb);row.forEach(function(t,j){var td=el('td','padding:3px 6px;'+(n&&j?'font-weight:700;color:#7fd0ff':'')+(n?'':'font-weight:700;color:#ffd21f'),t,tr);if(row.length===2&&j)td.colSpan=2})});
+   ['Crossfader','G H or \u2190 \u2192'],['Turn chosen knob','\u2191 \u2193 (Shift: fine)'],['Reset chosen knob','Delete'],['Master, headphones, FX level, CH 2/4','\u2019 then \u2191 \u2193'],['Back to 1 beat','4'],['Pad mode','Tab'],['Library','Space'],['Record / save','- / ='],['Sampler on','Click SAMPLER (or Tab)'],['Next sample bank','Click SAMPLER again'],['Play sample','Z X C V (+Shift)','M , . / (+Shift)'],['Load your own sample','Option+pad, right-click, or Samples button']].forEach(function(row,n){var tr=el('tr','border-top:1px solid #16407a','',tb);row.forEach(function(t,j){var td=el('td','padding:3px 6px;'+(n&&j?'font-weight:700;color:#7fd0ff':'')+(n?'':'font-weight:700;color:#ffd21f'),t,tr);if(row.length===2&&j)td.colSpan=2})});
 }
 /* 2-day trial, then 5,000 birr by Telebirr with admin approval */
 var gate,gsb,LK='az_dj_lic',DK='az_dj_device';
