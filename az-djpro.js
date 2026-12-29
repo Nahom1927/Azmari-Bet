@@ -431,9 +431,9 @@ function stemPanel(){
   words(1311,158,'STEMS',12,'#dbefff');
   [0,1].forEach(function(i){var y=i?222:188,all={};words(1214,y,'AB'[i],14,'#35d6ff');
     [['vocal','VOCAL','OFF'],['beat','BEAT','OFF'],['aca','VOCAL','ONLY'],['bass','BASS','OFF']].forEach(function(d,j){var x=1249+j*48;
-      var r=K(btn(x,y,45,30,'','#35d6ff',function(){var c=ch[i];if(yt[i])return say('YouTube: stems work on song files only');
+      var r=K(btn(x,y,45,30,'','#35d6ff',function(){var c=ch[i],o=ch[i+2];/* stems both channels */if(yt[i]&&yt[i+2])return say('YouTube: stems work on song files only');
         var k=d[0],st=c.stems||(c.stems={});st[k]=!st[k];if(st[k]&&(k==='vocal'||k==='beat'))st.aca=false;if(st[k]&&k==='aca')st.vocal=st.beat=false;
-        if(c.stem)c.stem(st);for(var q in all)all[q].setAttribute('fill',st[q]?'#1684ff':'#081427');say('AB'[i]+' '+d[1]+' '+d[2]+(st[k]?' on':' cancelled'))}));
+        o.stems=st;[c,o].forEach(function(x){if(x.stem)x.stem(st)});for(var q in all)all[q].setAttribute('fill',st[q]?'#1684ff':'#081427');say('AB'[i]+' '+d[1]+' '+d[2]+(st[k]?' on':' cancelled'))}));
       r.setAttribute('rx',3);r.setAttribute('stroke','#44536e');r.setAttribute('stroke-width',1);r.style.filter='none';r.nextSibling.textContent='';all[d[0]]=r;words(x,y-5.5,d[1],9.5,'#fff');words(x,y+6.5,d[2],9.5,'#fff')})})}
 function library(){layer=el('div','','',root);var songs=[],db,mem=0;
  var B='pointer-events:auto;cursor:pointer;border:1.5px solid #1fc8ff;border-radius:7px;background:#07306b;color:#fff;font:700 13px Arial,sans-serif;padding:8px 11px';
