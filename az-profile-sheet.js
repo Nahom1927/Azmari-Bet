@@ -21,6 +21,14 @@
     '#azps .it{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);margin-bottom:6px}#azps .it small{opacity:.65;display:block}';
   document.head.appendChild(st);
   var busy = false;
+  var saved = {};
+  function azGet(c, fn, args) {
+    var k = fn + JSON.stringify(args || {}), h = saved[k];
+    if (h && Date.now() - h.t < 120000) return h.p;
+    var p = Promise.resolve().then(function () { return c.rpc(fn, args); }).then(function (r) { if (r.error) delete saved[k]; return r; }, function () { delete saved[k]; return {}; });
+    saved[k] = { t: Date.now(), p: p };
+    return p;
+  }
 
   async function open(btn) {
     if (busy) return; busy = true;
@@ -33,15 +41,10 @@
     o.querySelector('.x').onclick = close;
     o.addEventListener('click', function (e) { if (e.target === o) close(); });
     var c = window.azSupabase, prof = null, posts = [];
-    try {
-      var r1 = await c.rpc('az_public_profile', { p_name: name });
-      prof = r1 && r1.data && r1.data[0];
-    } catch (e) {}
-    try {
-      var r2 = await c.rpc('app_list_posts');
-      var key = name.toLowerCase();
-      posts = ((r2 && r2.data) || []).filter(function (p) { return String(p.author_name || '').trim().toLowerCase() === key; });
-    } catch (e) {}
+    var all = await Promise.all([azGet(c, 'az_public_profile', { p_name: name }), azGet(c, 'app_list_posts')]);
+    prof = all[0] && all[0].data && all[0].data[0];
+    var key = name.toLowerCase();
+    posts = ((all[1] && all[1].data) || []).filter(function (p) { return String(p.author_name || '').trim().toLowerCase() === key; });
     var counts = {}; posts.forEach(function (p) { counts[p.kind] = (counts[p.kind] || 0) + 1; });
     var since = prof && prof.since ? new Date(prof.since).toLocaleDateString(undefined, { year: 'numeric', month: 'short' }) : '';
     var real = prof && prof.avatar_url ? prof.avatar_url : pic;
