@@ -357,28 +357,28 @@ const G=(v=1)=>{const g=X.createGain();g.gain.value=v;return g},BQ=(t,f,q=.7)=>{
 const lfo=(hz,depth,target)=>{const o=X.createOscillator(),g=G(depth);o.frequency.value=hz;link(o,g,target);o.start();return[o,g]};
 const curve=f=>{const c=new Float32Array(4097);for(let i=0;i<4097;i++)c[i]=f(i/2048-1);return c};
 const FX=['Filter','DJ Filter','Band Pass','Telephone','Beat Echo','Ping Pong','Dub Echo','Space','Trans','Auto Pan','Noise','High Pass','Echo','Flanger','Phaser','Chorus','Reverb','Distortion','Bit Crusher','Gate'];
-function makeFx(){const i=G(),o=G(),dry=G(),wet=G(0);link(i,dry,o);wet.connect(o);let type,a=.5,b=.5,mix=1,on=0,bpm=120,N=[],ctl=()=>{};
- function build(t){type=t;i.disconnect();i.connect(dry);N.forEach(n=>{n.stop&&n.stop();n.disconnect()});N=[];const K=(...n)=>(N.push(...n),n[0]);
+function makeFx(){const i=G(),o=G(),dry=G(),wet=G(0);const snd=G();let fed=false;link(i,dry,o);wet.connect(o);let type,a=.5,b=.5,mix=1,on=0,bpm=120,N=[],ctl=()=>{};
+ function build(t){type=t;i.disconnect();i.connect(dry);snd.disconnect();fed=false;N.forEach(n=>{n.stop&&n.stop();n.disconnect()});N=[];const K=(...n)=>(N.push(...n),n[0]);
   const beats=()=>[.125,.25,.5,.75,1,2][Math.min(5,Math.floor(a*6))]*60/bpm;
   const room=()=>{const c=K(X.createConvolver()),s=4,u=X.createBuffer(2,s*X.sampleRate,X.sampleRate);for(let n=0;n<2;n++){const q=u.getChannelData(n);for(let j=0;j<q.length;j++)q[j]=(Math.random()*2-1)*(1-j/q.length)**3}c.buffer=u;return c};
-  if(t=='DJ Filter'){const l=K(BQ('lowpass',20000)),h=K(BQ('highpass',20));link(i,l,h,wet);ctl=()=>{l.frequency.value=a<.5?80*250**(a*2):20000;h.frequency.value=a>.5?20*400**(a*2-1):20;l.Q.value=h.Q.value=.7+b*9}}
-  else if(t=='Band Pass'){const q=K(BQ('bandpass',1000));link(i,q,wet);ctl=()=>{q.frequency.value=100*80**a;q.Q.value=.5+b*10}}
-  else if(t=='Telephone'){const h=K(BQ('highpass',500)),l=K(BQ('lowpass',3000)),w=K(X.createWaveShaper());link(i,h,l,w,wet);ctl=()=>{h.frequency.value=250+a*900;l.frequency.value=1800+a*2500;const k=1+b*12;w.curve=curve(x=>Math.tanh(k*x)/Math.tanh(k)*.8)}}
-  else if(t=='Beat Echo'||t=='Dub Echo'){const dub=t=='Dub Echo',d=K(X.createDelay(4)),g=K(G()),q=K(BQ(dub?'bandpass':'lowpass',dub?900:18000,dub?.6:.5));link(i,d,wet);link(d,q,g,d);ctl=()=>{d.delayTime.value=beats();g.gain.value=dub?.4+b*.55:b*.85}}
-  else if(t=='Ping Pong'){const l=K(X.createDelay(4)),r=K(X.createDelay(4)),g=K(G()),h=K(G()),m=K(X.createChannelMerger(2));link(i,l,g,r,h,l);l.connect(m,0,0);r.connect(m,0,1);m.connect(wet);ctl=()=>{l.delayTime.value=r.delayTime.value=beats();g.gain.value=h.gain.value=b*.85}}
-  else if(t=='Space'){const c=room(),h=K(BQ('highpass',200));link(i,h,c,wet);ctl=()=>{h.frequency.value=40+a*1500;c.normalize=true}}
-  else if(t=='Trans'){const g=K(G(.5)),[l,lg]=lfo(4,.5,g.gain);l.type='square';K(l,lg);link(i,g,wet);ctl=()=>{l.frequency.value=1/beats();lg.gain.value=b*.5;g.gain.value=1-b*.5}}
-  else if(t=='Auto Pan'){const p=K(X.createStereoPanner()),[l,lg]=lfo(1,1,p.pan);K(l,lg);link(i,p,wet);ctl=()=>{l.frequency.value=.25/beats();lg.gain.value=b}}
+  if(t=='DJ Filter'){const l=K(BQ('lowpass',20000)),h=K(BQ('highpass',20));link(snd,l,h,wet);ctl=()=>{l.frequency.value=a<.5?80*250**(a*2):20000;h.frequency.value=a>.5?20*400**(a*2-1):20;l.Q.value=h.Q.value=.7+b*9}}
+  else if(t=='Band Pass'){const q=K(BQ('bandpass',1000));link(snd,q,wet);ctl=()=>{q.frequency.value=100*80**a;q.Q.value=.5+b*10}}
+  else if(t=='Telephone'){const h=K(BQ('highpass',500)),l=K(BQ('lowpass',3000)),w=K(X.createWaveShaper());link(snd,h,l,w,wet);ctl=()=>{h.frequency.value=250+a*900;l.frequency.value=1800+a*2500;const k=1+b*12;w.curve=curve(x=>Math.tanh(k*x)/Math.tanh(k)*.8)}}
+  else if(t=='Beat Echo'||t=='Dub Echo'){const dub=t=='Dub Echo',d=K(X.createDelay(4)),g=K(G()),q=K(BQ(dub?'bandpass':'lowpass',dub?900:18000,dub?.6:.5));link(snd,d,wet);link(d,q,g,d);ctl=()=>{d.delayTime.value=beats();g.gain.value=dub?.4+b*.55:b*.85}}
+  else if(t=='Ping Pong'){const l=K(X.createDelay(4)),r=K(X.createDelay(4)),g=K(G()),h=K(G()),m=K(X.createChannelMerger(2));link(snd,l,g,r,h,l);l.connect(m,0,0);r.connect(m,0,1);m.connect(wet);ctl=()=>{l.delayTime.value=r.delayTime.value=beats();g.gain.value=h.gain.value=b*.85}}
+  else if(t=='Space'){const c=room(),h=K(BQ('highpass',200));link(snd,h,c,wet);ctl=()=>{h.frequency.value=40+a*1500;c.normalize=true}}
+  else if(t=='Trans'){const g=K(G(.5)),[l,lg]=lfo(4,.5,g.gain);l.type='square';K(l,lg);link(snd,g,wet);ctl=()=>{l.frequency.value=1/beats();lg.gain.value=b*.5;g.gain.value=1-b*.5}}
+  else if(t=='Auto Pan'){const p=K(X.createStereoPanner()),[l,lg]=lfo(1,1,p.pan);K(l,lg);link(snd,p,wet);ctl=()=>{l.frequency.value=.25/beats();lg.gain.value=b}}
   else if(t=='Noise'){const n=K(X.createBufferSource()),u=X.createBuffer(1,X.sampleRate*2,X.sampleRate),q=u.getChannelData(0),f=K(BQ('bandpass',2000,1)),g=K(G(0));for(let j=0;j<q.length;j++)q[j]=Math.random()*2-1;n.buffer=u;n.loop=true;link(n,f,g,wet);n.start();ctl=()=>{f.frequency.value=200*50**a;g.gain.value=b*.4}}
-  else if(t=='Filter'||t=='High Pass'){const q=K(BQ(t=='Filter'?'lowpass':'highpass',1000));link(i,q,wet);ctl=()=>{q.frequency.value=40*450**a;q.Q.value=b*15}}
-  else if(t=='Echo'){const d=K(X.createDelay(2)),g=K(G());link(i,d,wet);link(d,g,d);ctl=()=>{d.delayTime.value=.05+a*.9;g.gain.value=b*.85}}
-  else if(t=='Flanger'||t=='Chorus'){const fl=t=='Flanger',d=K(X.createDelay()),g=K(G()),[l,lg]=lfo(.3,.002,d.delayTime);K(l,lg);link(i,d,wet);link(i,wet);link(d,g,d);ctl=()=>{d.delayTime.value=fl?.004:.025;l.frequency.value=.05+a*3;g.gain.value=fl?b*.8:0;lg.gain.value=fl?.003:b*.006}}
-  else if(t=='Phaser'){const s=[1,2,3,4].map(()=>K(BQ('allpass',900,.8))),[l,lg]=lfo(.4,600,s[0].frequency);K(l,lg);s.slice(1).forEach(n=>lg.connect(n.frequency));link(i,...s,wet);link(i,wet);ctl=()=>{l.frequency.value=.05+a*3;lg.gain.value=b*800}}
-  else if(t=='Reverb'){const c=K(X.createConvolver());link(i,c,wet);let last;ctl=()=>{const s=.3+a*3;if(s===last)return;last=s;const u=X.createBuffer(2,s*X.sampleRate,X.sampleRate);for(let n=0;n<2;n++){const q=u.getChannelData(n);for(let j=0;j<q.length;j++)q[j]=(Math.random()*2-1)*(1-j/q.length)**(1+b*4)}c.buffer=u}}
-  else if(t=='Gate'){const g=K(G(.5)),[l,lg]=lfo(8,.5,g.gain);l.type='square';K(l,lg);link(i,g,wet);ctl=()=>{l.frequency.value=1+a*15;lg.gain.value=b*.5;g.gain.value=1-b*.5}}
-  else{const w=K(X.createWaveShaper());w.oversample=t=='Distortion'?'4x':'none';link(i,w,wet);ctl=()=>{if(t=='Distortion'){const k=1+a*40;w.curve=curve(x=>Math.tanh(k*x)/Math.tanh(k)*(.5+b/2))}else{const s=2**Math.round(2+(1-a)*8);w.curve=curve(x=>Math.round(x*s)/s)}}}
+  else if(t=='Filter'||t=='High Pass'){const q=K(BQ(t=='Filter'?'lowpass':'highpass',1000));link(snd,q,wet);ctl=()=>{q.frequency.value=40*450**a;q.Q.value=b*15}}
+  else if(t=='Echo'){const d=K(X.createDelay(2)),g=K(G());link(snd,d,wet);link(d,g,d);ctl=()=>{d.delayTime.value=.05+a*.9;g.gain.value=b*.85}}
+  else if(t=='Flanger'||t=='Chorus'){const fl=t=='Flanger',d=K(X.createDelay()),g=K(G()),[l,lg]=lfo(.3,.002,d.delayTime);K(l,lg);link(snd,d,wet);link(snd,wet);link(d,g,d);ctl=()=>{d.delayTime.value=fl?.004:.025;l.frequency.value=.05+a*3;g.gain.value=fl?b*.8:0;lg.gain.value=fl?.003:b*.006}}
+  else if(t=='Phaser'){const s=[1,2,3,4].map(()=>K(BQ('allpass',900,.8))),[l,lg]=lfo(.4,600,s[0].frequency);K(l,lg);s.slice(1).forEach(n=>lg.connect(n.frequency));link(snd,...s,wet);link(snd,wet);ctl=()=>{l.frequency.value=.05+a*3;lg.gain.value=b*800}}
+  else if(t=='Reverb'){const c=K(X.createConvolver());link(snd,c,wet);let last;ctl=()=>{const s=.3+a*3;if(s===last)return;last=s;const u=X.createBuffer(2,s*X.sampleRate,X.sampleRate);for(let n=0;n<2;n++){const q=u.getChannelData(n);for(let j=0;j<q.length;j++)q[j]=(Math.random()*2-1)*(1-j/q.length)**(1+b*4)}c.buffer=u}}
+  else if(t=='Gate'){const g=K(G(.5)),[l,lg]=lfo(8,.5,g.gain);l.type='square';K(l,lg);link(snd,g,wet);ctl=()=>{l.frequency.value=1+a*15;lg.gain.value=b*.5;g.gain.value=1-b*.5}}
+  else{const w=K(X.createWaveShaper());w.oversample=t=='Distortion'?'4x':'none';link(snd,w,wet);ctl=()=>{if(t=='Distortion'){const k=1+a*40;w.curve=curve(x=>Math.tanh(k*x)/Math.tanh(k)*(.5+b/2))}else{const s=2**Math.round(2+(1-a)*8);w.curve=curve(x=>Math.round(x*s)/s)}}}
   upd()}
- function upd(){ctl();const m=on?mix:0,add=['Echo','Reverb','Beat Echo','Ping Pong','Dub Echo','Space','Noise'].includes(type);wet.gain.value=m;dry.gain.value=add?1:1-m}
+ function upd(){ctl();if(!!on!==fed){fed=!!on;if(fed)i.connect(snd);else i.disconnect(snd)}const m=on?mix:0,add=['Echo','Reverb','Beat Echo','Ping Pong','Dub Echo','Space','Noise'].includes(type);wet.gain.value=m;dry.gain.value=add?1:1-m}
  return{i,o,type:t=>build(t),set(p){({a=a,b=b,mix=mix,on=on}=p);bpm=p.bpm||bpm;if(type)upd()},get on(){return on}}}
 function init(){if(X){X.resume();return}X=new AudioContext({latencyHint:'playback'});
  master=G(MV);mf=['Flanger','Phaser','Echo','Reverb','Distortion'].map(t=>{const f=makeFx();f.type(t);return f});
