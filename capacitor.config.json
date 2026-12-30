@@ -1,5 +1,9 @@
 {
   "appId": "com.nahom1927.azmaribet",
   "appName": "Azmari",
-  "webDir": "www"
+  "webDir": "www",
+  "server": {
+    "url": "https://azmari.fun",
+    "errorPath": "offline.html"
+  }
 }
