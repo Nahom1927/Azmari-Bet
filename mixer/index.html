@@ -14,7 +14,7 @@ function say(s,ms){M.textContent=s;clearTimeout(t);t=setTimeout(function(){M.tex
 document.getElementById('open').onclick=function(){azDjMixer()};azDjMixer();
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e});
 addEventListener('appinstalled',function(){say('Installed')});
-window.azInstall=function(){if(ev){ev.prompt();ev=null}else say('Chrome: menu \u2192 Install. iPhone: Share \u2192 Add to Home Screen. Mac Safari: File \u2192 Add to Dock.')};
+window.azInstall=function(){if(ev){ev.prompt();ev=null}else alert("To install the mixer:\n1. Open azmari.fun/mixer/ in Chrome\n2. Tap the menu (3 dots)\n3. Tap Add to Home screen or Install app")};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(){say('Ready to use offline',4000)}).catch(function(){say('Offline setup failed. Reload while online.')});
 </script><link rel="stylesheet" href="/az-arial.css?v=1"><div id="azdl" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;background:#061a36;border:1.5px solid #1fc8ff;border-radius:12px;padding:10px;font:700 14px Arial,sans-serif;color:#fff;pointer-events:none"><span></span><progress max="100" value="0" style="display:block;width:100%;height:14px;margin-top:6px"></progress></div>
 <script>
