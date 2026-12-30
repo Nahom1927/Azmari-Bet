@@ -536,6 +536,7 @@ function library(){layer=el('div','','',root);var songs=[],db,mem=0;
   h.onpointerdown=function(e){e.preventDefault();h.setPointerCapture(e.pointerId);p=[e.clientX,e.clientY,b.offsetLeft,b.offsetTop]};
   h.onpointermove=function(e){if(!p)return;var dx=e.clientX-p[0],dy=e.clientY-p[1],x=p[2]+(rot?dy:dx),y=p[3]+(rot?-dx:dy);b.style.left=Math.max(0,Math.min(x,layer.clientWidth-b.offsetWidth))+'px';b.style.top=Math.max(0,Math.min(y,layer.clientHeight-b.offsetHeight))+'px'};
   h.onpointerup=h.onpointercancel=function(){p=null};
+  var cx9=el('button','float:right;margin:-4px 0 -4px 6px;padding:3px 9px;border-radius:7px;border:1px solid #ff6b6b;background:#3a0d14;color:#fff;font:700 12px Arial;cursor:pointer','\u2715',h);cx9.setAttribute('aria-label','Close master video');cx9.onpointerdown=function(e){e.stopPropagation()};cx9.onclick=function(){mv.on=false;mvSync()};
   var o=el('button','float:right;margin:-4px 0;padding:3px 8px;border-radius:7px;border:1px solid #1fc8ff;background:#07306b;color:#fff;font:700 11px Arial;cursor:pointer','\u2197 Own window',h);
   o.onpointerdown=function(e){e.stopPropagation()};
   o.onclick=function(){mv.win=window.open((/\/mixer\//.test(location.pathname)?'../':'')+'video-screen.html','azvideo','width=640,height=360,resizable=yes');if(mv.win){mv.on=false;mvSync()}};
