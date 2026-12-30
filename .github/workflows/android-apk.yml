@@ -7,6 +7,8 @@ on:
 
 jobs:
   build-debug-apk:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -54,3 +56,11 @@ jobs:
         with:
           name: azmari-bet-2.2.0-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish APK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk azmari.apk
+          gh release delete apk --yes --cleanup-tag || true
+          gh release create apk azmari.apk --target "$GITHUB_SHA" --title "Latest Android app" --notes "Newest build" --latest=false
