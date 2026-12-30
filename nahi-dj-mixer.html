@@ -380,10 +380,10 @@ function makeFx(){const i=G(),o=G(),dry=G(),wet=G(0);link(i,dry,o);wet.connect(o
   upd()}
  function upd(){ctl();const m=on?mix:0,add=['Echo','Reverb','Beat Echo','Ping Pong','Dub Echo','Space','Noise'].includes(type);wet.gain.value=m;dry.gain.value=add?1:1-m}
  return{i,o,type:t=>build(t),set(p){({a=a,b=b,mix=mix,on=on}=p);bpm=p.bpm||bpm;if(type)upd()},get on(){return on}}}
-function init(){if(X){X.resume();return}X=new AudioContext({latencyHint:'interactive'});
+function init(){if(X){X.resume();return}X=new AudioContext({latencyHint:'playback'});
  master=G(MV);mf=['Flanger','Phaser','Echo','Reverb','Distortion'].map(t=>{const f=makeFx();f.type(t);return f});
- const lim=X.createDynamicsCompressor();lim.threshold.value=-2;lim.ratio.value=20;lim.knee.value=0;lim.attack.value=.002;
- let n=master;mf.forEach(f=>{n.connect(f.i);n=f.o});const an=X.createAnalyser();const out=G(),mono=()=>{const g=G();g.channelCount=1;g.channelCountMode='explicit';return g},cb=mono(),mm=mono(),mg=X.createChannelMerger(2),split=G(0);link(n,lim,an,out,X.destination);X.an=an;cb.connect(mg,0,0);link(an,mm);mm.connect(mg,0,1);link(mg,split,X.destination);X.cue=()=>{const on=D.some(d=>d.hp);out.gain.value=on?0:1;split.gain.value=on?1:0;D.forEach(d=>d.cg.gain.value=d.hp?1:0)};
+ const lim=X.createDynamicsCompressor();lim.threshold.value=-6;lim.ratio.value=20;lim.knee.value=0;lim.attack.value=.002;
+ let n=master;mf.forEach(f=>{n.connect(f.i);n=f.o});const an=X.createAnalyser();const out=G(),mono=()=>{const g=G();g.channelCount=1;g.channelCountMode='explicit';return g},cb=mono(),mm=mono(),mg=X.createChannelMerger(2),split=G(0);link(n,G(.7),lim,an,out,X.destination);X.an=an;cb.connect(mg,0,0);link(an,mm);mm.connect(mg,0,1);link(mg,split,X.destination);X.cue=()=>{const on=D.some(d=>d.hp);out.gain.value=on?0:1;split.gain.value=on?1:0;D.forEach(d=>d.cg.gain.value=d.hp?1:0)};
  D.forEach(d=>{d.lo=BQ('lowshelf',250);d.mi=BQ('peaking',1000);d.hi=BQ('highshelf',4000);d.gn=G();d.fx=makeFx();d.fx.type(d.sel);d.an=X.createAnalyser();d.an.fftSize=512;d.vol=G();d.xf=G(.707);link(d.lo,d.mi,d.hi,d.gn,d.fx.i);link(d.fx.o,d.vol,d.an,d.xf,master);d.cg=G(0);link(d.fx.o,d.cg,cb)});X.cue();
  mf.forEach((f,i)=>f.set(MP[i]));
  const u=URL.createObjectURL(new Blob([WL],{type:'text/javascript'}));
