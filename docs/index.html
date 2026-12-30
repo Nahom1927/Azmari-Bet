@@ -1071,7 +1071,7 @@ h+=lockBar();if(false&&TM)h+=`<div class="card"><h3>${l.on?"You are live":"Go li
 return h};
 loadL();
 })();
-var azNat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());if(azNat&&"serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(l){if(!l.length)return;Promise.all(l.map(function(r){return r.unregister()})).then(function(){location.reload()})})}if(!azNat&&"serviceWorker" in navigator && location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+var azNat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());if(azNat&&"serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(l){if(!l.length)return;Promise.all(l.map(function(r){return r.unregister()}))})}if(!azNat&&"serviceWorker" in navigator && location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="az-zone.js?v=mn1"></script>
