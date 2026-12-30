@@ -678,6 +678,7 @@ function allowInstall(yes){
   if(yes&&!l){l=D.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';D.head.appendChild(l)}
   if(!yes&&l)l.remove()}
 allowInstall(get('az_dj_paid')==='1');
+addEventListener('appinstalled',function(){if(/\/mixer\//.test(location.pathname))client().then(function(sb){return sb.rpc('dj_record_download')}).then(function(){}).catch(function(){})});
 function opened(){if(wantDl){wantDl=false;download()}}
 function download(){screen('Download mixer','Checking your payment...');closeBtn();
   client().then(function(sb){return sb.auth.getSession().then(function(s){
@@ -688,10 +689,11 @@ function download(){screen('Download mixer','Checking your payment...');closeBtn
       allowInstall(r.data.state==='paid');
       if(r.data.state!=='paid')return payScreen(r.data.state==='trial'&&get('az_dj_sent')?'pending':r.data.state,true);
       put('az_dj_sent','');
+      return sb.rpc('dj_downloaded').then(function(x){if(x.data===true){screen('Already downloaded','Your one download is used. To reset it, call +251 911 898 184.');return closeBtn()}
       screen('Payment confirmed','Your mixer is ready to install.');
       if(/\/mixer\//.test(location.pathname))button('Install now',function(){hide();window.azInstall()});
       else{var a=gel('a','Continue to install',BS);a.href=(window.Capacitor&&Capacitor.isNativePlatform())?'https://nahom1927.github.io/Azmari-Bet/mixer/?install=1':'mixer/?install=1'}
-      closeBtn()})})}).catch(function(){screen('No connection','Connect to the internet and try again.');closeBtn()})}
+      closeBtn()})})})}).catch(function(){screen('No connection','Connect to the internet and try again.');closeBtn()})}
 var watcher;
 function watch(d,again){clearTimeout(watcher);watcher=setTimeout(function(){
   if(!gate||gate.style.display==='none'||gate.textContent.indexOf('Waiting for approval')<0)return;
