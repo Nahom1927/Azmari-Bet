@@ -136,9 +136,10 @@ function padEven(b){
   for(q=0;q<b.numberOfChannels;q++){var d=b.getChannelData(q);
     for(i=0;i<d.length;i++)if(Math.abs(d[i])>.02){if(i<first)first=i;break}
     for(at=0;at===0||at+win<=d.length;at+=step){var sum=0,end=Math.min(d.length,at+win);for(i=at;i<end;i++)sum+=d[i]*d[i];loud=Math.max(loud,Math.sqrt(sum/win))}}
-  var g=Math.min(8,.3/(loud||1));
-  for(q=0;q<b.numberOfChannels;q++){var x=b.getChannelData(q);for(i=0;i<x.length;i++){var v=x[i]*g,a=Math.abs(v);x[i]=a>.7?(v<0?-1:1)*(.7+.29*Math.tanh((a-.7)/.29)):v}}
-  return{b:b,at:first<b.length?first/b.sampleRate:0,gain:1}}
+  var peak=0;for(q=0;q<b.numberOfChannels;q++){var y=b.getChannelData(q);for(i=0;i<y.length;i++){var m=Math.abs(y[i]);if(m>peak)peak=m}}
+  var g=Math.min(8,.3/(loud||1),.95/(peak||1)),st=first<b.length?first:0,fi=Math.floor(b.sampleRate*.002),fo=Math.floor(b.sampleRate*.012);
+  for(q=0;q<b.numberOfChannels;q++){var x=b.getChannelData(q),len=x.length;for(i=0;i<len;i++){var v=x[i]*g;if(i>=st&&i<st+fi)v*=(i-st)/fi;if(len-1-i<fo)v*=(len-1-i)/fo;x[i]=v}}
+  return{b:b,at:st/b.sampleRate,gain:1.15}}
 function padDecode(f){if(!padBuf[f])padBuf[f]=padFetch(f).then(function(a){return new Promise(function(ok,no){ac.decodeAudioData(a.slice(0),ok,no)})}).then(padEven).catch(function(e){delete padBuf[f];throw e});return padBuf[f]}
 function padLoad(){audio();PADS.forEach(function(p){if(p[1])padDecode(p[1]).catch(function(){})})}
 function padName(k,on){var t=padText[k%16],c=ch[(k%16)>>3];if(t&&(c.bank||0)===(k>>4))t.textContent=PADS[k][0]==='-'?'':(on?'\u25a0 ':'')+PADS[k][0]}
