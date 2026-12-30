@@ -12,23 +12,32 @@ function unit(out){var u={in:G(1),f:ac.createBiquadFilter(),ws:ac.createWaveShap
  var n=u.ws,i,a,l=osc(.5,600,G(1));l.disconnect();for(i=0;i<4;i++){a=ac.createBiquadFilter();a.type='allpass';a.frequency.value=900;l.connect(a.frequency);n.connect(a);n=a}u.ph=G(0);n.connect(u.ph);u.ph.connect(u.sum);
  u.dl=ac.createDelay(8);u.fb=G(.45);u.echo=G(0);u.ws.connect(u.echo);u.echo.connect(u.dl);u.dl.connect(u.fb);u.fb.connect(u.dl);u.dl.connect(u.sum);
  var cv=ac.createConvolver();cv.buffer=impulse();u.rv=G(0);u.ws.connect(u.rv);u.rv.connect(cv);cv.connect(u.sum);u.sum.connect(out);return u}
+/* sync2-grid: fit tempo and first beat over the whole song */
+function beatfit(o,lag){var n=o.length,w=new Float32Array(n),i,L,t,x,j,s,best=-1,bl=lag,bo=0,step=.25*lag/n*2,span=lag*.006;
+for(i=0;i<n;i++)w[i]=o[i]+.5*((o[i-1]||0)+(o[i+1]||0));
+for(L=lag-span;L<=lag+span;L+=step)for(t=0;t<L;t+=1){for(s=0,x=t;x<n-1;x+=L){j=x|0;s+=w[j]+(w[j+1]-w[j])*(x-j)}s/=Math.ceil((n-1-t)/L);if(s>best){best=s;bl=L;bo=t}}
+var fine=bo;for(best=-1,t=bo-1;t<=bo+1;t+=.1){for(s=0,x=t<0?t+bl:t;x<n-1;x+=bl){j=x|0;s+=w[j]+(w[j+1]-w[j])*(x-j)}if(s>best){best=s;fine=t<0?t+bl:t}}return[bl,fine]}
 function bpm(k,b){var d=b.getChannelData(0),s=Math.floor(b.sampleRate/100),fs=b.sampleRate/s,e=[],i,j,v,L,best=0,lag=50;for(i=0;i+s<d.length;i+=s){for(v=0,j=0;j<s;j+=4)v+=Math.abs(d[i+j]);e.push(v)}var o=e.map(function(x,n){return Math.max(0,x-(e[n-1]||0))});
 function ac_(L){var v=0,i;for(i=L;i<o.length;i++)v+=o[i]*o[i-L];return v/Math.max(1,o.length-L)}
 for(L=Math.round(fs*.33);L<=Math.round(fs*.85);L++){v=ac_(L)+.5*Math.max(ac_(L-1),ac_(L+1));if(v>best){best=v;lag=L}}
 [1,2,4,8,16,32].forEach(function(m){var c=Math.round(lag*m),r=Math.max(2,Math.ceil(m/8)+2),q=0,at=c,x;if(c+r>=o.length)return;for(x=c-r;x<=c+r;x++){v=ac_(x);if(v>q){q=v;at=x}}var a=ac_(at-1),z=ac_(at+1),den=a-2*q+z;lag=(at+(den?.5*(a-z)/den:0))/m});
-var off=0,top=-1,t,x,sum;for(t=0;t<lag;t+=.5){for(sum=0,x=t;x<o.length-1;x+=lag)sum+=o[Math.round(x)];if(sum>top){top=sum;off=t}}k.bpm=60*fs/lag;k.beat0=off/fs}
+var off=0,top=-1,t,x,sum;for(t=0;t<lag;t+=.5){for(sum=0,x=t;x<o.length-1;x+=lag)sum+=o[Math.round(x)];if(sum>top){top=sum;off=t}}var g=beatfit(o,lag);k.bpm=60*fs/g[0];k.beat0=g[1]/fs}
 /* key-tempo-sync: PITCH moves only the key, TEMPO only the speed */
 function shifter(ac){var W=.1,sr=ac.sampleRate,input=ac.createGain(),output=ac.createGain(),dry=ac.createGain(),wet=ac.createGain(),ramp=ac.createBuffer(1,sr,sr),win=ac.createBuffer(1,sr,sr),i;
 for(i=0;i<sr;i++){ramp.getChannelData(0)[i]=i/sr;win.getChannelData(0)[i]=Math.sin(Math.PI*i/sr)}
 input.connect(dry);dry.connect(output);wet.gain.value=0;wet.connect(output);var parts=[0,.5].map(function(ph){var dl=ac.createDelay(1),g=ac.createGain(),depth=ac.createGain(),a=ac.createBufferSource(),b=ac.createBufferSource();g.gain.value=0;depth.gain.value=0;a.buffer=ramp;b.buffer=win;a.loop=b.loop=true;a.connect(depth);depth.connect(dl.delayTime);b.connect(g.gain);input.connect(dl);dl.connect(g);g.connect(wet);var t=ac.currentTime+.02;a.start(t,ph);b.start(t,ph);return{dl:dl,depth:depth,a:a,b:b}});
 return{input:input,output:output,set:function(st){var r=Math.pow(2,st/12),on=Math.abs(st)>.05,f=Math.abs(1-r)/W,now=ac.currentTime;dry.gain.setTargetAtTime(on?0:1,now,.02);wet.gain.setTargetAtTime(on?1:0,now,.02);if(!on)return;parts.forEach(function(q){q.a.playbackRate.setValueAtTime(f,now);q.b.playbackRate.setValueAtTime(f,now);q.depth.gain.setValueAtTime(r>1?-W:W,now);q.dl.delayTime.setValueAtTime(r>1?W+.005:.005,now)})}}}
 function syncLamps(){[0,1].forEach(function(d){if(ch[d].syncFace)ch[d].syncFace.setAttribute('fill',ch[d].synced?'#1272d8':'#0b1424');(ch[d].syncBtns||[]).forEach(function(b){lit(b,!!ch[d].synced)})})}
-function align(c){var o=ch[1-c.i];if(!c.synced||c.a.paused||o.a.paused||!c.bpm||!o.bpm)return;var P=60/c.bpm,d=((o.a.currentTime-o.beat0)/(60/o.bpm))%1-((c.a.currentTime-c.beat0)/P)%1;d-=Math.round(d);c.a.currentTime=Math.max(0,c.a.currentTime+d*P)}
-/* sync-hold: while SYNC is on, put the beats back after a skip, cue or loop */
-function hold(){[0,1].forEach(function(i){var c=ch[i],o=ch&&ch[1-i];if(!c||!o||!c.synced||c.a.paused||o.a.paused||c.a.seeking||o.a.seeking||c.rev||o.rev||!c.bpm||!o.bpm){if(c)c.off=0;return}
- var d=((o.a.currentTime-o.beat0)/(60/o.bpm))%1-((c.a.currentTime-c.beat0)/(60/c.bpm))%1;d-=Math.round(d);
- c.off=Math.abs(d)*60/c.bpm/c.a.playbackRate>.15?(c.off||0)+1:0;if(c.off>3){c.off=0;align(c)}})}
-setInterval(hold,400);
+function mult(c,o){return Math.pow(2,Math.round(Math.log(c.bpm*c.base/(o.bpm*o.a.playbackRate))/Math.LN2))}
+/* seconds the synced deck is behind (+) or ahead (-) */
+function lag(c,o){var d=(o.a.currentTime-o.beat0)*o.bpm/60*mult(c,o)-(c.a.currentTime-c.beat0)*c.bpm/60;d-=Math.round(d);return d*60/c.bpm/c.base}
+function align(c){var o=ch[1-c.i];if(!c.synced||c.a.paused||o.a.paused||!c.bpm||!o.bpm)return;c.err=0;c.a.currentTime=Math.max(0,c.a.currentTime+lag(c,o)*c.base)}
+function speed(c,v){if(Math.abs(c.a.playbackRate-v)>.0012)c.a.playbackRate=v}
+/* sync-hold: while SYNC is on, gently speed up or slow down to stay on the beat */
+function hold(){[0,1].forEach(function(i){var c=ch[i],o=ch&&ch[1-i];if(!c||!o||!c.synced||c.a.paused||o.a.paused||c.a.seeking||o.a.seeking||c.rev||o.rev||c.ramp||o.ramp||!c.bpm||!o.bpm){if(c){c.off=0;c.err=0;if(c.synced&&!c.ramp&&c.base)speed(c,c.base)}return}
+ var e=lag(c,o);c.off=Math.abs(e)>.12?(c.off||0)+1:0;if(c.off>2){c.off=0;align(c);return}
+ c.err=(c.err||0)*.7+e*.3;var k=Math.abs(c.err)>.006?Math.max(-.03,Math.min(.03,c.err*.6)):0;speed(c,c.base*(1+k))})}
+setInterval(hold,100);
 function wav(q){var n=q.length,c=q.numberOfChannels,v=new DataView(new ArrayBuffer(44+n*c*2)),o=0,i,j,d=[];
  function str(t){for(var x=0;x<t.length;x++)v.setUint8(o++,t.charCodeAt(x))}function u32(x){v.setUint32(o,x,true);o+=4}function u16(x){v.setUint16(o,x,true);o+=2}
  str('RIFF');u32(36+n*c*2);str('WAVEfmt ');u32(16);u16(1);u16(c);u32(q.sampleRate);u32(q.sampleRate*c*2);u16(c*2);u16(16);str('data');u32(n*c*2);
@@ -87,7 +96,7 @@ function channel(i){var c={a:new Audio(),i:i,bpm:0,cues:[],cue:0,mode:0,fx:i===1
  c.cueBtn=function(){if(!c.a.src)return f.click();if(!c.a.paused){c.a.pause();c.a.currentTime=c.cue}else c.cue=c.a.currentTime};
  function eq(k){return function(v){var db=v<.5?-40*Math.pow(1-v*2,1.6):(v-.5)*18;c.eq[k].gain.setTargetAtTime(db,ac.currentTime,.015);say(yt[c.i]?'YouTube: EQ works on song files only':['LOW','MID','HIGH'][k]+' '+(db>0?'+':'')+db.toFixed(1)+' dB')}}
  c.gain=param(.5,function(v){c.gn.gain.setTargetAtTime(v*2,ac.currentTime,.015)});c.hi=param(.5,eq(2));c.mid=param(.5,eq(1));c.low=param(.5,eq(0));c.hi.detent=c.mid.detent=c.low.detent=true;c.vol=param(1,mix);c.pitch=param(.5,function(v){var st=(v-.5)*12;if(!c.ps)return;c.ps.set(st)});c.lvl=param(.5,function(){fx(c)});c.filt=param(.5,function(){fx(c)});return c}
-function rate(c){var o=c.i<2?ch[1-c.i]:null,f=1+((c.fine?c.fine.v:.5)-.5)*.32;if(c.synced&&o&&o.bpm&&c.bpm){var v=o.bpm*o.a.playbackRate/(c.bpm*f);while(v>1.45)v/=2;while(v<.69)v*=2;c.sync=v}c.a.preservesPitch=c.a.webkitPreservesPitch=true;c.a.playbackRate=c.a.defaultPlaybackRate=c.sync*f;if(ac&&c.u&&c.on)fx(c);if(o&&o.synced&&!c.synced)rate(o)}
+function rate(c){var o=c.i<2?ch[1-c.i]:null,f=1+((c.fine?c.fine.v:.5)-.5)*.32;if(c.synced&&o&&o.bpm&&c.bpm){var v=o.bpm*o.a.playbackRate/(c.bpm*f);while(v>1.415)v/=2;while(v<.707)v*=2;c.sync=v}c.a.preservesPitch=c.a.webkitPreservesPitch=true;c.base=c.sync*f;c.a.playbackRate=c.a.defaultPlaybackRate=c.base;if(ac&&c.u&&c.on)fx(c);if(o&&o.synced&&!c.synced)rate(o)}
 function audio(){if(ac){if(ac.state!=='running')ac.resume();return}ac=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});/* stable audio *//* fast response */var bus=G(1);M={bus:bus,cue:G(1),hp:G(hpv),out:G(.8),lim:ac.createDynamicsCompressor(),rec:ac.createMediaStreamDestination(),an:ac.createAnalyser()};
  M.comp=M.lim;M.comp.threshold.value=-3;M.comp.knee.value=4;M.comp.ratio.value=20;M.comp.attack.value=.002;M.comp.release.value=.2;M.lim=G(.82);M.comp.connect(M.lim);bus.connect(M.out);var rumble=ac.createBiquadFilter();rumble.type='highpass';rumble.frequency.value=22;rumble.Q.value=-3.01;M.out.connect(rumble);/* clean headroom */var head=G(.6);rumble.connect(head);head.connect(M.comp);M.comp.threshold.value=-6;M.comp.knee.value=6;M.comp.ratio.value=12;M.comp.attack.value=.003;M.comp.release.value=.25;M.lim.connect(ac.destination);M.lim.connect(M.rec);M.lim.connect(M.an);M.cue.connect(M.hp);
  ch.forEach(function(c){c.gn=G(1);c.eq=[['lowshelf',250],['peaking',1000],['highshelf',4000]].map(function(e){var b=ac.createBiquadFilter();b.type=e[0];b.frequency.value=e[1];b.Q.value=.7;return b});c.g=G(1);var pre=G(1);c.u=unit(pre);pre.connect(c.g);c.pfl=G(c.cueOn?1:0);pre.connect(c.pfl);c.pfl.connect(M.cue);c.an=ac.createAnalyser();c.an.fftSize=256;
