@@ -74,4 +74,4 @@ function add(){var app=document.getElementById("app");if(!app||document.getEleme
 var c=app.querySelector(".card");if(!c)return;var b=document.createElement("button");b.type="button";b.id="azsp";b.className="azsp";b.setAttribute("aria-label","Change your photo");b.onclick=function(){f.click()};draw(b);c.insertBefore(b,c.firstChild)}
 f.onchange=function(){var fl=f.files&&f.files[0];if(!fl)return;var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){try{var c=document.createElement("canvas");c.width=c.height=160;var x=c.getContext("2d"),m=Math.min(i.width,i.height);x.drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,160,160);localStorage.setItem(key(),c.toDataURL("image/jpeg",.7));draw(document.getElementById("azsp"))}catch(e){}};i.src=r.result};r.readAsDataURL(fl);f.value=""};
 new MutationObserver(add).observe(document.getElementById("app")||document.body,{childList:true});add();
-}catch(e){}})();</script></body></html>
+}catch(e){}})();</script><link rel="stylesheet" href="/az-arial.css?v=1"></body></html>

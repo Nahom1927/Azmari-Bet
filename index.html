@@ -2688,5 +2688,5 @@ function tone(img){var src=img.getAttribute("src");if(!src||img.getAttribute("da
   measure(src,function(f){done[src]=f;img.style.filter=f})}
 var wait;function scan(){clearTimeout(wait);wait=setTimeout(function(){document.querySelectorAll(SEL).forEach(tone)},150)}
 new MutationObserver(scan).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});scan()})();</script>
-</body>
+<link rel="stylesheet" href="/az-arial.css?v=1"></body>
 </html>

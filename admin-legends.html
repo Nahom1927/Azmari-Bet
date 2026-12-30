@@ -47,4 +47,4 @@ function show(){$("lg").hidden=true;$("ap").hidden=false;load();loadCm()}
 $("in").onclick=async function(){err("");var a=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});if(a.error){err(a.error.message);return}show()};
 $("st").onchange=load;$("rl").onclick=load;
 sb.auth.getSession().then(function(r){if(r&&r.data&&r.data.session)show()});
-</script></body></html>
+</script><link rel="stylesheet" href="/az-arial.css?v=1"></body></html>

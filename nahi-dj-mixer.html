@@ -599,4 +599,4 @@ setInterval(()=>D.forEach(d=>{if(!d.vid||!X)return;const v=d.vid.v,t=d.pos/X.sam
  if(go){v.playbackRate=C(d.rate(),.25,4);v.paused&&v.play().catch(()=>{})}else v.paused||v.pause();
  if(!v.seeking&&Math.abs(v.currentTime-t)>(go?.3:.08))v.currentTime=t}),100);
 D.forEach(async d=>{const n=localStorage.getItem('deck'+d.i),x=n&&await db('readonly',o=>o.get(n));x&&load(d,x.file)});
-</script></body></html>
+</script><link rel="stylesheet" href="/az-arial.css?v=1"></body></html>

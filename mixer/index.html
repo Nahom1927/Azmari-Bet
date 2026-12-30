@@ -16,4 +16,4 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e});
 addEventListener('appinstalled',function(){say('Installed')});
 window.azInstall=function(){if(ev){ev.prompt();ev=null}else say('Chrome: menu \u2192 Install. iPhone: Share \u2192 Add to Home Screen. Mac Safari: File \u2192 Add to Dock.')};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(){say('Ready to use offline',4000)}).catch(function(){say('Offline setup failed. Reload while online.')});
-</script></body></html>
+</script><link rel="stylesheet" href="/az-arial.css?v=1"></body></html>
