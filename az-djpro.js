@@ -180,7 +180,7 @@ function deck(i){var c=ch[i],X=function(x){return i?1542-x:x},B=function(a,b){re
   [[76,20,95,2,.55],[84,190,250,2,.4],[92,300,395,3,.8],[100,110,170,2,.45],[108,215,330,3,.65],[92,120,135,2,.4]].forEach(function(q){arc(q[0],q[1],q[2],'#bfe6ff',q[3],q[4])});
   arc(94,255,285,'#fff',26,.12);
   g.appendChild(P('line',{x1:cx,y1:cy-112,x2:cx,y2:cy-78,stroke:'#fff','stroke-width':6,'stroke-linecap':'round'}));
-  c.spinBy=function(d){c.ang=(c.ang+d)%360;g.setAttribute('transform','rotate('+c.ang.toFixed(1)+' '+cx+' '+cy+')')}})();
+  c.spinBy=function(d){if(!layer)return;var R=116,w=c.dv;if(!w){w=c.dv=D.createElement('div');var s=D.createElementNS(NS,'svg');s.setAttribute('viewBox',(cx-R)+' '+(cy-R)+' '+2*R+' '+2*R);s.style.cssText='display:block;width:100%;height:100%';s.appendChild(g);w.appendChild(s);w.style.cssText='position:absolute;pointer-events:none;will-change:transform';layer.insertBefore(w,layer.firstChild)}var key=layer.style.width+layer.style.height;if(c.key!==key){c.key=key;var W=parseFloat(layer.style.width),H=parseFloat(layer.style.height),k=Math.min(W/1540,H/974);w.style.left=(W-1540*k)/2+(cx-R)*k+'px';w.style.top=(H-974*k)/2+(cy-6-R)*k+'px';w.style.width=w.style.height=2*R*k+'px'}c.ang=(c.ang+d)%360;w.style.transform='rotate('+c.ang.toFixed(2)+'deg)'}})();
  c.vinyl=true;var vb,tool=function(k,t,col){var bx=B(188+k*104,1146+k*104),g='tg'+i+k;
   [['off',['#2a3446','#0d121d','#05080f']],['on',['#05080f','#0d121d','#141c2c']]].forEach(function(q){var gr=n('linearGradient',{id:g+q[0],x1:0,y1:0,x2:0,y2:1},svg.querySelector('defs'));q[1].forEach(function(cl,j){n('stop',{offset:[0,.5,1][j],'stop-color':cl},gr)})});
   if(k===0){/* one recessed bay per deck, so the keys look built into the body */
@@ -299,7 +299,7 @@ var df=n('defs',{});[['panel','#1c2431','#080c13'],['metal','#c3cdd9','#232b38']
  function avg(an){var d=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(d);return{d:d,v:d.reduce(function(s,v){return s+v},0)/d.length/130}}
  /* smooth-disc removed: no-disc-circle */
  var last=0;(function turnDiscs(t){var dt=last&&t?Math.min(50,t-last):0;last=t||0;
-  if(root.style.display!=='none')ch.forEach(function(c){if(!c.spinBy)return;var src=!c.a.paused?c:ch[c.i+2];if(src&&!src.a.paused)c.spinBy(dt*.2*(src.a.playbackRate||1))});
+  if(root.style.display!=='none')ch.forEach(function(c){if(!c.spinBy)return;var src=!c.a.paused?c:ch[c.i+2];c.spinBy(src&&!src.a.paused?dt*.2*(src.a.playbackRate||1):0)});
   if(!ch[1].a.paused||!ch[3].a.paused)needle.setAttribute('transform','rotate('+(Date.now()/5%360)+' 1268 197)');
  requestAnimationFrame(turnDiscs)})();
  (function(){var k=function(e){return K(e)},T=function(p,x,y,t,s,f){var e=k(txt(x,y,t,s,f));p.appendChild(e);return e},R=function(p,a){return k(n('rect',a,p))};
