@@ -527,6 +527,30 @@ function library(){layer=el('div','','',root);var songs=[],db,mem=0;
  ch.forEach(function(c){var L=c.load;c.load=function(q){if(q)drop(c.i);L(q)}});
  var note=el('div','color:#ffd21f;margin-top:6px','',box),list=el('div','margin-top:6px;border-top:1px solid #16407a','',box);
  var f=el('input','display:none','',box);f.type='file';f.accept='audio/*';f.multiple=true;
+  /* extra master screen: muted copies of the deck videos, cross-faded */
+ var mv={on:true,m:[]};
+ function mvBuild(){if(mv.box)return;
+  var b=mv.box=el('div','pointer-events:auto;position:absolute;left:30%;top:8%;width:360px;max-width:80%;background:#000;border:2px solid #1fc8ff;border-radius:12px;overflow:hidden;box-shadow:0 8px 30px #000;z-index:60','',layer);
+  var h=el('div','padding:7px;text-align:center;background:#06142e;color:#35d6ff;font:700 12px Arial;cursor:move;touch-action:none;user-select:none','\u2630 MASTER VIDEO (drag)',b),p;
+  mv.stage=el('div','position:relative;width:100%;padding-top:56.25%;pointer-events:none','',b);
+  h.onpointerdown=function(e){e.preventDefault();h.setPointerCapture(e.pointerId);p=[e.clientX,e.clientY,b.offsetLeft,b.offsetTop]};
+  h.onpointermove=function(e){if(!p)return;var dx=e.clientX-p[0],dy=e.clientY-p[1],x=p[2]+(rot?dy:dx),y=p[3]+(rot?-dx:dy);b.style.left=Math.max(0,Math.min(x,layer.clientWidth-b.offsetWidth))+'px';b.style.top=Math.max(0,Math.min(y,layer.clientHeight-b.offsetHeight))+'px'};
+  h.onpointerup=h.onpointercancel=function(){p=null};
+  mv.btn=el('button','pointer-events:auto;position:absolute;left:8px;bottom:8px;z-index:61;padding:8px 12px;border-radius:10px;border:1px solid #1fc8ff;background:#06142e;color:#fff;font:700 12px Arial','\ud83c\udfac Master video',layer);
+  mv.btn.onclick=function(){mv.on=!mv.on;mvSync()}}
+ function mvSend(m,f,a){m.fr.contentWindow&&m.fr.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'https://www.youtube.com')}
+ function mvSync(){var any=yt.some(function(y){return y});if(!any&&!mv.box)return;mvBuild();mv.btn.style.display=any?'':'none';mv.box.style.display=any&&mv.on?'':'none';var list=[];
+  [0,1,2,3].forEach(function(d){var y=yt[d],m=mv.m[d];if(m&&(!mv.on||!y||m.of!==y.fr)){m.fr.remove();m=mv.m[d]=null}if(!y||!mv.on)return;
+   if(!m){var fr=el('iframe','position:absolute;left:0;top:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .8s ease','',mv.stage);fr.allow='autoplay; encrypted-media';fr.referrerPolicy='strict-origin-when-cross-origin';
+    m=mv.m[d]={fr:fr,of:y.fr,t:0,at:0,p:null,r:1};fr.onload=function(){fr.contentWindow.postMessage('{"event":"listening"}','https://www.youtube.com')};fr.src=y.fr.src.replace('autoplay=0','autoplay=0&mute=1&controls=0')}
+   var now=Date.now(),r=ch[d].a.playbackRate||1;mvSend(m,'mute');
+   if(m.p!==y.st.p){m.p=y.st.p;mvSend(m,y.st.p?'playVideo':'pauseVideo');m.at=0}
+   if(m.r!==r){m.r=r;mvSend(m,'setPlaybackRate',[r])}
+   if(y.st.p&&Math.abs(y.st.t-m.t)>1.2&&now-m.at>3000){m.at=now;mvSend(m,'seekTo',[y.st.t,true])}
+   var v=y.st.p?Math.max(0,Math.min(1,ch[d].vol.v*ch[d].gain.v*2)*Math.cos((d%2?1-xf:xf)*Math.PI/2)):0;list.push([m,v<.001?0:v])});
+  var some=list.some(function(q){return q[1]>0}),sum=0;list.forEach(function(q,i){var v=some?q[1]:(i===list.length-1?1:0);sum+=v;q[0].fr.style.opacity=v?v/sum:0})}
+ addEventListener('message',function(e){if(e.origin!=='https://www.youtube.com')return;mv.m.forEach(function(m){if(!m||e.source!==m.fr.contentWindow)return;try{var i=JSON.parse(e.data).info;if(i&&i.currentTime!=null)m.t=i.currentTime}catch(x){}})});
+ setInterval(mvSync,500);
  function youtube(d,url){var m=url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/);if(!m){note.textContent='Paste a full YouTube link first.';return}note.textContent='';audio();
   var c=ch[d];stopRev(c);if(yt[d])yt[d].box.remove();c.a.pause();c.el=c.el||c.a;c.buf=null;c.peaks=null;c.bpm=0;c.cue=0;c.cues=[];c.loop=null;c.sync=1;c.synced=false;syncLamps();c.name='YouTube';if(on&&d<2)auto.onclick();
   var w=el('div','pointer-events:auto;position:absolute;display:flex;flex-direction:column;background:#000;border:1px solid #1fc8ff;box-sizing:border-box','',layer);w.d=d;
