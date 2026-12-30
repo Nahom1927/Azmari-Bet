@@ -5,5 +5,15 @@
   "server": {
     "url": "https://azmari.fun",
     "errorPath": "offline.html"
+  },
+  "backgroundColor": "#060B1A",
+  "android": {
+    "backgroundColor": "#060B1A"
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "insetsHandling": "css"
+    }
   }
 }
