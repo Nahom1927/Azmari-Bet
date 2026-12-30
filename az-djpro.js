@@ -636,6 +636,7 @@ function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function device(){var d=get(DK);if(!d){var a=new Uint8Array(16);crypto.getRandomValues(a);d=[].map.call(a,function(b){return('0'+b.toString(16)).slice(-2)}).join('');put(DK,d)}return d}
 /* guest access: 48 hours from the first visit on this browser */
 function guest(){var t=+get('az_dj_guest');if(!t){t=Date.now();put('az_dj_guest',t)}return Date.now()-t<1728e5&&Date.now()>t-36e5}
+function djStatus(sb){return sb.rpc('dj_is_admin').then(function(a){if(a.data===true)return{data:{state:'paid',seconds_left:2592000}};return sb.rpc('dj_status',{p_device:device()})})}
 function cached(){try{var c=JSON.parse(get(LK));if(c&&Date.now()<c.until&&Date.now()>c.seen-36e5){c.seen=Math.max(c.seen,Date.now());put(LK,JSON.stringify(c));return true}}catch(e){}return guest()}
 function client(){return new Promise(function(ok,no){
   function make(){gsb=gsb||window.azSupabase||window.supabase.createClient('https://rnqizccrzbolsynfsxbu.supabase.co','sb_publishable_1pbzO1FOGTjIjjE-yF7d1A__OFPESB2');ok(gsb)}
@@ -682,7 +683,7 @@ function download(){screen('Download mixer','Checking your payment...');closeBtn
   client().then(function(sb){return sb.auth.getSession().then(function(s){
     var u=s.data.session&&s.data.session.user;
     if(!u||u.is_anonymous)return signIn('Sign in first, then press Download again.');
-    return sb.rpc('dj_status',{p_device:device()}).then(function(r){
+    return djStatus(sb).then(function(r){
       if(r.error)throw r.error;
       allowInstall(r.data.state==='paid');
       if(r.data.state!=='paid')return payScreen(r.data.state==='trial'&&get('az_dj_sent')?'pending':r.data.state,true);
@@ -703,7 +704,7 @@ function check(show){
   return client().then(function(sb){return sb.auth.getSession().then(function(s){
     var u=s.data.session&&s.data.session.user;
     if(!u||u.is_anonymous){put(LK,'');allowInstall(false);if(guest()){if(show){hide();openMixer();opened()}return}return signIn()}
-    return sb.rpc('dj_status',{p_device:device()}).then(function(r){
+    return djStatus(sb).then(function(r){
       if(r.error)throw r.error;
       var d=r.data;
       allowInstall(d.state==='paid');
