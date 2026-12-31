@@ -1,0 +1,1 @@
+!function(){function e(){var e=document.getElementById("view");if(e){var n=!1;new MutationObserver(function(){n||(n=!0,n=!1)}).observe(e,{childList:!0})}}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",e):e()}();

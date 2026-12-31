@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><script src="az-pull.js?v=1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NAHI DJ Video</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#35d6ff;font:700 14px Arial}iframe{position:fixed;left:0;top:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .8s ease}p{text-align:center;margin-top:40vh}button{position:fixed;right:8px;bottom:8px;z-index:2;padding:8px 12px;border-radius:8px;border:1px solid #1fc8ff;background:#06142e;color:#fff;opacity:.6}</style></head>
+<body><p id="w">Waiting for a video from the mixer...</p><button onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">Full screen</button>
+<script>
+var m=[];
+function send(x,f,a){x.fr.contentWindow&&x.fr.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'https://www.youtube.com')}
+addEventListener('message',function(e){
+  if(e.origin==='https://www.youtube.com'){m.forEach(function(x){if(!x||e.source!==x.fr.contentWindow)return;try{var i=JSON.parse(e.data).info;if(i&&i.currentTime!=null)x.t=i.currentTime}catch(q){}});return}
+  if(e.origin!==location.origin||e.source!==window.opener||!e.data||!e.data.azv)return;
+  var shown=[];
+  e.data.azv.forEach(function(y,d){var x=m[d];
+    if(x&&(!y||x.src!==y.src)){x.fr.remove();x=m[d]=null}
+    if(!y)return;
+    if(!x){var fr=document.createElement('iframe');fr.allow='autoplay; encrypted-media';fr.referrerPolicy='strict-origin-when-cross-origin';x=m[d]={fr:fr,src:y.src,t:0,at:0,p:null,r:1};fr.onload=function(){fr.contentWindow.postMessage('{"event":"listening"}','https://www.youtube.com')};fr.src=y.src.replace('autoplay=0','autoplay=0&mute=1&controls=0');document.body.appendChild(fr)}
+    var now=Date.now();send(x,'mute');
+    if(x.p!==y.p){x.p=y.p;send(x,y.p?'playVideo':'pauseVideo');x.at=0}
+    if(x.r!==y.r){x.r=y.r;send(x,'setPlaybackRate',[y.r])}
+    if(y.p&&Math.abs(y.t-x.t)>1.2&&now-x.at>3000){x.at=now;send(x,'seekTo',[y.t,true])}
+    shown.push([x,y.p&&y.v>.001?y.v:0])});
+  var some=shown.some(function(q){return q[1]>0}),sum=0;
+  shown.forEach(function(q,i){var v=some?q[1]:(i===shown.length-1?1:0);sum+=v;q[0].fr.style.opacity=v?v/sum:0});
+  document.getElementById('w').hidden=shown.length>0});
+</script></body></html>

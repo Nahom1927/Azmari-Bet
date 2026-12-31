@@ -16,8 +16,8 @@
       if(top>70&&(s.touchAction==='none'||tag==='canvas'||s.cursor==='pointer'&&el.ownerSVGElement))return false}
     return true}
   function show(text){
-    if(!tip){tip=D.createElement('div');tip.setAttribute('role','status');tip.style.cssText='position:fixed;left:50%;top:env(safe-area-inset-top,0px);z-index:2147483647;pointer-events:none;color:#fff;font:300 14px -apple-system,Roboto,sans-serif;text-shadow:0 0 3px #000,0 0 6px #000;white-space:nowrap';D.documentElement.appendChild(tip)}
-    tip.textContent='Refresh......';tip.style.transform='translate(-50%,'+(Math.min(dist,NEED+20)*.6-30)+'px)';tip.style.display='block'}
+    if(!tip){tip=D.createElement('div');tip.setAttribute('role','status');tip.style.cssText='position:fixed;left:50%;top:0;z-index:2147483647;pointer-events:none;padding:9px 16px;border-radius:20px;border:1px solid #2b6fae;background:#071226;color:#dbefff;font:600 13px Arial,sans-serif;white-space:nowrap;box-shadow:0 4px 14px #0008';D.documentElement.appendChild(tip)}
+    tip.textContent=text;tip.style.transform='translate(-50%,'+(Math.min(dist,NEED+20)*.6-30)+'px)';tip.style.display='block'}
   function hide(){on=false;dist=0;if(tip)tip.style.display='none'}
   function reload(){var done=false;function go(){if(done)return;done=true;location.reload()}
     setTimeout(go,4000);
