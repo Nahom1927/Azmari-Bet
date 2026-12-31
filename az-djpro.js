@@ -351,7 +351,10 @@ function el(t,css,text,p){var e=D.createElement(t);e.style.cssText=css;if(text)e
 var yt=[],mst;
 function stopYT(){[0,1,2,3].forEach(function(d){if(yt[d]){yt[d].box.remove();yt[d]=null}})}
 /* matching side buttons, stacked under Library */
+/* az-phone-look */
+(function(){var c=document.createElement('style');c.textContent='@media (pointer:coarse){.azside{width:var(--azw,52px)!important;height:44px!important;left:3px!important;top:calc(5px + var(--s)*49px)!important;flex-direction:column!important;justify-content:center!important;gap:3px!important;padding:1px!important;font-size:8.5px!important;overflow:hidden}}';document.head.appendChild(c)})();
 function azSide(b,slot,icon,label){
+  b.classList.add('azside');setTimeout(function(){b.style.setProperty('--s',slot)},0);
   b.style.cssText='margin:0;pointer-events:auto;position:absolute;left:8px;top:'+(8+slot*36)+'px;width:132px;height:30px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:7px;border:1px solid #2b6fae;background:linear-gradient(#0c2547,#061329);color:#dbefff;font:600 12px Arial,sans-serif;white-space:nowrap;cursor:pointer';
   b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#35d6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="'+icon+'"/></svg><span>'+label+'</span>'}
 /* compact Library panel */
@@ -600,11 +603,15 @@ function library(){layer=el('div','','',root);var songs=[],db,mem=0;
  azTidy(box,add,link,note,list,auto,dirb);
  try{var req=indexedDB.open('azdj',1);req.onupgradeneeded=function(){req.result.createObjectStore('songs',{keyPath:'id',autoIncrement:true})};
   req.onsuccess=function(){db=req.result;var all=store('readonly').getAll();all.onsuccess=function(){songs=all.result.concat(songs);draw()}};req.onerror=warn}catch(e){warn()}}
-function fit(){rot=innerHeight>innerWidth&&matchMedia('(pointer:coarse)').matches;var w=rot?innerHeight:innerWidth,h=rot?innerWidth:innerHeight;svg.style.cssText='position:absolute;left:50%;top:50%;width:'+w+'px;height:'+h+'px;transform:translate(-50%,-50%)'+(rot?' rotate(90deg)':'');layer.style.cssText=svg.style.cssText+';pointer-events:none';svg.style.touchAction='none';yt.forEach(function(y){if(y)place(y.box)})}
+function fit(){rot=innerHeight>innerWidth&&matchMedia('(pointer:coarse)').matches;var w=rot?innerHeight:innerWidth,h=rot?innerWidth:innerHeight;svg.style.cssText='position:absolute;left:50%;top:50%;width:'+w+'px;height:'+h+'px;transform:translate(-50%,-50%)'+(rot?' rotate(90deg)':'');layer.style.cssText=svg.style.cssText+';pointer-events:none';svg.style.touchAction='none';var vb=svg.viewBox.baseVal;if(vb&&vb.height)layer.style.setProperty('--azw',Math.max(40,Math.min(60,(w-Math.min(w,h*vb.width/vb.height))/2-6))+'px');yt.forEach(function(y){if(y)place(y.box)})}
 function skin(){artOk=true;hidden.forEach(function(e){e.setAttribute('opacity',0)});[].forEach.call(svg.querySelectorAll('image'),function(e){e.setAttribute('href',e.getAttribute('href'))});skinG.removeAttribute('display');lits.forEach(paint);lamps();uncover()}
 var veil;function uncover(){if(veil){veil.remove();veil=null}}
-function loadArt(){if(artOk||artBusy)return;artBusy=true;var i=new Image();i.onload=function(){artBusy=false;skin()};i.onerror=function(){artBusy=false;if(++tries<4)setTimeout(loadArt,4000*tries)};i.src=BG}
-function openMixer(){if(!root)build();root.style.display='block';if(!artOk&&!veil){veil=D.createElement('div');veil.style.cssText='position:absolute;inset:0;z-index:99;background:#02060d;color:#35d6ff;font:700 18px Arial;display:flex;align-items:center;justify-content:center';veil.textContent='NAHI DJ…';root.appendChild(veil);setTimeout(uncover,15000)}audio();fit();tries=0;loadArt()};
+function loadArt(){if(artOk||artBusy)return;artBusy=true;var i=new Image();i.onload=function(){artBusy=false;skin()};i.onerror=function(){artBusy=false;tries++;setTimeout(loadArt,Math.min(20000,3000*tries))};i.src=BG}
+function azFull(){var D=document.documentElement;if(!matchMedia('(pointer:coarse)').matches||!(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches)||document.fullscreenElement||!D.requestFullscreen)return;
+  D.requestFullscreen({navigationUI:'hide'}).then(function(){if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock('landscape')}).catch(function(){})}
+document.addEventListener('click',function(){if(root&&root.style.display!=='none')azFull()});
+addEventListener('online',function(){if(root&&!artOk)loadArt()});
+function openMixer(){if(!root)build();azFull();root.style.display='block';if(!artOk&&!veil){veil=D.createElement('div');veil.style.cssText='position:absolute;inset:0;z-index:99;background:#02060d;color:#35d6ff;font:700 18px Arial;display:flex;align-items:center;justify-content:center';veil.textContent='Loading NAHI DJ…';root.appendChild(veil);setTimeout(uncover,60000)}audio();fit();tries=0;loadArt()};
 new MutationObserver(function(){var bar=D.querySelector('#am-root .azm-bar1');if(!bar||D.getElementById('azdj-open'))return;var b=D.createElement('button');b.type='button';b.id='azdj-open';b.textContent='🎛 NAHI DJ Mixer';b.style.cssText='display:block;width:100%;margin:10px 0 0;padding:12px;border-radius:14px;border:1.5px solid #18cfff;background:#061a36;color:#fff;font:800 15px Arial,sans-serif;cursor:pointer';b.onclick=window.azDjMixer;bar.after(b);if(!(navigator.connection&&navigator.connection.saveData))setTimeout(function(){new Image().src=BG},1500);}).observe(D.documentElement,{childList:true,subtree:true})
 
 /* keyboard control (layout follows Mixxx, a common DJ program) */
