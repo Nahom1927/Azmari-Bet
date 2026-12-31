@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin · Free / Paid</title>
+<!doctype html><meta charset="utf-8"><script src="az-lock-fx.js?v=1"></script><script src="az-admin-guard.js?v=2"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin · Free / Paid</title>
 <script src="az-pull.js?v=1"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>body{font:15px system-ui,"Noto Sans Ethiopic",sans-serif;background:#06122e;color:#fff;max-width:480px;margin:auto;padding:16px}
 a{color:#2ad0ff}section{border:1px solid #2a4a7a;border-radius:14px;padding:12px;margin:12px 0}h2{font-size:17px;margin:0}
@@ -36,5 +36,15 @@ async function load(){
     };
   });
 }
-load();
+(async function(){
+  var s=(await sb.auth.getSession()).data.session;
+  if(s&&s.user.email==="yheys898184@gmail.com"){load();return}
+  msg.textContent="Admin log in";
+  var e=el("input","",list),p=el("input","",list);e.type="email";e.placeholder="Email";p.type="password";p.placeholder="Password";
+  el("button","Log in",list).onclick=async function(){
+    var r=await sb.auth.signInWithPassword({email:e.value.trim(),password:p.value});
+    if(r.error||r.data.user.email!=="yheys898184@gmail.com"){msg.textContent="Wrong login";return}
+    load();
+  };
+})();
 </script>
