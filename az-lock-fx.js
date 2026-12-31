@@ -28,3 +28,19 @@ window.azShowLock=function(){
   +'<div>HA HA HA! GET LOST!</div>';
   document.body.appendChild(d);sounds()};
 })();
+
+(function(){
+var toon=window.azShowLock;
+window.azShowLock=function(){
+  if(document.getElementById('azvid')||document.getElementById('azlock'))return;
+  var box=document.createElement('div');box.id='azvid';
+  box.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#000;display:flex;align-items:center;justify-content:center';
+  var v=document.createElement('video');v.src='/az-lock.mp4?v=1';v.playsInline=true;v.style.cssText='max-width:100%;max-height:100%';
+  box.appendChild(v);document.body.appendChild(box);
+  var done=false;function next(){if(done)return;done=true;v.pause();box.remove();toon()}
+  v.onended=next;v.onerror=next;
+  box.onclick=function(){v.muted=false;v.play()};
+  v.play().catch(function(){v.muted=true;v.play().catch(next)});
+  setTimeout(next,45000);
+};
+})();
