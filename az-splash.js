@@ -9,7 +9,7 @@
     ".azsp-w{position:relative;width:" + Z + ";height:" + Z + ";flex:none;-webkit-transform-origin:50% 50%;transform-origin:50% 50%}" +
     "#azsplash.z .azsp-o,#azsplash.z .azsp-r,#azsplash.z .azsp-s{display:none}" +
     ".azsp-c{position:absolute;top:6%;left:6%;right:6%;bottom:6%;border-radius:50%;background:#000;border:2.5px solid #19d9ff;overflow:hidden;animation:azspin .45s cubic-bezier(.2,.9,.3,1.15) both,azspglow .8s ease-in-out .45s infinite alternate}" +
-    ".azsp-i{position:absolute;top:8%;left:8%;right:8%;bottom:8%;border-radius:50%;background:url(img/splash-logo.png?v=1) center center / contain no-repeat}" +
+    ".azsp-i{position:absolute;top:8%;left:8%;right:8%;bottom:8%;border-radius:50%;background:url(img/splash-logo.png?v=2) center center / contain no-repeat}" +
     ".azsp-r{position:absolute;top:-12%;left:-12%;right:-12%;bottom:-12%;border-radius:50%;border:2px solid rgba(0,207,255,.7);box-shadow:0 0 16px rgba(0,207,255,.6);opacity:0;animation:azsprip .9s ease-out infinite}.azsp-r.b{animation-delay:.45s}" +
     ".azsp-o{position:absolute;top:-20%;left:-20%;right:-20%;bottom:-20%;border-radius:50%;border:2px dashed rgba(0,207,255,.55);animation:azspspin 3s linear infinite}" +
     ".azsp-s{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#7ff0ff;box-shadow:0 0 8px #00cfff;opacity:0;animation:azspsp .8s ease-out infinite}" +
