@@ -1,4 +1,6 @@
-<!doctype html><html><head><script src="az-pull.js?v=1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin · Legends</title>
+<!doctype html><html><head>
+<script src="/az-lock-fx.js?v=1"></script>
+<script src="/az-admin-guard.js?v=2"></script><script src="az-pull.js?v=1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin · Legends</title>
 <style>
 body{margin:0;padding:16px;background:#030712;color:#fff;font:15px system-ui,sans-serif}
 h1{font-size:20px;margin:0 0 12px}
@@ -47,4 +49,5 @@ function show(){$("lg").hidden=true;$("ap").hidden=false;load();loadCm()}
 $("in").onclick=async function(){err("");var a=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});if(a.error){err(a.error.message);return}show()};
 $("st").onchange=load;$("rl").onclick=load;
 sb.auth.getSession().then(function(r){if(r&&r.data&&r.data.session)show()});
-</script><link rel="stylesheet" href="/az-arial.css?v=1"></body></html>
+</script><link rel="stylesheet" href="/az-arial.css?v=1"><script src="/admin-security.js?v=7"></script>
+</body></html>
