@@ -11,7 +11,7 @@
       var im=b.querySelector('img');
       if(b.getAttribute('data-azpic')===pic&&(pic?im&&im.getAttribute('src')===pic:!im))return;
       b.setAttribute('data-azpic',pic);
-      if(!pic){b.innerHTML=avatar(b.getAttribute('data-v')||'?');return}
+      if(!pic)return;
       im=document.createElement('img');im.alt='';im.style.cssText='width:100%;height:100%;border-radius:50%;object-fit:cover';
       im.onerror=function(){map[b.closest('.azb-card').getAttribute('data-pid')]='';paint()};
       im.src=pic;b.textContent='';b.appendChild(im)})}
