@@ -1,5 +1,5 @@
 (function(){
-  var PUB='BGq3eE1yu2qG2PESBOv1QsohkAfqu6fJuXB-YY-FiVYTH-mJmIcjDMV2e75d4RoOsVkxw3sMHZmh5YH6-9jfY5k',btn;
+  var PUB='BEd5Wj2KWIHo1sTOUF6TSbvSXAjZPtDWmI1Q6F_PmI5u1Dvey89iWvSK2gkA7IleMh8L2xvUB8y2wWVbcvzKF6o',btn;
   function c(){return window.azSupabase}
   function save(){navigator.serviceWorker.ready.then(function(r){
     var k=Uint8Array.from(atob(PUB.replace(/-/g,'+').replace(/_/g,'/')),function(x){return x.charCodeAt(0)});
