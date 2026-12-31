@@ -2677,7 +2677,22 @@ function tone(img){var src=img.getAttribute("src");if(!src||img.getAttribute("da
   measure(src,function(f){done[src]=f;img.style.filter=f})}
 var wait;function scan(){clearTimeout(wait);wait=setTimeout(function(){document.querySelectorAll(SEL).forEach(tone)},150)}
 new MutationObserver(scan).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});scan()})();</script>
-<link rel="stylesheet" href="/az-arial.css?v=1"></body>
+<link rel="stylesheet" href="/az-arial.css?v=1"><script id="az-mysno-js">(function(){
+/* approved students always see their student number and the way into the school */
+if(typeof V==="undefined"||typeof V.zone!=="function")return;
+var KEY="az_student_no",asked=0,busy=false;
+function get(){try{return localStorage.getItem(KEY)||""}catch(e){return ""}}
+function tokens(){try{return JSON.parse(localStorage.getItem("az_order_tokens")||"[]").filter(function(x){return x&&x.code==="course_3mo"}).map(function(x){return x.token})}catch(e){return []}}
+function load(now){var c=window.azSupabase,t=tokens();if(!c||busy||!t.length||(!now&&Date.now()-asked<15000))return;busy=true;asked=Date.now();
+  c.rpc("az_student_no_by_tokens",{p_tokens:t}).then(function(r){busy=false;var n=String((r&&r.data)||"").replace(/[^A-Za-z0-9-]/g,"");
+    if(n&&n!==get()){try{localStorage.setItem(KEY,n)}catch(e){}render()}else if(now)toast(n?"Your student number: "+n:"No student number yet. Please ask the school.")},function(){busy=false;if(now)toast("Network problem. Try again.")})}
+function card(){if(S.reg.status!=="paid")return "";var n=get();setTimeout(load,0);
+  return '<div class="card"><b>\u2705 Approved by the school</b>'+(n?'<p>Your student number: <b style="user-select:text;-webkit-user-select:text">'+n+'</b></p><p class="mu">Open the student portal and sign in with this number and the phone number you registered.</p><a class="btn" href="portal/index.html" style="display:inline-block;text-decoration:none">Open student portal</a>':'<p class="mu">Your student number is not ready yet.</p><button class="btn" type="button" data-mysno="1">Check again</button>')+'</div>'}
+var zone=V.zone;V.zone=function(){return card()+zone.apply(this,arguments)};
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-mysno]"))load(true)});
+try{if(view==="academy"||view==="zone")render()}catch(e){}
+})();</script>
+</body>
 </html>
 <style id="az-bar1-fix">@media(max-width:520px){.azm-bar1{flex-wrap:wrap!important;justify-content:flex-end!important;row-gap:8px}.azm-bar1 .azm-tabs{flex:1 0 100%!important}}</style>
 <style id="az-scroll2">html{scroll-behavior:auto!important}html,body{touch-action:manipulation!important}@media(pointer:coarse){*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}</style>
