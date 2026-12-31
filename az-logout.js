@@ -4,7 +4,7 @@ if(sessionStorage.getItem('azout')){sessionStorage.removeItem('azout');[500,1500
 function out(){
   var all=[window.azSupabase,window.__azbSb].filter(Boolean).map(function(c){return c.auth.signOut({scope:'local'}).catch(function(){})});
   Promise.race([Promise.all(all),new Promise(function(r){setTimeout(r,3000)})]).then(function(){
-    Object.keys(localStorage).forEach(function(k){if(/^sb-.*-auth-token/.test(k))localStorage.removeItem(k)});
+    Object.keys(localStorage).forEach(function(k){if(/^sb-.*-auth-token/.test(k)||k==='acct'||k==='azb_acct_keep')localStorage.removeItem(k)});
     sessionStorage.setItem('azout','1');clearBoxes();location.reload();
   });
 }
