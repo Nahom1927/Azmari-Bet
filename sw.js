@@ -30,3 +30,9 @@ self.addEventListener("fetch",e=>{
     return hit;
   }));
 });
+
+self.addEventListener("push",e=>{const n=(e.data&&e.data.json().n)||1;
+  e.waitUntil(Promise.all([self.registration.showNotification("Azmari",{body:n+" unread messages / bookings",tag:"az-unread",renotify:true,icon:"icons/icon-192.png"}),
+    navigator.setAppBadge?navigator.setAppBadge(n).catch(()=>{}):0]))});
+self.addEventListener("notificationclick",e=>{e.notification.close();
+  e.waitUntil(clients.matchAll({type:"window"}).then(l=>l[0]?l[0].focus():clients.openWindow("./")))});
