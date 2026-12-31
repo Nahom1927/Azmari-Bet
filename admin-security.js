@@ -8,20 +8,23 @@ window.fetch=function(url,opts){return origFetch.apply(this,arguments).then(func
     if(u.indexOf('/auth/v1/token')!==-1&&!res.ok){var email='';try{email=(JSON.parse((opts&&opts.body)||'{}').email)||''}catch(e){}
       ready(function(){client.rpc('az_intrusion_log',{p_kind:'admin-login-failed',p_actor:email,p_info:location.pathname})})}
   }catch(e){}return res})};
-ready(function(){
-  if(client.auth&&client.auth.signInWithPassword&&!client.auth.signInWithPassword.__azwrapped){
-    var orig=client.auth.signInWithPassword.bind(client.auth);
-    var wrapped=function(creds){
-      return client.rpc('az_login_check',{p_email:(creds&&creds.email)||''}).then(function(ok){
-        if(ok&&ok.data===false){
-          var d=document.createElement('div');d.innerHTML=window.__azLockout;document.body.appendChild(d.firstChild);
-          return Promise.resolve({data:{session:null,user:null},error:{message:'Locked'}})}
-        return orig(creds).then(function(r){
-          if(r&&r.error){client.rpc('az_intrusion_log',{p_kind:'admin-login-failed',p_actor:(creds&&creds.email)||'',p_info:location.pathname}).catch(function(){})}
-          return r})});
-    };
-    wrapped.__azwrapped=true;client.auth.signInWithPassword=wrapped}
-});
+(function wrapLogin(){
+  if(!client||!client.auth){setTimeout(wrapLogin,300);return}
+  if(!client.auth.signInWithPassword){setTimeout(wrapLogin,300);return}
+  if(client.auth.signInWithPassword.__azwrapped)return;
+  var orig=client.auth.signInWithPassword.bind(client.auth);
+  var wrapped=function(creds){
+    return client.rpc('az_login_check',{p_email:(creds&&creds.email)||''}).then(function(ok){
+      if(ok&&ok.data===false){
+        var d=document.createElement('div');d.innerHTML=window.__azLockout;document.body.appendChild(d.firstChild);
+        return {data:{session:null,user:null},error:{message:'Locked'}}}
+      return orig(creds).then(function(r){
+        if(r&&r.error){client.rpc('az_intrusion_log',{p_kind:'admin-login-failed',p_actor:(creds&&creds.email)||'',p_info:location.pathname}).catch(function(){})}
+        return r})});
+  };
+  wrapped.__azwrapped=true;client.auth.signInWithPassword=wrapped;
+})();
+ready(wrapLogin);
 var bell=document.createElement('button');bell.textContent='\ud83d\udd14';bell.setAttribute('aria-label','Security alerts');
 bell.style.cssText='position:fixed;right:14px;top:14px;z-index:999999;width:44px;height:44px;border-radius:50%;border:0;background:#1b2636;color:#fff;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.4)';
 var badge=document.createElement('span');
