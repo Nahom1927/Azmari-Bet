@@ -10,8 +10,7 @@ window.fetch=function(input,opts){
   function rpc(n,b){return f(m[1]+'/rest/v1/rpc/'+n,{method:'POST',headers:h,body:JSON.stringify(b)})}
   return rpc('az_login_check',{p_email:email}).then(function(r){return r.json()}).catch(function(){return true}).then(function(ok){
     if(ok===false){
-      var d=document.createElement('div');d.innerHTML=window.__azLockout||'';
-      if(d.firstChild)document.body.appendChild(d.firstChild);
+      if(window.azShowLock)window.azShowLock();
       return new Response('{"msg":"Locked"}',{status:400,headers:{'content-type':'application/json'}})}
     return f(input,opts).then(function(res){
       if(res.status!==400)return res;
