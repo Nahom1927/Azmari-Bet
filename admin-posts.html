@@ -1,4 +1,5 @@
-<!doctype html><html lang="en"><head><script src="az-pull.js?v=1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head>
+<script src="az-admin-guard.js?v=1"></script><script src="az-pull.js?v=1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin · Posts</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>
@@ -82,5 +83,5 @@ $("in").onclick=async function(){
 $("rl").onclick=load;$("st").onchange=load;
 $("out").onclick=async function(){await sb.auth.signOut();location.reload()};
 sb.auth.getSession().then(function(r){if(r.data.session)load()});
-</script><link rel="stylesheet" href="/az-arial.css?v=1"><script src="admin-security.js?v=6"></script>
+</script><link rel="stylesheet" href="/az-arial.css?v=1"><script src="admin-security.js?v=7"></script>
 </body></html>
