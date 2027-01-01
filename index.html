@@ -410,6 +410,7 @@ body {
 </style>
 
 <style id="az-fast">@media (pointer:coarse){.azw-dim{display:none!important}.hero h2,.hero p{filter:none!important;text-shadow:0 2px 6px rgba(0,12,45,.9)}}</style>
+<link rel="stylesheet" href="az-arial.css?v=1">
 </head>
 <body>
 <script src="az-gate.js?v=mn3"></script>
@@ -2624,7 +2625,6 @@ window.azShrinkData=function(d){return new Promise(function(res,rej){var im=new 
 </script>
 
 <style id="az-center-login">html body #azl{display:flex;flex-direction:column}html body #azl .azl-w{margin:auto!important;width:100%;flex:none}</style>
-<script src="az-font.js?v=1798055134"></script>
 <script src="az-namefix.js?v=1798056251"></script>
 <style id="az-radio-bg">.azm-pn{isolation:isolate}.azm-pn::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;right:0;width:68%;height:350px;background:url(azmari-radio-girl.jpg) 40% 20%/cover no-repeat;opacity:.45;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(180deg,#000 55%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(180deg,#000 55%,transparent);mask-composite:intersect}.azm-pn :is(.azm-name,.azm-sub,.azm-tm){text-shadow:0 1px 4px #000,0 0 8px #000!important}</style>
 <script>/* azlazy */(function(s){if(matchMedia('(pointer:coarse)').matches){addEventListener('load',function(){setTimeout(function(){var e=document.createElement('script');e.src=s;document.body.appendChild(e)},4000)})}else{document.write('<script defer src="'+s+'"><\/script>')}})('az-karaoke.js?v=8f')</script>
@@ -2648,7 +2648,7 @@ function tone(img){var src=img.getAttribute("src");if(!src||img.getAttribute("da
   measure(src,function(f){done[src]=f;img.style.filter=f})}
 var wait;function scan(){clearTimeout(wait);wait=setTimeout(function(){document.querySelectorAll(SEL).forEach(tone)},150)}
 new MutationObserver(scan).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});scan()})();</script>
-<link rel="stylesheet" href="/az-arial.css?v=1" media="print" onload="this.media='all'"><script id="az-mysno-js">(function(){
+<script id="az-mysno-js">(function(){
 /* approved students always see their student number and the way into the school */
 if(typeof V==="undefined"||typeof V.zone!=="function")return;
 var KEY="az_student_no",asked=0,busy=false;
