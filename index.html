@@ -1207,6 +1207,7 @@ var azNat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePla
 <script src="az-event-upload.js?v=ed1"></script>
 <script src="az-events.js"></script>
 <script src="az-badge.js?v=2"></script>
+<script src="az-install.js?v=7" defer></script>
 </body>
 <style id="azb-dkfix-css">:root[data-theme="dark"] .azbl-pill{background:#0f2a5c!important;color:#8fd3ff!important;border:1px solid #1c4a9a!important}</style><script id="azb-dkfix">(function(){var t;function lum(c){var m=c.match(/[\d.]+/g);if(!m||(m.length>3&&+m[3]===0))return 0;return(.299*m[0]+.587*m[1]+.114*m[2])/255}function run(){document.querySelectorAll(".card a,.card button,.card span,.card div").forEach(function(e){if(e.classList.contains("azbl-pill")||e.children.length>3)return;var r=e.getBoundingClientRect();if(!r.height||r.height>64||!e.textContent.trim()||e.textContent.length>60)return;if(lum(getComputedStyle(e).backgroundColor)>.85)e.classList.add("azbl-pill")})}function q(){clearTimeout(t);t=setTimeout(run,60)}new MutationObserver(q).observe(document.body,{childList:true,subtree:true});document.addEventListener("click",q,true);setTimeout(run,300)})();</script><style id="azb-pro3-css">.azb-p{background:linear-gradient(180deg,#10284d,#0b1c36)!important;color:#e6f4ff!important;border:1px solid rgba(160,205,255,.15)!important;border-radius:999px!important;font-size:13px!important;font-weight:600!important;padding:6px 14px!important;min-height:34px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 6px rgba(0,0,0,.25);transition:border-color .15s,transform .15s}.azb-p:hover{border-color:rgba(160,205,255,.15)!important;transform:translateY(-1px)}.azb-cd{display:inline-block!important;font-size:10px!important;line-height:1.3!important;padding:1px 8px!important;margin:3px 0 8px!important;border-radius:999px!important;background:#0b1c36!important;color:#27c4ff!important;border:1px solid rgba(160,205,255,.15)!important}</style><script id="azb-pro3-js">(function(){var t,busy=false,mo;
 function run(){if(busy)return;busy=true;if(mo)mo.disconnect();
@@ -2575,7 +2576,6 @@ if(window.__azmb2)return;window.__azmb2=1;
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){hide(n);if(n.matches&&n.matches("button,a,[role=button]"))hide({querySelectorAll:function(){return[n]}})}});if(m.type==="characterData"&&m.target.parentNode)hide({querySelectorAll:function(){return[m.target.parentNode]}})})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 hide(document)}catch(e){}})();</script>
 <script src="az-lightfix.js?v=2" defer></script>
-<script src="az-install.js?v=6" defer></script>
 <script id="az-admin-alerts">(function(){try{if(window.__azadm)return;window.__azadm=1;
 var seen={},first=1,items=[],btn=null,pan=null,badge=null;
 function sb(){return window.azSupabase}
@@ -2683,6 +2683,42 @@ try{if(view==="academy"||view==="zone")render()}catch(e){}
 <style id="az-callflat">html body :is(.azn-call,.az-callnow,a[data-bcall],a[data-bcall2]):not(#a):not(#a):not(#a):not(#a):not(#a){background:#0a55c8!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;animation:none!important}html body :is(.azn-call,.az-callnow,a[data-bcall],a[data-bcall2]):not(#a):not(#a):not(#a):not(#a):not(#a)::before,html body :is(.azn-call,.az-callnow,a[data-bcall],a[data-bcall2]):not(#a):not(#a):not(#a):not(#a):not(#a)::after{box-shadow:none!important;filter:none!important;animation:none!important;background:none!important}</style>
 <style id="az-storefit">html body .azs-card{position:relative;isolation:isolate;min-width:0}html body .azs-card:not(#a):not(#a):not(#a) .azs-row{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}html body .azs-card:not(#a):not(#a):not(#a) .azs-row>*{position:static!important;transform:none!important;margin:0!important;min-width:0!important;box-sizing:border-box!important}html body .azs-card:not(#a):not(#a):not(#a) .azs-row>.azs-contact{flex:1 1 0!important;width:auto!important;padding-left:6px!important;padding-right:6px!important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}html body .azs-card:not(#a):not(#a):not(#a) .azs-row>.azs-flag{flex:0 0 38px!important;width:38px!important;padding:0!important}</style>
 <script src="az-pcrow.js?v=10"></script>
+<style id="az169">
+html body #view div.azb-card div.azb-ss{aspect-ratio:16/9!important;height:auto!important;max-height:none!important;width:100%!important}
+html body #view div.azb-card div.azb-sl::before{content:none!important}
+html body #view div.azb-card div.azb-sl>img,html body #view div.azb-card>img,html body #view div.azb-card div.azb-body>img{display:block;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 20%!important;transform:none!important;animation:none!important}
+html body #view div.azb-card>img,html body #view div.azb-card div.azb-body>img{height:auto!important;aspect-ratio:16/9!important}
+</style>
+<style id="azadfit">
+html body #view.azpc>section.ad div.ads::before{content:none!important}
+html body #view.azpc>section.ad div.ads>img{flex:0 0 auto!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;padding:0!important;filter:none!important;object-fit:contain!important}
+html body #view.azpc>section.ad div.ads>div.adc{flex:1 1 auto!important;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+html body #view.azpc>section.ad div.ads>div.adc b{font-size:28px!important}
+html body #view.azpc>section.ad div.ads>div.adc span{font-size:16px}
+</style>
+<style id="azrowbtn">html body #view.azpc>div.azb-card{align-self:stretch!important}</style>
+<script>
+/* cards in the same row: buttons start at the same height */
+setInterval(function(){var rows={};
+  [].forEach.call(document.querySelectorAll('#view .azb-card'),function(c){
+    var a=c.querySelector('.azb-acts');if(!a||!c.offsetHeight)return;
+    a.style.removeProperty('margin-top');
+    var r=c.getBoundingClientRect(),k=Math.round(r.top);
+    (rows[k]=rows[k]||[]).push({a:a,y:a.getBoundingClientRect().top-r.top,m:parseFloat(getComputedStyle(a).marginTop)||0})});
+  Object.keys(rows).forEach(function(k){var max=Math.max.apply(null,rows[k].map(function(o){return o.y}));
+    rows[k].forEach(function(o){if(max-o.y>1)o.a.style.setProperty('margin-top',(o.m+max-o.y)+'px','important')})})},600);
+</script>
+<style id="azeqpic">
+html body #view.azpc>#azseason>div>img{height:var(--azh,425px)!important;padding:8px 0!important}
+html body #view.azpc>#azseason>div::before{height:var(--azh,425px)!important}
+</style>
+<script>
+/* left picture frame = same height as the slideshow picture */
+setInterval(function(){var v=document.getElementById('view');if(!v)return;
+  var i=[].find.call(v.querySelectorAll('section.ad .ads>img'),function(x){return x.complete&&x.naturalWidth&&x.offsetHeight>100});
+  if(i)v.style.setProperty('--azh',i.offsetHeight+'px')},500);
+</script>
+<script src="az-desktop.js?v=2"></script>
 </body>
 </html>
 <style id="az-bar1-fix">@media(max-width:520px){.azm-bar1{flex-wrap:wrap!important;justify-content:flex-end!important;row-gap:8px}.azm-bar1 .azm-tabs{flex:1 0 100%!important}}</style>
