@@ -2718,6 +2718,22 @@ setInterval(function(){var v=document.getElementById('view');if(!v)return;
   if(i)v.style.setProperty('--azh',i.offsetHeight+'px')},500);
 </script>
 <script src="az-desktop.js?v=2"></script>
+<script id="az-spot-face">(function(){
+function fix(){
+  document.querySelectorAll('body *').forEach(function(l){
+    if(l.children.length||!/^\s*artist spotlight\s*$/i.test(l.textContent))return;
+    for(var c=l.parentElement,n=0;c&&n<4;c=c.parentElement,n++){
+      var hit=false;
+      c.querySelectorAll('*').forEach(function(e){
+        if(e.tagName==='IMG'){e.style.setProperty('object-position','left center','important');hit=true}
+        else if(getComputedStyle(e).backgroundImage.indexOf('url(')>-1){e.style.setProperty('background-position','left center','important');hit=true}
+      });
+      if(hit)break;
+    }
+  });
+}
+setInterval(fix,1500);
+})();</script>
 </body>
 </html>
 <style id="az-bar1-fix">@media(max-width:520px){.azm-bar1{flex-wrap:wrap!important;justify-content:flex-end!important;row-gap:8px}.azm-bar1 .azm-tabs{flex:1 0 100%!important}}</style>
