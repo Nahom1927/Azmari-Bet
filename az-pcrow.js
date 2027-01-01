@@ -47,6 +47,15 @@ st.textContent+=
 +P+'>#azseason>div>img+div>div{color:#c9d6ee;font-size:14px}';
 setInterval(function(){[].forEach.call(document.querySelectorAll('#azseason>div>img'),function(i){
   if(i.parentNode.azbg!==i.src){i.parentNode.azbg=i.src;i.parentNode.style.setProperty('--azbg','url("'+i.src+'")')}})},700);
+/* event and band photos: show the whole picture, soft backdrop fills the sides */
+var W='html body #view .azb-card ';
+st.textContent+=
+ W+'.azb-ss{height:280px!important;background:#071226!important}'
++W+'.azb-sl{overflow:hidden}'
++W+'.azb-sl::before{content:"";position:absolute;inset:-30px;background:var(--azph) center/cover no-repeat;filter:blur(22px) brightness(.5)}'
++W+'.azb-sl>img{position:relative;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important;animation:none!important}';
+setInterval(function(){[].forEach.call(document.querySelectorAll('#view .azb-sl>img'),function(i){
+  var p=i.parentNode,u=i.getAttribute('src');if(p.azph!==u){p.azph=u;p.style.setProperty('--azph','url("'+u+'")')}})},700);
 document.head.appendChild(st);
 function mark(){
   var home=document.querySelector('#nav [data-go="home"].on'),hero=v.querySelector('.hero');
