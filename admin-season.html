@@ -19,4 +19,4 @@ function load(){sb.from("az_season").select("id,title,until").order("id",{ascend
   r.data.forEach(function(x){var b=document.createElement("button");b.style.background="#b3364a";b.textContent="Delete: "+x.title+" (until "+x.until+")";
     b.onclick=function(){sb.from("az_season").delete().eq("id",x.id).then(load)};$("list").appendChild(b)})})}
 </script>
-<script src="az-season-edit.js?v=1"></script>
+<script src="az-season-edit.js?v=2"></script>
