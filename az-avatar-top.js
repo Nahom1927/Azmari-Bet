@@ -34,6 +34,8 @@
   function paint() {
     raf = 0;
     try {
+      var had = document.querySelector('.az-ta-img');
+      if (pic ? had && had.getAttribute('src') === pic : !had && !document.querySelector('[data-azta]')) return;
       var best = null, all = document.querySelectorAll('button,div,span,a');
       for (var i = 0; i < all.length; i++) {
         var e = all[i], r = e.getBoundingClientRect();

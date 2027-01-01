@@ -107,7 +107,7 @@ function tick(){
     [n-1,n,n+1].forEach(function(j,k){var x=lines[j]?lines[j].x:(k==1?"♪":"");if(s[k].textContent!==x)s[k].textContent=x});
     var a=n<0?0:lines[n].t,b=lines[n+1]?lines[n+1].t:a+5;s[1].style.setProperty("--p",Math.min(100,(t-a)/(b-a||1)*100)+"%");
     s[1].style.setProperty("--d",/^[^A-Za-z\u1200-\u137F]*[\u0590-\u08FF]/.test(s[1].textContent)?"270deg":"90deg")}}}
- requestAnimationFrame(tick)}
+ if(mp&&!mp.paused&&!D.hidden)requestAnimationFrame(tick);else setTimeout(tick,500)}
 css.textContent+=".azk-row{display:flex;justify-content:center;gap:6px}.azk-row button{width:auto!important;flex:0 0 auto;margin:0;padding:6px 12px;font-size:13px}.azk:fullscreen{overflow:auto}.azkv{display:block;font-size:12px;margin-top:6px}.azkv input{vertical-align:middle;width:120px}";
 window.azKara=function(audio,song){mp=audio;if(song!==name||!box){if(song!==name&&busy)cancel();name=song;note="";load();autoRun()}if(on.repair||on.noise||amount)apply()};
 requestAnimationFrame(tick);
