@@ -4,7 +4,7 @@ function el(t,text,p,css){var e=document.createElement(t);e.textContent=text;if(
 function btn(text,p,fn){var b=el('button',text,p,'margin:4px 4px 0 0;padding:6px 10px;border:0;border-radius:8px;background:#1684ff;color:#fff;font:600 13px system-ui;cursor:pointer');b.type='button';b.onclick=fn;return b}
 function client(){sb=sb||window.azSupabase||window.__azbSb||window.supabase.createClient('https://rnqizccrzbolsynfsxbu.supabase.co','sb_publishable_1pbzO1FOGTjIjjE-yF7d1A__OFPESB2');return sb}
 function add(id,v,l,reset){client().rpc('az_admin_boost',{p_id:id,p_views:v,p_likes:l,p_reset:!!reset}).then(function(r){if(r.error)alert(r.error.message);else load()})}
-function ask(id,kind){var n=Math.floor(Number(prompt('How many '+kind+' to add?')));if(n>0&&n<=1000000)add(id,kind==='views'?n:0,kind==='likes'?n:0)}
+function ask(id,kind){var n=Math.floor(Number(prompt('How many '+kind+' to add?')));if(n>0&&n<=5000000)add(id,kind==='views'?n:0,kind==='likes'?n:0)}
 function load(){client().rpc('az_admin_boost_list').then(function(r){
   box.textContent='';btn('✕ Close',box,function(){box.style.display='none'});
   if(r.error){el('p',r.error.message+' (log in as admin first)',box);return}
@@ -12,7 +12,9 @@ function load(){client().rpc('az_admin_boost_list').then(function(r){
     var s=el('div','',box,'border-top:1px solid #2a4a7a;padding:10px 0;margin-top:8px');
     el('b',x.title,s);
     el('div','👁 real '+x.real_views+' + added '+x.add_views+'   ❤ real '+x.real_likes+' + added '+x.add_likes,s,'margin:4px 0;color:#9fd0ff');
-    [10,100,1000].forEach(function(n){btn('+'+n+' 👁',s,function(){add(x.id,n,0)});btn('+'+n+' ❤',s,function(){add(x.id,0,n)})});
+    var pick=el('select','',s,'margin:4px 6px 0 0;padding:6px;border-radius:8px;font:600 13px system-ui');
+    [10,50,100,500,1000,5000,10000,50000,100000,500000,1000000,5000000].forEach(function(n){el('option',n.toLocaleString('en-US'),pick).value=n});
+    btn('+ 👁 Views',s,function(){add(x.id,+pick.value,0)});btn('+ ❤ Likes',s,function(){add(x.id,0,+pick.value)});
     btn('Custom 👁',s,function(){ask(x.id,'views')});btn('Custom ❤',s,function(){ask(x.id,'likes')});
     btn('Reset',s,function(){add(x.id,0,0,true)}).style.background='#b3364a';
   });

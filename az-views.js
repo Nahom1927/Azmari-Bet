@@ -6,7 +6,7 @@
   catch (e) { dev = 'd' + Math.random().toString(36).slice(2); }
   var EYE = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#19d9ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   function sb() { return window.azSupabase; }
-  function fmt(n) { return n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + 'K' : String(n); }
+  function fmt(n) { return n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + 'K' : String(n); }
   function idOf(el) {
     var all = [el].concat([].slice.call(el.querySelectorAll('*')));
     for (var i = 0; i < all.length; i++) {
