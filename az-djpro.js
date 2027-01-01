@@ -536,7 +536,7 @@ function library(){layer=el('div','','',root);var songs=[],db,mem=0;
  function drop(d){if(!yt[d])return;var c=ch[d];yt[d].box.remove();yt[d]=null;c.a=c.el;c.el=null;c.name='No track'}
  ch.forEach(function(c){var L=c.load;c.load=function(q){if(q)drop(c.i);L(q)}});
  var note=el('div','color:#ffd21f;margin-top:6px','',box),list=el('div','margin-top:6px;border-top:1px solid #16407a','',box);
- var f=el('input','display:none','',box);f.type='file';f.accept='audio/*';f.multiple=true;
+ var f=el('input','display:none','',box);f.type='file';f.multiple=true;
   /* extra master screen: muted copies of the deck videos, cross-faded */
  var mv={on:true,m:[]};
  function mvBuild(){if(mv.box)return;
@@ -597,7 +597,7 @@ function library(){layer=el('div','','',root);var songs=[],db,mem=0;
    if(s.yt)[0,1,2,3].forEach(function(d){el('button',B,'CH '+[1,3,2,4][d],row).onclick=function(){youtube(d,s.yt)}});else [0,1,2,3].forEach(function(c){var b=el('button',B,'CH '+[1,3,2,4][c],row);b.setAttribute('data-d',c);b.onclick=function(){ch[c].load(s.file);box.style.display='none'}});
    el('button',B+';border-color:#ff3b5c','Remove',row).onclick=function(){songs.splice(songs.indexOf(s),1);if(db&&s.id>0)store('readwrite').delete(s.id);draw()}})}
  add.onclick=function(){f.click()};
- f.onchange=dir.onchange=function(){[].forEach.call(this.files,function(file){if(/^audio|\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(file.type||file.name)||/\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(file.name))save({name:file.name,file:file})});this.value='';draw()};
+ f.onchange=dir.onchange=function(){var n=0;[].forEach.call(this.files,function(file){if(/^audio|\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(file.type||file.name)||/\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(file.name)){save({name:file.name,file:file});n++}});this.value='';draw();note.textContent='Added '+n+(n===1?' song':' songs')};
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
  open.onclick=function(){box.style.display=box.style.display==='none'?'block':'none';draw()};
  azTidy(box,add,link,note,list,auto,dirb);
