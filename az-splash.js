@@ -2,6 +2,8 @@
   "use strict";
   var D = document;
   if (D.getElementById("azsplash")) return;
+  /* only when the app is opened, not on refresh or when coming back from another page */
+  try { if (sessionStorage.getItem("az_opened")) return; sessionStorage.setItem("az_opened", "1"); } catch (e) {}
   var Z = "min(52vw,250px)";
   var css =
     "#azsplash{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(0,40,70,.55),rgba(0,0,0,.86));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:1}" +
