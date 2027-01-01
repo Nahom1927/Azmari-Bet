@@ -417,7 +417,7 @@ if(!s||(s==='home'&&!y))return;
 var st=document.createElement('style');if(s!=='home')st.textContent='#view{opacity:0!important}';document.head.appendChild(st);
 var t=Date.now(),i=setInterval(function(){var ok=false;try{ok=view===s&&document.getElementById('view').children.length>0}catch(e){}
 if(ok||Date.now()-t>6000){clearInterval(i);st.remove();if(ok&&y)setTimeout(function(){scrollTo(0,y)},300)}},30)})();</script>
-<style id="az-ad-fade">.ads{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease-in-out}.ads.on{opacity:1;position:relative}</style></head>
+</head>
 <body>
 <script src="az-gate.js?v=mn3"></script>
 <script src="az-splash.js?v=sp2o"></script>
