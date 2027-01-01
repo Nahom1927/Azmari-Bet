@@ -6,6 +6,21 @@ function btn(text,p,fn){var b=el('button',text,p,'margin:4px 4px 0 0;padding:6px
 function client(){sb=sb||window.azSupabase||window.__azbSb||window.supabase.createClient('https://rnqizccrzbolsynfsxbu.supabase.co','sb_publishable_1pbzO1FOGTjIjjE-yF7d1A__OFPESB2');return sb}
 function add(id,v,l,reset){client().rpc('az_admin_boost',{p_id:id,p_views:v,p_likes:l,p_reset:!!reset}).then(function(r){if(r.error)alert(r.error.message);else load()})}
 function ask(id,kind){var n=Math.floor(Number(prompt('How many '+kind+' to add?')));if(n>0&&n<=90000000)add(id,kind==='views'?n:0,kind==='likes'?n:0)}
+function legends(wrap){Promise.all([client().rpc('azb_legend_public'),client().rpc('az_boost_rows')]).then(function(a){
+  if(a[0].error||a[1].error){el('p','Legends: '+(a[0].error||a[1].error).message,wrap);return}
+  var added={};(a[1].data||[]).forEach(function(x){added[x.item_key.split(':').pop()]=+x.likes});
+  el('h3','👑 Legends',wrap);
+  (a[0].data||[]).forEach(function(L){var id=String(L.id),s=el('div','',wrap,'border-top:1px solid #d4a017;padding:10px 0');
+    el('b',L.name,s);el('div','❤ real '+azK(L.likes)+' + added '+azK(added[id]||0),s,'margin:4px 0;color:#ffd76a');
+    var pick=el('select','',s,'margin:4px 6px 0 0;padding:6px;border-radius:8px');
+    [10,50,100,500,1000,5000,10000,50000,100000,500000,1000000,5000000].forEach(function(n){el('option',azK(n),pick).value=n});
+    btn('+ ❤ Likes',s,function(){add(id,0,+pick.value)});
+    btn('🎲 Random',s,function(){add(id,0,10+Math.floor(Math.random()*(+pick.value-9)))});
+    btn('Custom ❤',s,function(){ask(id,'likes')});
+    btn('Reset',s,function(){add(id,0,0,true)}).style.background='#b3364a';
+  });
+  el('h3','Posts',wrap);
+})}
 function load(){client().rpc('az_admin_boost_list').then(function(r){
   box.textContent='';btn('✕ Close',box,function(){box.style.display='none'});
   btn('🏆 Pick winner',box,function(){client().rpc('az_admin_pick_winner').then(function(q){
@@ -13,6 +28,7 @@ function load(){client().rpc('az_admin_boost_list').then(function(r){
     var w=q.data&&q.data[0];
     alert(w?'🏆 '+w.name+'\n'+w.email+'\n\nComment: '+w.comment+'\n\nPeople entered: '+w.entries:'No comments from users in the last 7 days.')})});
   if(r.error){el('p',r.error.message+' (log in as admin first)',box);return}
+  legends(el('div','',box));
   r.data.forEach(function(x){
     var s=el('div','',box,'border-top:1px solid #2a4a7a;padding:10px 0;margin-top:8px');
     el('b',x.title,s);

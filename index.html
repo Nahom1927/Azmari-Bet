@@ -1866,7 +1866,7 @@ if(!data)h+='<div class="lp-empty">Loading\u2026</div>';
 else if(!L)h+='<div class="lp-empty">No legend is featured yet.<br>Suggest one below.</div>';
 else{var ph=L.photos||[];if(gi>=ph.length)gi=0;var bio=L.bio||"";
 h+='<div class="lp-card">'+ssHtml(ph)+'<div class="lp-b"><h2>'+E(L.name)+'</h2>'+(L.info?'<span class="lp-info">'+E(L.info)+'</span>':"")+'<p class="lp-bio'+(ex||bio.length<220?"":" lp-clamp")+'">'+E(bio)+'</p>'+(bio.length>=220?'<button type="button" class="lp-more" data-a="more">'+(ex?"Show less":"Read more")+'</button>':"")
-+'<div class="lp-act"><button type="button" data-a="like" class="'+(L.liked?"on":"")+'">\u2764 '+L.likes+'</button><button type="button" data-a="cfocus">\uD83D\uDCAC <span id="lp-cc">'+L.comments+'</span></button><button type="button" data-a="share">\u2197 Share</button></div></div>'
++'<div class="lp-act"><button type="button" data-a="like" class="'+(L.liked?"on":"")+'" data-lg="'+L.id+'" data-n="'+L.likes+'">\u2764 '+L.likes+'</button><button type="button" data-a="cfocus">\uD83D\uDCAC <span id="lp-cc">'+L.comments+'</span></button><button type="button" data-a="share">\u2197 Share</button></div></div>'
 +'<div class="lp-cm"><h4>Comments</h4><div class="lp-ci"><input type="text" id="lp-ci" maxlength="300" placeholder="Write a comment" value="'+E(ci)+'"><button type="button" class="lp-post" data-a="post">Post</button></div><div id="lp-cs" class="lp-cs"></div><div id="lp-cl">'+cmList(L)+'</div></div></div>';
 var o=data.filter(function(x){return x!==L});
 if(o.length)h+='<h4 style="margin:6px 0">More legends</h4><div class="lp-row">'+o.map(function(x){var p=(x.photos||[])[0];return'<button type="button" class="lp-mc" data-a="pick" data-id="'+x.id+'">'+(p?'<img src="'+E(p)+'" alt="">':'<i>\uD83D\uDC51</i>')+'<span>'+E(x.name)+'</span></button>'}).join("")+'</div>'}
@@ -1961,7 +1961,7 @@ else if(a==="more"){ex=!ex;render(true)}
 else if(a==="rm"){F.photos.splice(+b.dataset.i,1);render(true)}
 else if(a==="cfocus"){var i=D.getElementById("lp-ci");if(i)i.focus()}
 else if(a==="share"&&L){var u=location.href.split("#")[0],t="Legend of the Week: "+L.name;try{if(navigator.share)navigator.share({title:t,url:u});else{navigator.clipboard.writeText(t+" "+u);say("Link copied")}}catch(x){}}
-else if(a==="like"&&L){authed().then(function(ok){if(!ok){needLogin();return}rpc("azb_legend_like",{p_id:L.id}).then(function(q){if(q.error||!q.data)return fail(q.error);L.liked=q.data.liked;L.likes=q.data.likes;b.classList.toggle("on",!!L.liked);b.textContent="\u2764 "+L.likes})})}
+else if(a==="like"&&L){authed().then(function(ok){if(!ok){needLogin();return}rpc("azb_legend_like",{p_id:L.id}).then(function(q){if(q.error||!q.data)return fail(q.error);L.liked=q.data.liked;L.likes=q.data.likes;b.classList.toggle("on",!!L.liked);b.setAttribute("data-n",L.likes);b.textContent="\u2764 "+L.likes})})}
 else if(a==="post"&&L){var inp=D.getElementById("lp-ci"),v=(inp?inp.value:ci).trim();if(!v){setCs("Write a comment first");return}
 b.disabled=true;setCs("");
 authed().then(function(ok){if(!ok){b.disabled=false;setCs("Log in to comment");needLogin();return}
@@ -2671,6 +2671,7 @@ try{if(view==="academy"||view==="zone")render()}catch(e){}
 <script src="az-boost-btn.js?v=1"></script>
 <script src="az-replies.js?v=1"></script>
 <script src="az-boostlikes.js?v=1k"></script>
+<script src="az-legend-boost.js?v=1"></script>
 </body>
 </html>
 <style id="az-bar1-fix">@media(max-width:520px){.azm-bar1{flex-wrap:wrap!important;justify-content:flex-end!important;row-gap:8px}.azm-bar1 .azm-tabs{flex:1 0 100%!important}}</style>
