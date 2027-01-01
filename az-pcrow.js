@@ -56,6 +56,16 @@ st.textContent+=
 +W+'.azb-sl>img{position:relative;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important;animation:none!important}';
 setInterval(function(){[].forEach.call(document.querySelectorAll('#view .azb-sl>img'),function(i){
   var p=i.parentNode,u=i.getAttribute('src');if(p.azph!==u){p.azph=u;p.style.setProperty('--azph','url("'+u+'")')}})},700);
+/* slideshow picture lines up with the left card */
+var R=P+'>section.ad .ads';
+st.textContent+=
+ R+'{position:relative;isolation:isolate;overflow:hidden;background:#071226!important}'
++R+'::before{content:"";position:absolute;left:0;right:0;top:0;height:425px;z-index:-1;background:var(--azad) center/cover no-repeat;filter:blur(30px) saturate(1.25) brightness(.55);transform:scale(1.2)}'
++R+' img{box-sizing:border-box;flex:0 0 425px!important;height:425px!important;width:100%;padding:16px 0;object-fit:contain!important;background:transparent!important;filter:drop-shadow(0 14px 22px rgba(0,0,0,.6))}'
++R+' .adc{flex:1;padding:14px 18px 38px!important;background:linear-gradient(180deg,#0c1c3d,#071226)!important;border-top:1px solid rgba(231,196,120,.55)}'
++R+' .adc b{display:block;font-size:19px!important}';
+setInterval(function(){[].forEach.call(document.querySelectorAll('#view section.ad .ads>img'),function(i){
+  var p=i.parentNode,u=i.getAttribute('src');if(p.azad!==u){p.azad=u;p.style.setProperty('--azad','url("'+u+'")')}})},700);
 document.head.appendChild(st);
 function mark(){
   var home=document.querySelector('#nav [data-go="home"].on'),hero=v.querySelector('.hero');
