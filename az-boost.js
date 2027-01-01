@@ -19,6 +19,7 @@ function load(){client().rpc('az_admin_boost_list').then(function(r){
     btn('+ 👁 Views',s,function(){add(x.id,+pick.value,0)});btn('+ ❤ Likes',s,function(){add(x.id,0,+pick.value)});
     btn('Custom 👁',s,function(){ask(x.id,'views')});btn('Custom ❤',s,function(){ask(x.id,'likes')});
     btn('Reset',s,function(){add(x.id,0,0,true)}).style.background='#b3364a';
+    el('div','👤 '+x.owner+'  ·  📅 '+new Date(x.posted).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),s,'margin-top:8px;color:#8fb4e8;font-size:12px');
   });
 })}
 var open=btn('🚀 Boost',document.body,function(){box.style.display='block';box.textContent='Loading…';load()});
