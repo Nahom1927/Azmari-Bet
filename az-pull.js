@@ -20,7 +20,7 @@
     if(!tip){tip=D.createElement('div');tip.setAttribute('role','status');tip.style.cssText='position:fixed;left:50%;top:env(safe-area-inset-top,0px);z-index:2147483647;pointer-events:none;width:32px;height:32px;box-sizing:border-box;padding:7px;border-radius:50%;background:#071226;box-shadow:0 3px 10px #0008';
       var ring=D.createElement('span');ring.style.cssText='display:block;width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:2.5px solid #35d6ff;border-top-color:transparent';tip.appendChild(ring);D.documentElement.appendChild(tip)}
     tip.setAttribute('aria-label',text.replace(/^\W+/,''));
-    tip.firstChild.style.transform='rotate('+dist*3+'deg)';tip.firstChild.style.animation=busyNow?'azspin .7s linear infinite':'none';
+    tip.firstChild.style.animation='azspin .7s linear infinite';
     tip.style.transform='translate(-50%,'+(Math.min(dist,NEED+20)*.6-30)+'px)';tip.style.display='block'}
   function hide(){on=false;dist=0;if(tip)tip.style.display='none'}
   function reload(){var done=false;function go(){if(done)return;done=true;location.reload()}
@@ -34,6 +34,6 @@
     dist=Math.max(1,dy);if(e.cancelable)e.preventDefault();show(dist>NEED?'\u21bb Release to refresh':'\u2193 Pull to refresh')},{passive:false,capture:true});
   addEventListener('touchend',function(){var go=on&&dist>NEED;hide();if(!go)return;
     if(playing()&&!confirm('Refreshing will stop the music. Refresh now?'))return;
-    busy=true;dist=NEED;show('Refreshing\u2026');reload()},{passive:true,capture:true});
+    busy=true;dist=NEED;show('Refreshing\u2026');setTimeout(reload,800)},{passive:true,capture:true});
   addEventListener('touchcancel',hide,{passive:true,capture:true});
 })();
