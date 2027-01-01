@@ -21,6 +21,16 @@ function legends(wrap){Promise.all([client().rpc('azb_legend_public'),client().r
   });
   el('h3','Posts',wrap);
 })}
+function auto(id,s,rows){var w=el('div','',s,'margin-top:8px;padding:8px;border:1px dashed #2a6fae;border-radius:10px');
+  rows.then(function(q){if(q.error){w.textContent='Auto: '+q.error.message;return}
+    var a=(q.data||[]).filter(function(x){return x.post_id===id})[0],inp={};
+    [['likes','❤ per hour',10],['views','👁 per hour',100],['step_likes','❤ increase each hour',0],['step_views','👁 increase each hour',0]].forEach(function(f){
+      var l=el('label',f[1],w,'display:inline-block;width:48%;margin-right:2%;font-size:12px'),i=el('input','',l,'display:block;width:100%;box-sizing:border-box;padding:7px;border-radius:8px;border:0');
+      i.type='number';i.min=0;i.value=a?a[f[0]]:f[2];i.disabled=!!a;inp[f[0]]=i});
+    function n(k){return Math.max(0,Math.floor(+inp[k].value||0))}
+    btn(a?'⏱ Auto Boost: ON (tap to stop)':'⏱ Auto Boost: OFF (tap to start)',w,function(){
+      client().rpc('az_autoboost_set',{p_id:id,p_on:!a,p_likes:n('likes'),p_views:n('views'),p_step_likes:n('step_likes'),p_step_views:n('step_views')}).then(function(r){if(r.error)alert(r.error.message);else load()})}).style.background=a?'#138a4b':'#555f75';
+  })}
 function load(){client().rpc('az_admin_boost_list').then(function(r){
   box.textContent='';btn('✕ Close',box,function(){box.style.display='none'});
   btn('🏆 Pick winner',box,function(){client().rpc('az_admin_pick_winner').then(function(q){
@@ -29,6 +39,7 @@ function load(){client().rpc('az_admin_boost_list').then(function(r){
     alert(w?'🏆 '+w.name+'\n'+w.email+'\n\nComment: '+w.comment+'\n\nPeople entered: '+w.entries:'No comments from users in the last 7 days.')})});
   if(r.error){el('p',r.error.message+' (log in as admin first)',box);return}
   legends(el('div','',box));
+  var rows=Promise.resolve(client().rpc('az_autoboost_rows'));
   r.data.forEach(function(x){
     var s=el('div','',box,'border-top:1px solid #2a4a7a;padding:10px 0;margin-top:8px');
     el('b',x.title,s);
@@ -40,6 +51,7 @@ function load(){client().rpc('az_admin_boost_list').then(function(r){
     btn('+ 👁 Views',s,function(){add(x.id,+pick.value,0)});btn('+ ❤ Likes',s,function(){add(x.id,0,+pick.value)});
     btn('Custom 👁',s,function(){ask(x.id,'views')});btn('Custom ❤',s,function(){ask(x.id,'likes')});
     btn('Reset',s,function(){add(x.id,0,0,true)}).style.background='#b3364a';
+    auto(x.id,s,rows);
     el('div','👤 '+x.owner+'  ·  📅 '+new Date(x.posted).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),s,'margin-top:8px;color:#8fb4e8;font-size:12px');
   });
 })}
