@@ -23,5 +23,5 @@ function paint(){
     if(em.textContent!==t)em.textContent=t;
     em.setAttribute('data-shown',t);em.classList.toggle('z',!n);
   })}
-setTimeout(load,2000);setInterval(load,30000);setInterval(paint,1000);
+setTimeout(load,500);setInterval(load,30000);setInterval(paint,250);
 })();
