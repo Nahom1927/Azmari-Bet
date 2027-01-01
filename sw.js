@@ -12,12 +12,12 @@ self.addEventListener("fetch",e=>{
   if(!mine&&!lib)return;
   if(mine&&(u.pathname.includes("/mixer/")||/\.(apk|json)$/.test(u.pathname)))return;
   if(r.mode==="navigate"){
-    /* newest page if it arrives in 2.5 s, otherwise the saved one */
+    /* newest page if it arrives in 0.3 s, otherwise the saved one */
     const net=fetch(r.url,{cache:"no-cache",credentials:"same-origin"}).then(res=>save(r.url,res));
     e.waitUntil(net.catch(()=>{}));
     const saved=()=>caches.match(r.url,{ignoreSearch:true}).then(h=>h||caches.match("index.html"));
     e.respondWith(new Promise(done=>{
-      const t=setTimeout(()=>saved().then(h=>{if(h)done(h)}),2500);
+      const t=setTimeout(()=>saved().then(h=>{if(h)done(h)}),300);
       net.then(res=>{clearTimeout(t);done(res)},()=>{clearTimeout(t);saved().then(h=>done(h||Response.error()))});
     }));
     return;
