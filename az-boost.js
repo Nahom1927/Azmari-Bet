@@ -15,6 +15,7 @@ function load(){client().rpc('az_admin_boost_list').then(function(r){
     var pick=el('select','',s,'margin:4px 6px 0 0;padding:6px;border-radius:8px;font:600 13px system-ui');
     [10,50,100,500,1000,5000,10000,50000,100000,500000,1000000,5000000,10000000,50000000,90000000].forEach(function(n){el('option',n.toLocaleString('en-US'),pick).value=n});
     btn('🚀 Boost both',s,function(){var n=+pick.value;add(x.id,n,Math.round(n/10))});
+    btn('🎲 Random',s,function(){var v=10+Math.floor(Math.random()*(+pick.value-9));add(x.id,v,Math.round(v*(0.05+Math.random()*0.1)))});
     btn('+ 👁 Views',s,function(){add(x.id,+pick.value,0)});btn('+ ❤ Likes',s,function(){add(x.id,0,+pick.value)});
     btn('Custom 👁',s,function(){ask(x.id,'views')});btn('Custom ❤',s,function(){ask(x.id,'likes')});
     btn('Reset',s,function(){add(x.id,0,0,true)}).style.background='#b3364a';
