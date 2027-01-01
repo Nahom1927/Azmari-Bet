@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><script src="az-lock-fx.js?v=1"></script><script src="az-admin-guard.js?v=2"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin · Boost posts</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<body style="font:15px system-ui;background:#06122e;color:#fff;max-width:480px;margin:auto;padding:16px">
+<a href="admin.html" style="color:#2ad0ff">← Back</a><h1>Boost posts</h1>
+<p id="msg">Loading…</p>
+<div id="login" hidden><input id="e" type="email" placeholder="Email"> <input id="p" type="password" placeholder="Password"> <button id="go" type="button">Log in</button></div>
+<script>
+var sb=window.azSupabase=supabase.createClient("https://rnqizccrzbolsynfsxbu.supabase.co","sb_publishable_1pbzO1FOGTjIjjE-yF7d1A__OFPESB2");
+var ADMIN="yheys898184@gmail.com";
+function $(i){return document.getElementById(i)}
+function start(){$("login").hidden=true;$("msg").textContent="Tap 🚀 Boost below.";var s=document.createElement("script");s.src="az-boost.js?v="+Date.now();document.body.appendChild(s)}
+sb.auth.getSession().then(function(r){var s=r.data.session;if(s&&s.user.email===ADMIN)start();else{$("msg").textContent="Admin log in";$("login").hidden=false}});
+$("go").onclick=function(){sb.auth.signInWithPassword({email:$("e").value.trim(),password:$("p").value}).then(function(r){
+  if(r.error||r.data.user.email!==ADMIN)$("msg").textContent="Wrong login";else start()})};
+</script>
