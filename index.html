@@ -1202,7 +1202,7 @@ var azNat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePla
   <script src="azmari-bandsui.js?v=mn1"></script>
   <script src="azmari-store.js?v=sold2"></script>
   <script src="azmari-sections-backend.js"></script>
-<script defer src="az-social.js?v=fast2kql"></script>
+<script defer src="az-social.js?v=fast2kql"></script><script defer src="az-views.js?v=1mke"></script>
 <script src="az-events-config.js"></script>
 <script src="az-event-upload.js?v=ed1"></script>
 <script src="az-events.js"></script>
@@ -1213,7 +1213,7 @@ function run(){if(busy)return;busy=true;if(mo)mo.disconnect();
 try{
 document.querySelectorAll(".dev .azb-p").forEach(function(x){x.classList.remove("azb-p")});
 document.querySelectorAll("a,button").forEach(function(e){
-if(e.classList.contains("azb-p")||e.closest(".dev")||e.children.length>3)return;
+if(e.classList.contains("azb-p")||e.closest(".dev")||e.closest(".azsoc")||e.children.length>3)return;
 var tx=(e.textContent||"").replace(/[^\w+ ]/g,"").trim();
 if(/^(Call|Share|Map|Maps)$/i.test(tx)||/^\+?[\d ]{9,}$/.test(tx))e.classList.add("azb-p")});
 var cd=null;
@@ -2227,7 +2227,7 @@ setInterval(paint,1500);setInterval(pollOwner,8000);setInterval(pollVis,8000);se
 <script defer src="az-narrow-nav.js?v=2"></script>
 <script defer src="az-short-bars.js?v=1"></script>
 <script defer src="az-prof-bottom.js?v=1"></script>
-<script defer src="az-views.js?v=1mk"></script>
+
 <script defer src="az-mic-native.js?v=mic1"></script>
 <script defer src="az-splash-once.js?v=1"></script>
 <script defer src="az-google-apk.js?v=1"></script>

@@ -2,7 +2,7 @@ function azK(n){n=+n||0;function s(d,u){return Math.floor(n/(d/10))/10+u}return 
 /* AZVIEWS: eye + view count in the Like/Comment/Share row. One count per viewer per post. */
 (function () {
   var UU = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
-  var counts = {}, sent = {}, timers = {}, uid = '', dev, raf = 0;
+  var counts = (function(){try{return JSON.parse(localStorage.getItem('az_vc'))||{}}catch(e){return{}}})(), sent = {}, timers = {}, uid = '', dev, raf = 0;
   try { dev = localStorage.getItem('az_dev'); if (!dev) { dev = 'd' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('az_dev', dev); } }
   catch (e) { dev = 'd' + Math.random().toString(36).slice(2); }
   var EYE = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#19d9ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -44,7 +44,7 @@ function azK(n){n=+n||0;function s(d,u){return Math.floor(n/(d/10))/10+u}return 
     if (!ids.length) return;
     c.rpc('az_view_counts', { p_ids: ids }).then(function (r) {
       if (!r || r.error || !Array.isArray(r.data)) return;
-      r.data.forEach(function (x) { counts[x.post_id] = Number(x.n); }); paint();
+      r.data.forEach(function (x) { counts[x.post_id] = Number(x.n); }); try { localStorage.setItem('az_vc', JSON.stringify(counts)); } catch (e) {} paint();
     }, function () {});
   }
   function paint() {
