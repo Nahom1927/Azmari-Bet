@@ -1,6 +1,25 @@
 <!DOCTYPE html>
 <html translate="no" lang="en">
 <head>
+<script id="az-picsize">(function(){
+var map={};try{map=JSON.parse(localStorage.getItem('az_ps'))||{}}catch(e){}
+function key(i){var s=i.getAttribute('src')||'';return s.indexOf('data:')===0?'':s}
+function hold(i){var k=key(i);if(k&&map[k]&&!i.complete)i.style.aspectRatio=map[k]}
+new MutationObserver(function(list){list.forEach(function(x){
+  if(x.type==='attributes'){if(x.target.tagName==='IMG')hold(x.target);return}
+  x.addedNodes.forEach(function(n){
+    if(n.tagName==='IMG')hold(n);else if(n.querySelectorAll)n.querySelectorAll('img').forEach(hold)})})
+}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+document.addEventListener('load',function(e){
+  var i=e.target,k=i.tagName==='IMG'&&key(i);if(!k)return;
+  i.style.aspectRatio='';
+  if(i.offsetWidth<200||!i.offsetHeight)return;
+  map[k]=i.offsetWidth+'/'+i.offsetHeight;i.style.aspectRatio=map[k];
+  var all=Object.keys(map);if(all.length>200)delete map[all[0]];
+  try{localStorage.setItem('az_ps',JSON.stringify(map))}catch(x){}
+},true);
+})();</script>
+
 
 <script src="az-light.js?v=1"></script><style id="az-snappy">:where(button,a,label,summary,[data-act],[role="button"]){touch-action:manipulation;-webkit-tap-highlight-color:transparent}:where(button,.btn,[data-act],[role="button"]):active{filter:brightness(1.3);scale:.96}</style><script>document.addEventListener("touchstart",function(){},{passive:true})</script><link rel="preload" as="image" href="img/academy1.webp?v=sm3"><link rel="preload" as="image" href="img/academy2.webp?v=sm3"><link rel="preload" as="image" href="img/academy3.webp?v=sm3"><link rel="preload" as="image" href="img/academy4.webp?v=sm3"><link rel="preload" as="image" href="img/academy5.webp?v=sm3"><script src="az-pull.js?v=3"></script>
 <meta name="theme-color" content="#06142e">
