@@ -2,51 +2,7 @@
 <html translate="no" lang="en">
 <head>
 <style id="az-ratio">#azseason > div > img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:16/11!important;object-fit:cover!important;object-position:center top!important}</style>
-<script id="az-noflash">(function(){
-function label(e){return e.textContent.replace(/[^A-Za-z]/g,'').toLowerCase()}
-function check(){
-  document.querySelectorAll('button,a').forEach(function(call){
-    if(!/^call(now)?$/.test(label(call)))return;
-    var box=call.parentElement,list=null;
-    for(var i=0;i<3&&box;i++,box=box.parentElement){
-      var b=[].filter.call(box.querySelectorAll('button,a'),function(e){return /^(chat|call|callnow|reserve|group)$/.test(label(e))});
-      if(b.some(function(e){return label(e)==='chat'})){list=b;break}
-    }
-    if(!list)return;
-    var ready=list.every(function(e){return e.querySelector('svg')});
-    if(!box.__azt){box.__azt=Date.now();setTimeout(check,3100)}
-    var v=ready||Date.now()-box.__azt>3000?'':'hidden';
-    list.forEach(function(e){if(e.style.visibility!==v)e.style.visibility=v});
-  });
-}
-new MutationObserver(check).observe(document.documentElement,{childList:true,subtree:true});
-})();</script>
 
-<script id="az-buttons-early">
-(function(){
-function label(e){return e.textContent.replace(/[^A-Za-z]/g,'').toLowerCase()}
-function set(e,css){for(var k in css)e.style.setProperty(k,css[k],'important')}
-function fix(){
-  document.querySelectorAll('button,a').forEach(function(call){
-    if(!/^call(now)?$/.test(label(call)))return;
-    var box=call.parentElement,list=null;
-    for(var i=0;i<3&&box;i++,box=box.parentElement){
-      if(box.querySelector('.azsoc'))return;
-      var b=[].filter.call(box.querySelectorAll('button,a'),function(e){return /^(chat|call|callnow|reserve|group)$/.test(label(e))});
-      if(b.some(function(e){return label(e)==='chat'})){list=b;break}
-    }
-    if(!list)return;
-    set(box,{display:'grid','grid-template-columns':'repeat('+list.length+',minmax(0,1fr))',gap:'6px',height:'auto'});
-    list.forEach(function(e){
-      for(var p=e.parentElement;p&&p!==box;p=p.parentElement)set(p,{display:'contents'});
-      set(e,{position:'static',width:'100%',height:'58px','min-width':'0','min-height':'0',margin:'0',padding:'4px 2px',transform:'none','grid-column':'auto',display:'flex','flex-direction':'column','align-items':'center','justify-content':'center',gap:'4px','font-size':'12px','white-space':'nowrap'});
-    });
-  });
-}
-new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
-fix();setInterval(fix,800);
-})();
-</script>
 <script src="az-light.js?v=1"></script><style id="az-snappy">:where(button,a,label,summary,[data-act],[role="button"]){touch-action:manipulation;-webkit-tap-highlight-color:transparent}:where(button,.btn,[data-act],[role="button"]):active{filter:brightness(1.3);scale:.96}</style><script>document.addEventListener("touchstart",function(){},{passive:true})</script><link rel="preload" as="image" href="img/academy1.webp?v=sm3"><link rel="preload" as="image" href="img/academy2.webp?v=sm3"><link rel="preload" as="image" href="img/academy3.webp?v=sm3"><link rel="preload" as="image" href="img/academy4.webp?v=sm3"><link rel="preload" as="image" href="img/academy5.webp?v=sm3"><script src="az-pull.js?v=3"></script>
 <meta name="theme-color" content="#06142e">
 <script src="az-noblock.js?v=1"></script>
@@ -464,6 +420,7 @@ if(!s||(s==='home'&&!y))return;
 var st=document.createElement('style');if(s!=='home')st.textContent='#view{opacity:0!important}';document.head.appendChild(st);
 var t=Date.now(),i=setInterval(function(){var ok=false;try{ok=view===s&&document.getElementById('view').children.length>0}catch(e){}
 if(ok||Date.now()-t>6000){clearInterval(i);st.remove();if(ok&&y)setTimeout(function(){scrollTo(0,y)},300)}},30)})();</script>
+<style id="az-rowcss">html body .azb-acts{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;gap:6px!important;height:auto!important}html body .azb-acts>*{grid-column:auto!important;grid-row:auto!important;position:static!important;width:100%!important;min-width:0!important;height:58px!important;min-height:0!important;margin:0!important;padding:4px 2px!important;font-size:12px!important;white-space:nowrap!important}html body .azb-acts>.azx-dup{display:none!important}</style>
 </head>
 <body>
 <script src="az-gate.js?v=mn3"></script>
