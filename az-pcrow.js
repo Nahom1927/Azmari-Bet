@@ -36,6 +36,17 @@ st.textContent+=
 +P+'>section.ad{grid-row:calc(var(--r) + 1)!important;height:'+B+'px!important;min-height:'+B+'px!important;max-height:'+B+'px!important}'
 +P+' #azal .row{display:flex!important;flex-wrap:nowrap;gap:12px;max-width:none;overflow-x:auto!important;overflow-y:hidden;padding:0 0 8px;scrollbar-width:thin}'
 +P+' #azal .al{flex:0 0 150px!important;width:150px!important}';
+/* seasonal card: soft backdrop from its own picture */
+var C=P+'>#azseason>div';
+st.textContent+=
+ C+'{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(160,205,255,.22)!important;background:#071226!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.35)}'
++C+'::before{content:"";position:absolute;left:0;right:0;top:0;height:425px;z-index:-1;background:var(--azbg) center/cover no-repeat;filter:blur(30px) saturate(1.25) brightness(.55);transform:scale(1.2)}'
++P+'>#azseason>div>img{box-sizing:border-box;padding:16px 0;filter:drop-shadow(0 14px 22px rgba(0,0,0,.6))}'
++P+'>#azseason>div>img+div{position:relative;flex:1;padding:14px 18px 18px!important;line-height:1.7;background:linear-gradient(180deg,#0c1c3d,#071226);border-top:1px solid rgba(231,196,120,.55)}'
++P+'>#azseason>div>img+div>b{display:block;font-size:19px!important;letter-spacing:.2px}'
++P+'>#azseason>div>img+div>div{color:#c9d6ee;font-size:14px}';
+setInterval(function(){[].forEach.call(document.querySelectorAll('#azseason>div>img'),function(i){
+  if(i.parentNode.azbg!==i.src){i.parentNode.azbg=i.src;i.parentNode.style.setProperty('--azbg','url("'+i.src+'")')}})},700);
 document.head.appendChild(st);
 function mark(){
   var home=document.querySelector('#nav [data-go="home"].on'),hero=v.querySelector('.hero');
