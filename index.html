@@ -411,6 +411,12 @@ body {
 
 <style id="az-fast">@media (pointer:coarse){.azw-dim{display:none!important}.hero h2,.hero p{filter:none!important;text-shadow:0 2px 6px rgba(0,12,45,.9)}}</style>
 <link rel="stylesheet" href="az-arial.css?v=1">
+<script id="az-stay">(function(){var s,y=0;try{s=localStorage.getItem('azb_view');y=+sessionStorage.getItem('az_y')||0}catch(e){}
+addEventListener('pagehide',function(){try{sessionStorage.setItem('az_y',Math.round(scrollY))}catch(e){}});
+if(!s||(s==='home'&&!y))return;
+var st=document.createElement('style');if(s!=='home')st.textContent='#view{opacity:0!important}';document.head.appendChild(st);
+var t=Date.now(),i=setInterval(function(){var ok=false;try{ok=view===s&&document.getElementById('view').children.length>0}catch(e){}
+if(ok||Date.now()-t>6000){clearInterval(i);st.remove();if(ok&&y)setTimeout(function(){scrollTo(0,y)},300)}},30)})();</script>
 </head>
 <body>
 <script src="az-gate.js?v=mn3"></script>
@@ -1232,7 +1238,7 @@ var im=new Image();im.onload=function(){try{var c=document.createElement("canvas
 mk();setInterval(mk,1500);
 try{var o=azBuildPostData;azBuildPostData=function(){var d=o.apply(this,arguments);try{if(d&&typeof d==="object"&&small&&small.length<20000)d.author_pic=small}catch(e){}return d}}catch(e){}
 })();</script><script id="azb-own">(function(){document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-act="ph"]');if(!b)return;var n=b.getAttribute("data-v")||"",me="";try{me=(acct&&acct.name)||""}catch(x){}if((me&&n===me)||n==="My photo"||n==="Student photo"||(function(){try{var d=function(v){return String(v==null?"":v).replace(/\D/g,"").slice(-9)},ph=d(acct.phone);if(ph.length<9)return false;var k=String(n).trim().toLowerCase(),P=window.AZ_PUBLIC_POSTS||[];for(var i=0;i<P.length;i++){var p=P[i];if(!p||d(p.author_phone)!==ph)continue;var D=p.data||{};var c=[D.band_name,D.author_name,D.name,D.author,p.author_name,p.name];for(var j=0;j<c.length;j++){if(c[j]&&String(c[j]).trim().toLowerCase()===k)return true}}}catch(x){}return false})())return;e.stopImmediatePropagation();e.preventDefault();try{toast(me?"You can only change your own photo.":"Log in to change your photo.")}catch(x){}},true)})();</script><script id="azb-keepview">(function(){
-var K="azb_view",SKIP={tuner:1},s=null,ready=false;
+var K="azb_view",SKIP={},s=null,ready=false;
 try{s=localStorage.getItem(K)}catch(e){}
 function ok(v){try{return typeof v==="string"&&typeof V!=="undefined"&&typeof V[v]==="function"&&!SKIP[v]}catch(e){return false}}
 function save(){if(!ready)return;try{if(ok(view))localStorage.setItem(K,view)}catch(e){}}
