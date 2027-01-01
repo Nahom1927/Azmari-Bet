@@ -2696,6 +2696,18 @@ html body #view.azpc>section.ad div.ads>div.adc{flex:1 1 auto!important;display:
 html body #view.azpc>section.ad div.ads>div.adc b{font-size:28px!important}
 html body #view.azpc>section.ad div.ads>div.adc span{font-size:16px}
 </style>
+<style id="azrowbtn">html body #view.azpc>div.azb-card{align-self:stretch!important}</style>
+<script>
+/* cards in the same row: buttons start at the same height */
+setInterval(function(){var rows={};
+  [].forEach.call(document.querySelectorAll('#view .azb-card'),function(c){
+    var a=c.querySelector('.azb-acts');if(!a||!c.offsetHeight)return;
+    a.style.removeProperty('margin-top');
+    var r=c.getBoundingClientRect(),k=Math.round(r.top);
+    (rows[k]=rows[k]||[]).push({a:a,y:a.getBoundingClientRect().top-r.top,m:parseFloat(getComputedStyle(a).marginTop)||0})});
+  Object.keys(rows).forEach(function(k){var max=Math.max.apply(null,rows[k].map(function(o){return o.y}));
+    rows[k].forEach(function(o){if(max-o.y>1)o.a.style.setProperty('margin-top',(o.m+max-o.y)+'px','important')})})},600);
+</script>
 </body>
 </html>
 <style id="az-bar1-fix">@media(max-width:520px){.azm-bar1{flex-wrap:wrap!important;justify-content:flex-end!important;row-gap:8px}.azm-bar1 .azm-tabs{flex:1 0 100%!important}}</style>
