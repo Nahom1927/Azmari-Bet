@@ -1,6 +1,26 @@
 <!DOCTYPE html>
 <html translate="no" lang="en">
 <head>
+<script id="az-noflash">(function(){
+function label(e){return e.textContent.replace(/[^A-Za-z]/g,'').toLowerCase()}
+function check(){
+  document.querySelectorAll('button,a').forEach(function(call){
+    if(!/^call(now)?$/.test(label(call)))return;
+    var box=call.parentElement,list=null;
+    for(var i=0;i<3&&box;i++,box=box.parentElement){
+      var b=[].filter.call(box.querySelectorAll('button,a'),function(e){return /^(chat|call|callnow|reserve|group)$/.test(label(e))});
+      if(b.some(function(e){return label(e)==='chat'})){list=b;break}
+    }
+    if(!list)return;
+    var ready=list.every(function(e){return e.querySelector('svg')});
+    if(!box.__azt){box.__azt=Date.now();setTimeout(check,3100)}
+    var v=ready||Date.now()-box.__azt>3000?'':'hidden';
+    list.forEach(function(e){if(e.style.visibility!==v)e.style.visibility=v});
+  });
+}
+new MutationObserver(check).observe(document.documentElement,{childList:true,subtree:true});
+})();</script>
+
 <script id="az-buttons-early">
 (function(){
 function label(e){return e.textContent.replace(/[^A-Za-z]/g,'').toLowerCase()}
