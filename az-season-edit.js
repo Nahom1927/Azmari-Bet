@@ -1,0 +1,35 @@
+(function(){
+var f=document.getElementById('f');if(!f)return;
+var box=document.createElement('div'),cv=document.createElement('canvas'),img=null,ratio=16/9,look='Original',zoom=1,cx=.5,cy=.5,last=null,job=0;
+var LOOKS={Original:[1,1,1,0,1],Bright:[1,1,1,30,1],Warm:[1.12,1.02,.86,5,1.05],Cool:[.88,1,1.14,3,1.05],Vivid:[1,1,1,0,1.45],'B&W':[1,1,1,5,0]};
+box.hidden=true;cv.style.cssText='width:100%;border-radius:12px;touch-action:none;cursor:move;display:block';
+function row(names,pick,on){var r=document.createElement('div');r.style.cssText='display:flex;flex-wrap:wrap;gap:6px';
+  names.forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent=n;b.style.cssText='width:auto;flex:1;padding:9px 6px;font-size:13px';
+    b.onclick=function(){pick(n);mark();draw(450);save()};r.appendChild(b)});
+  function mark(){[].forEach.call(r.children,function(b){b.style.background=b.textContent===on()?'#1684ff':'#17305c'})}mark();box.appendChild(r)}
+box.appendChild(cv);
+var z=document.createElement('input');z.type='range';z.min=1;z.max=4;z.step=.01;z.value=1;box.appendChild(z);
+var SHAPES={Wide:16/9,Square:1,Tall:4/5};
+row(Object.keys(SHAPES),function(n){ratio=SHAPES[n]},function(){return Object.keys(SHAPES).filter(function(n){return SHAPES[n]===ratio})[0]});
+row(Object.keys(LOOKS),function(n){look=n},function(){return look});
+f.insertAdjacentElement('afterend',box);
+function area(){var w=Math.min(img.width,img.height*ratio)/zoom,h=w/ratio;
+  var x=Math.max(0,Math.min(img.width-w,cx*img.width-w/2)),y=Math.max(0,Math.min(img.height-h,cy*img.height-h/2));
+  cx=(x+w/2)/img.width;cy=(y+h/2)/img.height;return{x:x,y:y,w:w,h:h}}
+function draw(max){if(!img)return;var a=area(),W=Math.max(1,Math.round(Math.min(max,a.w)));cv.width=W;cv.height=Math.max(1,Math.round(W/ratio));
+  var c=cv.getContext('2d');c.drawImage(img,a.x,a.y,a.w,a.h,0,0,cv.width,cv.height);
+  if(look==='Original')return;var L=LOOKS[look],d=c.getImageData(0,0,cv.width,cv.height),p=d.data;
+  for(var i=0;i<p.length;i+=4){var g=.3*p[i]+.59*p[i+1]+.11*p[i+2];for(var k=0;k<3;k++)p[i+k]=(g+(p[i+k]-g)*L[4])*L[k]+L[3]}
+  c.putImageData(d,0,0)}
+// the cropped, filtered picture replaces the chosen file, so "Post to Home" sends it
+function save(){if(!img||!f.files.length)return;job++;draw(900);
+  var s=atob(cv.toDataURL('image/jpeg',.85).split(',')[1]),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+  var t=new DataTransfer();t.items.add(new File([u],'season.jpg',{type:'image/jpeg'}));f.files=t.files}
+f.addEventListener('change',function(){var file=f.files[0];job++;img=null;box.hidden=true;if(!file)return;
+  var i=new Image(),u=URL.createObjectURL(file);i.onload=function(){URL.revokeObjectURL(u);img=i;zoom=1;z.value=1;cx=cy=.5;box.hidden=false;draw(450);save()};i.src=u});
+z.oninput=function(){zoom=+z.value;draw(450)};z.onchange=save;
+cv.onpointerdown=function(e){last=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=function(e){if(!last||!img)return;var a=area(),s=a.w/cv.clientWidth;cx-=(e.clientX-last[0])*s/img.width;cy-=(e.clientY-last[1])*s/img.height;last=[e.clientX,e.clientY];draw(450)};
+cv.onpointerup=cv.onpointercancel=function(){if(last){last=null;save()}};
+setInterval(function(){if(img&&!f.files.length){img=null;box.hidden=true}},500);
+})();
