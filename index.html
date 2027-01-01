@@ -2708,6 +2708,16 @@ setInterval(function(){var rows={};
   Object.keys(rows).forEach(function(k){var max=Math.max.apply(null,rows[k].map(function(o){return o.y}));
     rows[k].forEach(function(o){if(max-o.y>1)o.a.style.setProperty('margin-top',(o.m+max-o.y)+'px','important')})})},600);
 </script>
+<style id="azeqpic">
+html body #view.azpc>#azseason>div>img{height:var(--azh,425px)!important;padding:8px 0!important}
+html body #view.azpc>#azseason>div::before{height:var(--azh,425px)!important}
+</style>
+<script>
+/* left picture frame = same height as the slideshow picture */
+setInterval(function(){var v=document.getElementById('view');if(!v)return;
+  var i=[].find.call(v.querySelectorAll('section.ad .ads>img'),function(x){return x.complete&&x.naturalWidth&&x.offsetHeight>100});
+  if(i)v.style.setProperty('--azh',i.offsetHeight+'px')},500);
+</script>
 </body>
 </html>
 <style id="az-bar1-fix">@media(max-width:520px){.azm-bar1{flex-wrap:wrap!important;justify-content:flex-end!important;row-gap:8px}.azm-bar1 .azm-tabs{flex:1 0 100%!important}}</style>
