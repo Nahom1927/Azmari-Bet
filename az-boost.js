@@ -7,6 +7,10 @@ function add(id,v,l,reset){client().rpc('az_admin_boost',{p_id:id,p_views:v,p_li
 function ask(id,kind){var n=Math.floor(Number(prompt('How many '+kind+' to add?')));if(n>0&&n<=90000000)add(id,kind==='views'?n:0,kind==='likes'?n:0)}
 function load(){client().rpc('az_admin_boost_list').then(function(r){
   box.textContent='';btn('✕ Close',box,function(){box.style.display='none'});
+  btn('🏆 Pick winner',box,function(){client().rpc('az_admin_pick_winner').then(function(q){
+    if(q.error)return alert(q.error.message);
+    var w=q.data&&q.data[0];
+    alert(w?'🏆 '+w.name+'\n'+w.email+'\n\nComment: '+w.comment+'\n\nPeople entered: '+w.entries:'No comments from users in the last 7 days.')})});
   if(r.error){el('p',r.error.message+' (log in as admin first)',box);return}
   r.data.forEach(function(x){
     var s=el('div','',box,'border-top:1px solid #2a4a7a;padding:10px 0;margin-top:8px');
