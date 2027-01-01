@@ -1,7 +1,7 @@
 (function(){
 var f=document.getElementById('f');if(!f)return;
 var box=document.createElement('div'),cv=document.createElement('canvas'),img=null,ratio=16/9,look='Original',zoom=1,cx=.5,cy=.5,last=null,job=0;
-var LOOKS={Original:[1,1,1,0,1],Bright:[1,1,1,30,1],Warm:[1.12,1.02,.86,5,1.05],Cool:[.88,1,1.14,3,1.05],Vivid:[1,1,1,0,1.45],'B&W':[1,1,1,5,0],Sepia:[1.2,1,.8,8,.15],Gold:[1.15,1.05,.75,8,1.15],Sunset:[1.2,.95,.9,6,1.2],Night:[.75,.82,1.1,-18,.9],Fade:[1,1,1,28,.65],Green:[.92,1.1,.94,2,1.1]};
+var LOOKS={Original:[1,1,1,0,1],Dim:[.7,.7,.74,-6,.9],Dream:[1.08,1,1.1,24,.85],Bright:[1,1,1,30,1],Warm:[1.12,1.02,.86,5,1.05],Cool:[.88,1,1.14,3,1.05],Vivid:[1,1,1,0,1.45],'B&W':[1,1,1,5,0],Sepia:[1.2,1,.8,8,.15],Gold:[1.15,1.05,.75,8,1.15],Sunset:[1.2,.95,.9,6,1.2],Night:[.75,.82,1.1,-18,.9],Fade:[1,1,1,28,.65],Green:[.92,1.1,.94,2,1.1]};
 var light=0,con=1,first=null,marks=[];
 box.hidden=true;cv.style.cssText='width:100%;border-radius:12px;touch-action:none;cursor:move;display:block';
 function row(names,pick,on){var r=document.createElement('div');r.style.cssText='display:flex;flex-wrap:wrap;gap:6px';
