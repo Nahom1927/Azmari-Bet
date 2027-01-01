@@ -1,3 +1,4 @@
+;(function(){/* azbuffer */if(!matchMedia('(pointer:coarse)').matches)return;['AudioContext','webkitAudioContext'].forEach(function(n){var C=window[n];if(!C)return;function P(o){return new C(Object.assign({latencyHint:'playback'},o))}P.prototype=C.prototype;window[n]=P})})();
 /* NAHI DJ Mixer Pro: vector (SVG) controller */
 (function(){'use strict';
 var D=document,NS='http://www.w3.org/2000/svg',root,svg,ac,M,ch=[],xf=.5,beat=.5,rot=false;
