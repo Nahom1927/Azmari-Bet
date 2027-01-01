@@ -1,0 +1,23 @@
+(function(){
+var sb,box;
+function el(t,text,p,css){var e=document.createElement(t);e.textContent=text;if(css)e.style.cssText=css;p.appendChild(e);return e}
+function btn(text,p,fn){var b=el('button',text,p,'margin:4px 4px 0 0;padding:6px 10px;border:0;border-radius:8px;background:#1684ff;color:#fff;font:600 13px system-ui;cursor:pointer');b.type='button';b.onclick=fn;return b}
+function client(){sb=sb||window.azSupabase||window.__azbSb||window.supabase.createClient('https://rnqizccrzbolsynfsxbu.supabase.co','sb_publishable_1pbzO1FOGTjIjjE-yF7d1A__OFPESB2');return sb}
+function add(id,v,l,reset){client().rpc('az_admin_boost',{p_id:id,p_views:v,p_likes:l,p_reset:!!reset}).then(function(r){if(r.error)alert(r.error.message);else load()})}
+function ask(id,kind){var n=Math.floor(Number(prompt('How many '+kind+' to add?')));if(n>0&&n<=1000000)add(id,kind==='views'?n:0,kind==='likes'?n:0)}
+function load(){client().rpc('az_admin_boost_list').then(function(r){
+  box.textContent='';btn('✕ Close',box,function(){box.style.display='none'});
+  if(r.error){el('p',r.error.message+' (log in as admin first)',box);return}
+  r.data.forEach(function(x){
+    var s=el('div','',box,'border-top:1px solid #2a4a7a;padding:10px 0;margin-top:8px');
+    el('b',x.title,s);
+    el('div','👁 real '+x.real_views+' + added '+x.add_views+'   ❤ real '+x.real_likes+' + added '+x.add_likes,s,'margin:4px 0;color:#9fd0ff');
+    [10,100].forEach(function(n){btn('+'+n+' 👁',s,function(){add(x.id,n,0)});btn('+'+n+' ❤',s,function(){add(x.id,0,n)})});
+    btn('Custom 👁',s,function(){ask(x.id,'views')});btn('Custom ❤',s,function(){ask(x.id,'likes')});
+    btn('Reset',s,function(){add(x.id,0,0,true)}).style.background='#b3364a';
+  });
+})}
+var open=btn('🚀 Boost',document.body,function(){box.style.display='block';box.textContent='Loading…';load()});
+open.style.cssText+=';position:fixed;right:14px;bottom:14px;z-index:99998';
+box=el('div','',document.body,'display:none;position:fixed;inset:0;z-index:99999;overflow:auto;background:#06122e;color:#fff;font:14px system-ui;padding:16px');
+})();
