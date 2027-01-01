@@ -569,7 +569,7 @@ function library(){layer=el('div','','',root);var songs=[],db,mem=0;
    var v=y.st.p?Math.max(0,Math.min(1,ch[d].vol.v*ch[d].gain.v*2)*Math.cos((d%2?1-xf:xf)*Math.PI/2)):0;list.push([m,v<.001?0:v])});
   var some=list.some(function(q){return q[1]>0}),sum=0;list.forEach(function(q,i){var v=some?q[1]:(i===list.length-1?1:0);sum+=v;q[0].fr.style.opacity=v?v/sum:0})}
  addEventListener('message',function(e){if(e.origin!=='https://www.youtube.com')return;mv.m.forEach(function(m){if(!m||e.source!==m.fr.contentWindow)return;try{var i=JSON.parse(e.data).info;if(i&&i.currentTime!=null)m.t=i.currentTime}catch(x){}})});
- setInterval(mvSync,500);
+ setInterval(function(){if(!document.hidden)mvSync()},500);
  setInterval(function(){if(!mv.win)return;if(mv.win.closed){mv.win=null;mv.on=true;return}
   var list=[0,1,2,3].map(function(d){var y=yt[d];if(!y)return null;return{src:y.fr.src,p:!!y.st.p,t:y.st.t,r:ch[d].a.playbackRate||1,v:Math.max(0,Math.min(1,ch[d].vol.v*ch[d].gain.v*2)*Math.cos((d%2?1-xf:xf)*Math.PI/2))}});
   mv.win.postMessage({azv:list},location.origin)},500);
@@ -598,7 +598,7 @@ function library(){layer=el('div','','',root);var songs=[],db,mem=0;
    if(s.yt)[0,1,2,3].forEach(function(d){el('button',B,'CH '+[1,3,2,4][d],row).onclick=function(){youtube(d,s.yt)}});else [0,1,2,3].forEach(function(c){var b=el('button',B,'CH '+[1,3,2,4][c],row);b.setAttribute('data-d',c);b.onclick=function(){ch[c].load(s.file);box.style.display='none'}});
    el('button',B+';border-color:#ff3b5c','Remove',row).onclick=function(){songs.splice(songs.indexOf(s),1);if(db&&s.id>0)store('readwrite').delete(s.id);draw()}})}
  add.onclick=function(){f.click()};
- f.onchange=dir.onchange=function(){var n=0;[].forEach.call(this.files,function(file){if(/^audio|\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(file.type||file.name)||/\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(file.name)){save({name:file.name,file:file});n++}});this.value='';draw();note.textContent='Added '+n+(n===1?' song':' songs')};
+ f.onchange=dir.onchange=function(){var n=0,all=[].slice.call(this.files);this.value='';(function step(){var file=all.shift();if(!file){draw();note.textContent='Added '+n+(n===1?' song':' songs');return}if(/^audio|\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(file.type||file.name)||/\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(file.name)){save({name:file.name,file:file});n++}note.textContent='Adding '+n+'...';setTimeout(step,250)})()};
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
  open.onclick=function(){box.style.display=box.style.display==='none'?'block':'none';draw()};
  azTidy(box,add,link,note,list,auto,dirb);
