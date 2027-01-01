@@ -18,6 +18,15 @@ st.textContent=
 +P+' #azal .sq{width:100%!important;height:auto!important;aspect-ratio:1/1}'
 +P+' #azal .sq img{width:100%;height:100%;object-fit:cover}'
 +P+' #azal .t,'+P+' #azal .a{display:none}';
+st.textContent+=
+ P+'>.hero .azw-pics{top:0!important;bottom:0!important}'
++P+'>#azseason{display:flex;flex-direction:column;gap:12px}'
++P+'>#azseason>div{height:auto!important;flex:0 0 auto}'
++P+'>#azseason>div:last-child{flex:1 0 auto}'
++P+'>#azseason img{height:425px!important;max-height:none!important}'
++P+'>#azal{min-height:519px;max-height:519px!important}'
++P+' #azal .row{grid-template-columns:repeat(3,96px)!important;grid-auto-rows:108px}'
++P+' #azal .sq{height:108px!important;aspect-ratio:auto!important}';
 document.head.appendChild(st);
 function mark(){
   var home=document.querySelector('#nav [data-go="home"].on'),hero=v.querySelector('.hero'),ad=v.querySelector('section.ad'),al=document.getElementById('azal');
