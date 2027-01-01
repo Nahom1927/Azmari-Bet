@@ -1,3 +1,13 @@
+;(function(){/* azbgplay */
+if(!matchMedia('(pointer:coarse)').matches)return;
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+var list=[];
+['AudioContext','webkitAudioContext'].forEach(function(n){var C=window[n];if(!C)return;
+  function P(o){var c=new C(o);list.push(c);c.addEventListener('statechange',wake);return c}
+  P.prototype=C.prototype;window[n]=P});
+function wake(){list.forEach(function(c){if(c.state==='suspended'||c.state==='interrupted')c.resume().catch(function(){})})}
+document.addEventListener('visibilitychange',wake);
+})();
 ;(function(){/* azbuffer */if(!matchMedia('(pointer:coarse)').matches)return;['AudioContext','webkitAudioContext'].forEach(function(n){var C=window[n];if(!C)return;function P(o){return new C(Object.assign({latencyHint:'playback'},o))}P.prototype=C.prototype;window[n]=P})})();
 /* NAHI DJ Mixer Pro: vector (SVG) controller */
 (function(){'use strict';
