@@ -1,3 +1,4 @@
+function azK(n){n=+n||0;function s(d,u){return Math.floor(n/(d/10))/10+u}return n>=1e6?s(1e6,'M'):n>=1e3?s(1e3,'k'):String(n)}
 (function(){
 var map={},UU=/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
 function load(){var c=window.azSupabase;if(!c)return;c.rpc('az_boost_rows').then(function(r){
@@ -17,8 +18,8 @@ function paint(){
   [].forEach.call(document.querySelectorAll('.azsoc[data-k]'),function(bar){
     if(UU.test(bar.getAttribute('data-k')))return;
     var em=bar.querySelector('.l em'),add=map[idNear(bar)];if(!em)return;
-    if(em.textContent!==em.getAttribute('data-shown'))em.setAttribute('data-base',parseInt(em.textContent,10)||0);
-    var n=(+em.getAttribute('data-base')||0)+(add||0),t=String(n);
+    
+    var n=(+em.getAttribute('data-n')||0)+(add||0),t=azK(n);
     if(em.textContent!==t)em.textContent=t;
     em.setAttribute('data-shown',t);em.classList.toggle('z',!n);
   })}

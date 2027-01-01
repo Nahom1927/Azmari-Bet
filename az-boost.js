@@ -1,3 +1,4 @@
+function azK(n){n=+n||0;function s(d,u){return Math.floor(n/(d/10))/10+u}return n>=1e6?s(1e6,'M'):n>=1e3?s(1e3,'k'):String(n)}
 (function(){
 var sb,box;
 function el(t,text,p,css){var e=document.createElement(t);e.textContent=text;if(css)e.style.cssText=css;p.appendChild(e);return e}
@@ -15,9 +16,9 @@ function load(){client().rpc('az_admin_boost_list').then(function(r){
   r.data.forEach(function(x){
     var s=el('div','',box,'border-top:1px solid #2a4a7a;padding:10px 0;margin-top:8px');
     el('b',x.title,s);
-    el('div','👁 real '+x.real_views+' + added '+x.add_views+'   ❤ real '+x.real_likes+' + added '+x.add_likes,s,'margin:4px 0;color:#9fd0ff');
+    el('div','👁 real '+azK(x.real_views)+' + added '+azK(x.add_views)+'   ❤ real '+azK(x.real_likes)+' + added '+azK(x.add_likes),s,'margin:4px 0;color:#9fd0ff');
     var pick=el('select','',s,'margin:4px 6px 0 0;padding:6px;border-radius:8px;font:600 13px system-ui');
-    [10,50,100,500,1000,5000,10000,50000,100000,500000,1000000,5000000,10000000,50000000,90000000].forEach(function(n){el('option',n.toLocaleString('en-US'),pick).value=n});
+    [10,50,100,500,1000,5000,10000,50000,100000,500000,1000000,5000000,10000000,50000000,90000000].forEach(function(n){el('option',azK(n),pick).value=n});
     btn('🚀 Boost both',s,function(){var n=+pick.value;add(x.id,n,Math.round(n/10))});
     btn('🎲 Random',s,function(){var v=10+Math.floor(Math.random()*(+pick.value-9));add(x.id,v,Math.round(v*(0.05+Math.random()*0.1)))});
     btn('+ 👁 Views',s,function(){add(x.id,+pick.value,0)});btn('+ ❤ Likes',s,function(){add(x.id,0,+pick.value)});
