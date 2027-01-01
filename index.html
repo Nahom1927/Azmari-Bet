@@ -420,7 +420,8 @@ var st=document.createElement('style');if(s!=='home')st.textContent='#view{opaci
 var t=Date.now(),i=setInterval(function(){var ok=false;try{ok=view===s&&document.getElementById('view').children.length>0}catch(e){}
 if(ok||Date.now()-t>6000){clearInterval(i);st.remove();if(ok&&y)setTimeout(function(){scrollTo(0,y)},300)}},30)})();</script>
 <style id="az-rowcss">html body .azb-acts{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;gap:6px!important;height:auto!important}html body .azb-acts>*{grid-column:auto!important;grid-row:auto!important;position:static!important;width:100%!important;min-width:0!important;height:58px!important;min-height:0!important;margin:0!important;padding:4px 2px!important;font-size:12px!important;white-space:nowrap!important}html body .azb-acts>.azx-dup{display:none!important}</style>
-<style id="az-btnwait">html body .azb-acts>*:not(:has(svg)){visibility:hidden;animation:azbshow 0s 1.5s forwards}@keyframes azbshow{to{visibility:visible}}</style>
+<style id="az-btnwait">html body .azb-acts>*:not(:has(svg)){visibility:hidden;animation:azbshow 0s .4s forwards}@keyframes azbshow{to{visibility:visible}}</style>
+<link id="az-early-db" rel="preconnect" href="https://rnqizccrzbolsynfsxbu.supabase.co" crossorigin>
 </head>
 <body>
 <script src="az-gate.js?v=mn3"></script>
