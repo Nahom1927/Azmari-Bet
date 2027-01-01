@@ -30,6 +30,12 @@ st.textContent+=G+'{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:
 +'html body #view .azb-card .azb-ss{height:190px!important;aspect-ratio:auto!important}'
 +'html body #view .azb-card>img,html body #view .azb-card .azb-body>img{width:100%;height:190px!important;object-fit:cover!important}'
 +'html body #view .azb-card .azb-acts{flex-wrap:wrap}';
+/* albums on top in one row, slideshow below */
+st.textContent+=
+ P+'>#azal{grid-row:var(--r)!important;height:'+A+'px!important;min-height:'+A+'px!important;max-height:'+A+'px!important;overflow:hidden!important}'
++P+'>section.ad{grid-row:calc(var(--r) + 1)!important;height:'+B+'px!important;min-height:'+B+'px!important;max-height:'+B+'px!important}'
++P+' #azal .row{display:flex!important;flex-wrap:nowrap;gap:12px;max-width:none;overflow-x:auto!important;overflow-y:hidden;padding:0 0 8px;scrollbar-width:thin}'
++P+' #azal .al{flex:0 0 150px!important;width:150px!important}';
 document.head.appendChild(st);
 function mark(){
   var home=document.querySelector('#nav [data-go="home"].on'),hero=v.querySelector('.hero');
