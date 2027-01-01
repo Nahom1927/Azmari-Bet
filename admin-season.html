@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><script src="az-lock-fx.js?v=1"></script><script src="az-admin-guard.js?v=2"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin · Seasonal post</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>body{font:15px system-ui;background:#06122e;color:#fff;max-width:480px;margin:auto;padding:16px}input,textarea,button{box-sizing:border-box;width:100%;margin:6px 0;padding:11px;border-radius:10px;border:1px solid #2b6fae;font:inherit}button{background:#1684ff;color:#fff;font-weight:700}</style>
+<a href="admin.html" style="color:#2ad0ff">← Back</a><h1>🎉 Seasonal post</h1><p id="msg"></p>
+<div id="login" hidden><input id="e" type="email" placeholder="Email"><input id="p" type="password" placeholder="Password"><button id="go">Log in</button></div>
+<div id="app" hidden><input id="t" maxlength="80" placeholder="Title (መልካም ገና!)"><textarea id="b" rows="4" maxlength="500" placeholder="Message"></textarea><input id="f" type="file" accept="image/*"><label>Show until<input id="u" type="date"></label><button id="add">Post to Home</button><div id="list"></div></div>
+<script>
+var sb=supabase.createClient("https://rnqizccrzbolsynfsxbu.supabase.co","sb_publishable_1pbzO1FOGTjIjjE-yF7d1A__OFPESB2"),ADMIN="yheys898184@gmail.com";
+function $(i){return document.getElementById(i)}
+function say(m){$("msg").textContent=m}
+function start(){$("login").hidden=true;$("app").hidden=false;say("");load()}
+sb.auth.getSession().then(function(r){var s=r.data.session;if(s&&s.user.email===ADMIN)start();else $("login").hidden=false});
+$("go").onclick=function(){sb.auth.signInWithPassword({email:$("e").value.trim(),password:$("p").value}).then(function(r){if(r.error||r.data.user.email!==ADMIN)say("Wrong login");else start()})};
+function shrink(file){if(!file)return Promise.resolve(null);return createImageBitmap(file).then(function(i){var k=Math.min(1,900/i.width),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.75)})}
+$("add").onclick=function(){var t=$("t").value.trim(),u=$("u").value;if(!t||!u)return say("Add a title and an end date");$("add").disabled=true;
+  shrink($("f").files[0]).then(function(img){return sb.from("az_season").insert({title:t,body:$("b").value.trim(),img:img,until:u})}).then(function(r){
+    if(r.error)throw r.error;say("Posted ✓");$("t").value=$("b").value=$("f").value="";load()}).catch(function(x){say(x.message)}).then(function(){$("add").disabled=false})};
+function load(){sb.from("az_season").select("id,title,until").order("id",{ascending:false}).then(function(r){if(r.error)return say(r.error.message);$("list").textContent="";
+  r.data.forEach(function(x){var b=document.createElement("button");b.style.background="#b3364a";b.textContent="Delete: "+x.title+" (until "+x.until+")";
+    b.onclick=function(){sb.from("az_season").delete().eq("id",x.id).then(load)};$("list").appendChild(b)})})}
+</script>
