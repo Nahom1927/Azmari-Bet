@@ -12,7 +12,7 @@ function load(){client().rpc('az_admin_boost_list').then(function(r){
     var s=el('div','',box,'border-top:1px solid #2a4a7a;padding:10px 0;margin-top:8px');
     el('b',x.title,s);
     el('div','👁 real '+x.real_views+' + added '+x.add_views+'   ❤ real '+x.real_likes+' + added '+x.add_likes,s,'margin:4px 0;color:#9fd0ff');
-    [10,100].forEach(function(n){btn('+'+n+' 👁',s,function(){add(x.id,n,0)});btn('+'+n+' ❤',s,function(){add(x.id,0,n)})});
+    [10,100,1000].forEach(function(n){btn('+'+n+' 👁',s,function(){add(x.id,n,0)});btn('+'+n+' ❤',s,function(){add(x.id,0,n)})});
     btn('Custom 👁',s,function(){ask(x.id,'views')});btn('Custom ❤',s,function(){ask(x.id,'likes')});
     btn('Reset',s,function(){add(x.id,0,0,true)}).style.background='#b3364a';
   });
